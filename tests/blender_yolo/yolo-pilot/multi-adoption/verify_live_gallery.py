@@ -23,3 +23,13 @@ for group, members in groups.items():
                 seen.add(sha)
     print(group,len(members),'cases',members[0]['id'],members[-1]['id'])
 print(len(seen),'full-resolution PNGs verified')
+ui = [c for c in cases if c['group']=='웹과 앱 실시간 촬영 화면']
+if ui:
+    captures=sum(len(c['frames']) for c in ui)
+    assert len(ui)==8 and captures in (15,16)
+    for case in ui:
+        for frame in case['frames']:
+            sha=frame['p']
+            with urlopen(base+'original/'+sha+'.png') as r:
+                assert hashlib.sha256(r.read()).hexdigest()==sha and frame['why']
+    print('Web and Android UI:',ui[0]['id'],ui[-1]['id'],captures,'original captures')

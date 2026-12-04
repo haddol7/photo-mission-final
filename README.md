@@ -1,6 +1,6 @@
 # 사진 미션 서비스
 
-방장과 참가자가 Android 앱에서 대상을 촬영합니다. Python Edge가 촬영 중인 영상을 받고 안내와 판정을 처리합니다. Django는 미션, 인증 이미지와 계정별 완료 기록을 저장합니다.
+방장과 참가자는 Android 앱 또는 카메라가 있는 PC의 웹 브라우저에서 같은 방을 이용합니다. 영상을 받는 Python Edge가 촬영 안내와 물체 판정을 담당합니다. Django가 방 권한, 기준 물체, 인증 이미지와 계정별 완료 기록을 관리하므로 웹에서 등록한 미션을 앱에서 이어서 인증할 수 있습니다.
 
 물체 판정에는 영상과 등록 물체 자료를 사용합니다. GPS는 위치가 정해진 미션에서 Django가 별도로 확인하는 완료 조건입니다. 촬영 기록에 영상 판정과 위치 상태를 각각 저장합니다. 위치를 확인하지 못해도 참가자는 영상 판정을 받을 수 있고, 위치가 필요한 미션은 범위를 확인해야 완료됩니다.
 
@@ -9,6 +9,17 @@
 | `Service_System` | WSL2 Ubuntu, 운영 대상은 PythonAnywhere | 계정, 보안키, 방, 미션, 인증 기록과 이미지 API |
 | `Edge_System` | WSL2 Ubuntu | WebRTC 수신, 방향 안내, 등록과 인증, 결과 게시 |
 | `Client_System` | Windows Android SDK | Java Android 앱, 카메라 전송과 결과 조회 |
+
+## 웹이나 앱에서 물체를 등록하고 인증하기
+
+1. 운영자는 촬영할 때 분석 PC에서 `PC 웹 촬영 분석 시작.cmd`를 실행합니다. 이 Edge가 웹과 Android의 영상을 모두 처리합니다. 촬영이 끝나면 창에서 Ctrl+C를 눌러 운영 서버의 촬영 대기 조회를 종료합니다.
+2. 방장은 [사진 미션 웹](https://daejinha.pythonanywhere.com/) 또는 앱에서 로그인한 뒤 방과 미션을 만들고 목표 등록을 엽니다. 앱의 연결 설정에서는 웹과 같은 서버 주소를 사용합니다.
+3. 카메라를 켜고 **후보 찾기**를 선택하면 화면에 검출된 물체가 번호로 표시됩니다. 원하는 물체의 박스나 번호를 누르고 여러 각도에서 촬영합니다. 검출되지 않은 물체는 **직접 영역 지정**으로 감싸거나 **중앙 조준**에 맞춥니다. 등록 조건을 채우면 등록을 완료합니다.
+4. 참가자는 초대 코드로 같은 방에 들어가 인증을 엽니다. 후보 탐색 중 등록 모습과 일치하는 근거가 충분하면 후보에 안내가 표시됩니다. 참가자가 물체를 고른 뒤 보내는 새 영상에서 특징점과 움직임을 확인하고, 판정 결과를 촬영 기록에 저장합니다. 위치 조건을 켠 미션은 위치 결과도 함께 확인합니다.
+
+웹 카메라에는 HTTPS 또는 localhost와 브라우저의 카메라 사용 권한이 필요합니다. 카메라를 다른 앱에서 사용 중이면 해당 앱의 촬영을 종료한 뒤 다시 시작합니다. 다른 네트워크에서 카메라는 켜지지만 영상이 연결되지 않으면 양쪽에서 접근할 수 있는 TURN 중계가 필요한 경우가 있습니다.
+
+로컬 검증에서 PC 웹은 가상 카메라로 받은 다각도 영상 중 다섯 시점을 저장해 목표 등록을 마쳤습니다. Android 에뮬레이터의 팀원이 정지 영상으로 요청한 인증은 ‘다시 촬영’으로 저장됐고 같은 계정의 웹 상세 기록에서도 같은 결과를 확인했습니다. Blender의 등록 캔이 포함된 11개 장면 중 6개에서 그 캔을 후보로 추천했습니다. 등록 캔이 없는 5개 장면에서는 동일한 외관의 복제 캔을 1회 추천했습니다. 이 수치는 선택 전 추천에 대한 측정값입니다. [프레임별 후보와 추천 기록](tests/blender_yolo/yolo-pilot/multi-adoption/live-candidates-v2.json)
 
 ## 로컬 실행
 
@@ -90,7 +101,7 @@ APK는 `app/build/outputs/apk/host/debug/app-host-debug.apk`, `app/build/outputs
 
 Edge에는 `MISSION_API_URL`, `EDGE_API_KEY`를 설정한다. 선택 설정은 `EDGE_POLL_SECONDS`, `EDGE_ICE_URLS`, `EDGE_ICE_USERNAME`, `EDGE_ICE_CREDENTIAL`, `EDGE_STATE_DIR`이다. 영상과 안내는 앱과 Edge가 WebRTC로 교환한다. 서로 다른 네트워크에서는 실제 ICE 연결을 검증하고 필요 시 양쪽에 접근 가능한 TURN을 설정한다. 키와 비밀번호는 소스 외부에서 관리한다.
 
-모델 관련 선택 설정은 `PHOTO_MISSION_SEGMENT_MODEL`, `PHOTO_MISSION_SEGMENT_CACHE`, `PHOTO_MISSION_LEARNED_HOME`, `PHOTO_MISSION_LEARNED_CACHE`입니다. 캐시는 선택 사항이며 저장 경로를 소스 외부에 둡니다. 현재 인식 검증 범위는 WSL과 아래 고정 3D 입력입니다. 최종 프로젝트의 PythonAnywhere 운영 반영, Android 실기기 촬영과 서로 다른 네트워크의 영상 연결은 별도로 확인해야 합니다.
+모델 관련 선택 설정은 `PHOTO_MISSION_SEGMENT_MODEL`, `PHOTO_MISSION_SEGMENT_CACHE`, `PHOTO_MISSION_LEARNED_HOME`, `PHOTO_MISSION_LEARNED_CACHE`입니다. 캐시는 선택 사항이며 저장 경로를 소스 외부에 둡니다. 2026년 12월 4일에 운영 웹을 배포하고 공개 로그인 화면의 새 회원가입 경로를 확인했습니다. 후보 선택은 로컬 웹 브라우저와 Android 에뮬레이터에서 WSL 엣지로 영상을 보내 검증했습니다. Galaxy S10 실물 촬영과 외부 이동통신망에서의 연결은 별도 검증 항목입니다.
 
 ## 개발 검증
 

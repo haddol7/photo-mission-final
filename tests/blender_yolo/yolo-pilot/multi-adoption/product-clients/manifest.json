@@ -1,0 +1,140 @@
+{
+ "cases": [
+  {
+   "name": "Android 방장 · 초기 화면",
+   "role": "host",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "efaff4182c84d9c398e0d9522c1e6c5c3028cb72140df86476ba3761e583125d.png",
+     "sha256": "efaff4182c84d9c398e0d9522c1e6c5c3028cb72140df86476ba3761e583125d",
+     "description": "화면에서 검출된 물체 후보를 표시했습니다."
+    },
+    {
+     "path": "7abbd8e89eb440901fd54560dcc6722b4fb1a4fec5f0bd65cb9b0df2a13e0ee2.png",
+     "sha256": "7abbd8e89eb440901fd54560dcc6722b4fb1a4fec5f0bd65cb9b0df2a13e0ee2",
+     "description": "선택한 후보의 촬영 영역을 엣지가 확인했습니다."
+    }
+   ]
+  },
+  {
+   "name": "Android 팀원 · 초기 화면",
+   "role": "user",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "c7d036e85c6b586823c64f09631eb0ba16ac907dcbba80930bd51685850dfa33.png",
+     "sha256": "c7d036e85c6b586823c64f09631eb0ba16ac907dcbba80930bd51685850dfa33",
+     "description": "등록된 미션에 들어가 후보를 찾았습니다."
+    },
+    {
+     "path": "403d1016f64d852bbd1b52938830e21c710e7bc61338e2ab10e32c159c4a95b5.png",
+     "sha256": "403d1016f64d852bbd1b52938830e21c710e7bc61338e2ab10e32c159c4a95b5",
+     "description": "엣지가 팀원이 선택한 영역을 확인했습니다."
+    },
+    {
+     "path": "cc37350c2cd5103c23c5da9b61fe22e0238fe2eb15d16503c9599c183a73a07e.png",
+     "sha256": "cc37350c2cd5103c23c5da9b61fe22e0238fe2eb15d16503c9599c183a73a07e",
+     "description": "정지 입력에서 서로 다른 시점이 부족해 다시 촬영 판정을 받았습니다."
+    }
+   ]
+  },
+  {
+   "name": "Android 방장",
+   "role": "host",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "39d045d93534213c174560c4842e7a7e66db83597d6918ef31dc065a58a82642.png",
+     "sha256": "39d045d93534213c174560c4842e7a7e66db83597d6918ef31dc065a58a82642",
+     "description": "후보 목록이 나타나도 영상 표시 크기가 유지됩니다."
+    },
+    {
+     "path": "de571c8d02ba748ef72c800bf15badb9b133c936aa736ac44b8dfb4e3aa441bc.png",
+     "sha256": "de571c8d02ba748ef72c800bf15badb9b133c936aa736ac44b8dfb4e3aa441bc",
+     "description": "방장이 지정한 물체의 영역이 고정됐습니다."
+    }
+   ]
+  },
+  {
+   "name": "Android 팀원",
+   "role": "user",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "66a63b07e11cb5e93dc092ff310de345b62f200911f573df7dd1c1cb3f723dc3.png",
+     "sha256": "66a63b07e11cb5e93dc092ff310de345b62f200911f573df7dd1c1cb3f723dc3",
+     "description": "검출한 후보와 촬영 영상의 정렬을 확인했습니다."
+    },
+    {
+     "path": "90d8bb1ad9eb36da458f94e35dc026b9252ef7a57cd19a99b1280a68cfa98464.png",
+     "sha256": "90d8bb1ad9eb36da458f94e35dc026b9252ef7a57cd19a99b1280a68cfa98464",
+     "description": "선택한 물체를 새 촬영 영역으로 사용합니다."
+    },
+    {
+     "path": "bf764f49ed27ac33dabaab50f1180329960d012ffe83e5e5d5e835623b5bd0fc.png",
+     "sha256": "bf764f49ed27ac33dabaab50f1180329960d012ffe83e5e5d5e835623b5bd0fc",
+     "description": "정지 입력의 다시 촬영 판정을 받았습니다. 같은 시도 번호로 웹에서도 결과를 확인했습니다."
+    }
+   ]
+  },
+  {
+   "name": "PC 웹 방장",
+   "role": "host",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "2ec95885380968a3e9a56a029d2209daaff0d485b7152b1f53e85c2f7c36e921.png",
+     "sha256": "2ec95885380968a3e9a56a029d2209daaff0d485b7152b1f53e85c2f7c36e921",
+     "description": "방장의 목표 등록 화면에 두 개의 후보가 표시됐습니다."
+    }
+   ]
+  },
+  {
+   "name": "웹 팀원",
+   "role": "user",
+   "note": "Blender 장면을 가상 카메라로 전송한 화면입니다.",
+   "frames": [
+    {
+     "path": "aafbf5e04855e2377b9898c94b179a4dfdf09a9e8ea36f3066719a932f75c8bc.png",
+     "sha256": "aafbf5e04855e2377b9898c94b179a4dfdf09a9e8ea36f3066719a932f75c8bc",
+     "description": "좁은 브라우저 창에서 팀원에게 두 후보를 표시했습니다."
+    },
+    {
+     "path": "d9b99a9581fee8b1d6f45589223d975d72f83598d6aa587a5725b0c296ec53df.png",
+     "sha256": "d9b99a9581fee8b1d6f45589223d975d72f83598d6aa587a5725b0c296ec53df",
+     "description": "팀원 요청으로 저장된 다시 촬영 판정의 상세 화면입니다."
+    }
+   ]
+  },
+  {
+   "name": "웹 미션 위치 확인",
+   "role": "user",
+   "note": "위치는 브라우저 시험에서 지정한 좌표입니다.",
+   "frames": [
+    {
+     "path": "69358222654fd5c86226151098ae02c22f767957972d6a9293bf64da2da28ff5.png",
+     "sha256": "69358222654fd5c86226151098ae02c22f767957972d6a9293bf64da2da28ff5",
+     "description": "허용 반경 50m, 기준점까지 111m, 위치 측정 오차 5m로 표시됐습니다."
+    }
+   ]
+  },
+  {
+   "name": "PC 웹 방장 등록 완료",
+   "role": "host",
+   "note": "별도 다각도 Blender 영상을 PC 웹 카메라 입력으로 전송했습니다.",
+   "frames": [
+    {
+     "path": "a22ad946abf3ddf91533f94d7b9d6f830812bb24eccf34d523368d1e38abf5ee.png",
+     "sha256": "a22ad946abf3ddf91533f94d7b9d6f830812bb24eccf34d523368d1e38abf5ee",
+     "description": "서버가 서로 다른 다섯 시점의 기준 특징과 등록 완료 기록을 저장했습니다."
+    },
+    {
+     "path": "3b6cffa04268f68fb053f0c72f08340a088a4114f83a9afdc6b7c91ec2f61596.png",
+     "sha256": "3b6cffa04268f68fb053f0c72f08340a088a4114f83a9afdc6b7c91ec2f61596",
+     "description": "같은 방에서 다시 연 미션 카드에 등록한 기준 사진이 표시됐습니다."
+    }
+   ]
+  }
+ ]
+}

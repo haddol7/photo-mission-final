@@ -832,6 +832,17 @@ for run_file, group in [('live-candidates-result.json','제품 후보 추천 · 
         c.update(query=q['id'],sourceCase=origin['id'],layout=origin['layout'])
         credit_daily(c,origin['objectKey'])
 
+client_run = multi/'product-clients'
+if (client_run/'manifest.json').exists():
+    states['client_observation'] = '실행 화면'
+    for scenario in read(client_run/'manifest.json')['cases']:
+        frames = [frame(photo(client_run,item),{'reason':item['description']}) for item in scenario['frames']]
+        c = add('웹과 앱 실시간 촬영 화면','CokeCan',scenario['name'],'client_observation',
+                '로컬 Django 및 엣지',frames,note=scenario['note'],
+                source=(client_run/'manifest.json').relative_to(AUDIT).as_posix())
+        c['role']=scenario['role']
+        credit_daily(c,'CokeCan')
+
 for c in cases:
     for f in c['frames']+c['refs']:
         f['camera']=camera_angles.get(f['p'])
