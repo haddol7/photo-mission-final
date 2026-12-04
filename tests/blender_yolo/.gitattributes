@@ -1,0 +1,6 @@
+# Preserve evidence digests on Windows checkouts as well as in WSL.
+*.json text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf

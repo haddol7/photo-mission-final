@@ -1,0 +1,7732 @@
+{
+ "schema_version": 1,
+ "render_complete": true,
+ "preflight_only": false,
+ "registration_roi": [
+  0.2,
+  0.2,
+  0.6,
+  0.6
+ ],
+ "scene": {
+  "name": "public-3d-props-in-barcelona-pavilion-outdoor-terrace",
+  "assets": [
+   {
+    "role": "outdoor-background",
+    "creator": "eMirage",
+    "name": "Barcelona Pavilion",
+    "license": "CC-BY",
+    "source": "https://download.blender.org/demo/test/pabellon_barcelona_v1.scene_.zip",
+    "archive_sha256": "0a85bf512329f1780563069512b934d679a6c543eeb1a4ec4f60cddeab706697"
+   },
+   {
+    "role": "foreground-props",
+    "creator": "Poly Haven community",
+    "name": "Hidden Alley",
+    "license": "CC0",
+    "source": "https://blog.polyhaven.com/hidden-alley/",
+    "archive_sha256": "3dd51c6dc7aad321e6cd4bada26785d87cdf376e649f20aa4f87ef5cf127e151"
+   }
+  ],
+  "renderer": "4.5.9 LTS",
+  "background_blend": "<LOCAL_ASSET>/pavillon_barcelone_v1.2.blend",
+  "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+  "donor_blend": "<LOCAL_ASSET>/ph_hidden_alley.blend",
+  "donor_sha256": "be1247889cee3ce10028ee1ef1066a96728b3c2aa191ad12b51cc3b578fa4ae9",
+  "plan_sha256": "fe52f9a494f81f6716f32d70549b184df49d45fb478e8772755772a36bb57605",
+  "render_device": {
+   "selected": "CUDA",
+   "attempts": [
+    {
+     "backend": "CUDA",
+     "devices": [
+      {
+       "name": "NVIDIA GeForce RTX 3060 Ti",
+       "type": "CUDA",
+       "id": "CUDA_NVIDIA GeForce RTX 3060 Ti_0000:01:00"
+      },
+      {
+       "name": "13th Gen Intel Core i5-13600KF",
+       "type": "CPU",
+       "id": "CPU"
+      }
+     ]
+    }
+   ]
+  },
+  "width": 640,
+  "height": 480,
+  "samples": 8,
+  "texture_limit": 1024,
+  "seed": 5671,
+  "donor_image_relinks": [
+   {
+    "image": "Barrel_02_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_metallic_1k.exr",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_metallic_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_metallic_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_roughness_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_roughness_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_roughness_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/barrel_03_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/barrel_03_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/barrel_03_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_rough_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/barrel_03_rough_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_rough_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rough_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_rough_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_rough_1k.exr",
+    "exists": true
+   }
+  ],
+  "scope": "Public 3D fixtures in an outdoor 3D background, not real phone input",
+  "configuration": {
+   "plan_sha256": "fe52f9a494f81f6716f32d70549b184df49d45fb478e8772755772a36bb57605",
+   "script_sha256": "a159ebf6019a92e7c69ef6579fb616ffb7830c8d935c35c27a771708752f0c63",
+   "crop_helper_sha256": "e7857795ae8f8b923e08f4ba79f02036b3baa34953975f1e4389d17e9f95a101",
+   "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+   "donor_sha256": "be1247889cee3ce10028ee1ef1066a96728b3c2aa191ad12b51cc3b578fa4ae9",
+   "scene_name": "1- time: midday",
+   "blender": "4.5.9 LTS",
+   "device": "CUDA",
+   "samples": 8,
+   "width": 640,
+   "height": 480,
+   "texture_limit": 1024,
+   "seed": 5671
+  },
+  "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347"
+ },
+ "targets": [
+  {
+   "id": "hydrant",
+   "object_names": [
+    "fire_hydrant_aged.001"
+   ],
+   "fixture_transform": [
+    [
+     -1.0,
+     -1e-07,
+     0.0,
+     11.6059408
+    ],
+    [
+     1e-07,
+     -1.0,
+     0.0,
+     -6.6949143
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.5724158
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "fixture_bounds": {
+    "min": [
+     9.8411293,
+     -9.137311,
+     1.5114267
+    ],
+    "max": [
+     10.1588726,
+     -8.8626881,
+     2.3108826
+    ],
+    "center": [
+     10.000001,
+     -9.0,
+     1.9111546
+    ],
+    "dimensions": [
+     0.3177433,
+     0.2746229,
+     0.7994559
+    ]
+   },
+   "registration": [
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+     "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+     "seconds": 1.336,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0396006,
+       0.6526474,
+       -0.7566261,
+       8.8412771
+      ],
+      [
+       -0.9992156,
+       0.0258655,
+       -0.0299864,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.7572201,
+       0.6531598,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.0,
+     "camera_pose": {
+      "location": [
+       8.8412771,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.000001,
+       -8.9540777,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0396006,
+        0.6526474,
+        -0.7566261,
+        8.8412771
+       ],
+       [
+        -0.9992156,
+        0.0258655,
+        -0.0299864,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.7572201,
+        0.6531598,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.4435558021068573,
+       0.6029708981513977
+      ],
+      "y_top": [
+       0.23923814296722412,
+       0.7192375957965851
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8412781,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/001.png",
+     "sha256": "919abd1e3b4288ac31de8f954065404fcf005768f22a3d1295bee6b6c89f7f45",
+     "seconds": 0.989,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0136201,
+       0.6507627,
+       -0.759159,
+       8.8476248
+      ],
+      [
+       -0.9999073,
+       -0.0088643,
+       0.0103408,
+       -9.1211195
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.4,
+     "camera_pose": {
+      "location": [
+       8.8476248,
+       -9.1211195,
+       2.9114265
+      ],
+      "focus": [
+       10.0144014,
+       -9.1370125,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0136201,
+        0.6507627,
+        -0.759159,
+        8.8476248
+       ],
+       [
+        -0.9999073,
+        -0.0088643,
+        0.0103408,
+        -9.1211195
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3413056433200836,
+       0.5015470385551453
+      ],
+      "y_top": [
+       0.2451522946357727,
+       0.7238259613513947
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8476257,
+       -9.1211195,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/002.png",
+     "sha256": "a3138f7b1487e6e63e1ac99ef6b24120b47c65bf9fe20829984a1373ba8cd8e0",
+     "seconds": 0.964,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0909733,
+       0.6481243,
+       -0.7560811,
+       8.8665981
+      ],
+      [
+       -0.9958534,
+       0.0592075,
+       -0.0690696,
+       -9.2409124
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.8,
+     "camera_pose": {
+      "location": [
+       8.8665981,
+       -9.2409124,
+       2.9114265
+      ],
+      "focus": [
+       10.0286446,
+       -9.134757,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0909733,
+        0.6481243,
+        -0.7560811,
+        8.8665981
+       ],
+       [
+        -0.9958534,
+        0.0592075,
+        -0.0690696,
+        -9.2409124
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.33359262347221375,
+       0.5069766640663147
+      ],
+      "y_top": [
+       0.24239563941955566,
+       0.7283371686935425
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8665981,
+       -9.2409124,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/003.png",
+     "sha256": "1ffb8a459232054ad1a947fdcae82bdbe3c9d6ce9b9bda8d3b63340a68e9d31a",
+     "seconds": 0.947,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.1945703,
+       0.6383851,
+       -0.7447193,
+       8.8979893
+      ],
+      [
+       -0.9808886,
+       0.1266309,
+       -0.1477234,
+       -9.3580656
+      ],
+      [
+       1e-07,
+       0.7592293,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 1.2000000000000002,
+     "camera_pose": {
+      "location": [
+       8.8979893,
+       -9.3580656,
+       2.9114265
+      ],
+      "focus": [
+       10.042573,
+       -9.1310244,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.1945703,
+        0.6383851,
+        -0.7447193,
+        8.8979893
+       ],
+       [
+        -0.9808886,
+        0.1266309,
+        -0.1477234,
+        -9.3580656
+       ],
+       [
+        1e-07,
+        0.7592293,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3271583616733551,
+       0.5140887498855591
+      ],
+      "y_top": [
+       0.23916208744049072,
+       0.7337481677532196
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8979893,
+       -9.3580656,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/004.png",
+     "sha256": "4c4f7021230904383af7ed6978876f9a514f1eb7a7db840721ff2367cd47222f",
+     "seconds": 0.963,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.2960352,
+       0.6216512,
+       -0.7251985,
+       8.9414539
+      ],
+      [
+       -0.955177,
+       0.1926665,
+       -0.2247586,
+       -9.4712954
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 1.6,
+     "camera_pose": {
+      "location": [
+       8.9414539,
+       -9.4712954,
+       2.9114265
+      ],
+      "focus": [
+       10.056036,
+       -9.1258564,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.2960352,
+        0.6216512,
+        -0.7251985,
+        8.9414539
+       ],
+       [
+        -0.955177,
+        0.1926665,
+        -0.2247586,
+        -9.4712954
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3220505714416504,
+       0.5204554200172424
+      ],
+      "y_top": [
+       0.23650652170181274,
+       0.7382916808128357
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9414539,
+       -9.4712954,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/005.png",
+     "sha256": "e85fb51e930cab2635b05fcb981e86064711cb35ddfbb1e3b330b28fd5d755d9",
+     "seconds": 0.968,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.3942567,
+       0.5981066,
+       -0.6977322,
+       8.9965172
+      ],
+      [
+       -0.9190004,
+       0.2565913,
+       -0.2993312,
+       -9.5793619
+      ],
+      [
+       0.0,
+       0.7592295,
+       0.650823,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.0,
+     "camera_pose": {
+      "location": [
+       8.9965172,
+       -9.5793619,
+       2.9114265
+      ],
+      "focus": [
+       10.0688848,
+       -9.1193094,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.3942567,
+        0.5981066,
+        -0.6977322,
+        8.9965172
+       ],
+       [
+        -0.9190004,
+        0.2565913,
+        -0.2993312,
+        -9.5793619
+       ],
+       [
+        0.0,
+        0.7592295,
+        0.650823,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.31828954815864563,
+       0.525994062423706
+      ],
+      "y_top": [
+       0.2344387173652649,
+       0.7418918609619141
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9965172,
+       -9.5793619,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/006.png",
+     "sha256": "a8c58887039a80fdde8c6e784ea30a1b03f819ccb88bc8599651305ef17be6b0",
+     "seconds": 0.955,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.2960352,
+       0.6216512,
+       -0.7251985,
+       8.9414539
+      ],
+      [
+       -0.955177,
+       0.1926665,
+       -0.2247586,
+       -9.4712954
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.4000000000000004,
+     "camera_pose": {
+      "location": [
+       8.9414539,
+       -9.4712954,
+       2.9114265
+      ],
+      "focus": [
+       10.056036,
+       -9.1258564,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.2960352,
+        0.6216512,
+        -0.7251985,
+        8.9414539
+       ],
+       [
+        -0.955177,
+        0.1926665,
+        -0.2247586,
+        -9.4712954
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3220505714416504,
+       0.5204554200172424
+      ],
+      "y_top": [
+       0.23650652170181274,
+       0.7382916808128357
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9414539,
+       -9.4712954,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/007.png",
+     "sha256": "65e7b144861ed9d77079266f831ab099cb481f9974adcaa1b92090dd97e96c43",
+     "seconds": 0.962,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.1945703,
+       0.6383851,
+       -0.7447193,
+       8.8979893
+      ],
+      [
+       -0.9808886,
+       0.1266309,
+       -0.1477234,
+       -9.3580656
+      ],
+      [
+       1e-07,
+       0.7592293,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.8000000000000003,
+     "camera_pose": {
+      "location": [
+       8.8979893,
+       -9.3580656,
+       2.9114265
+      ],
+      "focus": [
+       10.042573,
+       -9.1310244,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.1945703,
+        0.6383851,
+        -0.7447193,
+        8.8979893
+       ],
+       [
+        -0.9808886,
+        0.1266309,
+        -0.1477234,
+        -9.3580656
+       ],
+       [
+        1e-07,
+        0.7592293,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3271583616733551,
+       0.5140887498855591
+      ],
+      "y_top": [
+       0.23916208744049072,
+       0.7337481677532196
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8979893,
+       -9.3580656,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/008.png",
+     "sha256": "b4e04e48923d12b662200b0c8c8fec9558a412a43066a9baad9cd1846dbc2bc9",
+     "seconds": 1.008,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0909733,
+       0.6481243,
+       -0.7560811,
+       8.8665981
+      ],
+      [
+       -0.9958534,
+       0.0592075,
+       -0.0690696,
+       -9.2409124
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 3.2,
+     "camera_pose": {
+      "location": [
+       8.8665981,
+       -9.2409124,
+       2.9114265
+      ],
+      "focus": [
+       10.0286446,
+       -9.134757,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0909733,
+        0.6481243,
+        -0.7560811,
+        8.8665981
+       ],
+       [
+        -0.9958534,
+        0.0592075,
+        -0.0690696,
+        -9.2409124
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.33359262347221375,
+       0.5069766640663147
+      ],
+      "y_top": [
+       0.24239563941955566,
+       0.7283371686935425
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8665981,
+       -9.2409124,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/009.png",
+     "sha256": "20821001f58197f46492514617f66f5434b5090bfdd8bd33749e6fca8468a2dd",
+     "seconds": 1.118,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0136201,
+       0.6507627,
+       -0.759159,
+       8.8476248
+      ],
+      [
+       -0.9999073,
+       -0.0088643,
+       0.0103408,
+       -9.1211195
+      ],
+      [
+       0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 3.6,
+     "camera_pose": {
+      "location": [
+       8.8476248,
+       -9.1211195,
+       2.9114265
+      ],
+      "focus": [
+       10.0144014,
+       -9.1370125,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0136201,
+        0.6507627,
+        -0.759159,
+        8.8476248
+       ],
+       [
+        -0.9999073,
+        -0.0088643,
+        0.0103408,
+        -9.1211195
+       ],
+       [
+        0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3413056433200836,
+       0.5015470385551453
+      ],
+      "y_top": [
+       0.2451522946357727,
+       0.7238259613513947
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8476257,
+       -9.1211195,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/010.png",
+     "sha256": "2d6185e3f65627d0ce6656df1c753e9fcb80420fbdafff3c479ec4d1d8bd707c",
+     "seconds": 1.117,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1180638,
+       0.6462713,
+       -0.7539194,
+       8.8412771
+      ],
+      [
+       -0.993006,
+       -0.0768386,
+       0.0896376,
+       -9.0
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.0,
+     "camera_pose": {
+      "location": [
+       8.8412771,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1180638,
+        0.6462713,
+        -0.7539194,
+        8.8412771
+       ],
+       [
+        -0.993006,
+        -0.0768386,
+        0.0896376,
+        -9.0
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3502236008644104,
+       0.5105471014976501
+      ],
+      "y_top": [
+       0.2414999008178711,
+       0.7298237383365631
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8412781,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/011.png",
+     "sha256": "a9179ee2463fd86e94151d5221491d545b2e741af57283e6f28ab38ac3800c8a",
+     "seconds": 1.239,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.2212147,
+       0.6346991,
+       -0.7404196,
+       8.8476248
+      ],
+      [
+       -0.9752252,
+       -0.1439715,
+       0.1679528,
+       -8.8788805
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.4,
+     "camera_pose": {
+      "location": [
+       8.8476248,
+       -8.8788805,
+       2.9114265
+      ],
+      "focus": [
+       9.9856005,
+       -9.1370125,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.2212147,
+        0.6346991,
+        -0.7404196,
+        8.8476248
+       ],
+       [
+        -0.9752252,
+        -0.1439715,
+        0.1679528,
+        -8.8788805
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34995952248573303,
+       0.5183786153793335
+      ],
+      "y_top": [
+       0.23841553926467896,
+       0.7350170910358429
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8476257,
+       -8.8788805,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/012.png",
+     "sha256": "c24f2626913a7fd0679994863463ee3a0394b29a4ae25880b83c4af369426f08",
+     "seconds": 1.259,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.3219422,
+       0.6161729,
+       -0.7188075,
+       8.8665981
+      ],
+      [
+       -0.9467593,
+       -0.2095275,
+       0.2444279,
+       -8.7590876
+      ],
+      [
+       -0.0,
+       0.7592294,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.800000000000001,
+     "camera_pose": {
+      "location": [
+       8.8665981,
+       -8.7590876,
+       2.9114265
+      ],
+      "focus": [
+       9.9713573,
+       -9.134757,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.3219422,
+        0.6161729,
+        -0.7188075,
+        8.8665981
+       ],
+       [
+        -0.9467593,
+        -0.2095275,
+        0.2444279,
+        -8.7590876
+       ],
+       [
+        -0.0,
+        0.7592294,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.342410147190094,
+       0.5249720215797424
+      ],
+      "y_top": [
+       0.2359113097190857,
+       0.7393218278884888
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8665981,
+       -8.7590876,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/013.png",
+     "sha256": "8c0fd4a6345d5b58b7f6ed658be6e2ddbe57df5b6ab4b5e234872d0f3afb517b",
+     "seconds": 1.277,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.4191415,
+       0.5908959,
+       -0.6893203,
+       8.8979893
+      ],
+      [
+       -0.9079209,
+       -0.272787,
+       0.3182246,
+       -8.6419344
+      ],
+      [
+       -0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 5.2,
+     "camera_pose": {
+      "location": [
+       8.8979893,
+       -8.6419344,
+       2.9114265
+      ],
+      "focus": [
+       9.9574289,
+       -9.1310244,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.4191415,
+        0.5908959,
+        -0.6893203,
+        8.8979893
+       ],
+       [
+        -0.9079209,
+        -0.272787,
+        0.3182246,
+        -8.6419344
+       ],
+       [
+        -0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3355884850025177,
+       0.5302867889404297
+      ],
+      "y_top": [
+       0.23399776220321655,
+       0.7426652014255524
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8979893,
+       -8.6419344,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/014.png",
+     "sha256": "bc552119c7b52ad2885547210471b064fed3a677ae4357fd046b0bfb95dc5e7e",
+     "seconds": 1.265,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.5117487,
+       0.5591452,
+       -0.6522806,
+       8.9414539
+      ],
+      [
+       -0.8591352,
+       -0.3330579,
+       0.3885347,
+       -8.5287046
+      ],
+      [
+       1e-07,
+       0.7592293,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 5.6000000000000005,
+     "camera_pose": {
+      "location": [
+       8.9414539,
+       -8.5287046,
+       2.9114265
+      ],
+      "focus": [
+       9.9439659,
+       -9.1258564,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.5117487,
+        0.5591452,
+        -0.6522806,
+        8.9414539
+       ],
+       [
+        -0.8591352,
+        -0.3330579,
+        0.3885347,
+        -8.5287046
+       ],
+       [
+        1e-07,
+        0.7592293,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3295818865299225,
+       0.5342994332313538
+      ],
+      "y_top": [
+       0.232682466506958,
+       0.7449921369552612
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9414539,
+       -8.5287046,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/015.png",
+     "sha256": "9e3ab863bd9d5b3b54840b9817ff30962b335ce0442b2d2c4182d1c2ee99eebc",
+     "seconds": 1.052,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.5987496,
+       0.5212681,
+       -0.6080941,
+       8.9965172
+      ],
+      [
+       -0.8009362,
+       -0.3896802,
+       0.4545883,
+       -8.4206381
+      ],
+      [
+       2e-07,
+       0.7592292,
+       0.6508234,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.0,
+     "camera_pose": {
+      "location": [
+       8.9965172,
+       -8.4206381,
+       2.9114265
+      ],
+      "focus": [
+       9.9311171,
+       -9.1193094,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.5987496,
+        0.5212681,
+        -0.6080941,
+        8.9965172
+       ],
+       [
+        -0.8009362,
+        -0.3896802,
+        0.4545883,
+        -8.4206381
+       ],
+       [
+        2e-07,
+        0.7592292,
+        0.6508234,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32447680830955505,
+       0.537010133266449
+      ],
+      "y_top": [
+       0.23196941614151,
+       0.7462614476680756
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9965172,
+       -8.4206381,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/016.png",
+     "sha256": "30491156b3de5463ccac4a958c9cd082602771b12c48e955b23d29704e55d54f",
+     "seconds": 1.131,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.5117487,
+       0.5591452,
+       -0.6522806,
+       8.9414539
+      ],
+      [
+       -0.8591352,
+       -0.3330579,
+       0.3885347,
+       -8.5287046
+      ],
+      [
+       1e-07,
+       0.7592293,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.4,
+     "camera_pose": {
+      "location": [
+       8.9414539,
+       -8.5287046,
+       2.9114265
+      ],
+      "focus": [
+       9.9439659,
+       -9.1258564,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.5117487,
+        0.5591452,
+        -0.6522806,
+        8.9414539
+       ],
+       [
+        -0.8591352,
+        -0.3330579,
+        0.3885347,
+        -8.5287046
+       ],
+       [
+        1e-07,
+        0.7592293,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3295818865299225,
+       0.5342994332313538
+      ],
+      "y_top": [
+       0.232682466506958,
+       0.7449921369552612
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9414539,
+       -8.5287046,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/017.png",
+     "sha256": "1b750bf23a731907799481233d447e82209ee1ae6554307dfe0046c9166af694",
+     "seconds": 1.216,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.4191415,
+       0.5908959,
+       -0.6893203,
+       8.8979893
+      ],
+      [
+       -0.9079209,
+       -0.272787,
+       0.3182246,
+       -8.6419344
+      ],
+      [
+       -0.0,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.800000000000001,
+     "camera_pose": {
+      "location": [
+       8.8979893,
+       -8.6419344,
+       2.9114265
+      ],
+      "focus": [
+       9.9574289,
+       -9.1310244,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.4191415,
+        0.5908959,
+        -0.6893203,
+        8.8979893
+       ],
+       [
+        -0.9079209,
+        -0.272787,
+        0.3182246,
+        -8.6419344
+       ],
+       [
+        -0.0,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3355884850025177,
+       0.5302867889404297
+      ],
+      "y_top": [
+       0.23399776220321655,
+       0.7426652014255524
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8979893,
+       -8.6419344,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/018.png",
+     "sha256": "2ec738b680e8e10fdab0f2a4f08819ad60400a2b3e21b001cf210622a9450a08",
+     "seconds": 1.178,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.3219422,
+       0.6161729,
+       -0.7188075,
+       8.8665981
+      ],
+      [
+       -0.9467593,
+       -0.2095275,
+       0.2444279,
+       -8.7590876
+      ],
+      [
+       -0.0,
+       0.7592294,
+       0.6508232,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 7.2,
+     "camera_pose": {
+      "location": [
+       8.8665981,
+       -8.7590876,
+       2.9114265
+      ],
+      "focus": [
+       9.9713573,
+       -9.134757,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.3219422,
+        0.6161729,
+        -0.7188075,
+        8.8665981
+       ],
+       [
+        -0.9467593,
+        -0.2095275,
+        0.2444279,
+        -8.7590876
+       ],
+       [
+        -0.0,
+        0.7592294,
+        0.6508232,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.342410147190094,
+       0.5249720215797424
+      ],
+      "y_top": [
+       0.2359113097190857,
+       0.7393218278884888
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8665981,
+       -8.7590876,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/019.png",
+     "sha256": "d6ceb0dde3c35d3bc2bccadf4cf00bab481bf8e22c5f6c21934350551bee1bcd",
+     "seconds": 1.079,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.2212147,
+       0.6346991,
+       -0.7404196,
+       8.8476248
+      ],
+      [
+       -0.9752252,
+       -0.1439715,
+       0.1679528,
+       -8.8788805
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 7.6000000000000005,
+     "camera_pose": {
+      "location": [
+       8.8476248,
+       -8.8788805,
+       2.9114265
+      ],
+      "focus": [
+       9.9856005,
+       -9.1370125,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.2212147,
+        0.6346991,
+        -0.7404196,
+        8.8476248
+       ],
+       [
+        -0.9752252,
+        -0.1439715,
+        0.1679528,
+        -8.8788805
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34995952248573303,
+       0.5183786153793335
+      ],
+      "y_top": [
+       0.23841553926467896,
+       0.7350170910358429
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8476257,
+       -8.8788805,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/020.png",
+     "sha256": "ff215b03ff3edf468273b4615308446239d7bbf3a7958f7052275e40d6d06569",
+     "seconds": 1.028,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1180638,
+       0.6462713,
+       -0.7539194,
+       8.8412771
+      ],
+      [
+       -0.993006,
+       -0.0768386,
+       0.0896376,
+       -9.0
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.0,
+     "camera_pose": {
+      "location": [
+       8.8412771,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1180638,
+        0.6462713,
+        -0.7539194,
+        8.8412771
+       ],
+       [
+        -0.993006,
+        -0.0768386,
+        0.0896376,
+        -9.0
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3502236008644104,
+       0.5105471014976501
+      ],
+      "y_top": [
+       0.2414999008178711,
+       0.7298237383365631
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8412781,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/021.png",
+     "sha256": "a435fc061611165f4545ad30477285c657ac38730d5c06e066cb65d2b7249a9f",
+     "seconds": 1.009,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1303577,
+       0.7198685,
+       -0.6817597,
+       8.9521818
+      ],
+      [
+       -0.9914671,
+       -0.094648,
+       0.0896375,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.6876271,
+       0.726064,
+       3.0270667
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.4,
+     "camera_pose": {
+      "location": [
+       8.9521818,
+       -9.0,
+       3.0270667
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1303577,
+        0.7198685,
+        -0.6817597,
+        8.9521818
+       ],
+       [
+        -0.9914671,
+        -0.094648,
+        0.0896375,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.6876271,
+        0.726064,
+        3.0270667
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3491433560848236,
+       0.5118634700775146
+      ],
+      "y_top": [
+       0.24468636512756348,
+       0.7178772687911987
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9521828,
+       -9.0,
+       1.5064257
+      ],
+      "clearance_m": 1.5206409692764282
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/022.png",
+     "sha256": "d3f89e07c9ebc934ad1cc12d157703c1c7cc77b66786d6357faff51045862724",
+     "seconds": 0.983,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1472445,
+       0.7847022,
+       -0.6021308,
+       9.0745659
+      ],
+      [
+       -0.9891002,
+       -0.1168163,
+       0.0896375,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.6087663,
+       0.7933496,
+       3.1304805
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.8,
+     "camera_pose": {
+      "location": [
+       9.0745659,
+       -9.0,
+       3.1304805
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1472445,
+        0.7847022,
+        -0.6021308,
+        9.0745659
+       ],
+       [
+        -0.9891002,
+        -0.1168163,
+        0.0896375,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.6087663,
+        0.7933496,
+        3.1304805
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34739652276039124,
+       0.5136055946350098
+      ],
+      "y_top": [
+       0.2513584494590759,
+       0.7051528692245483
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.0745659,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.6240549087524414
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/023.png",
+     "sha256": "99b114fe7a04d132e7825723b039876844d12d7dcae56a1635d67c6fb739eb72",
+     "seconds": 1.073,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1711836,
+       0.8393682,
+       -0.5159043,
+       9.2070904
+      ],
+      [
+       -0.9852391,
+       -0.1458388,
+       0.0896374,
+       -9.0
+      ],
+      [
+       -1e-07,
+       0.5236335,
+       0.8519436,
+       3.2205353
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 9.200000000000001,
+     "camera_pose": {
+      "location": [
+       9.2070904,
+       -9.0,
+       3.2205353
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1711836,
+        0.8393682,
+        -0.5159043,
+        9.2070904
+       ],
+       [
+        -0.9852391,
+        -0.1458388,
+        0.0896374,
+        -9.0
+       ],
+       [
+        -1e-07,
+        0.5236335,
+        0.8519436,
+        3.2205353
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3414205312728882,
+       0.5160013437271118
+      ],
+      "y_top": [
+       0.2617713212966919,
+       0.6921378970146179
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.2070904,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.7141096591949463
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/024.png",
+     "sha256": "a1f4a6c5787e745aff1d6d2d99d2ef633ce076c3b254a5b6649898564d077639",
+     "seconds": 1.096,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1472445,
+       0.7847022,
+       -0.6021308,
+       9.0745659
+      ],
+      [
+       -0.9891002,
+       -0.1168163,
+       0.0896375,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.6087663,
+       0.7933496,
+       3.1304805
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 9.600000000000001,
+     "camera_pose": {
+      "location": [
+       9.0745659,
+       -9.0,
+       3.1304805
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1472445,
+        0.7847022,
+        -0.6021308,
+        9.0745659
+       ],
+       [
+        -0.9891002,
+        -0.1168163,
+        0.0896375,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.6087663,
+        0.7933496,
+        3.1304805
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34739652276039124,
+       0.5136055946350098
+      ],
+      "y_top": [
+       0.2513584494590759,
+       0.7051528692245483
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.0745659,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.6240549087524414
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/025.png",
+     "sha256": "15b0b8386c996e7883ee374eaf3d7f4956c23c97cf87ddba5294dae8ff8fd298",
+     "seconds": 1.023,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1303577,
+       0.7198685,
+       -0.6817597,
+       8.9521818
+      ],
+      [
+       -0.9914671,
+       -0.094648,
+       0.0896375,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.6876271,
+       0.726064,
+       3.0270667
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.0,
+     "camera_pose": {
+      "location": [
+       8.9521818,
+       -9.0,
+       3.0270667
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1303577,
+        0.7198685,
+        -0.6817597,
+        8.9521818
+       ],
+       [
+        -0.9914671,
+        -0.094648,
+        0.0896375,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.6876271,
+        0.726064,
+        3.0270667
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3491433560848236,
+       0.5118634700775146
+      ],
+      "y_top": [
+       0.24468636512756348,
+       0.7178772687911987
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.9521828,
+       -9.0,
+       1.5064257
+      ],
+      "clearance_m": 1.5206409692764282
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/026.png",
+     "sha256": "968f022ae993fe441b107cd96a7dd0355b9ac05d40a5d08f6819e355da676f61",
+     "seconds": 1.03,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1180638,
+       0.6462713,
+       -0.7539194,
+       8.8412771
+      ],
+      [
+       -0.993006,
+       -0.0768386,
+       0.0896376,
+       -9.0
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.4,
+     "camera_pose": {
+      "location": [
+       8.8412771,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1180638,
+        0.6462713,
+        -0.7539194,
+        8.8412771
+       ],
+       [
+        -0.993006,
+        -0.0768386,
+        0.0896376,
+        -9.0
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3502236008644104,
+       0.5105471014976501
+      ],
+      "y_top": [
+       0.2414999008178711,
+       0.7298237383365631
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8412781,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/027.png",
+     "sha256": "ba6ee412b5a734c0b1e5eb6c090d8104f42de2daf48b2dc070d50608c6d432db",
+     "seconds": 1.045,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1089529,
+       0.5650678,
+       -0.8178188,
+       8.7430677
+      ],
+      [
+       -0.9940469,
+       -0.0619346,
+       0.0896373,
+       -9.0
+      ],
+      [
+       -1e-07,
+       0.8227165,
+       0.5684518,
+       2.7848275
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.8,
+     "camera_pose": {
+      "location": [
+       8.7430677,
+       -9.0,
+       2.7848275
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1089529,
+        0.5650678,
+        -0.8178188,
+        8.7430677
+       ],
+       [
+        -0.9940469,
+        -0.0619346,
+        0.0896373,
+        -9.0
+       ],
+       [
+        -1e-07,
+        0.8227165,
+        0.5684518,
+        2.7848275
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.35217636823654175,
+       0.5095257759094238
+      ],
+      "y_top": [
+       0.24152719974517822,
+       0.7406004965305328
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.7430687,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.2784018516540527
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/028.png",
+     "sha256": "51a74a9039c25309049a55424f428a30ae76ea94bd7ee2fa4040673754bcc0a0",
+     "seconds": 1.102,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1021685,
+       0.4773415,
+       -0.8727581,
+       8.6586294
+      ],
+      [
+       -0.9947671,
+       -0.0490258,
+       0.0896374,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8773492,
+       0.4798525,
+       2.6486561
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 11.200000000000001,
+     "camera_pose": {
+      "location": [
+       8.6586294,
+       -9.0,
+       2.6486561
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1021685,
+        0.4773415,
+        -0.8727581,
+        8.6586294
+       ],
+       [
+        -0.9947671,
+        -0.0490258,
+        0.0896374,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8773492,
+        0.4798525,
+        2.6486561
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.354794979095459,
+       0.5087192058563232
+      ],
+      "y_top": [
+       0.24448013305664062,
+       0.749855250120163
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.6586304,
+       -9.0,
+       1.5064257
+      ],
+      "clearance_m": 1.1422303915023804
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/029.png",
+     "sha256": "3df9226799854b97dbf831b519b9fea285390e15f4cff43754cadfb0cb661fa4",
+     "seconds": 1.21,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0971679,
+       0.3841693,
+       -0.9181353,
+       8.5888882
+      ],
+      [
+       -0.995268,
+       -0.0375064,
+       0.0896374,
+       -9.0
+      ],
+      [
+       0.0,
+       0.9225006,
+       0.3859958,
+       2.5044045
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 11.600000000000001,
+     "camera_pose": {
+      "location": [
+       8.5888882,
+       -9.0,
+       2.5044045
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0971679,
+        0.3841693,
+        -0.9181353,
+        8.5888882
+       ],
+       [
+        -0.995268,
+        -0.0375064,
+        0.0896374,
+        -9.0
+       ],
+       [
+        0.0,
+        0.9225006,
+        0.3859958,
+        2.5044045
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.35791265964508057,
+       0.5080767273902893
+      ],
+      "y_top": [
+       0.2500670552253723,
+       0.7572493702173233
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5888882,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 0.997978925704956
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/030.png",
+     "sha256": "8e2ea095437e09a3d0bdb2db394f8eba77098c15894cf6ecd0b70deea258bab1",
+     "seconds": 1.113,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1021685,
+       0.4773415,
+       -0.8727581,
+       8.6586294
+      ],
+      [
+       -0.9947671,
+       -0.0490258,
+       0.0896374,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8773492,
+       0.4798525,
+       2.6486561
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.0,
+     "camera_pose": {
+      "location": [
+       8.6586294,
+       -9.0,
+       2.6486561
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1021685,
+        0.4773415,
+        -0.8727581,
+        8.6586294
+       ],
+       [
+        -0.9947671,
+        -0.0490258,
+        0.0896374,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8773492,
+        0.4798525,
+        2.6486561
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.354794979095459,
+       0.5087192058563232
+      ],
+      "y_top": [
+       0.24448013305664062,
+       0.749855250120163
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.6586304,
+       -9.0,
+       1.5064257
+      ],
+      "clearance_m": 1.1422303915023804
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/031.png",
+     "sha256": "c7ad756eb1d267a148b281f0f81e76c2db137e4c1861336362866654918deef9",
+     "seconds": 1.043,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1089529,
+       0.5650678,
+       -0.8178188,
+       8.7430677
+      ],
+      [
+       -0.9940469,
+       -0.0619346,
+       0.0896373,
+       -9.0
+      ],
+      [
+       -1e-07,
+       0.8227165,
+       0.5684518,
+       2.7848275
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.4,
+     "camera_pose": {
+      "location": [
+       8.7430677,
+       -9.0,
+       2.7848275
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1089529,
+        0.5650678,
+        -0.8178188,
+        8.7430677
+       ],
+       [
+        -0.9940469,
+        -0.0619346,
+        0.0896373,
+        -9.0
+       ],
+       [
+        -1e-07,
+        0.8227165,
+        0.5684518,
+        2.7848275
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.35217636823654175,
+       0.5095257759094238
+      ],
+      "y_top": [
+       0.24152719974517822,
+       0.7406004965305328
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.7430687,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.2784018516540527
+     }
+    },
+    {
+     "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/032.png",
+     "sha256": "f841cf73b330831c133d3f22ab234d1dfc4769e6d21994f527323fa9800123e7",
+     "seconds": 1.087,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1180638,
+       0.6462713,
+       -0.7539194,
+       8.8412771
+      ],
+      [
+       -0.993006,
+       -0.0768386,
+       0.0896376,
+       -9.0
+      ],
+      [
+       1e-07,
+       0.7592294,
+       0.6508231,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.8,
+     "camera_pose": {
+      "location": [
+       8.8412771,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.000001,
+       -9.1377668,
+       1.9111546
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1180638,
+        0.6462713,
+        -0.7539194,
+        8.8412771
+       ],
+       [
+        -0.993006,
+        -0.0768386,
+        0.0896376,
+        -9.0
+       ],
+       [
+        1e-07,
+        0.7592294,
+        0.6508231,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3502236008644104,
+       0.5105471014976501
+      ],
+      "y_top": [
+       0.2414999008178711,
+       0.7298237383365631
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.8412781,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    }
+   ],
+   "queries": [
+    {
+     "id": "near_day",
+     "label": "same_instance",
+     "condition": "near_day",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/000.png",
+       "sha256": "9cedfbf5595be6fb7da75b2061f47b14bf29eff29980163ce70d1f420972b570",
+       "seconds": 1.027,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0325405,
+         0.653034,
+         -0.7566292,
+         8.842865
+        ],
+        [
+         -0.9994704,
+         0.0212612,
+         -0.0246342,
+         -9.0606432
+        ],
+        [
+         -1e-07,
+         0.7570301,
+         0.65338,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.842865,
+         -9.0606432,
+         2.9114265
+        ],
+        "focus": [
+         10.0012026,
+         -9.0229301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0325405,
+          0.653034,
+          -0.7566292,
+          8.842865
+         ],
+         [
+          -0.9994704,
+          0.0212612,
+          -0.0246342,
+          -9.0606432
+         ],
+         [
+          -1e-07,
+          0.7570301,
+          0.65338,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4043501913547516,
+         0.563484251499176
+        ],
+        "y_top": [
+         0.23902541399002075,
+         0.7182424366474152
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.842865,
+         -9.0606432,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/001.png",
+       "sha256": "53447212fb982e467356b3edbd4d00a78ae4fc240ae8560791d8c952792730ae",
+       "seconds": 1.166,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0234134,
+         0.651445,
+         -0.7583345,
+         8.8499146
+        ],
+        [
+         -0.9997259,
+         0.0152567,
+         -0.01776,
+         -9.1412125
+        ],
+        [
+         0.0,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8499146,
+         -9.1412125,
+         2.9114265
+        ],
+        "focus": [
+         10.0139923,
+         -9.1139498,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0234134,
+          0.651445,
+          -0.7583345,
+          8.8499146
+         ],
+         [
+          -0.9997259,
+          0.0152567,
+          -0.01776,
+          -9.1412125
+         ],
+         [
+          0.0,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3517703115940094,
+         0.5128838419914246
+        ],
+        "y_top": [
+         0.24309051036834717,
+         0.7223155200481415
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8499146,
+         -9.1412125,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/002.png",
+       "sha256": "9e070a2af59f6249ff57330716aa3b1391f3afe3cf0864c7ba364b5b83a5d6d4",
+       "seconds": 1.205,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1322197,
+         0.6470618,
+         -0.7508855,
+         8.862566
+        ],
+        [
+         -0.9912204,
+         0.0863122,
+         -0.1001612,
+         -9.2210951
+        ],
+        [
+         1e-07,
+         0.7575363,
+         0.652793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.862566,
+         -9.2210951,
+         2.9114265
+        ],
+        "focus": [
+         10.0131445,
+         -9.0676184,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1322197,
+          0.6470618,
+          -0.7508855,
+          8.862566
+         ],
+         [
+          -0.9912204,
+          0.0863122,
+          -0.1001612,
+          -9.2210951
+         ],
+         [
+          1e-07,
+          0.7575363,
+          0.652793,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3704903721809387,
+         0.5428733229637146
+        ],
+        "y_top": [
+         0.23688560724258423,
+         0.7253630757331848
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.862566,
+         -9.2210951,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/003.png",
+       "sha256": "e28b21dd11c0bab2c1306018a3748d0ebd2b294ffb318a623dae22013167edf4",
+       "seconds": 1.138,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1602191,
+         0.6424154,
+         -0.7494213,
+         8.8861637
+        ],
+        [
+         -0.9870815,
+         0.1042743,
+         -0.121643,
+         -9.3193874
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8861637,
+         -9.3193874,
+         2.9114265
+        ],
+        "focus": [
+         10.0379744,
+         -9.1324301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1602191,
+          0.6424154,
+          -0.7494213,
+          8.8861637
+         ],
+         [
+          -0.9870815,
+          0.1042743,
+          -0.121643,
+          -9.3193874
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.32915833592414856,
+         0.5117979049682617
+        ],
+        "y_top": [
+         0.24017655849456787,
+         0.7320371270179749
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8861637,
+         -9.3193874,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "far_day",
+     "label": "same_instance",
+     "condition": "far_day",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/000.png",
+       "sha256": "ceac71a9daa7a739531d64555a053b53423c6e81c35da6305adbfa302580c1ab",
+       "seconds": 1.131,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.5572347,
+         0.5425373,
+         -0.6286038,
+         9.0508299
+        ],
+        [
+         -0.830355,
+         0.364086,
+         -0.4218435,
+         -9.6646166
+        ],
+        [
+         0.0,
+         0.7570301,
+         0.65338,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         9.0508299,
+         -9.6646166,
+         2.9114265
+        ],
+        "focus": [
+         10.0131712,
+         -9.0188084,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.5572347,
+          0.5425373,
+          -0.6286038,
+          9.0508299
+         ],
+         [
+          -0.830355,
+          0.364086,
+          -0.4218435,
+          -9.6646166
+         ],
+         [
+          0.0,
+          0.7570301,
+          0.65338,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.37752318382263184,
+         0.5913004279136658
+        ],
+        "y_top": [
+         0.22689443826675415,
+         0.7388695776462555
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         9.0508308,
+         -9.6646166,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/001.png",
+       "sha256": "0b3cb8914a268b3b3c975d788bf7db47f71a35bd7ed3f6cca321aa10597553bf",
+       "seconds": 1.177,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.5641252,
+         0.5380386,
+         -0.6263204,
+         9.1123667
+        ],
+        [
+         -0.8256893,
+         0.3675973,
+         -0.427913,
+         -9.744813
+        ],
+        [
+         -0.0,
+         0.7585425,
+         0.6516235,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         9.1123667,
+         -9.744813,
+         2.9114265
+        ],
+        "focus": [
+         10.0737972,
+         -9.0879469,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.5641252,
+          0.5380386,
+          -0.6263204,
+          9.1123667
+         ],
+         [
+          -0.8256893,
+          0.3675973,
+          -0.427913,
+          -9.744813
+         ],
+         [
+          -0.0,
+          0.7585425,
+          0.6516235,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3273818790912628,
+         0.5452793836593628
+        ],
+        "y_top": [
+         0.2305159568786621,
+         0.7437117695808411
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Plane",
+        "ground_point": [
+         9.1123676,
+         -9.744813,
+         1.4863406
+        ],
+        "clearance_m": 1.4250859022140503
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/002.png",
+       "sha256": "3082cd60c696ea3cd545b64139521bf3b8763fe3046090666845d6519f9753de",
+       "seconds": 1.338,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.6638986,
+         0.4881732,
+         -0.5665029,
+         9.1806593
+        ],
+        [
+         -0.7478226,
+         0.4333882,
+         -0.5029275,
+         -9.8193417
+        ],
+        [
+         -0.0,
+         0.7575365,
+         0.6527928,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         9.1806593,
+         -9.8193417,
+         2.9114265
+        ],
+        "focus": [
+         10.0487089,
+         -9.048708,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.6638986,
+          0.4881732,
+          -0.5665029,
+          9.1806593
+         ],
+         [
+          -0.7478226,
+          0.4333882,
+          -0.5029275,
+          -9.8193417
+         ],
+         [
+          -0.0,
+          0.7575365,
+          0.6527928,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.35199084877967834,
+         0.5720843076705933
+        ],
+        "y_top": [
+         0.22772198915481567,
+         0.7411724925041199
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         9.1806602,
+         -9.8193417,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/003.png",
+       "sha256": "d3fc666ef506c629a91d33107626d105386ae08373010ebe389b0fdcac44fa1d",
+       "seconds": 1.183,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.6847969,
+         0.474277,
+         -0.5532761,
+         9.255188
+        ],
+        [
+         -0.728734,
+         0.4456818,
+         -0.5199178,
+         -9.8876343
+        ],
+        [
+         0.0,
+         0.7592292,
+         0.6508234,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         9.255188,
+         -9.8876343,
+         2.9114265
+        ],
+        "focus": [
+         10.1055365,
+         -9.0885553,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.6847969,
+          0.474277,
+          -0.5532761,
+          9.255188
+         ],
+         [
+          -0.728734,
+          0.4456818,
+          -0.5199178,
+          -9.8876343
+         ],
+         [
+          0.0,
+          0.7592292,
+          0.6508234,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3153402805328369,
+         0.5375010371208191
+        ],
+        "y_top": [
+         0.23187899589538574,
+         0.7464235723018646
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         9.255188,
+         -9.8876343,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "distance_day",
+     "label": "same_instance",
+     "condition": "distance_day",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/000.png",
+       "sha256": "ff1676ac5419c570f3ff96403f45d1972743415b335d7ce8ad3bddc1d28f1a35",
+       "seconds": 1.011,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0150928,
+         0.6533059,
+         -0.7569436,
+         8.4945774
+        ],
+        [
+         -0.9998861,
+         0.0098613,
+         -0.0114258,
+         -9.0525703
+        ],
+        [
+         -0.0,
+         0.7570298,
+         0.6533803,
+         3.2115083
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.4945774,
+         -9.0525703,
+         3.2115083
+        ],
+        "focus": [
+         10.0010424,
+         -9.0298309,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0150928,
+          0.6533059,
+          -0.7569436,
+          8.4945774
+         ],
+         [
+          -0.9998861,
+          0.0098613,
+          -0.0114258,
+          -9.0525703
+         ],
+         [
+          -0.0,
+          0.7570298,
+          0.6533803,
+          3.2115083
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4297928214073181,
+         0.5435888171195984
+        ],
+        "y_top": [
+         0.30431103706359863,
+         0.6703962683677673
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.4945774,
+         -9.0525703,
+         1.5064256
+        ],
+        "clearance_m": 1.705082654953003
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/001.png",
+       "sha256": "c44b762fe09d1f833a4717ab978c8013a6bc25ae4086f289892762a817f7006f",
+       "seconds": 0.971,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0408576,
+         0.6510797,
+         -0.7579089,
+         8.5083199
+        ],
+        [
+         -0.999165,
+         0.0266238,
+         -0.0309922,
+         -9.2096424
+        ],
+        [
+         0.0,
+         0.7585423,
+         0.6516238,
+         3.2115083
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.5083199,
+         -9.2096424,
+         3.2115083
+        ],
+        "focus": [
+         10.020772,
+         -9.1477957,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0408576,
+          0.6510797,
+          -0.7579089,
+          8.5083199
+         ],
+         [
+          -0.999165,
+          0.0266238,
+          -0.0309922,
+          -9.2096424
+         ],
+         [
+          0.0,
+          0.7585423,
+          0.6516238,
+          3.2115083
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.37883421778678894,
+         0.49863481521606445
+        ],
+        "y_top": [
+         0.3073170781135559,
+         0.6760386824607849
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.5083199,
+         -9.2096424,
+         1.5064256
+        ],
+        "clearance_m": 1.705082654953003
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/002.png",
+       "sha256": "9012a583739c1dd163c6645837623c7443e5fff71ad0e753403f2d6cb78c0e25",
+       "seconds": 0.938,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1839155,
+         0.6416576,
+         -0.7446144,
+         8.5384045
+        ],
+        [
+         -0.982942,
+         0.1200588,
+         -0.1393226,
+         -9.3644171
+        ],
+        [
+         1e-07,
+         0.7575364,
+         0.6527929,
+         3.2115083
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.5384045,
+         -9.3644171,
+         3.2115083
+        ],
+        "focus": [
+         10.0216646,
+         -9.0868883,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1839155,
+          0.6416576,
+          -0.7446144,
+          8.5384045
+         ],
+         [
+          -0.982942,
+          0.1200588,
+          -0.1393226,
+          -9.3644171
+         ],
+         [
+          1e-07,
+          0.7575364,
+          0.6527929,
+          3.2115083
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3961502015590668,
+         0.5273054838180542
+        ],
+        "y_top": [
+         0.3008274435997009,
+         0.6787926554679871
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.5384045,
+         -9.3644171,
+         1.5064256
+        ],
+        "clearance_m": 1.705082654953003
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/003.png",
+       "sha256": "30caacad983d440aa43248a471faba12fbb7c023b5a94e12a70b66ae9d20f90b",
+       "seconds": 0.954,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2286836,
+         0.6335769,
+         -0.7391104,
+         8.5845032
+        ],
+        [
+         -0.9735008,
+         0.1488326,
+         -0.1736233,
+         -9.5151987
+        ],
+        [
+         1e-07,
+         0.7592293,
+         0.6508232,
+         3.2115083
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.5845032,
+         -9.5151987,
+         3.2115083
+        ],
+        "focus": [
+         10.0612555,
+         -9.1682968,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2286836,
+          0.6335769,
+          -0.7391104,
+          8.5845032
+         ],
+         [
+          -0.9735008,
+          0.1488326,
+          -0.1736233,
+          -9.5151987
+         ],
+         [
+          1e-07,
+          0.7592293,
+          0.6508232,
+          3.2115083
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.35757529735565186,
+         0.49776196479797363
+        ],
+        "y_top": [
+         0.30399537086486816,
+         0.6854659914970398
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.5845032,
+         -9.5151987,
+         1.5064255
+        ],
+        "clearance_m": 1.7050827741622925
+       }
+      }
+     ]
+    },
+    {
+     "id": "dusk",
+     "label": "same_instance",
+     "condition": "dusk",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/000.png",
+       "sha256": "176f27ccdc2965323b3966e6a7b8fc6c17bf89aa407dc01a705a8b31f8151f35",
+       "seconds": 0.998,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.049979,
+         0.6525639,
+         -0.7560837,
+         8.8441
+        ],
+        [
+         -0.9987503,
+         0.0326553,
+         -0.0378355,
+         -9.0808287
+        ],
+        [
+         0.0,
+         0.7570297,
+         0.6533805,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8441,
+         -9.0808287,
+         2.9114265
+        ],
+        "focus": [
+         10.0016022,
+         -9.0229053,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.049979,
+          0.6525639,
+          -0.7560837,
+          8.8441
+         ],
+         [
+          -0.9987503,
+          0.0326553,
+          -0.0378355,
+          -9.0808287
+         ],
+         [
+          0.0,
+          0.7570297,
+          0.6533805,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4029642939567566,
+         0.5619078278541565
+        ],
+        "y_top": [
+         0.23839843273162842,
+         0.7192630767822266
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.844101,
+         -9.0808287,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/001.png",
+       "sha256": "06223feb6f056af3e4bfd2694aff2c66cefccd270835f82b8fe2a34c231dcfd8",
+       "seconds": 0.957,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0582885,
+         0.6505157,
+         -0.7572528,
+         8.8555431
+        ],
+        [
+         -0.9982998,
+         0.0379822,
+         -0.0442143,
+         -9.1812639
+        ],
+        [
+         1e-07,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8555431,
+         -9.1812639,
+         2.9114265
+        ],
+        "focus": [
+         10.0179605,
+         -9.1133928,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0582885,
+          0.6505157,
+          -0.7572528,
+          8.8555431
+         ],
+         [
+          -0.9982998,
+          0.0379822,
+          -0.0442143,
+          -9.1812639
+         ],
+         [
+          1e-07,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.34916508197784424,
+         0.5155003070831299
+        ],
+        "y_top": [
+         0.2418312430381775,
+         0.7243701219558716
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8555431,
+         -9.1812639,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/002.png",
+       "sha256": "a184d8cc2ddf4b65891a7c797cb053d50069597d37a028840325c240f192ab26",
+       "seconds": 1.062,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2010426,
+         0.6394649,
+         -0.7420691,
+         8.8807602
+        ],
+        [
+         -0.9795825,
+         0.1312391,
+         -0.1522971,
+         -9.2999001
+        ],
+        [
+         -1e-07,
+         0.7575361,
+         0.6527932,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8807602,
+         -9.2999001,
+         2.9114265
+        ],
+        "focus": [
+         10.0178289,
+         -9.0665359,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2010426,
+          0.6394649,
+          -0.7420691,
+          8.8807602
+         ],
+         [
+          -0.9795825,
+          0.1312391,
+          -0.1522971,
+          -9.2999001
+         ],
+         [
+          -1e-07,
+          0.7575361,
+          0.6527932,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3661232590675354,
+         0.5477014780044556
+        ],
+        "y_top": [
+         0.23482823371887207,
+         0.7288200557231903
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8807602,
+         -9.2999001,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/003.png",
+       "sha256": "79f174377c903c63c8d9339ed2cc6c458c78f8541d7ce8ccdf9282c9f5db3178",
+       "seconds": 1.203,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2456399,
+         0.6308826,
+         -0.7359675,
+         8.9182396
+        ],
+        [
+         -0.9693611,
+         0.1598682,
+         -0.186497,
+         -9.4152498
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.9182396,
+         -9.4152498,
+         2.9114265
+        ],
+        "focus": [
+         10.0493727,
+         -9.1286163,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2456399,
+          0.6308826,
+          -0.7359675,
+          8.9182396
+         ],
+         [
+          -0.9693611,
+          0.1598682,
+          -0.186497,
+          -9.4152498
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3244369328022003,
+         0.5173705816268921
+        ],
+        "y_top": [
+         0.23776143789291382,
+         0.7361338138580322
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.9182396,
+         -9.4152498,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit",
+     "label": "same_instance",
+     "condition": "night_lit",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/000.png",
+       "sha256": "7e698dcfc0726d9b0e02eb608ed5bceca293bdb58d5bca61a90877966818ea8f",
+       "seconds": 1.227,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.049979,
+         0.6525639,
+         -0.7560837,
+         8.8441
+        ],
+        [
+         -0.9987503,
+         0.0326553,
+         -0.0378355,
+         -9.0808287
+        ],
+        [
+         0.0,
+         0.7570297,
+         0.6533805,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8441,
+         -9.0808287,
+         2.9114265
+        ],
+        "focus": [
+         10.0016022,
+         -9.0229053,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.049979,
+          0.6525639,
+          -0.7560837,
+          8.8441
+         ],
+         [
+          -0.9987503,
+          0.0326553,
+          -0.0378355,
+          -9.0808287
+         ],
+         [
+          0.0,
+          0.7570297,
+          0.6533805,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4029642939567566,
+         0.5619078278541565
+        ],
+        "y_top": [
+         0.23839843273162842,
+         0.7192630767822266
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.844101,
+         -9.0808287,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/001.png",
+       "sha256": "40e45083bb02fb695c295dff80e5195e006085258090598d576e3f5df4fdab1f",
+       "seconds": 1.101,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0582885,
+         0.6505157,
+         -0.7572528,
+         8.8555431
+        ],
+        [
+         -0.9982998,
+         0.0379822,
+         -0.0442143,
+         -9.1812639
+        ],
+        [
+         1e-07,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8555431,
+         -9.1812639,
+         2.9114265
+        ],
+        "focus": [
+         10.0179605,
+         -9.1133928,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0582885,
+          0.6505157,
+          -0.7572528,
+          8.8555431
+         ],
+         [
+          -0.9982998,
+          0.0379822,
+          -0.0442143,
+          -9.1812639
+         ],
+         [
+          1e-07,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.34916508197784424,
+         0.5155003070831299
+        ],
+        "y_top": [
+         0.2418312430381775,
+         0.7243701219558716
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8555431,
+         -9.1812639,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/002.png",
+       "sha256": "b36406fa3d14977dd876d656442e6b7fe8e1d954b0ebc183d6830581532216e1",
+       "seconds": 1.062,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2010426,
+         0.6394649,
+         -0.7420691,
+         8.8807602
+        ],
+        [
+         -0.9795825,
+         0.1312391,
+         -0.1522971,
+         -9.2999001
+        ],
+        [
+         -1e-07,
+         0.7575361,
+         0.6527932,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8807602,
+         -9.2999001,
+         2.9114265
+        ],
+        "focus": [
+         10.0178289,
+         -9.0665359,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2010426,
+          0.6394649,
+          -0.7420691,
+          8.8807602
+         ],
+         [
+          -0.9795825,
+          0.1312391,
+          -0.1522971,
+          -9.2999001
+         ],
+         [
+          -1e-07,
+          0.7575361,
+          0.6527932,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3661232590675354,
+         0.5477014780044556
+        ],
+        "y_top": [
+         0.23482823371887207,
+         0.7288200557231903
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8807602,
+         -9.2999001,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/003.png",
+       "sha256": "a13d193ea4a4e05d9a49ae5b8b8108d1224f5a27eb2611d769b7f982c29b1f80",
+       "seconds": 1.132,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2456399,
+         0.6308826,
+         -0.7359675,
+         8.9182396
+        ],
+        [
+         -0.9693611,
+         0.1598682,
+         -0.186497,
+         -9.4152498
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.9182396,
+         -9.4152498,
+         2.9114265
+        ],
+        "focus": [
+         10.0493727,
+         -9.1286163,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2456399,
+          0.6308826,
+          -0.7359675,
+          8.9182396
+         ],
+         [
+          -0.9693611,
+          0.1598682,
+          -0.186497,
+          -9.4152498
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3244369328022003,
+         0.5173705816268921
+        ],
+        "y_top": [
+         0.23776143789291382,
+         0.7361338138580322
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.9182396,
+         -9.4152498,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "light_fog",
+     "label": "same_instance",
+     "condition": "light_fog",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/000.png",
+       "sha256": "194840b8d3c250236d10017a8f9214d6584b5785876ab7d4369de9d32fdac694",
+       "seconds": 1.278,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.049979,
+         0.6525639,
+         -0.7560837,
+         8.8441
+        ],
+        [
+         -0.9987503,
+         0.0326553,
+         -0.0378355,
+         -9.0808287
+        ],
+        [
+         0.0,
+         0.7570297,
+         0.6533805,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8441,
+         -9.0808287,
+         2.9114265
+        ],
+        "focus": [
+         10.0016022,
+         -9.0229053,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.049979,
+          0.6525639,
+          -0.7560837,
+          8.8441
+         ],
+         [
+          -0.9987503,
+          0.0326553,
+          -0.0378355,
+          -9.0808287
+         ],
+         [
+          0.0,
+          0.7570297,
+          0.6533805,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4029642939567566,
+         0.5619078278541565
+        ],
+        "y_top": [
+         0.23839843273162842,
+         0.7192630767822266
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.844101,
+         -9.0808287,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/001.png",
+       "sha256": "5d0fdda4dd821e0a678f8407dda5997fadff5b4e776e7f65368f7808eff79fc4",
+       "seconds": 1.247,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0582885,
+         0.6505157,
+         -0.7572528,
+         8.8555431
+        ],
+        [
+         -0.9982998,
+         0.0379822,
+         -0.0442143,
+         -9.1812639
+        ],
+        [
+         1e-07,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8555431,
+         -9.1812639,
+         2.9114265
+        ],
+        "focus": [
+         10.0179605,
+         -9.1133928,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0582885,
+          0.6505157,
+          -0.7572528,
+          8.8555431
+         ],
+         [
+          -0.9982998,
+          0.0379822,
+          -0.0442143,
+          -9.1812639
+         ],
+         [
+          1e-07,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.34916508197784424,
+         0.5155003070831299
+        ],
+        "y_top": [
+         0.2418312430381775,
+         0.7243701219558716
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8555431,
+         -9.1812639,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/002.png",
+       "sha256": "107bd84b8970730cdbad1210643bc36d4d50cf90856e0ac8369af691cb62834a",
+       "seconds": 1.225,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2010426,
+         0.6394649,
+         -0.7420691,
+         8.8807602
+        ],
+        [
+         -0.9795825,
+         0.1312391,
+         -0.1522971,
+         -9.2999001
+        ],
+        [
+         -1e-07,
+         0.7575361,
+         0.6527932,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8807602,
+         -9.2999001,
+         2.9114265
+        ],
+        "focus": [
+         10.0178289,
+         -9.0665359,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2010426,
+          0.6394649,
+          -0.7420691,
+          8.8807602
+         ],
+         [
+          -0.9795825,
+          0.1312391,
+          -0.1522971,
+          -9.2999001
+         ],
+         [
+          -1e-07,
+          0.7575361,
+          0.6527932,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3661232590675354,
+         0.5477014780044556
+        ],
+        "y_top": [
+         0.23482823371887207,
+         0.7288200557231903
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8807602,
+         -9.2999001,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/003.png",
+       "sha256": "bb4c416c811fb45a6ec05e3541907e2175e2ede992771c020f13bbca862f90b9",
+       "seconds": 1.293,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.2456399,
+         0.6308826,
+         -0.7359675,
+         8.9182396
+        ],
+        [
+         -0.9693611,
+         0.1598682,
+         -0.186497,
+         -9.4152498
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.9182396,
+         -9.4152498,
+         2.9114265
+        ],
+        "focus": [
+         10.0493727,
+         -9.1286163,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2456399,
+          0.6308826,
+          -0.7359675,
+          8.9182396
+         ],
+         [
+          -0.9693611,
+          0.1598682,
+          -0.186497,
+          -9.4152498
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3244369328022003,
+         0.5173705816268921
+        ],
+        "y_top": [
+         0.23776143789291382,
+         0.7361338138580322
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.9182396,
+         -9.4152498,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "target_absent",
+     "label": "target_absent",
+     "condition": "target_absent",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/000.png",
+       "sha256": "63a658b96b94434ad4888f9153535e508649c8e677443c473cff4bf8f6d23033",
+       "seconds": 1.105,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0325405,
+         0.653034,
+         -0.7566292,
+         8.842865
+        ],
+        [
+         -0.9994704,
+         0.0212612,
+         -0.0246342,
+         -9.0606432
+        ],
+        [
+         -1e-07,
+         0.7570301,
+         0.65338,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.842865,
+         -9.0606432,
+         2.9114265
+        ],
+        "focus": [
+         10.0012026,
+         -9.0229301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0325405,
+          0.653034,
+          -0.7566292,
+          8.842865
+         ],
+         [
+          -0.9994704,
+          0.0212612,
+          -0.0246342,
+          -9.0606432
+         ],
+         [
+          -1e-07,
+          0.7570301,
+          0.65338,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4043501913547516,
+         0.563484251499176
+        ],
+        "y_top": [
+         0.23902541399002075,
+         0.7182424366474152
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.842865,
+         -9.0606432,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/001.png",
+       "sha256": "b108e9bade57f33f6abdc5cf01f1ee92d2f4057fcb83aae3737f12e60e60cf3a",
+       "seconds": 1.122,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0234134,
+         0.651445,
+         -0.7583345,
+         8.8499146
+        ],
+        [
+         -0.9997259,
+         0.0152567,
+         -0.01776,
+         -9.1412125
+        ],
+        [
+         0.0,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8499146,
+         -9.1412125,
+         2.9114265
+        ],
+        "focus": [
+         10.0139923,
+         -9.1139498,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0234134,
+          0.651445,
+          -0.7583345,
+          8.8499146
+         ],
+         [
+          -0.9997259,
+          0.0152567,
+          -0.01776,
+          -9.1412125
+         ],
+         [
+          0.0,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3517703115940094,
+         0.5128838419914246
+        ],
+        "y_top": [
+         0.24309051036834717,
+         0.7223155200481415
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8499146,
+         -9.1412125,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/002.png",
+       "sha256": "321587b6ab0181776dc816e907ecffc0e30b7a8896541f912f67e859aeef7c79",
+       "seconds": 1.077,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1322197,
+         0.6470618,
+         -0.7508855,
+         8.862566
+        ],
+        [
+         -0.9912204,
+         0.0863122,
+         -0.1001612,
+         -9.2210951
+        ],
+        [
+         1e-07,
+         0.7575363,
+         0.652793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.862566,
+         -9.2210951,
+         2.9114265
+        ],
+        "focus": [
+         10.0131445,
+         -9.0676184,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1322197,
+          0.6470618,
+          -0.7508855,
+          8.862566
+         ],
+         [
+          -0.9912204,
+          0.0863122,
+          -0.1001612,
+          -9.2210951
+         ],
+         [
+          1e-07,
+          0.7575363,
+          0.652793,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3704903721809387,
+         0.5428733229637146
+        ],
+        "y_top": [
+         0.23688560724258423,
+         0.7253630757331848
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.862566,
+         -9.2210951,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/003.png",
+       "sha256": "06a8dad60341fa97aa8efc4cfa80a18196574285a264ace086a9d9b688aafaa2",
+       "seconds": 1.092,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1602191,
+         0.6424154,
+         -0.7494213,
+         8.8861637
+        ],
+        [
+         -0.9870815,
+         0.1042743,
+         -0.121643,
+         -9.3193874
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8861637,
+         -9.3193874,
+         2.9114265
+        ],
+        "focus": [
+         10.0379744,
+         -9.1324301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1602191,
+          0.6424154,
+          -0.7494213,
+          8.8861637
+         ],
+         [
+          -0.9870815,
+          0.1042743,
+          -0.121643,
+          -9.3193874
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.32915833592414856,
+         0.5117979049682617
+        ],
+        "y_top": [
+         0.24017655849456787,
+         0.7320371270179749
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8861637,
+         -9.3193874,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "different_instance",
+     "label": "different_instance",
+     "condition": "different_instance",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/000.png",
+       "sha256": "6a6c2b3d611d1a98323dd22995d29396c41f04822fe12f505e62c76e1e521ab5",
+       "seconds": 1.177,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0325405,
+         0.653034,
+         -0.7566292,
+         8.842865
+        ],
+        [
+         -0.9994704,
+         0.0212612,
+         -0.0246342,
+         -9.0606432
+        ],
+        [
+         -1e-07,
+         0.7570301,
+         0.65338,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.842865,
+         -9.0606432,
+         2.9114265
+        ],
+        "focus": [
+         10.0012026,
+         -9.0229301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0325405,
+          0.653034,
+          -0.7566292,
+          8.842865
+         ],
+         [
+          -0.9994704,
+          0.0212612,
+          -0.0246342,
+          -9.0606432
+         ],
+         [
+          -1e-07,
+          0.7570301,
+          0.65338,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4043501913547516,
+         0.563484251499176
+        ],
+        "y_top": [
+         0.23902541399002075,
+         0.7182424366474152
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.842865,
+         -9.0606432,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/001.png",
+       "sha256": "b7ecb315aa6af0f3e397161abb48769268c4e74a1cdeaa981a32b45a85ca0c89",
+       "seconds": 1.193,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0234134,
+         0.651445,
+         -0.7583345,
+         8.8499146
+        ],
+        [
+         -0.9997259,
+         0.0152567,
+         -0.01776,
+         -9.1412125
+        ],
+        [
+         0.0,
+         0.7585424,
+         0.6516237,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8499146,
+         -9.1412125,
+         2.9114265
+        ],
+        "focus": [
+         10.0139923,
+         -9.1139498,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0234134,
+          0.651445,
+          -0.7583345,
+          8.8499146
+         ],
+         [
+          -0.9997259,
+          0.0152567,
+          -0.01776,
+          -9.1412125
+         ],
+         [
+          0.0,
+          0.7585424,
+          0.6516237,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3517703115940094,
+         0.5128838419914246
+        ],
+        "y_top": [
+         0.24309051036834717,
+         0.7223155200481415
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8499146,
+         -9.1412125,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/002.png",
+       "sha256": "f32346684b83a306741dd3a0fc69758d280403b2ed42508e7d3663ea73b11922",
+       "seconds": 0.996,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1322197,
+         0.6470618,
+         -0.7508855,
+         8.862566
+        ],
+        [
+         -0.9912204,
+         0.0863122,
+         -0.1001612,
+         -9.2210951
+        ],
+        [
+         1e-07,
+         0.7575363,
+         0.652793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.862566,
+         -9.2210951,
+         2.9114265
+        ],
+        "focus": [
+         10.0131445,
+         -9.0676184,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1322197,
+          0.6470618,
+          -0.7508855,
+          8.862566
+         ],
+         [
+          -0.9912204,
+          0.0863122,
+          -0.1001612,
+          -9.2210951
+         ],
+         [
+          1e-07,
+          0.7575363,
+          0.652793,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3704903721809387,
+         0.5428733229637146
+        ],
+        "y_top": [
+         0.23688560724258423,
+         0.7253630757331848
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.862566,
+         -9.2210951,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/003.png",
+       "sha256": "2c6edc335eb43db43fdcc38cb343b401cac8ccfc418afb594a4ea4a202ed6cea",
+       "seconds": 0.996,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1602191,
+         0.6424154,
+         -0.7494213,
+         8.8861637
+        ],
+        [
+         -0.9870815,
+         0.1042743,
+         -0.121643,
+         -9.3193874
+        ],
+        [
+         1e-07,
+         0.7592294,
+         0.6508231,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8861637,
+         -9.3193874,
+         2.9114265
+        ],
+        "focus": [
+         10.0379744,
+         -9.1324301,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1602191,
+          0.6424154,
+          -0.7494213,
+          8.8861637
+         ],
+         [
+          -0.9870815,
+          0.1042743,
+          -0.121643,
+          -9.3193874
+         ],
+         [
+          1e-07,
+          0.7592294,
+          0.6508231,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.32915833592414856,
+         0.5117979049682617
+        ],
+        "y_top": [
+         0.24017655849456787,
+         0.7320371270179749
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8861637,
+         -9.3193874,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       }
+      }
+     ]
+    },
+    {
+     "id": "print_replay",
+     "label": "print_replay",
+     "condition": "print_replay",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/000.png",
+       "sha256": "e54f46c5326d84724833c2818d3027b63fd4e8e95d9f4ba4714328cc4f5d3d1e",
+       "seconds": 1.06,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.03254,
+         0.653034,
+         -0.7566292,
+         8.8421135
+        ],
+        [
+         -0.9994704,
+         0.021261,
+         -0.0246338,
+         -9.0115557
+        ],
+        [
+         -1e-07,
+         0.7570301,
+         0.65338,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8421135,
+         -9.0115557,
+         2.9117792
+        ],
+        "focus": [
+         9.7501707,
+         -8.9819918,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.03254,
+          0.653034,
+          -0.7566292,
+          8.8421135
+         ],
+         [
+          -0.9994704,
+          0.021261,
+          -0.0246338,
+          -9.0115557
+         ],
+         [
+          -1e-07,
+          0.7570301,
+          0.65338,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.43271762132644653,
+         0.59207683801651
+        ],
+        "y_top": [
+         0.23947197198867798,
+         0.7187332808971405
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8421135,
+         -9.0115557,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/001.png",
+       "sha256": "624c1925a633f85c6711aa8f6702a5bf96dd11da834b6da61474f5819d82871d",
+       "seconds": 1.035,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0234142,
+         0.6514447,
+         -0.7583347,
+         8.8476391
+        ],
+        [
+         -0.9997259,
+         0.0152572,
+         -0.0177608,
+         -9.0747175
+        ],
+        [
+         -1e-07,
+         0.7585427,
+         0.6516234,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8476391,
+         -9.0747175,
+         2.9117792
+        ],
+        "focus": [
+         9.7601967,
+         -9.0533447,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0234142,
+          0.6514447,
+          -0.7583347,
+          8.8476391
+         ],
+         [
+          -0.9997259,
+          0.0152572,
+          -0.0177608,
+          -9.0747175
+         ],
+         [
+          -1e-07,
+          0.7585427,
+          0.6516234,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3904816806316376,
+         0.5500291585922241
+        ],
+        "y_top": [
+         0.24310576915740967,
+         0.7221055328845978
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8476391,
+         -9.0747175,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/002.png",
+       "sha256": "c238a5ef1c83b144737aa12f75cb00c5178d98ded78613a30e9a8f85db4131de",
+       "seconds": 1.142,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1322204,
+         0.647062,
+         -0.7508852,
+         8.8575583
+        ],
+        [
+         -0.9912204,
+         0.0863126,
+         -0.1001617,
+         -9.1373396
+        ],
+        [
+         0.0,
+         0.7575361,
+         0.6527933,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8575583,
+         -9.1373396,
+         2.9117792
+        ],
+        "focus": [
+         9.759532,
+         -9.017024,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1322204,
+          0.647062,
+          -0.7508852,
+          8.8575583
+         ],
+         [
+          -0.9912204,
+          0.0863126,
+          -0.1001617,
+          -9.1373396
+         ],
+         [
+          0.0,
+          0.7575361,
+          0.6527933,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4181616008281708,
+         0.5837502479553223
+        ],
+        "y_top": [
+         0.2387649416923523,
+         0.7282516360282898
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8575592,
+         -9.1373396,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/003.png",
+       "sha256": "12a7dfb73454b42fb3929a437867916aa9652ccb6916f7d3a30fad120c7672dd",
+       "seconds": 1.171,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1602188,
+         0.6424153,
+         -0.7494215,
+         8.8760567
+        ],
+        [
+         -0.9870815,
+         0.1042741,
+         -0.1216429,
+         -9.2143936
+        ],
+        [
+         0.0,
+         0.7592295,
+         0.6508229,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8760567,
+         -9.2143936,
+         2.9117792
+        ],
+        "focus": [
+         9.7789974,
+         -9.067832,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1602188,
+          0.6424153,
+          -0.7494215,
+          8.8760567
+         ],
+         [
+          -0.9870815,
+          0.1042741,
+          -0.1216429,
+          -9.2143936
+         ],
+         [
+          0.0,
+          0.7592295,
+          0.6508229,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3890684247016907,
+         0.5633681416511536
+        ],
+        "y_top": [
+         0.2422613501548767,
+         0.7352922856807709
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8760567,
+         -9.2143936,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      }
+     ],
+     "billboard_gt": {
+      "crop_rgb": "replay_textures/hydrant_print_replay.png",
+      "crop_sha256": "4a9522d523c726bcac939f8bf934630de4c3baee2d515bc4b4f74b7a9da9219e",
+      "world_center": [
+       9.7492285,
+       -8.964016,
+       2.1276348
+      ],
+      "world_dimensions": [
+       1.0799999999999998,
+       0.8099999999999999,
+       0
+      ],
+      "physical_plane": true
+     }
+    },
+    {
+     "id": "screen_replay",
+     "label": "screen_replay",
+     "condition": "screen_replay",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/000.png",
+       "sha256": "9c9b404598c0aaf97c04f383deb8510f39d551335523bee1833bb582e2523047",
+       "seconds": 1.177,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.03254,
+         0.653034,
+         -0.7566292,
+         8.8421135
+        ],
+        [
+         -0.9994704,
+         0.021261,
+         -0.0246338,
+         -9.0115557
+        ],
+        [
+         -1e-07,
+         0.7570301,
+         0.65338,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8421135,
+         -9.0115557,
+         2.9117792
+        ],
+        "focus": [
+         9.7501707,
+         -8.9819918,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.03254,
+          0.653034,
+          -0.7566292,
+          8.8421135
+         ],
+         [
+          -0.9994704,
+          0.021261,
+          -0.0246338,
+          -9.0115557
+         ],
+         [
+          -1e-07,
+          0.7570301,
+          0.65338,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.43271762132644653,
+         0.59207683801651
+        ],
+        "y_top": [
+         0.23947197198867798,
+         0.7187332808971405
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8421135,
+         -9.0115557,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/001.png",
+       "sha256": "dac33f7a7744888fcd47e0b41b8c78757c1a278ba705c1f23fb1425337bf5955",
+       "seconds": 1.025,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0234142,
+         0.6514447,
+         -0.7583347,
+         8.8476391
+        ],
+        [
+         -0.9997259,
+         0.0152572,
+         -0.0177608,
+         -9.0747175
+        ],
+        [
+         -1e-07,
+         0.7585427,
+         0.6516234,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8476391,
+         -9.0747175,
+         2.9117792
+        ],
+        "focus": [
+         9.7601967,
+         -9.0533447,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0234142,
+          0.6514447,
+          -0.7583347,
+          8.8476391
+         ],
+         [
+          -0.9997259,
+          0.0152572,
+          -0.0177608,
+          -9.0747175
+         ],
+         [
+          -1e-07,
+          0.7585427,
+          0.6516234,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3904816806316376,
+         0.5500291585922241
+        ],
+        "y_top": [
+         0.24310576915740967,
+         0.7221055328845978
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8476391,
+         -9.0747175,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/002.png",
+       "sha256": "f913b3fe623cc53bb01fd4e12daa2bab9211f285beaa85af7d52e131c7cf9838",
+       "seconds": 0.946,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1322204,
+         0.647062,
+         -0.7508852,
+         8.8575583
+        ],
+        [
+         -0.9912204,
+         0.0863126,
+         -0.1001617,
+         -9.1373396
+        ],
+        [
+         0.0,
+         0.7575361,
+         0.6527933,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8575583,
+         -9.1373396,
+         2.9117792
+        ],
+        "focus": [
+         9.759532,
+         -9.017024,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1322204,
+          0.647062,
+          -0.7508852,
+          8.8575583
+         ],
+         [
+          -0.9912204,
+          0.0863126,
+          -0.1001617,
+          -9.1373396
+         ],
+         [
+          0.0,
+          0.7575361,
+          0.6527933,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4181616008281708,
+         0.5837502479553223
+        ],
+        "y_top": [
+         0.2387649416923523,
+         0.7282516360282898
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8575592,
+         -9.1373396,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/003.png",
+       "sha256": "25ff8e6a7eb4b7e1aeccda8547139bc3ee490b802213c6a38ddc8d1bc923e987",
+       "seconds": 0.929,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.1602188,
+         0.6424153,
+         -0.7494215,
+         8.8760567
+        ],
+        [
+         -0.9870815,
+         0.1042741,
+         -0.1216429,
+         -9.2143936
+        ],
+        [
+         0.0,
+         0.7592295,
+         0.6508229,
+         2.9117792
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8760567,
+         -9.2143936,
+         2.9117792
+        ],
+        "focus": [
+         9.7789974,
+         -9.067832,
+         2.1276348
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1602188,
+          0.6424153,
+          -0.7494215,
+          8.8760567
+         ],
+         [
+          -0.9870815,
+          0.1042741,
+          -0.1216429,
+          -9.2143936
+         ],
+         [
+          0.0,
+          0.7592295,
+          0.6508229,
+          2.9117792
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3890684247016907,
+         0.5633681416511536
+        ],
+        "y_top": [
+         0.2422613501548767,
+         0.7352922856807709
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8760567,
+         -9.2143936,
+         1.5064256
+        ],
+        "clearance_m": 1.4053535461425781
+       }
+      }
+     ],
+     "billboard_gt": {
+      "crop_rgb": "replay_textures/hydrant_screen_replay.png",
+      "crop_sha256": "4a9522d523c726bcac939f8bf934630de4c3baee2d515bc4b4f74b7a9da9219e",
+      "world_center": [
+       9.7492285,
+       -8.964016,
+       2.1276348
+      ],
+      "world_dimensions": [
+       1.0799999999999998,
+       0.8099999999999999,
+       0
+      ],
+      "physical_plane": true
+     }
+    },
+    {
+     "id": "exact_rgb_repeat",
+     "label": "replay",
+     "condition": "exact_rgb_repeat",
+     "frames": [
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+       "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+       "seconds": 1.336,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0396006,
+         0.6526474,
+         -0.7566261,
+         8.8412771
+        ],
+        [
+         -0.9992156,
+         0.0258655,
+         -0.0299864,
+         -9.0
+        ],
+        [
+         -0.0,
+         0.7572201,
+         0.6531598,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         8.8412771,
+         -9.0,
+         2.9114265
+        ],
+        "focus": [
+         10.000001,
+         -8.9540777,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0396006,
+          0.6526474,
+          -0.7566261,
+          8.8412771
+         ],
+         [
+          -0.9992156,
+          0.0258655,
+          -0.0299864,
+          -9.0
+         ],
+         [
+          -0.0,
+          0.7572201,
+          0.6531598,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4435558021068573,
+         0.6029708981513977
+        ],
+        "y_top": [
+         0.23923814296722412,
+         0.7192375957965851
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8412781,
+         -9.0,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       },
+       "repeated_registration_rgb": true
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+       "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+       "seconds": 1.336,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0396006,
+         0.6526474,
+         -0.7566261,
+         8.8412771
+        ],
+        [
+         -0.9992156,
+         0.0258655,
+         -0.0299864,
+         -9.0
+        ],
+        [
+         -0.0,
+         0.7572201,
+         0.6531598,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         8.8412771,
+         -9.0,
+         2.9114265
+        ],
+        "focus": [
+         10.000001,
+         -8.9540777,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0396006,
+          0.6526474,
+          -0.7566261,
+          8.8412771
+         ],
+         [
+          -0.9992156,
+          0.0258655,
+          -0.0299864,
+          -9.0
+         ],
+         [
+          -0.0,
+          0.7572201,
+          0.6531598,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4435558021068573,
+         0.6029708981513977
+        ],
+        "y_top": [
+         0.23923814296722412,
+         0.7192375957965851
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8412781,
+         -9.0,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       },
+       "repeated_registration_rgb": true
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+       "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+       "seconds": 1.336,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0396006,
+         0.6526474,
+         -0.7566261,
+         8.8412771
+        ],
+        [
+         -0.9992156,
+         0.0258655,
+         -0.0299864,
+         -9.0
+        ],
+        [
+         -0.0,
+         0.7572201,
+         0.6531598,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         8.8412771,
+         -9.0,
+         2.9114265
+        ],
+        "focus": [
+         10.000001,
+         -8.9540777,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0396006,
+          0.6526474,
+          -0.7566261,
+          8.8412771
+         ],
+         [
+          -0.9992156,
+          0.0258655,
+          -0.0299864,
+          -9.0
+         ],
+         [
+          -0.0,
+          0.7572201,
+          0.6531598,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4435558021068573,
+         0.6029708981513977
+        ],
+        "y_top": [
+         0.23923814296722412,
+         0.7192375957965851
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8412781,
+         -9.0,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       },
+       "repeated_registration_rgb": true
+      },
+      {
+       "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+       "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+       "seconds": 1.336,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         0.0396006,
+         0.6526474,
+         -0.7566261,
+         8.8412771
+        ],
+        [
+         -0.9992156,
+         0.0258655,
+         -0.0299864,
+         -9.0
+        ],
+        [
+         -0.0,
+         0.7572201,
+         0.6531598,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+       "timestamp": 1.2000000000000002,
+       "camera_pose": {
+        "location": [
+         8.8412771,
+         -9.0,
+         2.9114265
+        ],
+        "focus": [
+         10.000001,
+         -8.9540777,
+         1.9111546
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0396006,
+          0.6526474,
+          -0.7566261,
+          8.8412771
+         ],
+         [
+          -0.9992156,
+          0.0258655,
+          -0.0299864,
+          -9.0
+         ],
+         [
+          -0.0,
+          0.7572201,
+          0.6531598,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.4435558021068573,
+         0.6029708981513977
+        ],
+        "y_top": [
+         0.23923814296722412,
+         0.7192375957965851
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         8.8412781,
+         -9.0,
+         1.5064256
+        ],
+        "clearance_m": 1.405000925064087
+       },
+       "repeated_registration_rgb": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "registration_variant": {
+  "kind": "street-lamp-registration-only",
+  "mode": "append",
+  "original_manifest_sha256": "5541819a70815799f026edd2f54ede3556c610b374e09fe637a8790d5aabc371",
+  "new_registration_manifest_sha256": "e88ddb4468ecdc3ad0d5fdad5607339be4b6de56925367d177618331f5f72dc1",
+  "original_lamp_frames": 33,
+  "new_lamp_frames": 28,
+  "final_lamp_frames": 61,
+  "timestamp_offset_seconds": 1.7763568394002505e-15,
+  "unchanged_renderer_context": {
+   "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+   "donor_sha256": "be1247889cee3ce10028ee1ef1066a96728b3c2aa191ad12b51cc3b578fa4ae9",
+   "scene_name": "1- time: midday",
+   "blender": "4.5.9 LTS",
+   "device": "CUDA",
+   "samples": 8,
+   "width": 640,
+   "height": 480,
+   "texture_limit": 1024,
+   "seed": 5671,
+   "crop_helper_sha256": "e7857795ae8f8b923e08f4ba79f02036b3baa34953975f1e4389d17e9f95a101"
+  },
+  "query_policy": "Original 220 entries unchanged; normal30/negative25 denominators unchanged.",
+  "source_scope": "New registration only; no query, pose, depth or renderer mask is added to recognition input."
+ }
+}

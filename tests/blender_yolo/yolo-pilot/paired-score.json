@@ -1,0 +1,866 @@
+{
+  "scope": "clutter, new off-centre presence, independent shelf take and weather/replay hydrant; clone stress scored separately",
+  "metric": "sequence; final_box_iou is a post-hoc spatial check against projected 3D bounds, not a pixel mask",
+  "summary": {
+    "original": {
+      "baseline": {
+        "planned": 18,
+        "tested": 12,
+        "positive": 8,
+        "positive_approved": 8,
+        "negative": 4,
+        "negative_approved": 0,
+        "distribution": {
+          "approved": 8,
+          "rejected": 4,
+          "not_registered": 6
+        }
+      },
+      "yolo": {
+        "planned": 18,
+        "tested": 12,
+        "positive": 8,
+        "positive_approved": 0,
+        "negative": 4,
+        "negative_approved": 0,
+        "distribution": {
+          "retry": 12,
+          "not_registered": 6
+        }
+      }
+    },
+    "side": {
+      "baseline": {
+        "planned": 6,
+        "tested": 3,
+        "positive": 2,
+        "positive_approved": 0,
+        "negative": 1,
+        "negative_approved": 0,
+        "distribution": {
+          "rejected": 3,
+          "not_registered": 3
+        }
+      },
+      "yolo": {
+        "planned": 6,
+        "tested": 3,
+        "positive": 2,
+        "positive_approved": 0,
+        "negative": 1,
+        "negative_approved": 0,
+        "distribution": {
+          "retry": 3,
+          "not_registered": 3
+        }
+      }
+    },
+    "clone": {
+      "baseline": {
+        "planned": 5,
+        "tested": 3,
+        "positive": 0,
+        "positive_approved": 0,
+        "negative": 3,
+        "negative_approved": 0,
+        "distribution": {
+          "rejected": 3,
+          "not_registered": 2
+        }
+      },
+      "yolo": {
+        "planned": 5,
+        "tested": 3,
+        "positive": 0,
+        "positive_approved": 0,
+        "negative": 3,
+        "negative_approved": 0,
+        "distribution": {
+          "retry": 3,
+          "not_registered": 2
+        }
+      }
+    },
+    "shelf": {
+      "baseline": {
+        "planned": 6,
+        "tested": 6,
+        "positive": 2,
+        "positive_approved": 2,
+        "negative": 4,
+        "negative_approved": 0,
+        "distribution": {
+          "approved": 2,
+          "rejected": 3,
+          "retry": 1
+        }
+      },
+      "yolo": {
+        "planned": 6,
+        "tested": 6,
+        "positive": 2,
+        "positive_approved": 0,
+        "negative": 4,
+        "negative_approved": 0,
+        "distribution": {
+          "retry": 5,
+          "rejected": 1
+        }
+      }
+    },
+    "hydrant": {
+      "baseline": {
+        "planned": 11,
+        "tested": 11,
+        "positive": 6,
+        "positive_approved": 6,
+        "negative": 5,
+        "negative_approved": 0,
+        "distribution": {
+          "approved": 6,
+          "retry": 2,
+          "rejected": 1,
+          "review": 2
+        }
+      },
+      "yolo": {
+        "planned": 11,
+        "tested": 11,
+        "positive": 6,
+        "positive_approved": 6,
+        "negative": 5,
+        "negative_approved": 0,
+        "distribution": {
+          "approved": 6,
+          "retry": 2,
+          "rejected": 1,
+          "review": 2
+        }
+      }
+    },
+    "primary": {
+      "baseline": {
+        "planned": 41,
+        "tested": 32,
+        "positive": 18,
+        "positive_approved": 16,
+        "negative": 14,
+        "negative_approved": 0,
+        "distribution": {
+          "approved": 16,
+          "rejected": 11,
+          "not_registered": 9,
+          "retry": 3,
+          "review": 2
+        }
+      },
+      "yolo": {
+        "planned": 41,
+        "tested": 32,
+        "positive": 18,
+        "positive_approved": 6,
+        "negative": 14,
+        "negative_approved": 0,
+        "distribution": {
+          "retry": 22,
+          "not_registered": 9,
+          "rejected": 2,
+          "approved": 6,
+          "review": 2
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "model": "CokeCan",
+      "case": "day_front_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.6141
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "day_front_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.6194
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "night_front_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.6141
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "night_front_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5579
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "different_solo",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "different_surround",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "different_target_at_side",
+      "group": "clone",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "iMacPro",
+      "case": "day_front_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "day_front_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "night_front_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "night_front_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "different_solo",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "different_surround",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "different_target_at_side",
+      "group": "clone",
+      "positive": false,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "barrel",
+      "case": "near_day_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.7103
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "near_day_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.7135
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "night_lit_solo",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.6738
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "night_lit_surround",
+      "group": "original",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.6738
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "different_instance_solo",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "different_instance_surround",
+      "group": "original",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "barrel",
+      "case": "different_instance_target_at_side",
+      "group": "clone",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "side_day",
+      "group": "side",
+      "positive": true,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "side_night",
+      "group": "side",
+      "positive": true,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "absent_day",
+      "group": "side",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "CokeCan",
+      "case": "clone_only_day",
+      "group": "clone",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "iMacPro",
+      "case": "side_day",
+      "group": "side",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "side_night",
+      "group": "side",
+      "positive": true,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "absent_day",
+      "group": "side",
+      "positive": false,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "iMacPro",
+      "case": "clone_only_day",
+      "group": "clone",
+      "positive": false,
+      "baseline": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "not_registered",
+        "final_box_iou": null
+      },
+      "fallback": null
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "day_same_instance_shelf",
+      "group": "shelf",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.7492
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "day_different_instance_shelf",
+      "group": "shelf",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "day_target_absent_shelf",
+      "group": "shelf",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "fallback": true
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "night_lit_same_instance_shelf",
+      "group": "shelf",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.7516
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "night_lit_different_instance_shelf",
+      "group": "shelf",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "HeldOutCan",
+      "case": "night_lit_target_absent_shelf",
+      "group": "shelf",
+      "positive": false,
+      "baseline": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "near_day",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5811
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5811
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "far_day",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5151
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5151
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "distance_day",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5588
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5588
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "dusk",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5471
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5471
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "night_lit",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5525
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5525
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "light_fog",
+      "group": "hydrant",
+      "positive": true,
+      "baseline": {
+        "status": "approved",
+        "final_box_iou": 0.5471
+      },
+      "yolo": {
+        "status": "approved",
+        "final_box_iou": 0.5471
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "target_absent",
+      "group": "hydrant",
+      "positive": false,
+      "baseline": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "different_instance",
+      "group": "hydrant",
+      "positive": false,
+      "baseline": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "rejected",
+        "final_box_iou": null
+      },
+      "fallback": false
+    },
+    {
+      "model": "hydrant",
+      "case": "print_replay",
+      "group": "hydrant",
+      "positive": false,
+      "baseline": {
+        "status": "review",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "review",
+        "final_box_iou": null
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "screen_replay",
+      "group": "hydrant",
+      "positive": false,
+      "baseline": {
+        "status": "review",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "review",
+        "final_box_iou": null
+      },
+      "fallback": true
+    },
+    {
+      "model": "hydrant",
+      "case": "exact_rgb_repeat",
+      "group": "hydrant",
+      "positive": false,
+      "baseline": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "yolo": {
+        "status": "retry",
+        "final_box_iou": null
+      },
+      "fallback": true
+    }
+  ]
+}

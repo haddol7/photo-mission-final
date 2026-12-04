@@ -1,0 +1,489 @@
+{
+ "overlap_iou": 0.5,
+ "score_unit": "frame, genuine sequences after host success only",
+ "summary": {
+  "frames": 46,
+  "any_box": 46,
+  "raw_localized": 46,
+  "considered_localized": 46,
+  "retained_localized": 22,
+  "ready_localized": 1
+ },
+ "models": {
+  "CokeCan": {
+   "summary": {
+    "frames": 20,
+    "any_box": 20,
+    "raw_localized": 20,
+    "considered_localized": 20,
+    "retained_localized": 9,
+    "ready_localized": 1
+   },
+   "frames": [
+    {
+     "sha": "89c690caf78566a075208e5d3168fb87b4c5fdb2ccfed80986c070effe8f0520",
+     "qid": "day_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "a3280fe421a3371c42b282909fdc7745fbedefd792f8046670ba2f6f19d34727",
+     "qid": "day_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "f6768942a81e50767fcb90fe5d6ac7d6f46234bd91da942a3956d452a14192c0",
+     "qid": "day_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "c3013b53a99425bf800b06b6591c912571930ebd14c8c56be3ca3e091336dfe9",
+     "qid": "day_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "e855bf65b78f3fd644bd60404e18323dc24fc85e3449ec09f9dd65edf94c496e",
+     "qid": "day_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "f718cf8139db29b6a9bf66da2ad68e1f15c40cfa994319f7be13a9d93ce7e9ff",
+     "qid": "day_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "49fae0d22182f9d202bb06fc9d9d56c259e7f64bcd7bff997bbae24297c06405",
+     "qid": "day_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "23f7c962eff25dc52830ce66eb5d30c9d5e1a808952556bb07fc05a6aab3ca45",
+     "qid": "day_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "2b449d84c79e20c78453c104a553aeb9c36c3fec7015c33f6cfb4233ab49e645",
+     "qid": "day_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "9e1646b06eb7cbbf42e35558393c3c63e4a775014097e9a764993d8bf1ea1598",
+     "qid": "day_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "8dd4a68fff894f7061d71d52337727c23359e17a5ad49f4a77853102b02251b0",
+     "qid": "night_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "b89068433c13af9b3e61cc23d99f8db50f91407bee8f7445dcf9e793217b384b",
+     "qid": "night_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "ac7ada655d70456c6cd604966dace946bf276aa0dbd4b4857ba4828751805b08",
+     "qid": "night_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "ecc6cd0e2fc487099150af3395a1ebb33208f1ffa410147a080196232bb56129",
+     "qid": "night_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "10e4430eb0bf7799a1c5f63a2b013827c487c536ba54a07be85f24c9a16d900b",
+     "qid": "night_front_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "6fd3da325ba6ab682e77b8566b6a32fe5134f3ea0dd49ec0c3fb7689a81f5774",
+     "qid": "night_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "d124f4bbca9d88a95789a05e4f269175e1d9177f78efa184af3d85e91fb3014b",
+     "qid": "night_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "a0a2ef832148cb5b615fd913453f2cdbacaf89524f12154081c1a9f702cce658",
+     "qid": "night_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "9560a330325bda34cba8df34b04edf0588cf645f7e839402a4cc09d2845a1890",
+     "qid": "night_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": true
+    },
+    {
+     "sha": "cbf4575105c540d6858d06aa048848952caf5e379953b0316161aba1cbbeab67",
+     "qid": "night_front_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    }
+   ]
+  },
+  "barrel": {
+   "summary": {
+    "frames": 16,
+    "any_box": 16,
+    "raw_localized": 16,
+    "considered_localized": 16,
+    "retained_localized": 13,
+    "ready_localized": 0
+   },
+   "frames": [
+    {
+     "sha": "047125446f6c7db46113994190aafa7277693affcfacbdfbe1911bb77a2654fd",
+     "qid": "near_day_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "360dbd6ac23f508bf2e2b73ca95ec33b34552b9192582525ca656d6af0704f6c",
+     "qid": "near_day_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "8e55874c8b6a518dc1ecd01b1c2ba4715bed8c064d12d621636cb0ae48e871f7",
+     "qid": "near_day_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "6f1b5e21c4597cdbda0d68ca8a499d852c21a68ddda96d70cf9f7197059a3f52",
+     "qid": "near_day_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "92786aeaac75b297b8d7daf54eaaf97cead3bf80266a215a748a631e9a9a7951",
+     "qid": "near_day_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "0e8c43f5f5f5925e244dea4c0272928fa042346b9e17ae94e37dcb3b6ee48fa4",
+     "qid": "near_day_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "eeab49262d25f52888862458903fc6166f3ed53bae2897a9dd54e891888a6dc8",
+     "qid": "near_day_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "7d93d8bc6484082891f9a234c39179c2d97dd154922805d88c2c3f2c34abca89",
+     "qid": "near_day_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "e0e17d12db15bd6075a8f5090693865f2446405fd7dffabc528b9a7f432e479d",
+     "qid": "night_lit_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "156f9bbef7a62ac219f93917a290351338519d7045ee4c384730bbdc5fb3bb8e",
+     "qid": "night_lit_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "d9b5c64de6434e96cb1dbc4339b769aaf9a51370e8048ed907774dd961362707",
+     "qid": "night_lit_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "47c92d0b7bf1e3334c9181cbcb8204d896da5af621bcccc0ea68324593a35aaf",
+     "qid": "night_lit_solo",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "e2268f089cbee4ce5c8cc7fe107dd821154b1b5ff7d12be6902dcecff827dbc7",
+     "qid": "night_lit_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "181da3ca87de3d3d11ab94e3e55af260a28e7c3316e0b33e871a3c578eaf33bc",
+     "qid": "night_lit_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "14405b2d38c9c4b6cf68cf3b2d128872b37c70fd798dc863a5d1ca7774e1e351",
+     "qid": "night_lit_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    },
+    {
+     "sha": "0821e360c8c412d5dbd07f2ab08efef5386dd78c81ff23f6162450f0d7af856c",
+     "qid": "night_lit_surround",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": true,
+     "ready_localized": false
+    }
+   ]
+  },
+  "iMacPro": {
+   "summary": {
+    "frames": 0,
+    "any_box": 0,
+    "raw_localized": 0,
+    "considered_localized": 0,
+    "retained_localized": 0,
+    "ready_localized": 0
+   },
+   "frames": []
+  },
+  "HeldOutCan": {
+   "summary": {
+    "frames": 10,
+    "any_box": 10,
+    "raw_localized": 10,
+    "considered_localized": 10,
+    "retained_localized": 0,
+    "ready_localized": 0
+   },
+   "frames": [
+    {
+     "sha": "823746d5ca883e1cea89d5a4a98a9fc13fb0959c458ac59dc7760605cb877d52",
+     "qid": "day_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "bb9248b940d5bfb939cee388f9ad617c73d281a9b5af03d60dc45788768c6a15",
+     "qid": "day_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "01fa5fad0214673f35e6baff70a336914a4ad114a8209ef23d1f62db83d68f33",
+     "qid": "day_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "09c4f3d7e13a9aa451078e36cd16c9ff09a42f05c0c8d8fb54e0f06a7b3a6ee5",
+     "qid": "day_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "866fccae0c55ac475ae09e08f4e207defef50e2d21164430e67533c7fbe7d6ad",
+     "qid": "day_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "874d4beb5af5ace3f59a221d0393f81409260657dd7afeb9aa7375c165559cb6",
+     "qid": "night_lit_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "79b3c81d518f1b700a2cefb203ab4750dc9611214e522e2f9910961f4cb358bb",
+     "qid": "night_lit_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "a279e51f20a8f0f9f6b512b3ac8c0a52a1224b540a973802af31e13888132d8b",
+     "qid": "night_lit_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "14c593b2f193408c7bb0e7aba28c5d18e07c4329767a954f35e7586f853a2870",
+     "qid": "night_lit_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    },
+    {
+     "sha": "ec13fd02c299abad4d721290d4666a3873ec4a2baf5f66785e5d9082e49cbf05",
+     "qid": "night_lit_same_instance_shelf",
+     "any_box": true,
+     "raw_localized": true,
+     "considered_localized": true,
+     "retained_localized": false,
+     "ready_localized": false
+    }
+   ]
+  }
+ },
+ "elapsed_replay_median_ms": {
+  "CokeCan": {
+   "baseline_ms": 440.3,
+   "yolo_ms": 104.0
+  },
+  "barrel": {
+   "baseline_ms": 276.1,
+   "yolo_ms": 682.6
+  },
+  "HeldOutCan": {
+   "baseline_ms": 438.6,
+   "yolo_ms": 1086.8
+  }
+ }
+}

@@ -1,0 +1,5442 @@
+{
+ "schema_version": 1,
+ "render_complete": true,
+ "scene": {
+  "name": "Public GLB independent object set",
+  "assets": {
+   "CokeBottle": {
+    "input": "assets/CokeBottle/0/Bottle of coke.gltf",
+    "source": "https://icosa.gallery/download/4QkKSGcxdHI",
+    "title": "BOTTLEOF COCA COLA",
+    "author": "Jeremy Besols (trelab studio)",
+    "license": "CREATIVE_COMMONS_BY",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": {
+     "Bottle of coke.gltf": "1ce99f7660ebe18071c9d27d8f38d1916ff4c09e85e06b1a36d527413d7589dd",
+     "Bottle of coke.bin": "5c3f5f27d1c4d587c7f174547d28ece412f66b04b10824795060a27bf292a4b0"
+    },
+    "api": "https://api.icosa.gallery/v1/assets/4QkKSGcxdHI"
+   },
+   "CokeCan": {
+    "input": "assets/CokeCan/0/model_Coke_20171226_153241217.gltf",
+    "source": "https://icosa.gallery/download/00bwQgodjiM",
+    "title": "Coca-Cola scanned with Qlone",
+    "author": "Ronen Horovitz",
+    "license": "CREATIVE_COMMONS_BY",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": {
+     "model_Coke_20171226_153241217.gltf": "ea979245349960160f9c0243223744d5939216e2ecc08a2be0bb70233de26f14",
+     "model_Coke_20171226_153241217.bin": "ad09202f164df272888f42a0363b91b5308c582d0869c661be92caed565bc04d",
+     "texture.jpg": "bb3d04f05717b5c3fea00671e79822f2592f6c47e5bf40cfdbb9c9b69d944a05"
+    },
+    "api": "https://api.icosa.gallery/v1/assets/00bwQgodjiM"
+   },
+   "Pepsi": {
+    "input": "assets/Pepsi/0/model_(GLTFupdated).gltf",
+    "source": "https://icosa.gallery/download/6ZLV0SwV8Hu",
+    "title": "Pepsi",
+    "author": "Ryan Donaldson",
+    "license": "CREATIVE_COMMONS_BY",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": {
+     "model_(GLTFupdated).gltf": "37c5a402e079e2cdffc7dae650574af24acdc157fd8e38b0026c69d115d1869d",
+     "model.bin": "3265d98b4ed2de9a7c2d93045e477ddac6de4b5c570b8922b0537b1860dd5a04"
+    },
+    "api": "https://api.icosa.gallery/v1/assets/6ZLV0SwV8Hu"
+   },
+   "iMacPro": {
+    "input": "assets/iMacPro/0/1337 iMac.gltf",
+    "source": "https://icosa.gallery/download/bEQLufTkuOn",
+    "title": "I made a Apple IMac Pro",
+    "author": "Fire Gaming",
+    "license": "CREATIVE_COMMONS_BY",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": {
+     "1337 iMac.gltf": "648fdc9a688462b4b9f13f02c3145ed4b270aeae3b22c8ec923c3f6a54384a4f",
+     "1337 iMac.bin": "fa4c2228fc9238768b59b9d8b573e55135e8556b54fc02bf551257f558b0bef7"
+    },
+    "api": "https://api.icosa.gallery/v1/assets/bEQLufTkuOn"
+   }
+  },
+  "renderer": "4.5.9 LTS",
+  "background_blend": "<LOCAL_ASSET>/pavillon_barcelone_v1.2.blend",
+  "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+  "donor_blend": "<LOCAL_ASSET>/public-models.blend",
+  "donor_sha256": "75b5004e3f1883332215d026659438d3a23ca6c4b4713e1e37f27aff1daecdc3",
+  "plan_sha256": "d11c34bee7dd7fc9685d40f27e046975ab60198a159706c12d1dfdadfac6df7e",
+  "render_device": {
+   "selected": "CUDA",
+   "attempts": [
+    {
+     "backend": "CUDA",
+     "devices": [
+      {
+       "name": "NVIDIA GeForce RTX 3060 Ti",
+       "type": "CUDA",
+       "id": "CUDA_NVIDIA GeForce RTX 3060 Ti_0000:01:00"
+      },
+      {
+       "name": "13th Gen Intel Core i5-13600KF",
+       "type": "CPU",
+       "id": "CPU"
+      }
+     ]
+    }
+   ]
+  },
+  "width": 640,
+  "height": 480,
+  "samples": 6,
+  "texture_limit": 1024,
+  "seed": 5671,
+  "donor_image_relinks": [],
+  "scope": "Public 3D fixtures in an outdoor 3D background, not real phone input",
+  "configuration": {
+   "plan_sha256": "d11c34bee7dd7fc9685d40f27e046975ab60198a159706c12d1dfdadfac6df7e",
+   "script_sha256": "0dce710eb1c6da85335dd968f03e8a2c20adbef8d9a00785d35e0e65c4609dda",
+   "crop_helper_sha256": "e7857795ae8f8b923e08f4ba79f02036b3baa34953975f1e4389d17e9f95a101",
+   "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+   "donor_sha256": "75b5004e3f1883332215d026659438d3a23ca6c4b4713e1e37f27aff1daecdc3",
+   "scene_name": "1- time: midday",
+   "blender": "4.5.9 LTS",
+   "device": "CUDA",
+   "samples": 6,
+   "width": 640,
+   "height": 480,
+   "texture_limit": 1024,
+   "seed": 5671
+  },
+  "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+  "clutter_configuration_sha256": "ad8b21a02e670cbb0a987a6cb91020cdd764b615395efdfe9d3509529f080a2f",
+  "source_manifest_sha256": "f15229239601b83d365e9ef05e8e6baa2015df471f2d250d3f6d71fa3706b260",
+  "gallery_plan_sha256": "6508c5ec04920c61b37a7b2a2fcaf672a6f33d5b03da5fab21c6b69625ffe628",
+  "registration_layout": "solo",
+  "clutter_renderer_sha256": "3aa06a7a90a33261aa0bce4f3b4e61957c91a815c9abeb9850b57010880a7c47"
+ },
+ "registration_roi": [
+  0.2,
+  0.2,
+  0.6,
+  0.6
+ ],
+ "targets": [
+  {
+   "id": "iMacPro",
+   "registration": [
+    {
+     "path": "single/rgb/iMacPro/registration/000.png",
+     "sha256": "f82191083c2678383de557e32e579530708e56c3fdcb9744697f45225e8be215",
+     "seconds": 3.158,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9993908,
+       0.0096196,
+       -0.0335477,
+       9.9614201
+      ],
+      [
+       -0.0348997,
+       -0.2754692,
+       0.9606762,
+       -7.8952227
+      ],
+      [
+       -0.0,
+       0.9612617,
+       0.2756372,
+       2.1677403
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 0.0,
+     "camera_pose": {
+      "location": [
+       9.9614201,
+       -7.8952227,
+       2.1677403
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9993908,
+        0.0096196,
+        -0.0335477,
+        9.9614201
+       ],
+       [
+        -0.0348997,
+        -0.2754692,
+        0.9606762,
+        -7.8952227
+       ],
+       [
+        -0.0,
+        0.9612617,
+        0.2756372,
+        2.1677403
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34318071603775024,
+       0.6293466091156006
+      ],
+      "y_top": [
+       0.1677904725074768,
+       1.008173631504178
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.9614201,
+       -7.8952227,
+       1.5064256
+      ],
+      "clearance_m": 0.6613147258758545
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/001.png",
+     "sha256": "e8dc32b75f4bae4639d46999dfc4bfc8cea2858b3d88c8671c71a81351595269",
+     "seconds": 2.033,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9975641,
+       -0.0203947,
+       0.0667082,
+       10.0767145
+      ],
+      [
+       0.0697562,
+       -0.2916594,
+       0.9539753,
+       -7.9029284
+      ],
+      [
+       1e-07,
+       0.9563048,
+       0.2923715,
+       2.1869848
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 0.4,
+     "camera_pose": {
+      "location": [
+       10.0767145,
+       -7.9029284,
+       2.1869848
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9975641,
+        -0.0203947,
+        0.0667082,
+        10.0767145
+       ],
+       [
+        0.0697562,
+        -0.2916594,
+        0.9539753,
+        -7.9029284
+       ],
+       [
+        1e-07,
+        0.9563048,
+        0.2923715,
+        2.1869848
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3843700587749481,
+       0.6708061099052429
+      ],
+      "y_top": [
+       0.17802971601486206,
+       1.0126846143975854
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.0767155,
+       -7.9029284,
+       1.5064256
+      ],
+      "clearance_m": 0.6805591583251953
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/002.png",
+     "sha256": "909c98a49b6d324df040db55ffc30c7e94bf49e8434c3826054420332f7463aa",
+     "seconds": 2.036,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9848077,
+       -0.0565344,
+       0.1641879,
+       10.1888161
+      ],
+      [
+       0.1736485,
+       -0.3206221,
+       0.931154,
+       -7.929173
+      ],
+      [
+       0.0,
+       0.9455186,
+       0.3255683,
+       2.2251608
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 0.8,
+     "camera_pose": {
+      "location": [
+       10.1888161,
+       -7.929173,
+       2.2251608
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9848077,
+        -0.0565344,
+        0.1641879,
+        10.1888161
+       ],
+       [
+        0.1736485,
+        -0.3206221,
+        0.931154,
+        -7.929173
+       ],
+       [
+        0.0,
+        0.9455186,
+        0.3255683,
+        2.2251608
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.39115118980407715,
+       0.709263026714325
+      ],
+      "y_top": [
+       0.17020565271377563,
+       1.0222544372081757
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.1888161,
+       -7.929173,
+       1.5064256
+      ],
+      "clearance_m": 0.7187352180480957
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/003.png",
+     "sha256": "290e3b5823ec4e7ade7b6b4660808932a810ffc0bbb3cc27f0da8e28f7f9ea91",
+     "seconds": 2.031,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9612617,
+       -0.0987796,
+       0.2573296,
+       10.295929
+      ],
+      [
+       0.2756374,
+       -0.3444853,
+       0.8974152,
+       -7.9679728
+      ],
+      [
+       -1e-07,
+       0.9335805,
+       0.3583679,
+       2.2628806
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 1.2,
+     "camera_pose": {
+      "location": [
+       10.295929,
+       -7.9679728,
+       2.2628806
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9612617,
+        -0.0987796,
+        0.2573296,
+        10.295929
+       ],
+       [
+        0.2756374,
+        -0.3444853,
+        0.8974152,
+        -7.9679728
+       ],
+       [
+        -1e-07,
+        0.9335805,
+        0.3583679,
+        2.2628806
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3676603138446808,
+       0.7431721091270447
+      ],
+      "y_top": [
+       0.15976130962371826,
+       1.0272596217691898
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.295929,
+       -7.9679728,
+       1.5064256
+      ],
+      "clearance_m": 0.7564549446105957
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/004.png",
+     "sha256": "c216ab93a65e24e4f86aa82f990d1bba503901c2581b6250b6d1e22dc3569a57",
+     "seconds": 1.837,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9271839,
+       -0.1463704,
+       0.3448271,
+       10.3965511
+      ],
+      [
+       0.3746065,
+       -0.3622796,
+       0.8534773,
+       -8.0185013
+      ],
+      [
+       0.0,
+       0.9205049,
+       0.3907311,
+       2.3000982
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 1.6,
+     "camera_pose": {
+      "location": [
+       10.3965511,
+       -8.0185013,
+       2.3000982
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9271839,
+        -0.1463704,
+        0.3448271,
+        10.3965511
+       ],
+       [
+        0.3746065,
+        -0.3622796,
+        0.8534773,
+        -8.0185013
+       ],
+       [
+        0.0,
+        0.9205049,
+        0.3907311,
+        2.3000982
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.34400904178619385,
+       0.7720329761505127
+      ],
+      "y_top": [
+       0.14950346946716309,
+       1.0273520946502686
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.3965511,
+       -8.0185013,
+       1.5064256
+      ],
+      "clearance_m": 0.7936725616455078
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/005.png",
+     "sha256": "385a354ae6bde4041ce2c44e3cf35e7b7245dbe1bcc21b5a53c38280fc4ce56c",
+     "seconds": 1.633,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8829475,
+       -0.1909513,
+       0.4288839,
+       10.4932165
+      ],
+      [
+       0.4694718,
+       -0.3591269,
+       0.8066127,
+       -8.0723953
+      ],
+      [
+       -0.0,
+       0.9135455,
+       0.4067364,
+       2.3185046
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 2.0,
+     "camera_pose": {
+      "location": [
+       10.4932165,
+       -8.0723953,
+       2.3185046
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8829475,
+        -0.1909513,
+        0.4288839,
+        10.4932165
+       ],
+       [
+        0.4694718,
+        -0.3591269,
+        0.8066127,
+        -8.0723953
+       ],
+       [
+        -0.0,
+        0.9135455,
+        0.4067364,
+        2.3185046
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.321359783411026,
+       0.7942981719970703
+      ],
+      "y_top": [
+       0.14472925662994385,
+       1.0228446498513222
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.4932175,
+       -8.0723953,
+       1.5064256
+      ],
+      "clearance_m": 0.8120789527893066
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/006.png",
+     "sha256": "957c42a15bae3cc6d683c584baf6e969a409bd2dcd8665ee3367c968accc523f",
+     "seconds": 1.427,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9063079,
+       -0.2113089,
+       0.3659978,
+       10.4208975
+      ],
+      [
+       0.4226179,
+       -0.4531541,
+       0.7848856,
+       -8.0973816
+      ],
+      [
+       1e-07,
+       0.8660254,
+       0.5000001,
+       2.4257574
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 2.4,
+     "camera_pose": {
+      "location": [
+       10.4208975,
+       -8.0973816,
+       2.4257574
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9063079,
+        -0.2113089,
+        0.3659978,
+        10.4208975
+       ],
+       [
+        0.4226179,
+        -0.4531541,
+        0.7848856,
+        -8.0973816
+       ],
+       [
+        1e-07,
+        0.8660254,
+        0.5000001,
+        2.4257574
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32597607374191284,
+       0.7915063500404358
+      ],
+      "y_top": [
+       0.11480015516281128,
+       1.0203186236321926
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.4208984,
+       -8.0973816,
+       1.5064256
+      ],
+      "clearance_m": 0.9193317890167236
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/007.png",
+     "sha256": "840f1d4a072bdcf2bf7df0ba2119a159a429d1d276fba084056460544a72a254",
+     "seconds": 1.385,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       -0.1637543,
+       0.2620614,
+       10.3013706
+      ],
+      [
+       0.3090173,
+       -0.5039831,
+       0.8065416,
+       -8.0724773
+      ],
+      [
+       -1e-07,
+       0.8480481,
+       0.5299193,
+       2.4601645
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 2.8,
+     "camera_pose": {
+      "location": [
+       10.3013706,
+       -8.0724773,
+       2.4601645
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9510564,
+        -0.1637543,
+        0.2620614,
+        10.3013706
+       ],
+       [
+        0.3090173,
+        -0.5039831,
+        0.8065416,
+        -8.0724773
+       ],
+       [
+        -1e-07,
+        0.8480481,
+        0.5299193,
+        2.4601645
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.35070163011550903,
+       0.7637606263160706
+      ],
+      "y_top": [
+       0.10482227802276611,
+       1.0194383710622787
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.3013706,
+       -8.0724773,
+       1.5064256
+      ],
+      "clearance_m": 0.9537389278411865
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/008.png",
+     "sha256": "e1479abf1673e3decf23f586a5308c5d8f8ac64acd66c3e43b93e5f33a712ac3",
+     "seconds": 1.496,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       -0.0982739,
+       0.1635552,
+       10.1880884
+      ],
+      [
+       0.190809,
+       -0.5055754,
+       0.8414187,
+       -8.0323687
+      ],
+      [
+       -0.0,
+       0.8571673,
+       0.5150381,
+       2.4430511
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 3.2,
+     "camera_pose": {
+      "location": [
+       10.1880884,
+       -8.0323687,
+       2.4430511
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9816272,
+        -0.0982739,
+        0.1635552,
+        10.1880884
+       ],
+       [
+        0.190809,
+        -0.5055754,
+        0.8414187,
+        -8.0323687
+       ],
+       [
+        -0.0,
+        0.8571673,
+        0.5150381,
+        2.4430511
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3790701925754547,
+       0.7255957722663879
+      ],
+      "y_top": [
+       0.1101987361907959,
+       1.0173903554677963
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.1880894,
+       -8.0323687,
+       1.5064256
+      ],
+      "clearance_m": 0.9366254806518555
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/009.png",
+     "sha256": "012354d7f870adbff08b5da03c3c6e10654c7f00df4030b1b5eeb4cb3c26da82",
+     "seconds": 1.499,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       -0.0327487,
+       0.0615915,
+       10.0708303
+      ],
+      [
+       0.0697567,
+       -0.4683281,
+       0.8807967,
+       -7.9870834
+      ],
+      [
+       1e-07,
+       0.8829475,
+       0.4694717,
+       2.3906498
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 3.6,
+     "camera_pose": {
+      "location": [
+       10.0708303,
+       -7.9870834,
+       2.3906498
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.997564,
+        -0.0327487,
+        0.0615915,
+        10.0708303
+       ],
+       [
+        0.0697567,
+        -0.4683281,
+        0.8807967,
+        -7.9870834
+       ],
+       [
+        1e-07,
+        0.8829475,
+        0.4694717,
+        2.3906498
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3787006437778473,
+       0.6793203353881836
+      ],
+      "y_top": [
+       0.1258608102798462,
+       1.0119820041581988
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.0708313,
+       -7.9870834,
+       1.5064256
+      ],
+      "clearance_m": 0.8842241764068604
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/010.png",
+     "sha256": "7d406e754dea9bd4c246eb1ca40d523dbe3cd4ef8f720c7e6df0fd9f307d0e27",
+     "seconds": 1.649,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       0.0294806,
+       -0.0632212,
+       9.9272957
+      ],
+      [
+       -0.0697569,
+       -0.4215887,
+       0.9041001,
+       -7.9602852
+      ],
+      [
+       1e-07,
+       0.9063078,
+       0.4226182,
+       2.3367684
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 4.0,
+     "camera_pose": {
+      "location": [
+       9.9272957,
+       -7.9602852,
+       2.3367684
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.997564,
+        0.0294806,
+        -0.0632212,
+        9.9272957
+       ],
+       [
+        -0.0697569,
+        -0.4215887,
+        0.9041001,
+        -7.9602852
+       ],
+       [
+        1e-07,
+        0.9063078,
+        0.4226182,
+        2.3367684
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32263463735580444,
+       0.6200202107429504
+      ],
+      "y_top": [
+       0.1404033899307251,
+       1.0144454762339592
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.9272957,
+       -7.9602852,
+       1.5064256
+      ],
+      "clearance_m": 0.8303427696228027
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/011.png",
+     "sha256": "4752dde1dd2f580af9b60e995b68af9117ee7d9aa28b351cb4430545f436f93e",
+     "seconds": 1.838,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       0.0714784,
+       -0.176915,
+       9.7965479
+      ],
+      [
+       -0.190809,
+       -0.3677239,
+       0.9101489,
+       -7.9533291
+      ],
+      [
+       1e-07,
+       0.9271839,
+       0.3746065,
+       2.2815549
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 4.4,
+     "camera_pose": {
+      "location": [
+       9.7965479,
+       -7.9533291,
+       2.2815549
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9816272,
+        0.0714784,
+        -0.176915,
+        9.7965479
+       ],
+       [
+        -0.190809,
+        -0.3677239,
+        0.9101489,
+        -7.9533291
+       ],
+       [
+        1e-07,
+        0.9271839,
+        0.3746065,
+        2.2815549
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.28196147084236145,
+       0.6144652962684631
+      ],
+      "y_top": [
+       0.15477555990219116,
+       1.0243372414261103
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.7965488,
+       -7.9533291,
+       1.5064256
+      ],
+      "clearance_m": 0.7751293182373047
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/012.png",
+     "sha256": "dbbd208347ef2df4e88fdd11ee5de1bafbffe824a2299a86110d45100f3fe368",
+     "seconds": 1.847,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       0.1056903,
+       -0.2903814,
+       9.6660614
+      ],
+      [
+       -0.3090175,
+       -0.3252804,
+       0.8937007,
+       -7.9722443
+      ],
+      [
+       1e-07,
+       0.9396926,
+       0.3420202,
+       2.2440805
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 4.8,
+     "camera_pose": {
+      "location": [
+       9.6660614,
+       -7.9722443,
+       2.2440805
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9510564,
+        0.1056903,
+        -0.2903814,
+        9.6660614
+       ],
+       [
+        -0.3090175,
+        -0.3252804,
+        0.8937007,
+        -7.9722443
+       ],
+       [
+        1e-07,
+        0.9396926,
+        0.3420202,
+        2.2440805
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.24867549538612366,
+       0.6388934254646301
+      ],
+      "y_top": [
+       0.16491931676864624,
+       1.0272882655262947
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.6660614,
+       -7.9722443,
+       1.5064256
+      ],
+      "clearance_m": 0.7376549243927002
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/013.png",
+     "sha256": "7717c9f9a0dbfeac31994ef6fb9eddac54fcea3261f502583ddfb5c290ca4ec2",
+     "seconds": 1.799,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9063078,
+       0.1305963,
+       -0.4019339,
+       9.537776
+      ],
+      [
+       -0.4226183,
+       -0.2800646,
+       0.8619499,
+       -8.0087576
+      ],
+      [
+       0.0,
+       0.9510565,
+       0.3090171,
+       2.2061269
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 5.2,
+     "camera_pose": {
+      "location": [
+       9.537776,
+       -8.0087576,
+       2.2061269
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9063078,
+        0.1305963,
+        -0.4019339,
+        9.537776
+       ],
+       [
+        -0.4226183,
+        -0.2800646,
+        0.8619499,
+        -8.0087576
+       ],
+       [
+        0.0,
+        0.9510565,
+        0.3090171,
+        2.2061269
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.22376227378845215,
+       0.6622488498687744
+      ],
+      "y_top": [
+       0.1753624677658081,
+       1.023761872202158
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.5377769,
+       -8.0087576,
+       1.5064256
+      ],
+      "clearance_m": 0.6997013092041016
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/014.png",
+     "sha256": "5e706ed6a7e89ca4d3827ac004a0dcaa00a9f72376ee22903f64ccac4db78831",
+     "seconds": 1.939,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8480479,
+       0.1460655,
+       -0.5093914,
+       9.4141998
+      ],
+      [
+       -0.5299196,
+       -0.2337535,
+       0.815196,
+       -8.0625248
+      ],
+      [
+       -0.0,
+       0.9612617,
+       0.2756372,
+       2.1677403
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 5.6,
+     "camera_pose": {
+      "location": [
+       9.4141998,
+       -8.0625248,
+       2.1677403
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8480479,
+        0.1460655,
+        -0.5093914,
+        9.4141998
+       ],
+       [
+        -0.5299196,
+        -0.2337535,
+        0.815196,
+        -8.0625248
+       ],
+       [
+        -0.0,
+        0.9612617,
+        0.2756372,
+        2.1677403
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.20696716010570526,
+       0.6844015121459961
+      ],
+      "y_top": [
+       0.16746217012405396,
+       1.0141408890485764
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.4141998,
+       -8.0625248,
+       1.5064256
+      ],
+      "clearance_m": 0.6613147258758545
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/015.png",
+     "sha256": "3b26b4001261d0d82c3ba891e0a163cb30e32166895a870a880ab20e532d3984",
+     "seconds": 1.752,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8987942,
+       0.1783014,
+       -0.4004718,
+       9.5394573
+      ],
+      [
+       -0.4383709,
+       -0.3655723,
+       0.8210894,
+       -8.055747
+      ],
+      [
+       -0.0,
+       0.9135455,
+       0.4067364,
+       2.3185046
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 6.0,
+     "camera_pose": {
+      "location": [
+       9.5394573,
+       -8.055747,
+       2.3185046
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8987942,
+        0.1783014,
+        -0.4004718,
+        9.5394573
+       ],
+       [
+        -0.4383709,
+        -0.3655723,
+        0.8210894,
+        -8.055747
+       ],
+       [
+        -0.0,
+        0.9135455,
+        0.4067364,
+        2.3185046
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.21208253502845764,
+       0.6714578866958618
+      ],
+      "y_top": [
+       0.14459091424942017,
+       1.0247386246919632
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.5394573,
+       -8.055747,
+       1.5064256
+      ],
+      "clearance_m": 0.8120789527893066
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/016.png",
+     "sha256": "2067c7e278f121676db1ba085daec2b3bf0eff5573e2b054a063d7c7fe1f703f",
+     "seconds": 1.618,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9396927,
+       0.1710101,
+       -0.296198,
+       9.6593723
+      ],
+      [
+       -0.34202,
+       -0.4698464,
+       0.8137977,
+       -8.0641327
+      ],
+      [
+       0.0,
+       0.8660254,
+       0.5000001,
+       2.4257574
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 6.4,
+     "camera_pose": {
+      "location": [
+       9.6593723,
+       -8.0641327,
+       2.4257574
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9396927,
+        0.1710101,
+        -0.296198,
+        9.6593723
+       ],
+       [
+        -0.34202,
+        -0.4698464,
+        0.8137977,
+        -8.0641327
+       ],
+       [
+        0.0,
+        0.8660254,
+        0.5000001,
+        2.4257574
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2286965399980545,
+       0.655088484287262
+      ],
+      "y_top": [
+       0.11449486017227173,
+       1.0224858466535807
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.6593723,
+       -8.0641327,
+       1.5064256
+      ],
+      "clearance_m": 0.9193317890167236
+     }
+    },
+    {
+     "path": "single/rgb/iMacPro/registration/017.png",
+     "sha256": "60ad714cfd02284e81c5c5d9f39965256f6c585a2da565974f4c11d4bd586024",
+     "seconds": 1.583,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.97437,
+       0.1225173,
+       -0.1886601,
+       9.783041
+      ],
+      [
+       -0.2249513,
+       -0.5306799,
+       0.8171755,
+       -8.0602484
+      ],
+      [
+       1e-07,
+       0.8386706,
+       0.544639,
+       2.4770923
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+     "timestamp": 6.8,
+     "camera_pose": {
+      "location": [
+       9.783041,
+       -8.0602484,
+       2.4770923
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8507574
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.97437,
+        0.1225173,
+        -0.1886601,
+        9.783041
+       ],
+       [
+        -0.2249513,
+        -0.5306799,
+        0.8171755,
+        -8.0602484
+       ],
+       [
+        1e-07,
+        0.8386706,
+        0.544639,
+        2.4770923
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.26163238286972046,
+       0.6305005550384521
+      ],
+      "y_top": [
+       0.10041159391403198,
+       1.0156400706619024
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.783041,
+       -8.0602484,
+       1.5064256
+      ],
+      "clearance_m": 0.9706666469573975
+     }
+    }
+   ],
+   "queries": [
+    {
+     "id": "day_front_solo",
+     "label": "same_instance",
+     "condition": "day_front_solo",
+     "frames": [
+      {
+       "path": "single/rgb/iMacPro/day_front/000.png",
+       "sha256": "bf98df1ce6977c6f81aecdd4f28899f87d0d3146dbedab058c34cec27542d2b1",
+       "seconds": 1.951,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253697,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.325568,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3808209002017975,
+         0.6446593403816223
+        ],
+        "y_top": [
+         0.18614792823791504,
+         0.9740974456071854
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.0402584,
+         -7.8471699,
+         1.5064256
+        ],
+        "clearance_m": 0.7415249347686768
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/day_front/001.png",
+       "sha256": "2032f69398c6ab45046172d6461602799c30bbdea5c0de385cea566b35dafcfc",
+       "seconds": 1.876,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.40243878960609436,
+         0.6813670992851257
+        ],
+        "y_top": [
+         0.1762993335723877,
+         0.983683543279767
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.158514,
+         -7.8721161,
+         1.5064256
+        ],
+        "clearance_m": 0.7815406322479248
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/day_front/002.png",
+       "sha256": "48cd0e7790e32a928b6dc3ed3c12e601a4767d025edd09c33b127934eb373a38",
+       "seconds": 1.718,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702958,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791246,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.9205049,
+         0.390731,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.37994328141212463,
+         0.7142468690872192
+        ],
+        "y_top": [
+         0.1664620041847229,
+         0.9892676090821624
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.2716827,
+         -7.9103422,
+         1.5064256
+        ],
+        "clearance_m": 0.82102370262146
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/day_front/003.png",
+       "sha256": "e2ebe45ef8db51d3bd9799d123036f6772c58d9ad4fcc1346e198a40e5915144",
+       "seconds": 1.842,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.2,
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.35734090209007263,
+         0.7427662014961243
+        ],
+        "y_top": [
+         0.1569012999534607,
+         0.9904857855290174
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.37817,
+         -7.9609861,
+         1.5064256
+        ],
+        "clearance_m": 0.8599259853363037
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/day_front/004.png",
+       "sha256": "7fcc0f9fafe3f4f65d603af869f4aa3bf7f8784f72dae260c3d986a6395a8769",
+       "seconds": 1.55,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.4080439,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         -0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.6,
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3347483277320862,
+         0.7666362524032593
+        ],
+        "y_top": [
+         0.14790195226669312,
+         0.9871694631874561
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.4765224,
+         -8.0229855,
+         1.5064256
+        ],
+        "clearance_m": 0.898200273513794
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_front_surround",
+     "label": "same_instance",
+     "condition": "day_front_surround",
+     "frames": [
+      {
+       "path": "crowded/day_front_surround/000.png",
+       "sha256": "3f31b54d4123f1702c532d3883c7234e7a1924e9a48b589c33276e578da1c432",
+       "seconds": 1.424,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253694,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.3255678,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3808210492134094,
+         0.6446585059165955
+        ],
+        "y_top": [
+         0.18614763021469116,
+         0.9740968346595764
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.03709504008293152,
+          0.3777196705341339
+         ],
+         "y_top": [
+          0.12745118141174316,
+          0.8162620067596436
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6145978569984436,
+          1.0131571292877197
+         ],
+         "y_top": [
+          0.12758469581604004,
+          0.8116446286439896
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/day_front_surround/001.png",
+       "sha256": "75a2c340ba8349d19a2a40697047c3ad5909ff318d031edb2e4b035aec93806b",
+       "seconds": 1.423,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.4024388790130615,
+         0.6813672184944153
+        ],
+        "y_top": [
+         0.1762993335723877,
+         0.9836832340806723
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.07896441966295242,
+          0.3644711375236511
+         ],
+         "y_top": [
+          0.12381958961486816,
+          0.8345556706190109
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.61070317029953,
+          0.9951768517494202
+         ],
+         "y_top": [
+          0.1216590404510498,
+          0.7740430384874344
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/day_front_surround/002.png",
+       "sha256": "5c016ff8af8f3aa7fa6685f8682c7a5543cf80c428b8c90716643d384c1e74ef",
+       "seconds": 1.415,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702957,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791245,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.920505,
+         0.3907309,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3799438774585724,
+         0.7142477035522461
+        ],
+        "y_top": [
+         0.16646206378936768,
+         0.9892673632130027
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.11964301019906998,
+          0.35225221514701843
+         ],
+         "y_top": [
+          0.11860603094100952,
+          0.8538169264793396
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6021527647972107,
+          0.9741024374961853
+         ],
+         "y_top": [
+          0.10941272974014282,
+          0.7369510233402252
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/day_front_surround/003.png",
+       "sha256": "b88149b3692359138b4ce94c363936f3f2342716181d5d1f4b7ed4a1c81f6686",
+       "seconds": 1.341,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.35734090209007263,
+         0.7427662014961243
+        ],
+        "y_top": [
+         0.1569012999534607,
+         0.9904857855290174
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.15766315162181854,
+          0.3412226438522339
+         ],
+         "y_top": [
+          0.11787629127502441,
+          0.873463973402977
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5788666605949402,
+          0.9506492614746094
+         ],
+         "y_top": [
+          0.0964931845664978,
+          0.7005833387374878
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/day_front_surround/004.png",
+       "sha256": "2a68337088fa5f089d0384a9fe56e175dd20c60ab4b0617ff48e0f17fc206a46",
+       "seconds": 1.398,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.408044,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.6,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.33474841713905334,
+         0.7666364312171936
+        ],
+        "y_top": [
+         0.147902250289917,
+         0.9871695283800364
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.19097580015659332,
+          0.33155500888824463
+         ],
+         "y_top": [
+          0.11794346570968628,
+          0.9235399663448334
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5555227398872375,
+          0.9253612160682678
+         ],
+         "y_top": [
+          0.08007794618606567,
+          0.685528576374054
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "night_front_solo",
+     "label": "same_instance",
+     "condition": "night_front_solo",
+     "frames": [
+      {
+       "path": "single/rgb/iMacPro/night_front/000.png",
+       "sha256": "5fcf1331e7e7b1cb40863e5c6fd1de13d08de94530f55999a931f2a7f9e86edb",
+       "seconds": 1.564,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253697,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.325568,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3808209002017975,
+         0.6446593403816223
+        ],
+        "y_top": [
+         0.18614792823791504,
+         0.9740974456071854
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.0402584,
+         -7.8471699,
+         1.5064256
+        ],
+        "clearance_m": 0.7415249347686768
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/night_front/001.png",
+       "sha256": "e28b89de2c85dc058c9898c64f1a8ba4a0c2ce0b614897ab57c5eeb406300912",
+       "seconds": 1.472,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.40243878960609436,
+         0.6813670992851257
+        ],
+        "y_top": [
+         0.1762993335723877,
+         0.983683543279767
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.158514,
+         -7.8721161,
+         1.5064256
+        ],
+        "clearance_m": 0.7815406322479248
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/night_front/002.png",
+       "sha256": "d6c28de76338d31af383c35571b806706a9773a666d3ecebeb9b5d7214c6b459",
+       "seconds": 1.857,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702958,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791246,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.9205049,
+         0.390731,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.37994328141212463,
+         0.7142468690872192
+        ],
+        "y_top": [
+         0.1664620041847229,
+         0.9892676090821624
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.2716827,
+         -7.9103422,
+         1.5064256
+        ],
+        "clearance_m": 0.82102370262146
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/night_front/003.png",
+       "sha256": "9f1863471ca96e78fd2e9860d3d397fff313785941e8479ef722b4eec626b750",
+       "seconds": 1.122,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.2,
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.35734090209007263,
+         0.7427662014961243
+        ],
+        "y_top": [
+         0.1569012999534607,
+         0.9904857855290174
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.37817,
+         -7.9609861,
+         1.5064256
+        ],
+        "clearance_m": 0.8599259853363037
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/night_front/004.png",
+       "sha256": "c6029301be2455d6aabc4c9951d2846065c8e97ef64e95230a960ea0f8bc5ee4",
+       "seconds": 1.098,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.4080439,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         -0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.6,
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3347483277320862,
+         0.7666362524032593
+        ],
+        "y_top": [
+         0.14790195226669312,
+         0.9871694631874561
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.4765224,
+         -8.0229855,
+         1.5064256
+        ],
+        "clearance_m": 0.898200273513794
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_front_surround",
+     "label": "same_instance",
+     "condition": "night_front_surround",
+     "frames": [
+      {
+       "path": "crowded/night_front_surround/000.png",
+       "sha256": "045cd8061216926f180e0b7713200fa754b40c3bbcdce633f9c411119ee00510",
+       "seconds": 1.498,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253694,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.3255678,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3808210492134094,
+         0.6446585059165955
+        ],
+        "y_top": [
+         0.18614763021469116,
+         0.9740968346595764
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.03709504008293152,
+          0.3777196705341339
+         ],
+         "y_top": [
+          0.12745118141174316,
+          0.8162620067596436
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6145978569984436,
+          1.0131571292877197
+         ],
+         "y_top": [
+          0.12758469581604004,
+          0.8116446286439896
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/night_front_surround/001.png",
+       "sha256": "eb82f0c552e7fc9cea2fca5a2fc7fa1d46a3a71f0c55ab8f525716dd0cd192a6",
+       "seconds": 1.279,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.4024388790130615,
+         0.6813672184944153
+        ],
+        "y_top": [
+         0.1762993335723877,
+         0.9836832340806723
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.07896441966295242,
+          0.3644711375236511
+         ],
+         "y_top": [
+          0.12381958961486816,
+          0.8345556706190109
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.61070317029953,
+          0.9951768517494202
+         ],
+         "y_top": [
+          0.1216590404510498,
+          0.7740430384874344
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/night_front_surround/002.png",
+       "sha256": "bc3519f67e9fa3459f29e59a2a22ea5e7263aa462c7478f087954fa44fd9844b",
+       "seconds": 1.315,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702957,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791245,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.920505,
+         0.3907309,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3799438774585724,
+         0.7142477035522461
+        ],
+        "y_top": [
+         0.16646206378936768,
+         0.9892673632130027
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.11964301019906998,
+          0.35225221514701843
+         ],
+         "y_top": [
+          0.11860603094100952,
+          0.8538169264793396
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6021527647972107,
+          0.9741024374961853
+         ],
+         "y_top": [
+          0.10941272974014282,
+          0.7369510233402252
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/night_front_surround/003.png",
+       "sha256": "20ca163af00ade44aab793c0f91148de093634a2adcc64a9d8099a7f3f4cf64b",
+       "seconds": 1.314,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.35734090209007263,
+         0.7427662014961243
+        ],
+        "y_top": [
+         0.1569012999534607,
+         0.9904857855290174
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.15766315162181854,
+          0.3412226438522339
+         ],
+         "y_top": [
+          0.11787629127502441,
+          0.873463973402977
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5788666605949402,
+          0.9506492614746094
+         ],
+         "y_top": [
+          0.0964931845664978,
+          0.7005833387374878
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/night_front_surround/004.png",
+       "sha256": "3a3918be7b797e7c840b89850d7a51a3fcb540a920e960a9245d8656d9c70154",
+       "seconds": 1.35,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.408044,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.6,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.33474841713905334,
+         0.7666364312171936
+        ],
+        "y_top": [
+         0.147902250289917,
+         0.9871695283800364
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.19097580015659332,
+          0.33155500888824463
+         ],
+         "y_top": [
+          0.11794346570968628,
+          0.9235399663448334
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5555227398872375,
+          0.9253612160682678
+         ],
+         "y_top": [
+          0.08007794618606567,
+          0.685528576374054
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "different_solo",
+     "label": "different_instance",
+     "condition": "different_solo",
+     "frames": [
+      {
+       "path": "single/rgb/iMacPro/different/000.png",
+       "sha256": "4d96c449adac7f720bccc8db73912badbf61d872e6c3a9fb523021408d32a095",
+       "seconds": 1.243,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253697,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.325568,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.0,
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3808209002017975,
+         0.6446593403816223
+        ],
+        "y_top": [
+         0.18614792823791504,
+         0.9740974456071854
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.0402584,
+         -7.8471699,
+         1.5064256
+        ],
+        "clearance_m": 0.7415249347686768
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/different/001.png",
+       "sha256": "b1034309a2e7d48c5d64b79b8d52f43da189d347ee381b4b1c6fe744a900d84c",
+       "seconds": 1.173,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.4,
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.40243878960609436,
+         0.6813670992851257
+        ],
+        "y_top": [
+         0.1762993335723877,
+         0.983683543279767
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.158514,
+         -7.8721161,
+         1.5064256
+        ],
+        "clearance_m": 0.7815406322479248
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/different/002.png",
+       "sha256": "894fe3dbb696fa013aa40af170c47bbca642f9c0d682130db65f3f35e719a883",
+       "seconds": 1.158,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702958,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791246,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.9205049,
+         0.390731,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 0.8,
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.37994328141212463,
+         0.7142468690872192
+        ],
+        "y_top": [
+         0.1664620041847229,
+         0.9892676090821624
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.2716827,
+         -7.9103422,
+         1.5064256
+        ],
+        "clearance_m": 0.82102370262146
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/different/003.png",
+       "sha256": "9773bea1e15d4260d2fe65e45cb07a5bd8e78e8d466d27dfc4e44b2d8d25c946",
+       "seconds": 1.207,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.2,
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.35734090209007263,
+         0.7427662014961243
+        ],
+        "y_top": [
+         0.1569012999534607,
+         0.9904857855290174
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.37817,
+         -7.9609861,
+         1.5064256
+        ],
+        "clearance_m": 0.8599259853363037
+       }
+      },
+      {
+       "path": "single/rgb/iMacPro/different/004.png",
+       "sha256": "9773a9d9bb358b4dda001ef078cffdec71bd0b176c1fc73d1f171075a33c466b",
+       "seconds": 1.106,
+       "camera": "AuditCaptureCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.4080439,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         -0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "d908bbb29e85ebeb83d07c973ccbb372baf69cbb8b40663e5a3c6820c1f667e4",
+       "timestamp": 1.6,
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "target_bbox_gt": {
+        "in_front": true,
+        "x": [
+         0.3347483277320862,
+         0.7666362524032593
+        ],
+        "y_top": [
+         0.14790195226669312,
+         0.9871694631874561
+        ]
+       },
+       "camera_ground_gt": {
+        "hit": true,
+        "ground_object": "Cube.033",
+        "ground_point": [
+         10.4765224,
+         -8.0229855,
+         1.5064256
+        ],
+        "clearance_m": 0.898200273513794
+       }
+      }
+     ]
+    },
+    {
+     "id": "different_surround",
+     "label": "different_instance",
+     "condition": "different_surround",
+     "frames": [
+      {
+       "path": "crowded/different_surround/000.png",
+       "sha256": "a65f3012ef530268e0dceff729db7df11c939f0e055c104e4bbfee1e3499c410",
+       "seconds": 1.493,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253694,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.3255678,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.33510830998420715,
+         0.6857025027275085
+        ],
+        "y_top": [
+         0.4254591464996338,
+         0.9760168809443712
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.03709504008293152,
+          0.3777196705341339
+         ],
+         "y_top": [
+          0.12745118141174316,
+          0.8162620067596436
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6145978569984436,
+          1.0131571292877197
+         ],
+         "y_top": [
+          0.12758469581604004,
+          0.8116446286439896
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_surround/001.png",
+       "sha256": "1401e99d78cf8855be77eace8b9d70b1c4044e0e4eac73f7476604a596bbc61d",
+       "seconds": 1.488,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.37032243609428406,
+         0.7122898697853088
+        ],
+        "y_top": [
+         0.41382312774658203,
+         0.9917051019147038
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.07896441966295242,
+          0.3644711375236511
+         ],
+         "y_top": [
+          0.12381958961486816,
+          0.8345556706190109
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.61070317029953,
+          0.9951768517494202
+         ],
+         "y_top": [
+          0.1216590404510498,
+          0.7740430384874344
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_surround/002.png",
+       "sha256": "6a03025d0cc801ad38374a58d4e5321f6311c7ed0b9bedfd31c1b0fa42b38c54",
+       "seconds": 1.346,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702957,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791245,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.920505,
+         0.3907309,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.35578837990760803,
+         0.7342521548271179
+        ],
+        "y_top": [
+         0.4025481343269348,
+         1.0036924385931343
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.11964301019906998,
+          0.35225221514701843
+         ],
+         "y_top": [
+          0.11860603094100952,
+          0.8538169264793396
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6021527647972107,
+          0.9741024374961853
+         ],
+         "y_top": [
+          0.10941272974014282,
+          0.7369510233402252
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_surround/003.png",
+       "sha256": "0382c87b66e3d7840f2d40cb8f8b4728b071e096ab9af68f25eb68255666e402",
+       "seconds": 1.417,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3361078202724457,
+         0.7516317963600159
+        ],
+        "y_top": [
+         0.3918604850769043,
+         1.0113298958167434
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.15766315162181854,
+          0.3412226438522339
+         ],
+         "y_top": [
+          0.11787629127502441,
+          0.873463973402977
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5788666605949402,
+          0.9506492614746094
+         ],
+         "y_top": [
+          0.0964931845664978,
+          0.7005833387374878
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_surround/004.png",
+       "sha256": "a2f138ddcd29f70d2b5b458240bf76dff2019c7bc84a2cf48dbaba350a5fc4a4",
+       "seconds": 1.374,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.408044,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.6,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3171096742153168,
+         0.7646185755729675
+        ],
+        "y_top": [
+         0.3819916844367981,
+         1.0141721284016967
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.19097580015659332,
+          0.33155500888824463
+         ],
+         "y_top": [
+          0.11794346570968628,
+          0.9235399663448334
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5555227398872375,
+          0.9253612160682678
+         ],
+         "y_top": [
+          0.08007794618606567,
+          0.685528576374054
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "different_target_at_side",
+     "label": "different_instance",
+     "condition": "different_target_at_side",
+     "frames": [
+      {
+       "path": "crowded/different_target_at_side/000.png",
+       "sha256": "adf1b8e7269afe8053b3cc9dc4475be03bb12a650a05692fcb72cbd3c555e3a5",
+       "seconds": 1.48,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9993908,
+         -0.011362,
+         0.0329979,
+         10.0402575
+        ],
+        [
+         0.0348992,
+         -0.3253694,
+         0.9449427,
+         -7.8471699
+        ],
+        [
+         1e-07,
+         0.9455186,
+         0.3255678,
+         2.2479506
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.0402575,
+         -7.8471699,
+         2.2479506
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9993908,
+          -0.011362,
+          0.0329979,
+          10.0402575
+         ],
+         [
+          0.0348992,
+          -0.3253697,
+          0.9449427,
+          -7.8471699
+         ],
+         [
+          1e-07,
+          0.9455186,
+          0.325568,
+          2.2479506
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.33510830998420715,
+         0.6857025027275085
+        ],
+        "y_top": [
+         0.4254591464996338,
+         0.9760168809443712
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.05170692503452301,
+          0.3366837501525879
+         ],
+         "y_top": [
+          0.18327772617340088,
+          0.8934776335954666
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6145978569984436,
+          1.0131571292877197
+         ],
+         "y_top": [
+          0.12758469581604004,
+          0.8116446286439896
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_target_at_side/001.png",
+       "sha256": "11c69449adbd168bdc34298357818954e7b17ed52b70cafe0794a6a2cef97c4c",
+       "seconds": 1.367,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9902681,
+         -0.0498753,
+         0.1299296,
+         10.158514
+        ],
+        [
+         0.1391734,
+         -0.3548801,
+         0.9244949,
+         -7.8721161
+        ],
+        [
+         -1e-07,
+         0.9335805,
+         0.3583677,
+         2.2879663
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.158514,
+         -7.8721161,
+         2.2879663
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9902681,
+          -0.0498753,
+          0.1299296,
+          10.158514
+         ],
+         [
+          0.1391734,
+          -0.3548801,
+          0.9244949,
+          -7.8721161
+         ],
+         [
+          -1e-07,
+          0.9335805,
+          0.3583677,
+          2.2879663
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.37032243609428406,
+         0.7122898697853088
+        ],
+        "y_top": [
+         0.41382312774658203,
+         0.9917051019147038
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.06669517606496811,
+          0.31181690096855164
+         ],
+         "y_top": [
+          0.17362439632415771,
+          0.9371253103017807
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.61070317029953,
+          0.9951768517494202
+         ],
+         "y_top": [
+          0.1216590404510498,
+          0.7740430384874344
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_target_at_side/002.png",
+       "sha256": "8d20a883424bc325cfc7da53c22cabb79431da4dd0482b46e4de5844daabd93e",
+       "seconds": 1.312,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9702957,
+         -0.0945263,
+         0.22269,
+         10.2716818
+        ],
+        [
+         0.2419216,
+         -0.3791245,
+         0.8931621,
+         -7.9103422
+        ],
+        [
+         -1e-07,
+         0.920505,
+         0.3907309,
+         2.3274493
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.2716818,
+         -7.9103422,
+         2.3274493
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9702958,
+          -0.0945263,
+          0.22269,
+          10.2716818
+         ],
+         [
+          0.2419216,
+          -0.3791246,
+          0.8931621,
+          -7.9103422
+         ],
+         [
+          -1e-07,
+          0.9205049,
+          0.390731,
+          2.3274493
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.35578837990760803,
+         0.7342521548271179
+        ],
+        "y_top": [
+         0.4025481343269348,
+         1.0036924385931343
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.0733470767736435,
+          0.28756701946258545
+         ],
+         "y_top": [
+          0.16607260704040527,
+          0.9842983614653349
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.6021527647972107,
+          0.9741024374961853
+         ],
+         "y_top": [
+          0.10941272974014282,
+          0.7369510233402252
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_target_at_side/003.png",
+       "sha256": "4decb934e47cd52b83b88f8758f84c6cfa986aeb630cf28dd6e23ceea9e547be",
+       "seconds": 1.301,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.9396927,
+         -0.1445438,
+         0.3099754,
+         10.37817
+        ],
+        [
+         0.34202,
+         -0.3971314,
+         0.8516507,
+         -7.9609861
+        ],
+        [
+         1e-07,
+         0.9063078,
+         0.4226184,
+         2.3663516
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.37817,
+         -7.9609861,
+         2.3663516
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.9396927,
+          -0.1445438,
+          0.3099754,
+          10.37817
+         ],
+         [
+          0.34202,
+          -0.3971314,
+          0.8516507,
+          -7.9609861
+         ],
+         [
+          1e-07,
+          0.9063078,
+          0.4226184,
+          2.3663516
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3361078202724457,
+         0.7516317963600159
+        ],
+        "y_top": [
+         0.3918604850769043,
+         1.0113298958167434
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.06920287758111954,
+          0.31105634570121765
+         ],
+         "y_top": [
+          0.1611894965171814,
+          1.0335576422512531
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5788666605949402,
+          0.9506492614746094
+         ],
+         "y_top": [
+          0.0964931845664978,
+          0.7005833387374878
+         ]
+        }
+       ]
+      },
+      {
+       "path": "crowded/different_target_at_side/004.png",
+       "sha256": "aca93f2337e3cc12d17167a97f3225f40782db8f7296ab3d081041af5fd88cd4",
+       "seconds": 1.179,
+       "camera": "ClutterTestCamera",
+       "camera_matrix_world": [
+        [
+         -0.8987942,
+         -0.1990162,
+         0.3905914,
+         10.4765215
+        ],
+        [
+         0.4383709,
+         -0.408044,
+         0.8008315,
+         -8.0229855
+        ],
+        [
+         0.0,
+         0.8910066,
+         0.4539904,
+         2.4046259
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "ab68c27d57302640aa3f41d608fd9ae2c396fadefb11db44c4ddfe5eaf726a57",
+       "camera_pose": {
+        "location": [
+         10.4765215,
+         -8.0229855,
+         2.4046259
+        ],
+        "focus": [
+         10.0,
+         -9.0,
+         1.8507574
+        ],
+        "lens_mm": 28.0,
+        "matrix_world": [
+         [
+          -0.8987942,
+          -0.1990162,
+          0.3905914,
+          10.4765215
+         ],
+         [
+          0.4383709,
+          -0.4080439,
+          0.8008315,
+          -8.0229855
+         ],
+         [
+          -0.0,
+          0.8910066,
+          0.4539904,
+          2.4046259
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.6,
+       "central_bbox": {
+        "in_front": true,
+        "x": [
+         0.3171096742153168,
+         0.7646185755729675
+        ],
+        "y_top": [
+         0.3819916844367981,
+         1.0141721284016967
+        ]
+       },
+       "neighbor_bounds": [
+        {
+         "in_front": true,
+         "x": [
+          -0.051696937531232834,
+          0.3389566242694855
+         ],
+         "y_top": [
+          0.1596253514289856,
+          1.0830508396029472
+         ]
+        },
+        {
+         "in_front": true,
+         "x": [
+          0.5555227398872375,
+          0.9253612160682678
+         ],
+         "y_top": [
+          0.08007794618606567,
+          0.685528576374054
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2086 @@
+{
+ "model": "barrel",
+ "manifest": "clutter/barrel/solo.json",
+ "manifest_sha256": "96fa5b3bacf2fac3569e4833d16e1a25bfc33e81801e6f8956926b1152cf2e7b",
+ "registration": {
+  "status": "registered",
+  "reason": "9개 시점의 기준 특징을 등록했습니다.",
+  "metrics": {
+   "algorithm": "rootsift-native-multiview-v4",
+   "views": 9,
+   "reference_spatial": true,
+   "background_excluded": true,
+   "minimum_segmentation_confidence": 1.0
+  },
+  "trace": [
+   {
+    "path": "single/rgb/barrel/registration/000.png",
+    "timestamp": 0.0,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 53.905,
+    "views": 0,
+    "accepted": false,
+    "sha256": "43c064fb753fb8057f9ec15c594a59a1656d4668cd7dc6a9b063240cafc454ce"
+   },
+   {
+    "path": "single/rgb/barrel/registration/001.png",
+    "timestamp": 0.4,
+    "direction": "right",
+    "reason": "물체 관측 2/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 67.162,
+    "views": 2,
+    "accepted": true,
+    "sha256": "932f23b9e87ebe58fc2ebe6cca3075b4b8bcd578e061158aefc778cd309f8568"
+   },
+   {
+    "path": "single/rgb/barrel/registration/002.png",
+    "timestamp": 0.8,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 68.198,
+    "views": 3,
+    "accepted": true,
+    "sha256": "6eca14800eafe3915626bdfdee32b5e9c4d9fea87b32f85d9303d495f57aeacf"
+   },
+   {
+    "path": "single/rgb/barrel/registration/003.png",
+    "timestamp": 1.2000000000000002,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 29.048,
+    "views": 3,
+    "accepted": false,
+    "sha256": "abbec7c649c936312b1ab67a957574861c7e309a0db900517cbb9ebc3f79e74c"
+   },
+   {
+    "path": "single/rgb/barrel/registration/004.png",
+    "timestamp": 1.6,
+    "direction": "right",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 30.629,
+    "views": 3,
+    "accepted": false,
+    "sha256": "b1e9cc4a2b4ed0da9933e0e68dae9c2caa6b2c1a89a102ef1195a8476006402a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/005.png",
+    "timestamp": 2.0,
+    "direction": "right",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 120.876,
+    "views": 3,
+    "accepted": false,
+    "sha256": "a86d6152ae2b97021299a65e1a3ceac1c894397a4dae4d7bf5642d182098b15c"
+   },
+   {
+    "path": "single/rgb/barrel/registration/006.png",
+    "timestamp": 2.4000000000000004,
+    "direction": "down",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+    "ready": false,
+    "processing_ms": 131.304,
+    "views": 3,
+    "accepted": false,
+    "sha256": "7cf5ef5429ac9bcaf7f3cd0e8be2ab2e8df29c6c7f1f0c692e00e2127d08f7dc"
+   },
+   {
+    "path": "single/rgb/barrel/registration/007.png",
+    "timestamp": 2.8000000000000003,
+    "direction": "left",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 142.924,
+    "views": 4,
+    "accepted": true,
+    "sha256": "a06bab81195cc3cbcf7b7407fecda7fb6ac87f13719154890b2e91b19b47d96d"
+   },
+   {
+    "path": "single/rgb/barrel/registration/008.png",
+    "timestamp": 3.2,
+    "direction": "left",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 58.574,
+    "views": 4,
+    "accepted": false,
+    "sha256": "8456bcc04f0a85599dff5497d50dea6bde5267cfed66ff5898860759edfdb224"
+   },
+   {
+    "path": "single/rgb/barrel/registration/009.png",
+    "timestamp": 3.6,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 여러 시점에서 같은 표면을 확인했습니다. 등록할 수 있습니다.",
+    "ready": true,
+    "processing_ms": 157.406,
+    "views": 5,
+    "accepted": true,
+    "sha256": "dfb8336b5f63e132b0b5412e1391c12b9181beaab828c0389001b13f6f1a770a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/010.png",
+    "timestamp": 4.0,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 32.979,
+    "views": 5,
+    "accepted": false,
+    "sha256": "7097540af4bd45b6a1ba9192bc146675e8ad7c28f3c879f1e11f9003ab270285"
+   },
+   {
+    "path": "single/rgb/barrel/registration/011.png",
+    "timestamp": 4.4,
+    "direction": "none",
+    "reason": "물체 관측 6/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 96.219,
+    "views": 6,
+    "accepted": true,
+    "sha256": "889f1fecaa6703ae1cef367a9ac119a6a1d2c64f454fa81329f9771eee41550b"
+   },
+   {
+    "path": "single/rgb/barrel/registration/012.png",
+    "timestamp": 4.800000000000001,
+    "direction": "none",
+    "reason": "물체 관측 7/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 90.638,
+    "views": 7,
+    "accepted": true,
+    "sha256": "5b31f84f89a67f051698df772adaf01bf8a9c625caef32c0447714aac8e0d733"
+   },
+   {
+    "path": "single/rgb/barrel/registration/013.png",
+    "timestamp": 5.2,
+    "direction": "none",
+    "reason": "물체 관측 7/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 36.693,
+    "views": 7,
+    "accepted": false,
+    "sha256": "14b4838fc0e6c9f8596a2c92ff773a13c505cc1f4015d88691770d19711b2708"
+   },
+   {
+    "path": "single/rgb/barrel/registration/014.png",
+    "timestamp": 5.6000000000000005,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 98.375,
+    "views": 8,
+    "accepted": true,
+    "sha256": "1616618bf1521ef0490b3c5a9e2d77cc2d6865ea15abda47560f99e62586d7d7"
+   },
+   {
+    "path": "single/rgb/barrel/registration/015.png",
+    "timestamp": 6.0,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 37.594,
+    "views": 8,
+    "accepted": false,
+    "sha256": "cf9db052f1dad0579a2546dd30cc0ee97e907daa28ccbe7d1dd0a77b4ddf3e6a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/016.png",
+    "timestamp": 6.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 72.544,
+    "views": 8,
+    "accepted": false,
+    "sha256": "f2e0f2d9ce82e96a3f6ac535cc3938d7f386813e2af1190d84e886b926576bed"
+   },
+   {
+    "path": "single/rgb/barrel/registration/017.png",
+    "timestamp": 6.800000000000001,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 39.921,
+    "views": 8,
+    "accepted": false,
+    "sha256": "183cac3eba138080248af32e0fe0491a55eecb4ed4b11efea95d0fa67af963fe"
+   },
+   {
+    "path": "single/rgb/barrel/registration/018.png",
+    "timestamp": 7.2,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 66.36,
+    "views": 8,
+    "accepted": false,
+    "sha256": "c5cc3315d35cdd4bc863b50caa9690b21c6e15a3a77929d2811160a704f32e64"
+   },
+   {
+    "path": "single/rgb/barrel/registration/019.png",
+    "timestamp": 7.6000000000000005,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 69.905,
+    "views": 8,
+    "accepted": false,
+    "sha256": "c44fa2a44ecd8c93f82ca4f051b7d1b05215d8e2aef92d284927759d9f844f8a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/020.png",
+    "timestamp": 8.0,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 34.502,
+    "views": 8,
+    "accepted": false,
+    "sha256": "2d1e5a8825bb3b1efb7ea9ad4d080590891d8660751b0a8b4f985703374adc8a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/021.png",
+    "timestamp": 8.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 60.334,
+    "views": 8,
+    "accepted": false,
+    "sha256": "47578d182b8fc1b0663066c259594beeaef01ff5322f9217938cc648d1d58958"
+   },
+   {
+    "path": "single/rgb/barrel/registration/022.png",
+    "timestamp": 8.8,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 선택한 물체를 다시 화면에 담아 주세요.",
+    "ready": true,
+    "processing_ms": 38.519,
+    "views": 8,
+    "accepted": false,
+    "sha256": "f65fba4269e000c8af827adeda456d5c42c169fe7f3df448fb6f96c3fe4fa4d6"
+   },
+   {
+    "path": "single/rgb/barrel/registration/023.png",
+    "timestamp": 9.200000000000001,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 선택한 물체를 다시 화면에 담아 주세요.",
+    "ready": true,
+    "processing_ms": 39.937,
+    "views": 8,
+    "accepted": false,
+    "sha256": "632c4c11acd9b2e728bf820bb70d22a01635538617dd3f12c5c598d2b4f4421d"
+   },
+   {
+    "path": "single/rgb/barrel/registration/024.png",
+    "timestamp": 9.600000000000001,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 선택한 물체를 다시 화면에 담아 주세요.",
+    "ready": true,
+    "processing_ms": 36.624,
+    "views": 8,
+    "accepted": false,
+    "sha256": "e6b89218cd4d6dbe32b34ef66d3c20a78de21aa9cdfe6a6719955153049216f2"
+   },
+   {
+    "path": "single/rgb/barrel/registration/025.png",
+    "timestamp": 10.0,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 55.33,
+    "views": 8,
+    "accepted": false,
+    "sha256": "975f4717187bf3dfaa16b3eaced59b06079b1eb52991e3f1ee36296d6ce14641"
+   },
+   {
+    "path": "single/rgb/barrel/registration/026.png",
+    "timestamp": 10.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 34.177,
+    "views": 8,
+    "accepted": false,
+    "sha256": "0ec06505620e8f93499990a12a4d37ca3e6edd42baf32d72c9c01941615c918a"
+   },
+   {
+    "path": "single/rgb/barrel/registration/027.png",
+    "timestamp": 10.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 82.653,
+    "views": 9,
+    "accepted": true,
+    "sha256": "fcf700cd5533df77565d915d8ef1e2b4eea1c0e3f15940681c016a39e2232637"
+   },
+   {
+    "path": "single/rgb/barrel/registration/028.png",
+    "timestamp": 11.200000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.031,
+    "views": 9,
+    "accepted": false,
+    "sha256": "b461c2a5d395e3328d277cf710044c9387273968226785589036ffd32a67f630"
+   },
+   {
+    "path": "single/rgb/barrel/registration/029.png",
+    "timestamp": 11.600000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.018,
+    "views": 9,
+    "accepted": false,
+    "sha256": "a0f0e21e788be45215ad649e50c581bb09682c1d6eaafff3cfc5568d981631a6"
+   },
+   {
+    "path": "single/rgb/barrel/registration/030.png",
+    "timestamp": 12.0,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.023,
+    "views": 9,
+    "accepted": false,
+    "sha256": "8638325a32312a6ad9c5b15ab5bc1afbc901fe57977a88e00258b65c7bc839e6"
+   },
+   {
+    "path": "single/rgb/barrel/registration/031.png",
+    "timestamp": 12.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.023,
+    "views": 9,
+    "accepted": false,
+    "sha256": "a0ce0a3487b981a1bd92669b91a267c489bfbd056e7365bfde15570907e0eb7f"
+   },
+   {
+    "path": "single/rgb/barrel/registration/032.png",
+    "timestamp": 12.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.034,
+    "views": 9,
+    "accepted": false,
+    "sha256": "6deff79b0f51a6079b2a9a2b8afb9bdfb7ba7937d7b5d959858c6215a0df7f9a"
+   }
+  ],
+  "attempted_frames": 33,
+  "actual_views": 9,
+  "reference_spatial": true,
+  "artifact_bytes": 570023,
+  "artifact_sha256": "705d08531b2d86165baf67f02acc87914151671fffac63a901ed76f752e2fa3d",
+  "codec_roundtrip": true
+ },
+ "queries": {
+  "near_day_solo": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/near_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 72.333,
+      "sha256": "047125446f6c7db46113994190aafa7277693affcfacbdfbe1911bb77a2654fd"
+     },
+     {
+      "path": "single/rgb/barrel/near_day/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 70.644,
+      "sha256": "360dbd6ac23f508bf2e2b73ca95ec33b34552b9192582525ca656d6af0704f6c"
+     },
+     {
+      "path": "single/rgb/barrel/near_day/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 70.02,
+      "sha256": "8e55874c8b6a518dc1ecd01b1c2ba4715bed8c064d12d621636cb0ae48e871f7"
+     },
+     {
+      "path": "single/rgb/barrel/near_day/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 87.29,
+      "sha256": "6f1b5e21c4597cdbda0d68ca8a499d852c21a68ddda96d70cf9f7197059a3f52"
+     }
+    ],
+    "observed_box": [
+     0.346875,
+     0.275,
+     0.5296875,
+     0.7333333333333334
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보별 근거가 부족하거나 겹쳐 가까운 영상이 필요합니다.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/near_day/000.png",
+      "sha256": "047125446f6c7db46113994190aafa7277693affcfacbdfbe1911bb77a2654fd",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.39783563613891604,
+         0.2655364831288656,
+         0.5839999198913575,
+         0.7299494425455729
+        ],
+        "conf": 0.4898,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "vase",
+        "box": [
+         0.3983290195465088,
+         0.27039270401000975,
+         0.5824378490447998,
+         0.7345002492268881
+        ],
+        "conf": 0.4573,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "dining table",
+        "box": [
+         0.028853416442871094,
+         0.257330322265625,
+         0.8598423957824707,
+         0.9674518585205079
+        ],
+        "conf": 0.3341,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 228.708,
+      "detector_ms": 49.1
+     },
+     {
+      "path": "single/rgb/barrel/near_day/001.png",
+      "sha256": "360dbd6ac23f508bf2e2b73ca95ec33b34552b9192582525ca656d6af0704f6c",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "vase",
+        "box": [
+         0.3534900903701782,
+         0.2740812619527181,
+         0.5407344818115234,
+         0.7370248158772786
+        ],
+        "conf": 0.438,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.3536302804946899,
+         0.2682715098063151,
+         0.5408205032348633,
+         0.732655398050944
+        ],
+        "conf": 0.417,
+        "count": 1,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 122.18,
+      "detector_ms": 50.1
+     },
+     {
+      "path": "single/rgb/barrel/near_day/002.png",
+      "sha256": "8e55874c8b6a518dc1ecd01b1c2ba4715bed8c064d12d621636cb0ae48e871f7",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.37528438568115235,
+         0.2701946576436361,
+         0.5642129898071289,
+         0.7344903310139974
+        ],
+        "conf": 0.5237,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": 4,
+      "ready": false,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "processing_ms": 107.906,
+      "detector_ms": 46.9
+     },
+     {
+      "path": "single/rgb/barrel/near_day/003.png",
+      "sha256": "6f1b5e21c4597cdbda0d68ca8a499d852c21a68ddda96d70cf9f7197059a3f52",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.34250435829162595,
+         0.27109883626302084,
+         0.533335828781128,
+         0.7294423421223958
+        ],
+        "conf": 0.5923,
+        "count": 1,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 1324.855,
+      "detector_ms": 52.7
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "near_day_surround": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "crowded/near_day_surround/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 69.311,
+      "sha256": "92786aeaac75b297b8d7daf54eaaf97cead3bf80266a215a748a631e9a9a7951"
+     },
+     {
+      "path": "crowded/near_day_surround/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 66.468,
+      "sha256": "0e8c43f5f5f5925e244dea4c0272928fa042346b9e17ae94e37dcb3b6ee48fa4"
+     },
+     {
+      "path": "crowded/near_day_surround/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 76.972,
+      "sha256": "eeab49262d25f52888862458903fc6166f3ed53bae2897a9dd54e891888a6dc8"
+     },
+     {
+      "path": "crowded/near_day_surround/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 85.986,
+      "sha256": "7d93d8bc6484082891f9a234c39179c2d97dd154922805d88c2c3f2c34abca89"
+     }
+    ],
+    "observed_box": [
+     0.346875,
+     0.27291666666666664,
+     0.5296875,
+     0.7333333333333333
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "crowded/near_day_surround/000.png",
+      "sha256": "92786aeaac75b297b8d7daf54eaaf97cead3bf80266a215a748a631e9a9a7951",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.39999687671661377,
+         0.27240524291992185,
+         0.5812736988067627,
+         0.72540709177653
+        ],
+        "conf": 0.5412,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 76.122,
+      "detector_ms": 49.9
+     },
+     {
+      "path": "crowded/near_day_surround/001.png",
+      "sha256": "0e8c43f5f5f5925e244dea4c0272928fa042346b9e17ae94e37dcb3b6ee48fa4",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3559079647064209,
+         0.271197509765625,
+         0.5401893138885498,
+         0.7372711181640625
+        ],
+        "conf": 0.5082,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "chair",
+        "box": [
+         0.5384262084960938,
+         0.36836544672648114,
+         0.8112865447998047,
+         0.6644573211669922
+        ],
+        "conf": 0.2504,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 119.765,
+      "detector_ms": 49.9
+     },
+     {
+      "path": "crowded/near_day_surround/002.png",
+      "sha256": "eeab49262d25f52888862458903fc6166f3ed53bae2897a9dd54e891888a6dc8",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3761794090270996,
+         0.26850109100341796,
+         0.5619565010070801,
+         0.7356778462727864
+        ],
+        "conf": 0.4754,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": 2,
+      "ready": false,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "processing_ms": 1077.135,
+      "detector_ms": 49.2
+     },
+     {
+      "path": "crowded/near_day_surround/003.png",
+      "sha256": "7d93d8bc6484082891f9a234c39179c2d97dd154922805d88c2c3f2c34abca89",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.34623541831970217,
+         0.27230377197265626,
+         0.5303085803985595,
+         0.739438819885254
+        ],
+        "conf": 0.5564,
+        "count": 3,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "chair",
+        "box": [
+         0.5291563510894776,
+         0.3736648241678874,
+         0.8145824432373047,
+         0.6999062856038412
+        ],
+        "conf": 0.4799,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 1629.801,
+      "detector_ms": 49.9
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 2,
+      "count": 3,
+      "cls": "cup",
+      "box": [
+       0.34623541831970217,
+       0.27230377197265626,
+       0.5303085803985595,
+       0.739438819885254
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "night_lit_solo": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/night_lit/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 480.942,
+      "sha256": "e0e17d12db15bd6075a8f5090693865f2446405fd7dffabc528b9a7f432e479d"
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "야간 표면 특징과 원본 영상의 입체 움직임을 확인했습니다.",
+      "ready": true,
+      "processing_ms": 448.084,
+      "sha256": "156f9bbef7a62ac219f93917a290351338519d7045ee4c384730bbdc5fb3bb8e"
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 171.865,
+      "sha256": "d9b5c64de6434e96cb1dbc4339b769aaf9a51370e8048ed907774dd961362707"
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 190.444,
+      "sha256": "47c92d0b7bf1e3334c9181cbcb8204d896da5af621bcccc0ea68324593a35aaf"
+     }
+    ],
+    "observed_box": [
+     0.346875,
+     0.27291666666666664,
+     0.5296875,
+     0.7333333333333333
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/night_lit/000.png",
+      "sha256": "e0e17d12db15bd6075a8f5090693865f2446405fd7dffabc528b9a7f432e479d",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.3981631755828857,
+         0.2699719429016113,
+         0.5851375102996826,
+         0.722866439819336
+        ],
+        "conf": 0.5124,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "vase",
+        "box": [
+         0.3974154949188232,
+         0.2676923116048177,
+         0.5847494602203369,
+         0.7304428736368815
+        ],
+        "conf": 0.4711,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "dining table",
+        "box": [
+         0.0,
+         0.2043519337972005,
+         0.8699308395385742,
+         0.9805531819661458
+        ],
+        "conf": 0.3765,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 675.938,
+      "detector_ms": 48.7
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/001.png",
+      "sha256": "156f9bbef7a62ac219f93917a290351338519d7045ee4c384730bbdc5fb3bb8e",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.3551541805267334,
+         0.2717908223470052,
+         0.5431938648223877,
+         0.7364805221557618
+        ],
+        "conf": 0.5695,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 5,
+        "cls": "chair",
+        "box": [
+         0.08699210882186889,
+         0.0007719357808430989,
+         0.3129863739013672,
+         0.30436506271362307
+        ],
+        "conf": 0.2752,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 644.72,
+      "detector_ms": 50.4
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/002.png",
+      "sha256": "d9b5c64de6434e96cb1dbc4339b769aaf9a51370e8048ed907774dd961362707",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 6,
+        "cls": "vase",
+        "box": [
+         0.37547223567962645,
+         0.2710072199503581,
+         0.566063404083252,
+         0.732632827758789
+        ],
+        "conf": 0.4766,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.376280689239502,
+         0.26914695103963215,
+         0.5647137641906739,
+         0.7252806345621745
+        ],
+        "conf": 0.3941,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       },
+       {
+        "track": 7,
+        "cls": "dining table",
+        "box": [
+         0.04332666397094727,
+         0.29409672419230143,
+         1.0,
+         0.9665301005045573
+        ],
+        "conf": 0.2558,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 3370.408,
+      "detector_ms": 55.6
+     },
+     {
+      "path": "single/rgb/barrel/night_lit/003.png",
+      "sha256": "47c92d0b7bf1e3334c9181cbcb8204d896da5af621bcccc0ea68324593a35aaf",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.3462287187576294,
+         0.28019882837931315,
+         0.5345805168151856,
+         0.7394561767578125
+        ],
+        "conf": 0.6322,
+        "count": 3,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 8,
+        "cls": "chair",
+        "box": [
+         0.20788040161132812,
+         0.0,
+         0.4201507568359375,
+         0.28915061950683596
+        ],
+        "conf": 0.5216,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 9,
+        "cls": "dining table",
+        "box": [
+         0.02835240364074707,
+         0.292890739440918,
+         0.9937002182006835,
+         0.9694678624471028
+        ],
+        "conf": 0.2667,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 2965.8,
+      "detector_ms": 52.5
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 4,
+      "count": 3,
+      "cls": "cup",
+      "box": [
+       0.3462287187576294,
+       0.28019882837931315,
+       0.5345805168151856,
+       0.7394561767578125
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "night_lit_surround": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "crowded/night_lit_surround/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 435.585,
+      "sha256": "e2268f089cbee4ce5c8cc7fe107dd821154b1b5ff7d12be6902dcecff827dbc7"
+     },
+     {
+      "path": "crowded/night_lit_surround/001.png",
+      "timestamp": 0.4,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 342.085,
+      "sha256": "181da3ca87de3d3d11ab94e3e55af260a28e7c3316e0b33e871a3c578eaf33bc"
+     },
+     {
+      "path": "crowded/night_lit_surround/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 147.529,
+      "sha256": "14405b2d38c9c4b6cf68cf3b2d128872b37c70fd798dc863a5d1ca7774e1e351"
+     },
+     {
+      "path": "crowded/night_lit_surround/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 156.172,
+      "sha256": "0821e360c8c412d5dbd07f2ab08efef5386dd78c81ff23f6162450f0d7af856c"
+     }
+    ],
+    "observed_box": [
+     0.346875,
+     0.27291666666666664,
+     0.5296875,
+     0.7333333333333333
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "crowded/night_lit_surround/000.png",
+      "sha256": "e2268f089cbee4ce5c8cc7fe107dd821154b1b5ff7d12be6902dcecff827dbc7",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.39923083782196045,
+         0.26925576527913414,
+         0.5811800003051758,
+         0.7288883209228516
+        ],
+        "conf": 0.6748,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 77.622,
+      "detector_ms": 49.5
+     },
+     {
+      "path": "crowded/night_lit_surround/001.png",
+      "sha256": "181da3ca87de3d3d11ab94e3e55af260a28e7c3316e0b33e871a3c578eaf33bc",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3542163372039795,
+         0.27266165415445964,
+         0.5412746906280518,
+         0.7351480484008789
+        ],
+        "conf": 0.6563,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "chair",
+        "box": [
+         0.08801270723342895,
+         0.0007699966430664062,
+         0.31178574562072753,
+         0.30490411122639977
+        ],
+        "conf": 0.3051,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 689.225,
+      "detector_ms": 49.6
+     },
+     {
+      "path": "crowded/night_lit_surround/002.png",
+      "sha256": "14405b2d38c9c4b6cf68cf3b2d128872b37c70fd798dc863a5d1ca7774e1e351",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.37515506744384763,
+         0.275943120320638,
+         0.5660540580749511,
+         0.731891377766927
+        ],
+        "conf": 0.5016,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 2,
+      "ready": false,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "processing_ms": 2731.03,
+      "detector_ms": 52.1
+     },
+     {
+      "path": "crowded/night_lit_surround/003.png",
+      "sha256": "0821e360c8c412d5dbd07f2ab08efef5386dd78c81ff23f6162450f0d7af856c",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3432264804840088,
+         0.2761167844136556,
+         0.5347008228302002,
+         0.7353814442952474
+        ],
+        "conf": 0.6085,
+        "count": 3,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "chair",
+        "box": [
+         0.20794157981872557,
+         0.0,
+         0.42111668586730955,
+         0.29015204111735027
+        ],
+        "conf": 0.4481,
+        "count": 0,
+        "consistent": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 2523.593,
+      "detector_ms": 51.3
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 2,
+      "count": 3,
+      "cls": "cup",
+      "box": [
+       0.3432264804840088,
+       0.2761167844136556,
+       0.5347008228302002,
+       0.7353814442952474
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "different_instance_solo": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/different_instance/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 336.046,
+      "sha256": "433fd43724bb7a08983439d9e45fddffa5b56a0ccfb19e85781e34916333b169"
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 308.342,
+      "sha256": "b719189cb62a580f15482c918ff5b32aead9ca25478c1f8574e54a603875f232"
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 302.544,
+      "sha256": "4501fb09d21896e301e2ccdae1e121d79a0636f85e1f724498dccf8f5b8d6b6c"
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 321.009,
+      "sha256": "3d7386dac5b81cfa125ea6d18244bafd1017975bc8d0ddfabedd522d49e422d4"
+     }
+    ],
+    "observed_box": [
+     0.2859375,
+     0.22291666666666668,
+     0.5546875,
+     0.7708333333333334
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "single/rgb/barrel/different_instance/000.png",
+      "sha256": "433fd43724bb7a08983439d9e45fddffa5b56a0ccfb19e85781e34916333b169",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 73.057,
+      "detector_ms": 49.6
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/001.png",
+      "sha256": "b719189cb62a580f15482c918ff5b32aead9ca25478c1f8574e54a603875f232",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 72.377,
+      "detector_ms": 50.0
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/002.png",
+      "sha256": "4501fb09d21896e301e2ccdae1e121d79a0636f85e1f724498dccf8f5b8d6b6c",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "vase",
+        "box": [
+         0.3219191074371338,
+         0.22533817291259767,
+         0.5953160762786865,
+         0.763273811340332
+        ],
+        "conf": 0.5037,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "processing_ms": 441.051,
+      "detector_ms": 51.2
+     },
+     {
+      "path": "single/rgb/barrel/different_instance/003.png",
+      "sha256": "3d7386dac5b81cfa125ea6d18244bafd1017975bc8d0ddfabedd522d49e422d4",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "vase",
+        "box": [
+         0.2843474388122559,
+         0.22652241388956706,
+         0.5621201515197753,
+         0.7687292734781901
+        ],
+        "conf": 0.4034,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "processing_ms": 2040.019,
+      "detector_ms": 50.8
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 2,
+      "cls": "vase",
+      "box": [
+       0.2843474388122559,
+       0.22652241388956706,
+       0.5621201515197753,
+       0.7687292734781901
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "different_instance_surround": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "crowded/different_instance_surround/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 333.261,
+      "sha256": "596bf81605ef6a3fe7275e2269407f6a7e0d8b375f7eeb3be3664c1ea0038d3e"
+     },
+     {
+      "path": "crowded/different_instance_surround/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 321.32,
+      "sha256": "c0dbe3e21be64a0ba33fe25be9d13ff6be12efaf3c09a76389ce2c2b43e1e7ee"
+     },
+     {
+      "path": "crowded/different_instance_surround/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 359.201,
+      "sha256": "f26714ab4ea9fdc532aa48ce334c1dd064f22648ad004b70fc9ccbbbc56a1b6d"
+     },
+     {
+      "path": "crowded/different_instance_surround/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 272.727,
+      "sha256": "0de39753fa15603e306fcf6dbf31201af5a731b7a488b20bb5c59c2309ad886b"
+     }
+    ],
+    "observed_box": [
+     0.2859375,
+     0.22291666666666668,
+     0.5546875,
+     0.7708333333333334
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보별 근거가 부족하거나 겹쳐 가까운 영상이 필요합니다.",
+    "trace": [
+     {
+      "path": "crowded/different_instance_surround/000.png",
+      "sha256": "596bf81605ef6a3fe7275e2269407f6a7e0d8b375f7eeb3be3664c1ea0038d3e",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.34837610721588136,
+         0.22338396708170574,
+         0.6117559432983398,
+         0.7597036361694336
+        ],
+        "conf": 0.5179,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "processing_ms": 470.672,
+      "detector_ms": 50.4
+     },
+     {
+      "path": "crowded/different_instance_surround/001.png",
+      "sha256": "c0dbe3e21be64a0ba33fe25be9d13ff6be12efaf3c09a76389ce2c2b43e1e7ee",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.2944882869720459,
+         0.22347698211669922,
+         0.5702170848846435,
+         0.7625157674153645
+        ],
+        "conf": 0.6513,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "processing_ms": 294.217,
+      "detector_ms": 49.8
+     },
+     {
+      "path": "crowded/different_instance_surround/002.png",
+      "sha256": "f26714ab4ea9fdc532aa48ce334c1dd064f22648ad004b70fc9ccbbbc56a1b6d",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "vase",
+        "box": [
+         0.3220278978347778,
+         0.22748368581136066,
+         0.5911478996276855,
+         0.762280527750651
+        ],
+        "conf": 0.3463,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "toilet",
+        "box": [
+         0.32976446151733396,
+         0.2457104206085205,
+         0.5934226036071777,
+         0.7620365142822265
+        ],
+        "conf": 0.3437,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 747.789,
+      "detector_ms": 49.5
+     },
+     {
+      "path": "crowded/different_instance_surround/003.png",
+      "sha256": "0de39753fa15603e306fcf6dbf31201af5a731b7a488b20bb5c59c2309ad886b",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.2850637912750244,
+         0.22841075261433919,
+         0.5606600284576416,
+         0.7666287740071615
+        ],
+        "conf": 0.2939,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "toilet",
+        "box": [
+         0.2990792036056519,
+         0.2424824873606364,
+         0.5619950294494629,
+         0.7673108418782552
+        ],
+        "conf": 0.2728,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 1930.333,
+      "detector_ms": 49.4
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 4,
+      "count": 1,
+      "cls": "cup",
+      "box": [
+       0.2850637912750244,
+       0.22841075261433919,
+       0.5606600284576416,
+       0.7666287740071615
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     },
+     {
+      "track": 3,
+      "count": 2,
+      "cls": "toilet",
+      "box": [
+       0.2990792036056519,
+       0.2424824873606364,
+       0.5619950294494629,
+       0.7673108418782552
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": true
+  },
+  "different_instance_target_at_side": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "crowded/different_instance_target_at_side/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 308.45,
+      "sha256": "fb469eb61f8029f1826810ef3d49d3543821b5504f0b356d571e81a46746759a"
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 279.551,
+      "sha256": "8eaa5dcf3e27e66384ff6a6d1796ac81073d28159dde8b3fbbf79f46ff57dbba"
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 283.883,
+      "sha256": "a000fffd5e5e00a4cfcd1af56a5bd3ee2a73596d9418bbebceee11598e5cf1ad"
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 266.538,
+      "sha256": "7ce6c407d2db54c9c273952c6b1bb67e0513e80f465f3b55dfab7db336d1cb0e"
+     }
+    ],
+    "observed_box": [
+     0.2875,
+     0.22916666666666666,
+     0.5546875,
+     0.7687499999999999
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보별 근거가 부족하거나 겹쳐 가까운 영상이 필요합니다.",
+    "trace": [
+     {
+      "path": "crowded/different_instance_target_at_side/000.png",
+      "sha256": "fb469eb61f8029f1826810ef3d49d3543821b5504f0b356d571e81a46746759a",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.17848056554794312,
+         0.2367387294769287,
+         0.38655915260314944,
+         0.6571512858072917
+        ],
+        "conf": 0.8189,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.34724466800689696,
+         0.22476991017659506,
+         0.6111536026000977,
+         0.7608958562215169
+        ],
+        "conf": 0.7412,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 352.207,
+      "detector_ms": 49.4
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/001.png",
+      "sha256": "8eaa5dcf3e27e66384ff6a6d1796ac81073d28159dde8b3fbbf79f46ff57dbba",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.131954824924469,
+         0.2401614507039388,
+         0.3449889659881592,
+         0.6623541514078776
+        ],
+        "conf": 0.8842,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "hold",
+        "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.29701647758483884,
+         0.22765639623006184,
+         0.5692530155181885,
+         0.7633159637451172
+        ],
+        "conf": 0.7411,
+        "count": 2,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 1712.789,
+      "detector_ms": 49.2
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/002.png",
+      "sha256": "a000fffd5e5e00a4cfcd1af56a5bd3ee2a73596d9418bbebceee11598e5cf1ad",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.17204127311706544,
+         0.2360685666402181,
+         0.3636335849761963,
+         0.6420777638753256
+        ],
+        "conf": 0.767,
+        "count": 3,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "toilet",
+        "box": [
+         0.3382453680038452,
+         0.23617657025655112,
+         0.5930102348327637,
+         0.7660288492838542
+        ],
+        "conf": 0.3709,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3229112148284912,
+         0.22668310801188152,
+         0.5937611103057862,
+         0.7655924479166667
+        ],
+        "conf": 0.3438,
+        "count": 3,
+        "consistent": true,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 4733.212,
+      "detector_ms": 49.8
+     },
+     {
+      "path": "crowded/different_instance_target_at_side/003.png",
+      "sha256": "7ce6c407d2db54c9c273952c6b1bb67e0513e80f465f3b55dfab7db336d1cb0e",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.14487771987915038,
+         0.23271435101826984,
+         0.33760523796081543,
+         0.639226786295573
+        ],
+        "conf": 0.8399,
+        "count": 4,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.28695073127746584,
+         0.22886238098144532,
+         0.559065294265747,
+         0.7693339029947917
+        ],
+        "conf": 0.62,
+        "count": 4,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "chair",
+        "box": [
+         0.28366975784301757,
+         0.07747982343037924,
+         0.5614254951477051,
+         0.26097874641418456
+        ],
+        "conf": 0.3097,
+        "count": 1,
+        "consistent": true,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "비교할 후보를 한 개로 좁히도록 가까이 촬영하세요.",
+      "processing_ms": 3844.106,
+      "detector_ms": 49.5
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 4,
+      "cls": "cup",
+      "box": [
+       0.14487771987915038,
+       0.23271435101826984,
+       0.33760523796081543,
+       0.639226786295573
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     },
+     {
+      "track": 2,
+      "count": 4,
+      "cls": "cup",
+      "box": [
+       0.28695073127746584,
+       0.22886238098144532,
+       0.559065294265747,
+       0.7693339029947917
+      ],
+      "status": "rejected",
+      "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다."
+     },
+     {
+      "track": 4,
+      "count": 1,
+      "cls": "chair",
+      "box": [
+       0.28366975784301757,
+       0.07747982343037924,
+       0.5614254951477051,
+       0.26097874641418456
+      ],
+      "status": "retry",
+      "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false
+   },
+   "strict_identity_scored": false
+  }
+ },
+ "engine_hashes": {
+  "capture.py": "88e0ac43b7a4a61afe46b5e891a3974ef7a7985f4e900e59f7b7f5f99c8b7b20",
+  "matching.py": "b9d2768ad04dbb50f805fec147c6d91d0c7fe348462a95e76bd5454d4eefea1f",
+  "foreground.py": "8207c7f6c545b00c985611546d67ba7035fb8709fb415d31fc77fcf57acf4051",
+  "object_matching.py": "96465150be2545ea0447b40cf90e43995fd4f50fc0b937f6433f399b300b284f",
+  "registration_quality.py": "2d679264a0c15cca93e29571423aab1d7d3b494e9ae8ab281f480cf5fd50b7e8",
+  "parallax.py": "6a61b9d3133821b539ecc7c68e9d492e1a40fbc5df55e653f0edcd5e921d75c4",
+  "reference_images.py": "bc994be4275caed6a7417e71839a7edc9a342a2527dd46bddebf83cabde44408",
+  "learned_matching.py": "0fe62eb5bb6c73db10650507a36f4b9c3106d56930def974da866b40504d5a6a",
+  "photometric.py": "f2d15837e3e6f05a0871cd3dcc0fe7e38bfc41f86fcc4f42bc172455737216ff",
+  "learned_identity.py": "286fb19297ab60b1c6ece103db2e1eb6c0137f647f97e1dfa957acf9de6be5ff",
+  "object_capture.py": "7a01237920238205b2f16edf65bff9aad88ae061b633e1178284db59a893de09",
+  "fusion_capture.py": "c1afced123ceb73322dc4d5bbe084b0e71113d4034b96924ed15376a1fa77c51"
+ },
+ "experiment_sha256": "6f213fb22cda99b494c76ed66d908a21d0bc47934ac068795b8cd679babeb4a9",
+ "seed": 5671,
+ "detections_sha256": "3ecfdce9a597a35cf8828286dcc3a2e7271df078c38acd573852df4f94fcb1f8"
+}
