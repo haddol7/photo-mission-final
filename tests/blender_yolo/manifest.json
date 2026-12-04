@@ -1,10 +1,31 @@
 {
  "files": [
   {
+   "path": "busy-background/CokeCan/plain.json",
+   "bytes": 170595,
+   "sha256": "eb1d81cfe143299179f656ba43dc7a13f702f47a8f5ac3b80d3055b011261625",
+   "source_sha256": "4c11162b99c40cce1d2bfce08ddaeafba6831e7785c77e479ee36ac45a86d087",
+   "portable_asset_paths": true
+  },
+  {
+   "path": "busy-background/CokeCan/shelf.json",
+   "bytes": 166981,
+   "sha256": "6dac694ccc65355dd235506c50bf2cb1ae2826b09f324cce63fd71d4dbcd93bb",
+   "source_sha256": "c73aba418d907dc102b75a3f2f88c9090dca7c6187a54150d7aaa095c58208d0",
+   "portable_asset_paths": true
+  },
+  {
    "path": "busy-background/HeldOutCan/plain.json",
    "bytes": 89286,
    "sha256": "87ab902103025f9423b3975fe0daa4ad899a5987c2fe4918bc537591e4a4a203",
    "source_sha256": "1c321e8be9e1dc3af87f37a75c3c14555e323a870ca1d7834e62ca5d5071774c",
+   "portable_asset_paths": true
+  },
+  {
+   "path": "busy-background/barrel/plain.json",
+   "bytes": 148870,
+   "sha256": "f31c458c2a36285546a0c938842ccf2223a1c0db8786d16a8cdbe3b2a168ba8c",
+   "source_sha256": "413ec99345c481342ec68e1751e63018ca4045825eb1c0dafee45e53d73b2de0",
    "portable_asset_paths": true
   },
   {
@@ -29,6 +50,13 @@
    "portable_asset_paths": false
   },
   {
+   "path": "clutter/CokeCan/clutter.json",
+   "bytes": 112005,
+   "sha256": "cb6ba3331e140c12df92170b93d29404d83071f14f3d82c5fd3dc6182b57468c",
+   "source_sha256": "3ea304365ff410b94815b6a349c98eeefe131d0223f21b59610586c570076c81",
+   "portable_asset_paths": true
+  },
+  {
    "path": "clutter/CokeCan/solo.json",
    "bytes": 108036,
    "sha256": "2b7b2081a3cbcb29372e02e336ec68dbcd4f972b965e4f2cd1791642d0a3e9a6",
@@ -36,10 +64,24 @@
    "portable_asset_paths": true
   },
   {
+   "path": "clutter/barrel/clutter.json",
+   "bytes": 133052,
+   "sha256": "a46126e7f25097fd7e4a3e01247eabb801d83e2383f21f6b6dc6c7288c1678b8",
+   "source_sha256": "04333e2efe2d781291294da2a2652caf5f4de898e8ee7220f93c448c9e5dedf2",
+   "portable_asset_paths": true
+  },
+  {
    "path": "clutter/barrel/solo.json",
    "bytes": 125642,
    "sha256": "2fe43174b27442b82373e666c472c49bd17bb81d6056f135bb3f53f7d309bdbc",
    "source_sha256": "96fa5b3bacf2fac3569e4833d16e1a25bfc33e81801e6f8956926b1152cf2e7b",
+   "portable_asset_paths": true
+  },
+  {
+   "path": "clutter/iMacPro/clutter.json",
+   "bytes": 111856,
+   "sha256": "77ecbd8b3838d0e0e9246c708b7ee292498e8bd0f8f8dd8fe762ef93a5a85be2",
+   "source_sha256": "7ff2b33dc5bfdf47cb4b8e74f444a96598754e42a7635ff81d1b37c7ea1b4a59",
    "portable_asset_paths": true
   },
   {
@@ -65,9 +107,16 @@
   },
   {
    "path": "host-feedback/build_gallery.py",
-   "bytes": 23489,
-   "sha256": "d3321229dc5db4913598617afcf643ae33c66146cb655b25835de68505c97556",
-   "source_sha256": "d3321229dc5db4913598617afcf643ae33c66146cb655b25835de68505c97556",
+   "bytes": 24398,
+   "sha256": "d4266d7cdb848fcefb08b21344b171d7ef92e12499317eabb5a03ecad29f76da",
+   "source_sha256": "d4266d7cdb848fcefb08b21344b171d7ef92e12499317eabb5a03ecad29f76da",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "host-feedback/check_gallery.cjs",
+   "bytes": 8202,
+   "sha256": "b07d7b83d4d51c97f3b4d60c26147372ddcc334a8a03ef714e86de3b7b08267c",
+   "source_sha256": "b07d7b83d4d51c97f3b4d60c26147372ddcc334a8a03ef714e86de3b7b08267c",
    "portable_asset_paths": false
   },
   {
@@ -113,13 +162,6 @@
    "portable_asset_paths": false
   },
   {
-   "path": "yolo-pilot/extra/hydrant.json",
-   "bytes": 158188,
-   "sha256": "af866cb94c38f41f2881cca137da3725086c0b2a3f90fb315ab1116a5eefab91",
-   "source_sha256": "fb965dbe09cc53e9052d4d1f0b2943f46ca7e01dbb485dd5e053378973bfe143",
-   "portable_asset_paths": true
-  },
-  {
    "path": "yolo-pilot/extra-detections.json",
    "bytes": 17046,
    "sha256": "ec0195fd691a1f1b10188ce90dac460677eda6b39b477eb42d3cbbb831d3559b",
@@ -127,10 +169,45 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/extra/hydrant.json",
+   "bytes": 158188,
+   "sha256": "af866cb94c38f41f2881cca137da3725086c0b2a3f90fb315ab1116a5eefab91",
+   "source_sha256": "fb965dbe09cc53e9052d4d1f0b2943f46ca7e01dbb485dd5e053378973bfe143",
+   "portable_asset_paths": true
+  },
+  {
    "path": "yolo-pilot/extra_hydrant.py",
    "bytes": 1404,
    "sha256": "12edcd0571a40b51f8e78ca3839a345dbf1dd0ac953fd83861bf8f8f90263064",
    "source_sha256": "12edcd0571a40b51f8e78ca3839a345dbf1dd0ac953fd83861bf8f8f90263064",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/gallery-browser.log",
+   "bytes": 198,
+   "sha256": "74bdf054bdf6771af036cdf4006f9fb01eb621b2ca3dd73202649604755e4be4",
+   "source_sha256": "74bdf054bdf6771af036cdf4006f9fb01eb621b2ca3dd73202649604755e4be4",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/gallery-http.log",
+   "bytes": 555,
+   "sha256": "2267ffaebec5b95c650a5ed0c7b2854613e2a253eb04eef7d8bb3efed22e8b0f",
+   "source_sha256": "2267ffaebec5b95c650a5ed0c7b2854613e2a253eb04eef7d8bb3efed22e8b0f",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/localization-score.json",
+   "bytes": 18221,
+   "sha256": "f9d3ff1947211212fd316cd1ac5b29376c06f9f30c6450355f80027fa3c84eb7",
+   "source_sha256": "f9d3ff1947211212fd316cd1ac5b29376c06f9f30c6450355f80027fa3c84eb7",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/localization.py",
+   "bytes": 3224,
+   "sha256": "a87ef06f3319606b82fb8f5d07ef5555a86b3662e3419b09808faebc60444305",
+   "source_sha256": "a87ef06f3319606b82fb8f5d07ef5555a86b3662e3419b09808faebc60444305",
    "portable_asset_paths": false
   },
   {
@@ -260,6 +337,13 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/side-detections.json",
+   "bytes": 17471,
+   "sha256": "f9b5bf6712e3f29ae9c3c3c740f671ad1a623ad2c39c2254205fb74ffcf785bc",
+   "source_sha256": "f9b5bf6712e3f29ae9c3c3c740f671ad1a623ad2c39c2254205fb74ffcf785bc",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/side/CokeCan/manifest.json",
    "bytes": 77263,
    "sha256": "d54986f159892f7cdb30597322754f4fb879199d59bbc1b444d009cefb28716e",
@@ -274,17 +358,10 @@
    "portable_asset_paths": false
   },
   {
-   "path": "yolo-pilot/side-detections.json",
-   "bytes": 17471,
-   "sha256": "f9b5bf6712e3f29ae9c3c3c740f671ad1a623ad2c39c2254205fb74ffcf785bc",
-   "source_sha256": "f9b5bf6712e3f29ae9c3c3c740f671ad1a623ad2c39c2254205fb74ffcf785bc",
-   "portable_asset_paths": false
-  },
-  {
    "path": "yolo-pilot/verify_gallery.cjs",
-   "bytes": 2677,
-   "sha256": "21ea914f614370ee08ae5c3dbf39abf17579e8489342211865be3301328f776a",
-   "source_sha256": "21ea914f614370ee08ae5c3dbf39abf17579e8489342211865be3301328f776a",
+   "bytes": 2635,
+   "sha256": "71d37a46b7f1356134e25bedd0b49557c51be809597edbb25c9a1b04fe21b05c",
+   "source_sha256": "71d37a46b7f1356134e25bedd0b49557c51be809597edbb25c9a1b04fe21b05c",
    "portable_asset_paths": false
   }
  ]

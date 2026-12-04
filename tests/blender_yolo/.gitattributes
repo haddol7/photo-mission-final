@@ -4,3 +4,4 @@
 *.js text eol=lf
 *.cjs text eol=lf
 *.html text eol=lf
+*.log -text whitespace=trailing-space,space-before-tab,cr-at-eol

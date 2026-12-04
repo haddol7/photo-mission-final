@@ -27,7 +27,7 @@ async function main() {
     const other = cases[c.methodPair-1];
     assert.equal(other.methodPair,c.id);
     assert.deepEqual(c.frames.map(f=>f.p),other.frames.map(f=>f.p));
-    const trace = sources.get(c.source).queries[c.query][c.group==='기존 중앙 조준'?'baseline':'yolo'].trace;
+    const trace = sources.get(c.source).queries[c.query][c.method].trace;
     if (!trace.length) {assert(c.state.includes('미실행')); continue;}
     assert.equal(trace.length,c.frames.length);
     for (const [i,t] of trace.entries()) {

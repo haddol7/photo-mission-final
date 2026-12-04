@@ -1,0 +1,7529 @@
+{
+ "schema_version": 1,
+ "scene": {
+  "name": "public-3d-props-in-barcelona-pavilion-outdoor-terrace",
+  "assets": [
+   {
+    "role": "outdoor-background",
+    "creator": "eMirage",
+    "name": "Barcelona Pavilion",
+    "license": "CC-BY",
+    "source": "https://download.blender.org/demo/test/pabellon_barcelona_v1.scene_.zip",
+    "archive_sha256": "0a85bf512329f1780563069512b934d679a6c543eeb1a4ec4f60cddeab706697"
+   },
+   {
+    "role": "foreground-props",
+    "creator": "Poly Haven community",
+    "name": "Hidden Alley",
+    "license": "CC0",
+    "source": "https://blog.polyhaven.com/hidden-alley/",
+    "archive_sha256": "3dd51c6dc7aad321e6cd4bada26785d87cdf376e649f20aa4f87ef5cf127e151"
+   }
+  ],
+  "renderer": "4.5.9 LTS",
+  "background_blend": "<LOCAL_ASSET>/pavillon_barcelone_v1.2.blend",
+  "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+  "donor_blend": "<LOCAL_ASSET>/ph_hidden_alley.blend",
+  "donor_sha256": "be1247889cee3ce10028ee1ef1066a96728b3c2aa191ad12b51cc3b578fa4ae9",
+  "plan_sha256": "fe52f9a494f81f6716f32d70549b184df49d45fb478e8772755772a36bb57605",
+  "render_device": {
+   "selected": "CUDA",
+   "attempts": [
+    {
+     "backend": "CUDA",
+     "devices": [
+      {
+       "name": "NVIDIA GeForce RTX 3060 Ti",
+       "type": "CUDA",
+       "id": "CUDA_NVIDIA GeForce RTX 3060 Ti_0000:01:00"
+      },
+      {
+       "name": "13th Gen Intel Core i5-13600KF",
+       "type": "CPU",
+       "id": "CPU"
+      }
+     ]
+    }
+   ]
+  },
+  "width": 640,
+  "height": 480,
+  "samples": 8,
+  "texture_limit": 1024,
+  "seed": 5671,
+  "donor_image_relinks": [
+   {
+    "image": "Barrel_02_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_metallic_1k.exr",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_metallic_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_metallic_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "Barrel_02_roughness_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/Barrel_02_roughness_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/Barrel_02_roughness_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/barrel_03_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/barrel_03_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/barrel_03_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "barrel_03_rough_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/barrel_03_rough_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/barrel_03_rough_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_01_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_01_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "exterior_aircon_unit_rusted_02_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/exterior_aircon_unit_rusted_02_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "fire_hydrant_aged_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/fire_hydrant_aged_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/fire_hydrant_aged_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rough_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_diff_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_diff_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_diff_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_metal_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_metal_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_metal_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_nor_gl_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_nor_gl_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_nor_gl_1k.png",
+    "exists": true
+   },
+   {
+    "image": "metal_trash_can_rust_rough_1k.png",
+    "source_path": "<LOCAL_ASSET>/metal_trash_can_rust_rough_1k.png",
+    "resolved_path": "<LOCAL_ASSET>/metal_trash_can_rust_rough_1k.png",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_01_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_01_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_01_rough_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_diff_1k.jpg",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_diff_1k.jpg",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_diff_1k.jpg",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_metal_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_metal_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_metal_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_nor_gl_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_nor_gl_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_nor_gl_1k.exr",
+    "exists": true
+   },
+   {
+    "image": "street_lamp_02_rough_1k.exr",
+    "source_path": "<LOCAL_ASSET>/street_lamp_02_rough_1k.exr",
+    "resolved_path": "<LOCAL_ASSET>/street_lamp_02_rough_1k.exr",
+    "exists": true
+   }
+  ],
+  "scope": "Public 3D fixtures in an outdoor 3D background, not real phone input",
+  "configuration": {
+   "plan_sha256": "fe52f9a494f81f6716f32d70549b184df49d45fb478e8772755772a36bb57605",
+   "script_sha256": "a159ebf6019a92e7c69ef6579fb616ffb7830c8d935c35c27a771708752f0c63",
+   "crop_helper_sha256": "e7857795ae8f8b923e08f4ba79f02036b3baa34953975f1e4389d17e9f95a101",
+   "background_sha256": "92162db8cabcd03641c53df95554b604b494ba74a76a099c7e06637e9379120a",
+   "donor_sha256": "be1247889cee3ce10028ee1ef1066a96728b3c2aa191ad12b51cc3b578fa4ae9",
+   "scene_name": "1- time: midday",
+   "blender": "4.5.9 LTS",
+   "device": "CUDA",
+   "samples": 8,
+   "width": 640,
+   "height": 480,
+   "texture_limit": 1024,
+   "seed": 5671
+  },
+  "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+  "gallery_plan_sha256": "80116accd7c90ee959170ca4b6917168f26131ed2df6bb555b4a62ec416548f1",
+  "background_config": "756fb4ed84ee0879b43155639156db97cf5f5ca43ef52c974f88425f7ae696b8",
+  "background_script": "71438b469e00f28544ec8a56216c3ae102fd8959e00eceb3864275447c773a30",
+  "source_manifest": "a8c85ee892e763b73ff8535dfa9c18299410c47ddf06012a981ba4b42cee13f9",
+  "bank": "plain"
+ },
+ "render_complete": true,
+ "registration_roi": [
+  0.2,
+  0.2,
+  0.6,
+  0.6
+ ],
+ "targets": [
+  {
+   "id": "barrel",
+   "registration": [
+    {
+     "path": "reference/000.png",
+     "sha256": "43c064fb753fb8057f9ec15c594a59a1656d4668cd7dc6a9b063240cafc454ce",
+     "seconds": 1.78,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0345875,
+       0.4980533,
+       -0.8664563,
+       8.3791113
+      ],
+      [
+       -0.9994017,
+       0.0172367,
+       -0.0299865,
+       -9.0
+      ],
+      [
+       -1e-07,
+       0.8669751,
+       0.4983515,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.0,
+     "camera_pose": {
+      "location": [
+       8.3791113,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.0,
+       -8.9439039,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0345875,
+        0.4980533,
+        -0.8664563,
+        8.3791113
+       ],
+       [
+        -0.9994017,
+        0.0172367,
+        -0.0299865,
+        -9.0
+       ],
+       [
+        -1e-07,
+        0.8669751,
+        0.4983515,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.4134255051612854,
+       0.6325255036354065
+      ],
+      "y_top": [
+       0.268703818321228,
+       0.7487025856971741
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.3791122,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/001.png",
+     "sha256": "932f23b9e87ebe58fc2ebe6cca3075b4b8bcd578e061158aefc778cd309f8568",
+     "seconds": 1.014,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0012657,
+       0.4965685,
+       -0.8679966,
+       8.387991
+      ],
+      [
+       -0.9999992,
+       0.0006285,
+       -0.0010987,
+       -9.1694288
+      ],
+      [
+       -1e-07,
+       0.8679973,
+       0.4965689,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.4,
+     "camera_pose": {
+      "location": [
+       8.387991,
+       -9.1694288,
+       2.9114265
+      ],
+      "focus": [
+       10.0175905,
+       -9.167366,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0012657,
+        0.4965685,
+        -0.8679966,
+        8.387991
+       ],
+       [
+        -0.9999992,
+        0.0006285,
+        -0.0010987,
+        -9.1694288
+       ],
+       [
+        -1e-07,
+        0.8679973,
+        0.4965689,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3140062987804413,
+       0.5338981747627258
+      ],
+      "y_top": [
+       0.27262037992477417,
+       0.7506008744239807
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.387991,
+       -9.1694288,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/002.png",
+     "sha256": "6eca14800eafe3915626bdfdee32b5e9c4d9fea87b32f85d9303d495f57aeacf",
+     "seconds": 0.991,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.1057871,
+       0.4937822,
+       -0.863127,
+       8.4145317
+      ],
+      [
+       -0.9943888,
+       0.0525305,
+       -0.0918229,
+       -9.3370018
+      ],
+      [
+       -0.0,
+       0.8679975,
+       0.4965686,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 0.8,
+     "camera_pose": {
+      "location": [
+       8.4145317,
+       -9.3370018,
+       2.9114265
+      ],
+      "focus": [
+       10.0349894,
+       -9.1646109,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.1057871,
+        0.4937822,
+        -0.863127,
+        8.4145317
+       ],
+       [
+        -0.9943888,
+        0.0525305,
+        -0.0918229,
+        -9.3370018
+       ],
+       [
+        -0.0,
+        0.8679975,
+        0.4965686,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30880412459373474,
+       0.5369583368301392
+      ],
+      "y_top": [
+       0.269648015499115,
+       0.7593395709991455
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4145317,
+       -9.3370018,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/003.png",
+     "sha256": "abbec7c649c936312b1ab67a957574861c7e309a0db900517cbb9ebc3f79e74c",
+     "seconds": 0.992,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.2091498,
+       0.4855865,
+       -0.8488004,
+       8.4584436
+      ],
+      [
+       -0.9778836,
+       0.1038572,
+       -0.1815415,
+       -9.5008821
+      ],
+      [
+       -1e-07,
+       0.8679974,
+       0.4965688,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 1.2000000000000002,
+     "camera_pose": {
+      "location": [
+       8.4584436,
+       -9.5008821,
+       2.9114265
+      ],
+      "focus": [
+       10.0520039,
+       -9.1600513,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.2091498,
+        0.4855865,
+        -0.8488004,
+        8.4584436
+       ],
+       [
+        -0.9778836,
+        0.1038572,
+        -0.1815415,
+        -9.5008821
+       ],
+       [
+        -1e-07,
+        0.8679974,
+        0.4965688,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3052098751068115,
+       0.5470474362373352
+      ],
+      "y_top": [
+       0.267167866230011,
+       0.7669315785169601
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4584446,
+       -9.5008821,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/004.png",
+     "sha256": "b1e9cc4a2b4ed0da9933e0e68dae9c2caa6b2c1a89a102ef1195a8476006402a",
+     "seconds": 0.99,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.3102205,
+       0.4720702,
+       -0.8251745,
+       8.5192442
+      ],
+      [
+       -0.9506646,
+       0.1540459,
+       -0.2692705,
+       -9.6592751
+      ],
+      [
+       2e-07,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 1.6,
+     "camera_pose": {
+      "location": [
+       8.5192442,
+       -9.6592751,
+       2.9114265
+      ],
+      "focus": [
+       10.068449,
+       -9.153739,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.3102205,
+        0.4720702,
+        -0.8251745,
+        8.5192442
+       ],
+       [
+        -0.9506646,
+        0.1540459,
+        -0.2692705,
+        -9.6592751
+       ],
+       [
+        2e-07,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30319473147392273,
+       0.5563046932220459
+      ],
+      "y_top": [
+       0.2651834487915039,
+       0.7732187509536743
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5192451,
+       -9.6592751,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/005.png",
+     "sha256": "a86d6152ae2b97021299a65e1a3ceac1c894397a4dae4d7bf5642d182098b15c",
+     "seconds": 1.003,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.4078927,
+       0.4533821,
+       -0.7925075,
+       8.5962696
+      ],
+      [
+       -0.9130298,
+       0.2025468,
+       -0.3540498,
+       -9.8104439
+      ],
+      [
+       0.0,
+       0.8679974,
+       0.4965688,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.0,
+     "camera_pose": {
+      "location": [
+       8.5962696,
+       -9.8104439,
+       2.9114265
+      ],
+      "focus": [
+       10.0841436,
+       -9.1457415,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.4078927,
+        0.4533821,
+        -0.7925075,
+        8.5962696
+       ],
+       [
+        -0.9130298,
+        0.2025468,
+        -0.3540498,
+        -9.8104439
+       ],
+       [
+        0.0,
+        0.8679974,
+        0.4965688,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3027080297470093,
+       0.5646218657493591
+      ],
+      "y_top": [
+       0.2636949419975281,
+       0.7780626714229584
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5962696,
+       -9.8104439,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/006.png",
+     "sha256": "7cf5ef5429ac9bcaf7f3cd0e8be2ab2e8df29c6c7f1f0c692e00e2127d08f7dc",
+     "seconds": 1.019,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.3102205,
+       0.4720702,
+       -0.8251745,
+       8.5192442
+      ],
+      [
+       -0.9506646,
+       0.1540459,
+       -0.2692705,
+       -9.6592751
+      ],
+      [
+       2e-07,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.4000000000000004,
+     "camera_pose": {
+      "location": [
+       8.5192442,
+       -9.6592751,
+       2.9114265
+      ],
+      "focus": [
+       10.068449,
+       -9.153739,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.3102205,
+        0.4720702,
+        -0.8251745,
+        8.5192442
+       ],
+       [
+        -0.9506646,
+        0.1540459,
+        -0.2692705,
+        -9.6592751
+       ],
+       [
+        2e-07,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30319473147392273,
+       0.5563046932220459
+      ],
+      "y_top": [
+       0.2651834487915039,
+       0.7732187509536743
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5192451,
+       -9.6592751,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/007.png",
+     "sha256": "a06bab81195cc3cbcf7b7407fecda7fb6ac87f13719154890b2e91b19b47d96d",
+     "seconds": 0.991,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.2091498,
+       0.4855865,
+       -0.8488004,
+       8.4584436
+      ],
+      [
+       -0.9778836,
+       0.1038572,
+       -0.1815415,
+       -9.5008821
+      ],
+      [
+       -1e-07,
+       0.8679974,
+       0.4965688,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 2.8000000000000003,
+     "camera_pose": {
+      "location": [
+       8.4584436,
+       -9.5008821,
+       2.9114265
+      ],
+      "focus": [
+       10.0520039,
+       -9.1600513,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.2091498,
+        0.4855865,
+        -0.8488004,
+        8.4584436
+       ],
+       [
+        -0.9778836,
+        0.1038572,
+        -0.1815415,
+        -9.5008821
+       ],
+       [
+        -1e-07,
+        0.8679974,
+        0.4965688,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3052098751068115,
+       0.5470474362373352
+      ],
+      "y_top": [
+       0.267167866230011,
+       0.7669315785169601
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4584446,
+       -9.5008821,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/008.png",
+     "sha256": "8456bcc04f0a85599dff5497d50dea6bde5267cfed66ff5898860759edfdb224",
+     "seconds": 1.009,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.1057871,
+       0.4937822,
+       -0.863127,
+       8.4145317
+      ],
+      [
+       -0.9943888,
+       0.0525305,
+       -0.0918229,
+       -9.3370018
+      ],
+      [
+       -0.0,
+       0.8679975,
+       0.4965686,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 3.2,
+     "camera_pose": {
+      "location": [
+       8.4145317,
+       -9.3370018,
+       2.9114265
+      ],
+      "focus": [
+       10.0349894,
+       -9.1646109,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.1057871,
+        0.4937822,
+        -0.863127,
+        8.4145317
+       ],
+       [
+        -0.9943888,
+        0.0525305,
+        -0.0918229,
+        -9.3370018
+       ],
+       [
+        -0.0,
+        0.8679975,
+        0.4965686,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30880412459373474,
+       0.5369583368301392
+      ],
+      "y_top": [
+       0.269648015499115,
+       0.7593395709991455
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4145317,
+       -9.3370018,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/009.png",
+     "sha256": "dfb8336b5f63e132b0b5412e1391c12b9181beaab828c0389001b13f6f1a770a",
+     "seconds": 1.002,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       0.0012657,
+       0.4965685,
+       -0.8679966,
+       8.387991
+      ],
+      [
+       -0.9999992,
+       0.0006285,
+       -0.0010987,
+       -9.1694288
+      ],
+      [
+       -1e-07,
+       0.8679973,
+       0.4965689,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 3.6,
+     "camera_pose": {
+      "location": [
+       8.387991,
+       -9.1694288,
+       2.9114265
+      ],
+      "focus": [
+       10.0175905,
+       -9.167366,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        0.0012657,
+        0.4965685,
+        -0.8679966,
+        8.387991
+       ],
+       [
+        -0.9999992,
+        0.0006285,
+        -0.0010987,
+        -9.1694288
+       ],
+       [
+        -1e-07,
+        0.8679973,
+        0.4965689,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3140062987804413,
+       0.5338981747627258
+      ],
+      "y_top": [
+       0.27262037992477417,
+       0.7506008744239807
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.387991,
+       -9.1694288,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/010.png",
+     "sha256": "7097540af4bd45b6a1ba9192bc146675e8ad7c28f3c879f1e11f9003ab270285",
+     "seconds": 1.018,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1032694,
+       0.4939137,
+       -0.8633566,
+       8.3791113
+      ],
+      [
+       -0.9946534,
+       -0.0512803,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.0,
+     "camera_pose": {
+      "location": [
+       8.3791113,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1032694,
+        0.4939137,
+        -0.8633566,
+        8.3791113
+       ],
+       [
+        -0.9946534,
+        -0.0512803,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3208159804344177,
+       0.5414667725563049
+      ],
+      "y_top": [
+       0.26971328258514404,
+       0.7591405510902405
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.3791122,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/011.png",
+     "sha256": "889f1fecaa6703ae1cef367a9ac119a6a1d2c64f454fa81329f9771eee41550b",
+     "seconds": 0.985,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.206673,
+       0.4858477,
+       -0.8492575,
+       8.387991
+      ],
+      [
+       -0.9784101,
+       -0.1026274,
+       0.1793916,
+       -8.8305712
+      ],
+      [
+       -1e-07,
+       0.8679975,
+       0.4965686,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.4,
+     "camera_pose": {
+      "location": [
+       8.387991,
+       -8.8305712,
+       2.9114265
+      ],
+      "focus": [
+       9.9824095,
+       -9.167366,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.206673,
+        0.4858477,
+        -0.8492575,
+        8.387991
+       ],
+       [
+        -0.9784101,
+        -0.1026274,
+        0.1793916,
+        -8.8305712
+       ],
+       [
+        -1e-07,
+        0.8679975,
+        0.4965686,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3292011022567749,
+       0.5475045442581177
+      ],
+      "y_top": [
+       0.26722198724746704,
+       0.7667630314826965
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.387991,
+       -8.8305712,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/012.png",
+     "sha256": "5b31f84f89a67f051698df772adaf01bf8a9c625caef32c0447714aac8e0d733",
+     "seconds": 1.033,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.3078131,
+       0.4724589,
+       -0.8258533,
+       8.4145317
+      ],
+      [
+       -0.9514468,
+       -0.1528503,
+       0.267181,
+       -8.6629982
+      ],
+      [
+       1e-07,
+       0.8679973,
+       0.4965689,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 4.800000000000001,
+     "camera_pose": {
+      "location": [
+       8.4145317,
+       -8.6629982,
+       2.9114265
+      ],
+      "focus": [
+       9.9650106,
+       -9.1646109,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.3078131,
+        0.4724589,
+        -0.8258533,
+        8.4145317
+       ],
+       [
+        -0.9514468,
+        -0.1528503,
+        0.267181,
+        -8.6629982
+       ],
+       [
+        1e-07,
+        0.8679973,
+        0.4965689,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.322818785905838,
+       0.5549466609954834
+      ],
+      "y_top": [
+       0.265225350856781,
+       0.77308289706707
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4145317,
+       -8.6629982,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/013.png",
+     "sha256": "14b4838fc0e6c9f8596a2c92ff773a13c505cc1f4015d88691770d19711b2708",
+     "seconds": 1.037,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.40558,
+       0.4538934,
+       -0.7934013,
+       8.4584436
+      ],
+      [
+       -0.9140595,
+       -0.2013983,
+       0.3520425,
+       -8.4991179
+      ],
+      [
+       1e-07,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 5.2,
+     "camera_pose": {
+      "location": [
+       8.4584436,
+       -8.4991179,
+       2.9114265
+      ],
+      "focus": [
+       9.9479961,
+       -9.1600513,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.40558,
+        0.4538934,
+        -0.7934013,
+        8.4584436
+       ],
+       [
+        -0.9140595,
+        -0.2013983,
+        0.3520425,
+        -8.4991179
+       ],
+       [
+        1e-07,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3124561607837677,
+       0.5610986351966858
+      ],
+      "y_top": [
+       0.263725221157074,
+       0.7779635041952133
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4584446,
+       -8.4991179,
+       1.5064257
+      ],
+      "clearance_m": 1.4050008058547974
+     }
+    },
+    {
+     "path": "reference/014.png",
+     "sha256": "1616618bf1521ef0490b3c5a9e2d77cc2d6865ea15abda47560f99e62586d7d7",
+     "seconds": 1.041,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.4989033,
+       0.430355,
+       -0.7522567,
+       8.5192442
+      ],
+      [
+       -0.8666577,
+       -0.2477395,
+       0.4330469,
+       -8.3407249
+      ],
+      [
+       2e-07,
+       0.8679976,
+       0.4965684,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 5.6000000000000005,
+     "camera_pose": {
+      "location": [
+       8.5192442,
+       -8.3407249,
+       2.9114265
+      ],
+      "focus": [
+       9.931551,
+       -9.153739,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.4989033,
+        0.430355,
+        -0.7522567,
+        8.5192442
+       ],
+       [
+        -0.8666577,
+        -0.2477395,
+        0.4330469,
+        -8.3407249
+       ],
+       [
+        2e-07,
+        0.8679976,
+        0.4965684,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3029634356498718,
+       0.5657150745391846
+      ],
+      "y_top": [
+       0.2627216577529907,
+       0.7812933474779129
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5192451,
+       -8.3407249,
+       1.5064257
+      ],
+      "clearance_m": 1.4050008058547974
+     }
+    },
+    {
+     "path": "reference/015.png",
+     "sha256": "cf9db052f1dad0579a2546dd30cc0ee97e907daa28ccbe7d1dd0a77b4ddf3e6a",
+     "seconds": 1.02,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.5867605,
+       0.4021018,
+       -0.70287,
+       8.5962696
+      ],
+      [
+       -0.8097605,
+       -0.2913668,
+       0.5093067,
+       -8.1895561
+      ],
+      [
+       1e-07,
+       0.8679974,
+       0.4965688,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.0,
+     "camera_pose": {
+      "location": [
+       8.5962696,
+       -8.1895561,
+       2.9114265
+      ],
+      "focus": [
+       9.9158564,
+       -9.1457415,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.5867605,
+        0.4021018,
+        -0.70287,
+        8.5962696
+       ],
+       [
+        -0.8097605,
+        -0.2913668,
+        0.5093067,
+        -8.1895561
+       ],
+       [
+        1e-07,
+        0.8679974,
+        0.4965688,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2944677174091339,
+       0.5688084959983826
+      ],
+      "y_top": [
+       0.26221394538879395,
+       0.7829962521791458
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5962696,
+       -8.1895561,
+       1.5064257
+      ],
+      "clearance_m": 1.4050008058547974
+     }
+    },
+    {
+     "path": "reference/016.png",
+     "sha256": "f2e0f2d9ce82e96a3f6ac535cc3938d7f386813e2af1190d84e886b926576bed",
+     "seconds": 1.019,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.4989033,
+       0.430355,
+       -0.7522567,
+       8.5192442
+      ],
+      [
+       -0.8666577,
+       -0.2477395,
+       0.4330469,
+       -8.3407249
+      ],
+      [
+       2e-07,
+       0.8679976,
+       0.4965684,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.4,
+     "camera_pose": {
+      "location": [
+       8.5192442,
+       -8.3407249,
+       2.9114265
+      ],
+      "focus": [
+       9.931551,
+       -9.153739,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.4989033,
+        0.430355,
+        -0.7522567,
+        8.5192442
+       ],
+       [
+        -0.8666577,
+        -0.2477395,
+        0.4330469,
+        -8.3407249
+       ],
+       [
+        2e-07,
+        0.8679976,
+        0.4965684,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3029634356498718,
+       0.5657150745391846
+      ],
+      "y_top": [
+       0.2627216577529907,
+       0.7812933474779129
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.5192451,
+       -8.3407249,
+       1.5064257
+      ],
+      "clearance_m": 1.4050008058547974
+     }
+    },
+    {
+     "path": "reference/017.png",
+     "sha256": "183cac3eba138080248af32e0fe0491a55eecb4ed4b11efea95d0fa67af963fe",
+     "seconds": 1.044,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.40558,
+       0.4538934,
+       -0.7934013,
+       8.4584436
+      ],
+      [
+       -0.9140595,
+       -0.2013983,
+       0.3520425,
+       -8.4991179
+      ],
+      [
+       1e-07,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 6.800000000000001,
+     "camera_pose": {
+      "location": [
+       8.4584436,
+       -8.4991179,
+       2.9114265
+      ],
+      "focus": [
+       9.9479961,
+       -9.1600513,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.40558,
+        0.4538934,
+        -0.7934013,
+        8.4584436
+       ],
+       [
+        -0.9140595,
+        -0.2013983,
+        0.3520425,
+        -8.4991179
+       ],
+       [
+        1e-07,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3124561607837677,
+       0.5610986351966858
+      ],
+      "y_top": [
+       0.263725221157074,
+       0.7779635041952133
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4584446,
+       -8.4991179,
+       1.5064257
+      ],
+      "clearance_m": 1.4050008058547974
+     }
+    },
+    {
+     "path": "reference/018.png",
+     "sha256": "c5cc3315d35cdd4bc863b50caa9690b21c6e15a3a77929d2811160a704f32e64",
+     "seconds": 1.032,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.3078131,
+       0.4724589,
+       -0.8258533,
+       8.4145317
+      ],
+      [
+       -0.9514468,
+       -0.1528503,
+       0.267181,
+       -8.6629982
+      ],
+      [
+       1e-07,
+       0.8679973,
+       0.4965689,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 7.2,
+     "camera_pose": {
+      "location": [
+       8.4145317,
+       -8.6629982,
+       2.9114265
+      ],
+      "focus": [
+       9.9650106,
+       -9.1646109,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.3078131,
+        0.4724589,
+        -0.8258533,
+        8.4145317
+       ],
+       [
+        -0.9514468,
+        -0.1528503,
+        0.267181,
+        -8.6629982
+       ],
+       [
+        1e-07,
+        0.8679973,
+        0.4965689,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.322818785905838,
+       0.5549466609954834
+      ],
+      "y_top": [
+       0.265225350856781,
+       0.77308289706707
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4145317,
+       -8.6629982,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/019.png",
+     "sha256": "c44fa2a44ecd8c93f82ca4f051b7d1b05215d8e2aef92d284927759d9f844f8a",
+     "seconds": 0.984,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.206673,
+       0.4858477,
+       -0.8492575,
+       8.387991
+      ],
+      [
+       -0.9784101,
+       -0.1026274,
+       0.1793916,
+       -8.8305712
+      ],
+      [
+       -1e-07,
+       0.8679975,
+       0.4965686,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 7.6000000000000005,
+     "camera_pose": {
+      "location": [
+       8.387991,
+       -8.8305712,
+       2.9114265
+      ],
+      "focus": [
+       9.9824095,
+       -9.167366,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.206673,
+        0.4858477,
+        -0.8492575,
+        8.387991
+       ],
+       [
+        -0.9784101,
+        -0.1026274,
+        0.1793916,
+        -8.8305712
+       ],
+       [
+        -1e-07,
+        0.8679975,
+        0.4965686,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3292011022567749,
+       0.5475045442581177
+      ],
+      "y_top": [
+       0.26722198724746704,
+       0.7667630314826965
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.387991,
+       -8.8305712,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/020.png",
+     "sha256": "2d1e5a8825bb3b1efb7ea9ad4d080590891d8660751b0a8b4f985703374adc8a",
+     "seconds": 1.039,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1032694,
+       0.4939137,
+       -0.8633566,
+       8.3791113
+      ],
+      [
+       -0.9946534,
+       -0.0512803,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.0,
+     "camera_pose": {
+      "location": [
+       8.3791113,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1032694,
+        0.4939137,
+        -0.8633566,
+        8.3791113
+       ],
+       [
+        -0.9946534,
+        -0.0512803,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3208159804344177,
+       0.5414667725563049
+      ],
+      "y_top": [
+       0.26971328258514404,
+       0.7591405510902405
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.3791122,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/021.png",
+     "sha256": "47578d182b8fc1b0663066c259594beeaef01ff5322f9217938cc648d1d58958",
+     "seconds": 0.953,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1104339,
+       0.5805211,
+       -0.8067215,
+       8.4854393
+      ],
+      [
+       -0.9938835,
+       -0.0645038,
+       0.0896377,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8116862,
+       0.5840937,
+       3.0757487
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.4,
+     "camera_pose": {
+      "location": [
+       8.4854393,
+       -9.0,
+       3.0757487
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1104339,
+        0.5805211,
+        -0.8067215,
+        8.4854393
+       ],
+       [
+        -0.9938835,
+        -0.0645038,
+        0.0896377,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8116862,
+        0.5840937,
+        3.0757487
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3177430331707001,
+       0.5429106950759888
+      ],
+      "y_top": [
+       0.2614282965660095,
+       0.7558612674474716
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4854393,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.5693230628967285
+     }
+    },
+    {
+     "path": "reference/022.png",
+     "sha256": "f65fba4269e000c8af827adeda456d5c42c169fe7f3df448fb6f96c3fe4fa4d6",
+     "seconds": 0.919,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1200536,
+       0.6604083,
+       -0.7412477,
+       8.6083622
+      ],
+      [
+       -0.9927674,
+       -0.079862,
+       0.0896378,
+       -9.0
+      ],
+      [
+       0.0,
+       0.7466478,
+       0.6652195,
+       3.228056
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 8.8,
+     "camera_pose": {
+      "location": [
+       8.6083622,
+       -9.0,
+       3.228056
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1200536,
+        0.6604083,
+        -0.7412477,
+        8.6083622
+       ],
+       [
+        -0.9927674,
+        -0.079862,
+        0.0896378,
+        -9.0
+       ],
+       [
+        0.0,
+        0.7466478,
+        0.6652195,
+        3.228056
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3154390752315521,
+       0.5444721579551697
+      ],
+      "y_top": [
+       0.25527065992355347,
+       0.7505616098642349
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.6083622,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.721630334854126
+     }
+    },
+    {
+     "path": "reference/023.png",
+     "sha256": "632c4c11acd9b2e728bf820bb70d22a01635538617dd3f12c5c598d2b4f4421d",
+     "seconds": 0.996,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1330639,
+       0.7324845,
+       -0.667653,
+       8.7465305
+      ],
+      [
+       -0.9911075,
+       -0.0983418,
+       0.0896376,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.6736434,
+       0.7390565,
+       3.3666801
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 9.200000000000001,
+     "camera_pose": {
+      "location": [
+       8.7465305,
+       -9.0,
+       3.3666801
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1330639,
+        0.7324845,
+        -0.667653,
+        8.7465305
+       ],
+       [
+        -0.9911075,
+        -0.0983418,
+        0.0896376,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.6736434,
+        0.7390565,
+        3.3666801
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.314132958650589,
+       0.5462082624435425
+      ],
+      "y_top": [
+       0.2514777183532715,
+       0.7436549067497253
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.7465305,
+       -9.0,
+       1.5064257
+      ],
+      "clearance_m": 1.8602544069290161
+     }
+    },
+    {
+     "path": "reference/024.png",
+     "sha256": "e6b89218cd4d6dbe32b34ef66d3c20a78de21aa9cdfe6a6719955153049216f2",
+     "seconds": 0.917,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1200536,
+       0.6604083,
+       -0.7412477,
+       8.6083622
+      ],
+      [
+       -0.9927674,
+       -0.079862,
+       0.0896378,
+       -9.0
+      ],
+      [
+       0.0,
+       0.7466478,
+       0.6652195,
+       3.228056
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 9.600000000000001,
+     "camera_pose": {
+      "location": [
+       8.6083622,
+       -9.0,
+       3.228056
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1200536,
+        0.6604083,
+        -0.7412477,
+        8.6083622
+       ],
+       [
+        -0.9927674,
+        -0.079862,
+        0.0896378,
+        -9.0
+       ],
+       [
+        0.0,
+        0.7466478,
+        0.6652195,
+        3.228056
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3154390752315521,
+       0.5444721579551697
+      ],
+      "y_top": [
+       0.25527065992355347,
+       0.7505616098642349
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.6083622,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.721630334854126
+     }
+    },
+    {
+     "path": "reference/025.png",
+     "sha256": "975f4717187bf3dfaa16b3eaced59b06079b1eb52991e3f1ee36296d6ce14641",
+     "seconds": 0.945,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1104339,
+       0.5805211,
+       -0.8067215,
+       8.4854393
+      ],
+      [
+       -0.9938835,
+       -0.0645038,
+       0.0896377,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8116862,
+       0.5840937,
+       3.0757487
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.0,
+     "camera_pose": {
+      "location": [
+       8.4854393,
+       -9.0,
+       3.0757487
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1104339,
+        0.5805211,
+        -0.8067215,
+        8.4854393
+       ],
+       [
+        -0.9938835,
+        -0.0645038,
+        0.0896377,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8116862,
+        0.5840937,
+        3.0757487
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3177430331707001,
+       0.5429106950759888
+      ],
+      "y_top": [
+       0.2614282965660095,
+       0.7558612674474716
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.4854393,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.5693230628967285
+     }
+    },
+    {
+     "path": "reference/026.png",
+     "sha256": "0ec06505620e8f93499990a12a4d37ca3e6edd42baf32d72c9c01941615c918a",
+     "seconds": 0.997,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1032694,
+       0.4939137,
+       -0.8633566,
+       8.3791113
+      ],
+      [
+       -0.9946534,
+       -0.0512803,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.4,
+     "camera_pose": {
+      "location": [
+       8.3791113,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1032694,
+        0.4939137,
+        -0.8633566,
+        8.3791113
+       ],
+       [
+        -0.9946534,
+        -0.0512803,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3208159804344177,
+       0.5414667725563049
+      ],
+      "y_top": [
+       0.26971328258514404,
+       0.7591405510902405
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.3791122,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    },
+    {
+     "path": "reference/027.png",
+     "sha256": "fcf700cd5533df77565d915d8ef1e2b4eea1c0e3f15940681c016a39e2232637",
+     "seconds": 1.028,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0979717,
+       0.4016615,
+       -0.9105326,
+       8.2905416
+      ],
+      [
+       -0.9951892,
+       -0.0395416,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.9149342,
+       0.4036032,
+       2.7368906
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 10.8,
+     "camera_pose": {
+      "location": [
+       8.2905416,
+       -9.0,
+       2.7368906
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0979717,
+        0.4016615,
+        -0.9105326,
+        8.2905416
+       ],
+       [
+        -0.9951892,
+        -0.0395416,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.9149342,
+        0.4036032,
+        2.7368906
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32447153329849243,
+       0.5401113033294678
+      ],
+      "y_top": [
+       0.27989083528518677,
+       0.7600240707397461
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.2905426,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.2304649353027344
+     }
+    },
+    {
+     "path": "reference/028.png",
+     "sha256": "b461c2a5d395e3328d277cf710044c9387273968226785589036ffd32a67f630",
+     "seconds": 1.007,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0941611,
+       0.3048552,
+       -0.9477326,
+       8.2207012
+      ],
+      [
+       -0.995557,
+       -0.0288336,
+       0.0896378,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.9519622,
+       0.3062157,
+       2.5540526
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 11.200000000000001,
+     "camera_pose": {
+      "location": [
+       8.2207012,
+       -9.0,
+       2.5540526
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0941611,
+        0.3048552,
+        -0.9477326,
+        8.2207012
+       ],
+       [
+        -0.995557,
+        -0.0288336,
+        0.0896378,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.9519622,
+        0.3062157,
+        2.5540526
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3285543620586395,
+       0.5393461585044861
+      ],
+      "y_top": [
+       0.2780131697654724,
+       0.7581615597009659
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.2207012,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.0476269721984863
+     }
+    },
+    {
+     "path": "reference/029.png",
+     "sha256": "a0f0e21e788be45215ad649e50c581bb09682c1d6eaafff3cfc5568d981631a6",
+     "seconds": 1.015,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0915921,
+       0.2046092,
+       -0.9745491,
+       8.1703558
+      ],
+      [
+       -0.9957966,
+       -0.0188197,
+       0.0896378,
+       -9.0
+      ],
+      [
+       0.0,
+       0.9786628,
+       0.2054729,
+       2.3649158
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 11.600000000000001,
+     "camera_pose": {
+      "location": [
+       8.1703558,
+       -9.0,
+       2.3649158
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0915921,
+        0.2046092,
+        -0.9745491,
+        8.1703558
+       ],
+       [
+        -0.9957966,
+        -0.0188197,
+        0.0896378,
+        -9.0
+       ],
+       [
+        0.0,
+        0.9786628,
+        0.2054729,
+        2.3649158
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3329300582408905,
+       0.5401934385299683
+      ],
+      "y_top": [
+       0.2657661437988281,
+       0.7532296478748322
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.1703568,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 0.8584902286529541
+     }
+    },
+    {
+     "path": "reference/030.png",
+     "sha256": "8638325a32312a6ad9c5b15ab5bc1afbc901fe57977a88e00258b65c7bc839e6",
+     "seconds": 1.016,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0941611,
+       0.3048552,
+       -0.9477326,
+       8.2207012
+      ],
+      [
+       -0.995557,
+       -0.0288336,
+       0.0896378,
+       -9.0
+      ],
+      [
+       -0.0,
+       0.9519622,
+       0.3062157,
+       2.5540526
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.0,
+     "camera_pose": {
+      "location": [
+       8.2207012,
+       -9.0,
+       2.5540526
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0941611,
+        0.3048552,
+        -0.9477326,
+        8.2207012
+       ],
+       [
+        -0.995557,
+        -0.0288336,
+        0.0896378,
+        -9.0
+       ],
+       [
+        -0.0,
+        0.9519622,
+        0.3062157,
+        2.5540526
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3285543620586395,
+       0.5393461585044861
+      ],
+      "y_top": [
+       0.2780131697654724,
+       0.7581615597009659
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.2207012,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.0476269721984863
+     }
+    },
+    {
+     "path": "reference/031.png",
+     "sha256": "a0ce0a3487b981a1bd92669b91a267c489bfbd056e7365bfde15570907e0eb7f",
+     "seconds": 1.032,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.0979717,
+       0.4016615,
+       -0.9105326,
+       8.2905416
+      ],
+      [
+       -0.9951892,
+       -0.0395416,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.9149342,
+       0.4036032,
+       2.7368906
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.4,
+     "camera_pose": {
+      "location": [
+       8.2905416,
+       -9.0,
+       2.7368906
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.0979717,
+        0.4016615,
+        -0.9105326,
+        8.2905416
+       ],
+       [
+        -0.9951892,
+        -0.0395416,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.9149342,
+        0.4036032,
+        2.7368906
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32447153329849243,
+       0.5401113033294678
+      ],
+      "y_top": [
+       0.27989083528518677,
+       0.7600240707397461
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.2905426,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.2304649353027344
+     }
+    },
+    {
+     "path": "reference/032.png",
+     "sha256": "6deff79b0f51a6079b2a9a2b8afb9bdfb7ba7937d7b5d959858c6215a0df7f9a",
+     "seconds": 1.04,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.1032694,
+       0.4939137,
+       -0.8633566,
+       8.3791113
+      ],
+      [
+       -0.9946534,
+       -0.0512803,
+       0.0896376,
+       -9.0
+      ],
+      [
+       0.0,
+       0.8679975,
+       0.4965687,
+       2.9114265
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "776b77b9da705ea4c39ad5005121a95999d13f33b22fb9d2dbf8db9793205347",
+     "timestamp": 12.8,
+     "camera_pose": {
+      "location": [
+       8.3791113,
+       -9.0,
+       2.9114265
+      ],
+      "focus": [
+       10.0,
+       -9.1682882,
+       1.9791552
+      ],
+      "lens_mm": 24.0,
+      "matrix_world": [
+       [
+        -0.1032694,
+        0.4939137,
+        -0.8633566,
+        8.3791113
+       ],
+       [
+        -0.9946534,
+        -0.0512803,
+        0.0896376,
+        -9.0
+       ],
+       [
+        0.0,
+        0.8679975,
+        0.4965687,
+        2.9114265
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3208159804344177,
+       0.5414667725563049
+      ],
+      "y_top": [
+       0.26971328258514404,
+       0.7591405510902405
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       8.3791122,
+       -9.0,
+       1.5064256
+      ],
+      "clearance_m": 1.405000925064087
+     }
+    }
+   ],
+   "queries": [
+    {
+     "id": "day_same_instance_plain",
+     "condition": "기존 야외 배경",
+     "label": "same_instance",
+     "frames": [
+      {
+       "path": "rgb/day_same_instance_plain/000.png",
+       "sha256": "f9a685a872e26eba97edab668cff013ffa9d119befb8a2ed17a38fea61f6b2de",
+       "seconds": 2.812,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3756224513053894,
+         0.5942572355270386
+        ],
+        "y_top": [
+         0.2684152126312256,
+         0.748290628194809
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_plain/001.png",
+       "sha256": "5a69325bbb81d394b4770ad05faba64f3c175843edf98f70cebc9a21f103b973",
+       "seconds": 2.163,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3248458206653595,
+         0.54362553358078
+        ],
+        "y_top": [
+         0.2705850601196289,
+         0.7519601136445999
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_plain/002.png",
+       "sha256": "c32ce51049cc9fc4f6b2e183b112f60c79137d37ca2f2ab149c07bf22719921c",
+       "seconds": 2.58,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.34502771496772766,
+         0.5695812702178955
+        ],
+        "y_top": [
+         0.26634013652801514,
+         0.7578452229499817
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_plain/003.png",
+       "sha256": "e103e588e2c47acdbae9e2617693469918734b14f1d425aca197d36204d6abea",
+       "seconds": 2.669,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3062301278114319,
+         0.5437707901000977
+        ],
+        "y_top": [
+         0.26793956756591797,
+         0.7645386904478073
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_same_instance_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "same_instance",
+     "frames": [
+      {
+       "path": "rgb/day_same_instance_shelf/000.png",
+       "sha256": "bb8cb6c1feef54cfb74b61902f9c699bea4714a92df5c8e7a10faeb0366d4e40",
+       "seconds": 2.229,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3756224513053894,
+         0.5942572355270386
+        ],
+        "y_top": [
+         0.2684152126312256,
+         0.748290628194809
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_shelf/001.png",
+       "sha256": "2fdd62a960f1c7bc08dd53ae044e7e66cc9933fb158bf580c41ddbfe7164d88f",
+       "seconds": 2.042,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3248458206653595,
+         0.54362553358078
+        ],
+        "y_top": [
+         0.2705850601196289,
+         0.7519601136445999
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_shelf/002.png",
+       "sha256": "7e23b621c002486c39c9ec5224e76be88134a7ab41bad82452c7adc7312c3f3b",
+       "seconds": 2.022,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.34502771496772766,
+         0.5695812702178955
+        ],
+        "y_top": [
+         0.26634013652801514,
+         0.7578452229499817
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_same_instance_shelf/003.png",
+       "sha256": "fb94e96ad37604ca430cfefe87e11543fba974cd69341e0e694b8bbaeaf2a243",
+       "seconds": 1.96,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3062301278114319,
+         0.5437707901000977
+        ],
+        "y_top": [
+         0.26793956756591797,
+         0.7645386904478073
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_different_instance_plain",
+     "condition": "기존 야외 배경",
+     "label": "different_instance",
+     "frames": [
+      {
+       "path": "rgb/day_different_instance_plain/000.png",
+       "sha256": "2ff853c856a055175d72a3a3875ca3a06f608f57e631c92879a6f2cdf8895fef",
+       "seconds": 1.922,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.30699828267097473,
+         0.6209019422531128
+        ],
+        "y_top": [
+         0.21623176336288452,
+         0.763673335313797
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_plain/001.png",
+       "sha256": "323d05880f62eba2b33f70c19e2b38b0f73d6f6b9c98420c73a29783402b2a53",
+       "seconds": 2.354,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.25187361240386963,
+         0.5678661465644836
+        ],
+        "y_top": [
+         0.21839046478271484,
+         0.7674314081668854
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_plain/002.png",
+       "sha256": "beff48570de99e5c1ac1dc80cb1cc0f2502d72cbd62f8a9942df9ce1adb76cc4",
+       "seconds": 2.387,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2707393765449524,
+         0.593881368637085
+        ],
+        "y_top": [
+         0.22067046165466309,
+         0.7770590037107468
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_plain/003.png",
+       "sha256": "8cf64f287ad215cb084ba692f8b122ef000846b532e5bcdf215433a202e6193c",
+       "seconds": 2.124,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2282596081495285,
+         0.5705592632293701
+        ],
+        "y_top": [
+         0.22444868087768555,
+         0.7851635068655014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_different_instance_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "different_instance",
+     "frames": [
+      {
+       "path": "rgb/day_different_instance_shelf/000.png",
+       "sha256": "0bfe538be319f7a02b6fb282975a63dde026930687cb52e9f9f4af4ad2fbebd3",
+       "seconds": 1.958,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.30699828267097473,
+         0.6209019422531128
+        ],
+        "y_top": [
+         0.21623176336288452,
+         0.763673335313797
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_shelf/001.png",
+       "sha256": "47fc328db1ac981bc7aaf4217418d8873a56043900a4c227001c5d96a5e24a09",
+       "seconds": 1.864,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.25187361240386963,
+         0.5678661465644836
+        ],
+        "y_top": [
+         0.21839046478271484,
+         0.7674314081668854
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_shelf/002.png",
+       "sha256": "f1967e8fa0b6d4254997117369aa1d33c8037bf2d8282c5fe8677be7c22d7bbf",
+       "seconds": 1.728,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2707393765449524,
+         0.593881368637085
+        ],
+        "y_top": [
+         0.22067046165466309,
+         0.7770590037107468
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_different_instance_shelf/003.png",
+       "sha256": "bc3073afc48985887ff58e2d9bc3456afc5a209f582cdbc005bded3a4475c9ad",
+       "seconds": 1.72,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2282596081495285,
+         0.5705592632293701
+        ],
+        "y_top": [
+         0.22444868087768555,
+         0.7851635068655014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_target_absent_plain",
+     "condition": "기존 야외 배경",
+     "label": "target_absent",
+     "frames": [
+      {
+       "path": "rgb/day_target_absent_plain/000.png",
+       "sha256": "5ca2870addccc4d4637660cdbbc03701cbcfbb1982d7baab7e2b4aaf038d198f",
+       "seconds": 1.666,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.30699828267097473,
+         0.6209019422531128
+        ],
+        "y_top": [
+         0.21623176336288452,
+         0.763673335313797
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_plain/001.png",
+       "sha256": "9ab6c4dae5727d0491aa11658d12820e95fd6e1b27df3d53d054b36ac35c81c5",
+       "seconds": 1.728,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.25187361240386963,
+         0.5678661465644836
+        ],
+        "y_top": [
+         0.21839046478271484,
+         0.7674314081668854
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_plain/002.png",
+       "sha256": "8aa29a2d1a4a059dd195a3470f579020cef606da9c7a24ab2f850a856df4914d",
+       "seconds": 1.659,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2707393765449524,
+         0.593881368637085
+        ],
+        "y_top": [
+         0.22067046165466309,
+         0.7770590037107468
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_plain/003.png",
+       "sha256": "a4146cee69a46f8c6b6ec86d126cba2f9d36c7346527d22d6c7e0019e942916f",
+       "seconds": 1.879,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2282596081495285,
+         0.5705592632293701
+        ],
+        "y_top": [
+         0.22444868087768555,
+         0.7851635068655014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "day_target_absent_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "target_absent",
+     "frames": [
+      {
+       "path": "rgb/day_target_absent_shelf/000.png",
+       "sha256": "9b281e114d82f5af0d8f08375f127ab6a63d8496a942056d210220ca075fdcf9",
+       "seconds": 1.859,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0350501,
+         0.4982132,
+         -0.8663458,
+         8.3813324
+        ],
+        [
+         -0.9993854,
+         0.017473,
+         -0.0303842,
+         -9.0848303
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985195,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3813324,
+         -9.0848303,
+         2.9114265
+        ],
+        "focus": [
+         10.0014677,
+         -9.0280094,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0350501,
+          0.4982133,
+          -0.8663458,
+          8.3813324
+         ],
+         [
+          -0.9993855,
+          0.0174731,
+          -0.0303842,
+          -9.0848303
+         ],
+         [
+          -1e-07,
+          0.8668784,
+          0.4985196,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.30699828267097473,
+         0.6209019422531128
+        ],
+        "y_top": [
+         0.21623176336288452,
+         0.763673335313797
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_shelf/001.png",
+       "sha256": "f24a56496c9ac3596a2185a43254e9ab4f6d4eff90cc15b0e3fdfb013a920997",
+       "seconds": 1.761,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0358597,
+         0.4968596,
+         -0.8670897,
+         8.3911934
+        ],
+        [
+         -0.9993567,
+         0.0178286,
+         -0.0311136,
+         -9.1975365
+        ],
+        [
+         -1e-07,
+         0.8676478,
+         0.4971793,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3911934,
+         -9.1975365,
+         2.9114265
+        ],
+        "focus": [
+         10.0170908,
+         -9.1391945,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0358598,
+          0.4968597,
+          -0.8670897,
+          8.3911934
+         ],
+         [
+          -0.9993568,
+          0.0178287,
+          -0.0311138,
+          -9.1975365
+         ],
+         [
+          -1e-07,
+          0.8676478,
+          0.4971794,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.25187361240386963,
+         0.5678661465644836
+        ],
+        "y_top": [
+         0.21839046478271484,
+         0.7674314081668854
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_shelf/002.png",
+       "sha256": "3dc0ec7d364b7c6b8bf9505f11fa2d263413d31f0f3bad3bbe394eb8396059d6",
+       "seconds": 1.655,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1396627,
+         0.4931902,
+         -0.8586372,
+         8.4088917
+        ],
+        [
+         -0.9901991,
+         0.069562,
+         -0.1211066,
+         -9.3092804
+        ],
+        [
+         -0.0,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4088917,
+         -9.3092804,
+         2.9114265
+        ],
+        "focus": [
+         10.0160551,
+         -9.0825977,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1396628,
+          0.4931902,
+          -0.8586372,
+          8.4088917
+         ],
+         [
+          -0.9901991,
+          0.0695621,
+          -0.1211066,
+          -9.3092804
+         ],
+         [
+          0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2707393765449524,
+         0.593881368637085
+        ],
+        "y_top": [
+         0.22067046165466309,
+         0.7770590037107468
+        ]
+       }
+      },
+      {
+       "path": "rgb/day_target_absent_shelf/003.png",
+       "sha256": "3e301bf5fce2a1766c6c2f057912e85f7342d13e6bb432694b84775ae5b48756",
+       "seconds": 1.557,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.1748946,
+         0.488915,
+         -0.8546192,
+         8.4419022
+        ],
+        [
+         -0.9845871,
+         0.0868471,
+         -0.1518081,
+         -9.4467773
+        ],
+        [
+         -0.0,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4419022,
+         -9.4467773,
+         2.9114265
+        ],
+        "focus": [
+         10.0463867,
+         -9.1617689,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.1748945,
+          0.488915,
+          -0.8546192,
+          8.4419022
+         ],
+         [
+          -0.9845872,
+          0.0868471,
+          -0.151808,
+          -9.4467773
+         ],
+         [
+          0.0,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2282596081495285,
+         0.5705592632293701
+        ],
+        "y_top": [
+         0.22444868087768555,
+         0.7851635068655014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_same_instance_plain",
+     "condition": "기존 야외 배경",
+     "label": "same_instance",
+     "frames": [
+      {
+       "path": "rgb/night_lit_same_instance_plain/000.png",
+       "sha256": "b8874e407f28c41693e726257efc53c9bf249c7150009cadea11e392f06f162b",
+       "seconds": 1.485,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3745715916156769,
+         0.5929284691810608
+        ],
+        "y_top": [
+         0.26791566610336304,
+         0.7497513592243195
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_plain/001.png",
+       "sha256": "6e68223fbd9be3240de61d1c9b1cf64d583b29cb954107ad58b5d88c8e5785fe",
+       "seconds": 1.712,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3230467438697815,
+         0.5430375337600708
+        ],
+        "y_top": [
+         0.2695956230163574,
+         0.7548679262399673
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_plain/002.png",
+       "sha256": "d260911aeb510479094da80f771824c5de92032c01acd9b35c04e468edd5246b",
+       "seconds": 1.548,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3424009084701538,
+         0.5764809846878052
+        ],
+        "y_top": [
+         0.2647469639778137,
+         0.7627406120300293
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_plain/003.png",
+       "sha256": "ebcb39d92a42a0148930ba80c21a63d1f4ab7e1b58923fb62fa1843e51a01616",
+       "seconds": 1.582,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3040076494216919,
+         0.5517866015434265
+        ],
+        "y_top": [
+         0.266113817691803,
+         0.7702477425336838
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_same_instance_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "same_instance",
+     "frames": [
+      {
+       "path": "rgb/night_lit_same_instance_shelf/000.png",
+       "sha256": "18853919f72f054cce7f153834983bb6d2b8cbf58aeebe97556185e67cfadce5",
+       "seconds": 1.426,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3745715916156769,
+         0.5929284691810608
+        ],
+        "y_top": [
+         0.26791566610336304,
+         0.7497513592243195
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_shelf/001.png",
+       "sha256": "a9df2da0c9ec377647f7667cbf4caf1f5b40b161657bdc428f1b922e93340c7c",
+       "seconds": 1.669,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3230467438697815,
+         0.5430375337600708
+        ],
+        "y_top": [
+         0.2695956230163574,
+         0.7548679262399673
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_shelf/002.png",
+       "sha256": "8c4a3daf3aa5cc7b5e3043297875c49ff41c5fb308ae23d85f07a2c6693d3c86",
+       "seconds": 1.615,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3424009084701538,
+         0.5764809846878052
+        ],
+        "y_top": [
+         0.2647469639778137,
+         0.7627406120300293
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_same_instance_shelf/003.png",
+       "sha256": "797d842548feadebec3b398c6191582a9d473258d3423f1a764856c1e63464d6",
+       "seconds": 1.634,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3040076494216919,
+         0.5517866015434265
+        ],
+        "y_top": [
+         0.266113817691803,
+         0.7702477425336838
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_different_instance_plain",
+     "condition": "기존 야외 배경",
+     "label": "different_instance",
+     "frames": [
+      {
+       "path": "rgb/night_lit_different_instance_plain/000.png",
+       "sha256": "7d64a559d126fabdbd49cbf6272064a2e196820fc206e366bc57a9854979d562",
+       "seconds": 1.497,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3052164912223816,
+         0.6180832386016846
+        ],
+        "y_top": [
+         0.21682024002075195,
+         0.7657604366540909
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_plain/001.png",
+       "sha256": "053aecb0e438655ae2e2a917f84157d3c18e069947543224fedb1a6e65cb52be",
+       "seconds": 1.668,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2488420605659485,
+         0.5690776109695435
+        ],
+        "y_top": [
+         0.21958523988723755,
+         0.7716029584407806
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_plain/002.png",
+       "sha256": "54a7788ed09b79617c65f5e23a36d13ab451f3a47b03e1c10e3977e9e58993e5",
+       "seconds": 1.825,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2664722502231598,
+         0.6009239554405212
+        ],
+        "y_top": [
+         0.22338318824768066,
+         0.7845084518194199
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_plain/003.png",
+       "sha256": "f3e8215c16a2d0ff42dea1a58dfeebe2c2c0b86481f01eb59ff9190a32ff7905",
+       "seconds": 1.764,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.22478921711444855,
+         0.5776197910308838
+        ],
+        "y_top": [
+         0.22524619102478027,
+         0.7940835356712341
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_different_instance_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "different_instance",
+     "frames": [
+      {
+       "path": "rgb/night_lit_different_instance_shelf/000.png",
+       "sha256": "1dde9ed35086995861305b0b8b1934f40e845440910f73bdeb2c86e51e0824da",
+       "seconds": 1.764,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3052164912223816,
+         0.6180832386016846
+        ],
+        "y_top": [
+         0.21682024002075195,
+         0.7657604366540909
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_shelf/001.png",
+       "sha256": "dc85e61e90ba0443d5efa246063a2eac228b53c4b2e1e286fab1c2247bc938d0",
+       "seconds": 1.648,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2488420605659485,
+         0.5690776109695435
+        ],
+        "y_top": [
+         0.21958523988723755,
+         0.7716029584407806
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_shelf/002.png",
+       "sha256": "2c0559dcf2c8000b8d5a41654e47e77cd35c58d864013fb02466a185304883c2",
+       "seconds": 1.72,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2664722502231598,
+         0.6009239554405212
+        ],
+        "y_top": [
+         0.22338318824768066,
+         0.7845084518194199
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_different_instance_shelf/003.png",
+       "sha256": "589795da19212ad244bc8f2610457ee39b67589f2ac35e9cff5134c3c7e2bd2b",
+       "seconds": 1.763,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.22478921711444855,
+         0.5776197910308838
+        ],
+        "y_top": [
+         0.22524619102478027,
+         0.7940835356712341
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_target_absent_plain",
+     "condition": "기존 야외 배경",
+     "label": "target_absent",
+     "frames": [
+      {
+       "path": "rgb/night_lit_target_absent_plain/000.png",
+       "sha256": "bbb20b5cf66f9013053c98acd47e00c04747dd5bbfb696e7a5df84edf27858f5",
+       "seconds": 1.703,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3052164912223816,
+         0.6180832386016846
+        ],
+        "y_top": [
+         0.21682024002075195,
+         0.7657604366540909
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_plain/001.png",
+       "sha256": "8f2a62e05e9b967d23481f709a27c9dfd6e15f34bcb7280c310c89aa248a0c77",
+       "seconds": 1.738,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2488420605659485,
+         0.5690776109695435
+        ],
+        "y_top": [
+         0.21958523988723755,
+         0.7716029584407806
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_plain/002.png",
+       "sha256": "ca13af19cb7baa67923e3d5f44ce549c3b17d3733abe89e549dd5e0133552271",
+       "seconds": 1.6,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2664722502231598,
+         0.6009239554405212
+        ],
+        "y_top": [
+         0.22338318824768066,
+         0.7845084518194199
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_plain/003.png",
+       "sha256": "0825922eb3670fef001ce4b6fd18c6a2ed57a5c57b203257ce9c1431b8702456",
+       "seconds": 1.543,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.22478921711444855,
+         0.5776197910308838
+        ],
+        "y_top": [
+         0.22524619102478027,
+         0.7940835356712341
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "night_lit_target_absent_shelf",
+     "condition": "상품 진열대 배경",
+     "label": "target_absent",
+     "frames": [
+      {
+       "path": "rgb/night_lit_target_absent_shelf/000.png",
+       "sha256": "1a90c7788503c449866a6b760dcb890ed7e6065028c2a70465e04face0687b49",
+       "seconds": 1.505,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0524862,
+         0.4978323,
+         -0.8656837,
+         8.3830595
+        ],
+        [
+         -0.9986216,
+         0.0261653,
+         -0.0454992,
+         -9.1130676
+        ],
+        [
+         -1e-07,
+         0.8668784,
+         0.4985194,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3830595,
+         -9.1130676,
+         2.9114265
+        ],
+        "focus": [
+         10.0019569,
+         -9.0279799,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0524864,
+          0.4978324,
+          -0.8656836,
+          8.3830595
+         ],
+         [
+          -0.9986216,
+          0.0261655,
+          -0.0454994,
+          -9.1130676
+         ],
+         [
+          0.0,
+          0.8668784,
+          0.4985195,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.0,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.3052164912223816,
+         0.6180832386016846
+        ],
+        "y_top": [
+         0.21682024002075195,
+         0.7657604366540909
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_shelf/001.png",
+       "sha256": "2af6e95cc5caccd72c7cbefd3779688ae3ad0b8a88555f8a2e781300cc7c72bc",
+       "seconds": 1.525,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.0707148,
+         0.4959346,
+         -0.8654758,
+         8.3990669
+        ],
+        [
+         -0.9974964,
+         0.0351578,
+         -0.0613557,
+         -9.2535629
+        ],
+        [
+         -1e-07,
+         0.8676479,
+         0.4971792,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.3990669,
+         -9.2535629,
+         2.9114265
+        ],
+        "focus": [
+         10.0219383,
+         -9.1385136,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.0707148,
+          0.4959346,
+          -0.8654758,
+          8.3990669
+         ],
+         [
+          -0.9974965,
+          0.0351578,
+          -0.0613556,
+          -9.2535629
+         ],
+         [
+          -1e-07,
+          0.8676479,
+          0.4971792,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.4,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2488420605659485,
+         0.5690776109695435
+        ],
+        "y_top": [
+         0.21958523988723755,
+         0.7716029584407806
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_shelf/002.png",
+       "sha256": "aecb4c5ac00bde8c2030d24feb11d9e542b1b0bbb57ba6584d75e5b957b57c50",
+       "seconds": 1.515,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2083947,
+         0.4871365,
+         -0.8480977,
+         8.4343414
+        ],
+        [
+         -0.9780448,
+         0.1037955,
+         -0.1807066,
+         -9.4195166
+        ],
+        [
+         -1e-07,
+         0.8671359,
+         0.4980717,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4343414,
+         -9.4195166,
+         2.9114265
+        ],
+        "focus": [
+         10.0217781,
+         -9.0812769,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2083948,
+          0.4871364,
+          -0.8480977,
+          8.4343414
+         ],
+         [
+          -0.9780448,
+          0.1037956,
+          -0.1807066,
+          -9.4195166
+         ],
+         [
+          -0.0,
+          0.8671359,
+          0.4980717,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 0.8,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.2664722502231598,
+         0.6009239554405212
+        ],
+        "y_top": [
+         0.22338318824768066,
+         0.7845084518194199
+        ]
+       }
+      },
+      {
+       "path": "rgb/night_lit_target_absent_shelf/003.png",
+       "sha256": "5de2f0071674da3be78e4374ba19c6edafe0460b1b4abef2134014ac4240b698",
+       "seconds": 1.537,
+       "camera": "Matched input camera",
+       "camera_matrix_world": [
+        [
+         0.2600415,
+         0.4794853,
+         -0.8381362,
+         8.4867697
+        ],
+        [
+         -0.9655975,
+         0.1291285,
+         -0.2257153,
+         -9.5808744
+        ],
+        [
+         1e-07,
+         0.8679975,
+         0.4965686,
+         2.9114265
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "a4374cea0daf0fd6e25bc38cec8a8bc3ec7bff2bf69f5b1ad62ca78cba1b6495",
+       "camera_pose": {
+        "location": [
+         8.4867697,
+         -9.5808744,
+         2.9114265
+        ],
+        "focus": [
+         10.0603094,
+         -9.1571102,
+         1.9791552
+        ],
+        "lens_mm": 24.0,
+        "matrix_world": [
+         [
+          0.2600415,
+          0.4794853,
+          -0.8381362,
+          8.4867697
+         ],
+         [
+          -0.9655975,
+          0.1291285,
+          -0.2257153,
+          -9.5808744
+         ],
+         [
+          1e-07,
+          0.8679975,
+          0.4965686,
+          2.9114265
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       },
+       "timestamp": 1.2000000000000002,
+       "evaluation_bbox": {
+        "in_front": true,
+        "x": [
+         0.22478921711444855,
+         0.5776197910308838
+        ],
+        "y_top": [
+         0.22524619102478027,
+         0.7940835356712341
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

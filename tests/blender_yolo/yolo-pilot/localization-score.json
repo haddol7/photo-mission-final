@@ -1,0 +1,775 @@
+{
+  "metric": "class-agnostic max proposal IoU >= 0.5 with visible image-clipped projected 3D bounds; positives only, denominator includes misses; absent branch counts boxes, not false approvals",
+  "queries": [
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "day_front_solo",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "day_front_surround",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 4,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "night_front_solo",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "night_front_surround",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 4,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "different_solo",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "different_surround",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/CokeCan/solo.json",
+      "id": "different_target_at_side",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 4,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "near_day_solo",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 2,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "near_day_surround",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 4,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "night_lit_solo",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 4,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "night_lit_surround",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 2,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "different_instance_solo",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 2,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "different_instance_surround",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 2,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/barrel/solo.json",
+      "id": "different_instance_target_at_side",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 4,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "day_front_solo",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "day_front_surround",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 4,
+      "gt_eligible": 5,
+      "localized": 4
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "night_front_solo",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 2,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 2
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "night_front_surround",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 2,
+      "gt_eligible": 5,
+      "localized": 2
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "different_solo",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "different_surround",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 2,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "clutter/iMacPro/solo.json",
+      "id": "different_target_at_side",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 2,
+      "multiple": 1,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_same_instance_plain",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_same_instance_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_different_instance_plain",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_different_instance_shelf",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_target_absent_plain",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_target_absent_shelf",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_same_instance_plain",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_same_instance_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_different_instance_plain",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_different_instance_shelf",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 1,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_target_absent_plain",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_lit_target_absent_shelf",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_side_plain",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 1,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "day_side_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_side_plain",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 2,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/CokeCan/plain.json",
+      "id": "night_side_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 1,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_same_instance_plain",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 2,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_same_instance_shelf",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_different_instance_plain",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 2,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_different_instance_shelf",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_target_absent_plain",
+      "label": "target_absent",
+      "N": 4,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "day_target_absent_shelf",
+      "label": "target_absent",
+      "N": 4,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_same_instance_plain",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 4,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_same_instance_shelf",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_different_instance_plain",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 3,
+      "multiple": 1,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_different_instance_shelf",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 1,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_target_absent_plain",
+      "label": "target_absent",
+      "N": 4,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/barrel/plain.json",
+      "id": "night_lit_target_absent_shelf",
+      "label": "target_absent",
+      "N": 4,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "day_same_instance_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 0,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "day_different_instance_shelf",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "day_target_absent_shelf",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "night_lit_same_instance_shelf",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 2,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "night_lit_different_instance_shelf",
+      "label": "different_instance",
+      "N": 5,
+      "has_box": 2,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "busy-background/HeldOutCan/plain.json",
+      "id": "night_lit_target_absent_shelf",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/side/CokeCan/manifest.json",
+      "id": "side_day",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 3,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "yolo-pilot/side/CokeCan/manifest.json",
+      "id": "side_night",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 1,
+      "gt_eligible": 5,
+      "localized": 5
+    },
+    {
+      "manifest": "yolo-pilot/side/CokeCan/manifest.json",
+      "id": "absent_day",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/side/CokeCan/manifest.json",
+      "id": "clone_only_day",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 5,
+      "multiple": 3,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/side/iMacPro/manifest.json",
+      "id": "side_day",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 3,
+      "multiple": 3,
+      "gt_eligible": 5,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/side/iMacPro/manifest.json",
+      "id": "side_night",
+      "label": "same_instance",
+      "N": 5,
+      "has_box": 3,
+      "multiple": 3,
+      "gt_eligible": 5,
+      "localized": 3
+    },
+    {
+      "manifest": "yolo-pilot/side/iMacPro/manifest.json",
+      "id": "absent_day",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/side/iMacPro/manifest.json",
+      "id": "clone_only_day",
+      "label": "target_absent",
+      "N": 5,
+      "has_box": 3,
+      "multiple": 3,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "near_day",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "far_day",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 3,
+      "gt_eligible": 4,
+      "localized": 4
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "distance_day",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 2,
+      "multiple": 1,
+      "gt_eligible": 4,
+      "localized": 2
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "dusk",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 2,
+      "multiple": 0,
+      "gt_eligible": 4,
+      "localized": 2
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "night_lit",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 3,
+      "multiple": 1,
+      "gt_eligible": 4,
+      "localized": 3
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "light_fog",
+      "label": "same_instance",
+      "N": 4,
+      "has_box": 2,
+      "multiple": 1,
+      "gt_eligible": 4,
+      "localized": 2
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "target_absent",
+      "label": "target_absent",
+      "N": 4,
+      "has_box": 0,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "different_instance",
+      "label": "different_instance",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "print_replay",
+      "label": "print_replay",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 1,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "screen_replay",
+      "label": "screen_replay",
+      "N": 4,
+      "has_box": 1,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    },
+    {
+      "manifest": "yolo-pilot/extra/hydrant.json",
+      "id": "exact_rgb_repeat",
+      "label": "replay",
+      "N": 4,
+      "has_box": 4,
+      "multiple": 0,
+      "gt_eligible": 0,
+      "localized": 0
+    }
+  ],
+  "unique_frames": {
+    "detections-v2.json": {
+      "count": 412,
+      "median_inference_ms": 49.9
+    },
+    "side-detections.json": {
+      "count": 76,
+      "median_inference_ms": 50.7
+    },
+    "extra-detections.json": {
+      "count": 73,
+      "median_inference_ms": 51.4
+    }
+  },
+  "offcentre": {
+    "CokeCan/side_day": {
+      "frames": 5,
+      "localized": 5,
+      "considered": 5,
+      "retained": 1,
+      "ready": 0
+    },
+    "CokeCan/side_night": {
+      "frames": 5,
+      "localized": 5,
+      "considered": 5,
+      "retained": 2,
+      "ready": 0
+    }
+  }
+}

@@ -261,12 +261,12 @@ for folder,bank,plan,title,old_path in retests:
                 c['previousCase']=previous[i]['id']
                 c['previousState']=previous[i]['state']
 
-def add_paired_replay(path, detections):
+def add_paired_replay(path, detections, preliminary=False):
     replay = read(path)
     manifest_path = AUDIT / replay['manifest']
     assert digest(manifest_path) == replay['manifest_sha256']
     manifest = read(manifest_path)
-    obj = replay['model']
+    obj = 'CokeCan' if replay['model']=='HeldOutCan' else replay['model']
     target = next(t for t in manifest['targets'] if t['id'] == obj)
     folder = manifest_path.parent
     source = str(path.relative_to(AUDIT))
@@ -295,8 +295,8 @@ def add_paired_replay(path, detections):
         host = next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==obj)
         assert [f['p'] for f in host_frames] == [f['p'] for f in host['frames']]
     else:
-        host = add('후보 탐색 비교 · 공통 등록', obj, 'enroll', registration['status'], 'day',
-                   host_frames, note=registration.get('reason',''), source=source)
+        host = add('예비 실행 · 공통 등록' if preliminary else '후보 탐색 비교 · 공통 등록',
+                   obj, 'enroll', registration['status'], 'day', host_frames, note=registration.get('reason',''), source=source)
         if obj in daily_names: credit_daily(host, obj)
     specs = {q['id']:q for q in target['queries']}
     for qid, pair in replay['queries'].items():
@@ -309,7 +309,8 @@ def add_paired_replay(path, detections):
                   else '중앙 물건과 주변 물건 2개' if qid.endswith('_surround')
                   else pair.get('layout', spec.get('condition', qid)))
         label = pair.get('scene_label', 'clone_stress' if qid.endswith('_target_at_side') else pair['label'])
-        light = pair.get('lighting') or spec.get('lighting') or ('night_lit' if 'night' in qid else 'day')
+        light = pair.get('lighting') or spec.get('lighting') or (qid if qid in ('light_fog','dusk') else
+                'night_lit' if 'night' in qid else 'day' if obj!='hydrant' or 'day' in qid else None)
         cohort = []
         for mode, title in [('baseline','기존 중앙 조준'), ('yolo','YOLOv5 후보 탐색')]:
             result = pair[mode]
@@ -317,9 +318,12 @@ def add_paired_replay(path, detections):
             reason = result.get('reason','')
             if result['status'] in ('not_registered','unexecuted'):
                 reason = '인증 미실행. 아래 프레임은 예정된 시험 입력입니다. ' + reason
+            if preliminary:
+                title = '예비 실행 · ' + title
+                reason = '전경 마스크 검증을 수정하기 전의 예비 실행입니다. 최종 비교 집계에서 제외했습니다. ' + reason
             c = add(title, obj, label, result['status'], layout, inputs, refs=host_frames[:1],
                     note=reason, source=source, parent=host['id'], lighting=light)
-            c.update(layout=layout, query=qid)
+            c.update(layout=conditions.get(layout,layout), query=qid, method=mode)
             if 'fallback' in result:
                 c['usedFallback'] = result['fallback']
             if obj in daily_names: credit_daily(c, obj)
@@ -367,6 +371,12 @@ if all(path.is_file() for path in pilot_files):
                 if obj in daily_names: credit_daily(c,obj)
     for path in sorted(pilot.glob('replay-side*.json')):
         add_paired_replay(path, read(pilot/'side-detections.json')['frames'])
+    if (pilot/'replay-HeldOutCan.json').exists():
+        add_paired_replay(pilot/'replay-HeldOutCan.json',detections)
+    if (pilot/'replay-extra-hydrant.json').exists():
+        add_paired_replay(pilot/'replay-extra-hydrant.json',read(pilot/'extra-detections.json')['frames'])
+    for path in sorted((pilot/'preflight-stale-prior').glob('replay-*.json')):
+        add_paired_replay(path,detections,preliminary=True)
 
 for c in cases:
     for f in c['frames']+c['refs']:

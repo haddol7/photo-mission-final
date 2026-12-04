@@ -1,0 +1,2 @@
+PASS: proposed boxes, guidance and paired baseline on case 575
+PASS: http://127.0.0.1:8567/ 776 cases, 17 objects, both roles, night and angle filters, paired navigation, images and mobile width.
