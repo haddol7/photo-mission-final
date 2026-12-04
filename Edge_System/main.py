@@ -9,6 +9,8 @@ from uuid import UUID
 # Keep CPU inference from using every core while WebRTC is decoding video.
 # OpenMP reads this setting when the native libraries are first imported.
 os.environ.setdefault("OMP_NUM_THREADS", "2")
+# Feature geometry uses small matrices; reserve CPU time for the incoming video.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import cv2
 from publisher import Publisher
