@@ -5,3 +5,5 @@
 *.cjs text eol=lf
 *.html text eol=lf
 *.log -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# The executed script's CRLF bytes are also identified by the replay hashes.
+yolo-pilot/v2-probe/appearance_shared.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
