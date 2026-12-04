@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "purpose": "Paired search for the previously enrolled physical Coke can among nearby objects. The can has no canonical COCO class. Detection of multiple true bottles is scored independently.",
+  "registration": "clutter/CokeCan/solo.json; original 18 frames",
+  "frame_count_each": 5,
+  "camera": "Existing five-frame front arc, widened by 1.65 in 3D around target midpoint. Each take has its own fixed yaw offset in degrees. No visibility or recognition-driven camera adaptation.",
+  "units": "Positions are viewed from the first reference camera, expressed in multiples of the target height. Positive first axis is camera-right; positive second axis is toward camera. Floor heights align.",
+  "instances": {
+    "target": ["Public_CokeCan", null, 1.0],
+    "clone": ["Public_CokeCan", null, 1.0],
+    "glass": ["Public_CokeBottle", "bottle", 1.35],
+    "metal": ["Public_WaterBottle", "bottle", 1.35],
+    "glass2": ["Public_CokeBottle", "bottle", 1.25],
+    "screen": ["Public_iMacPro", "tv", 1.8],
+    "other_can": ["Public_Pepsi", null, 1.0]
+  },
+  "classification_note": "The computer monitor is mapped to COCO tv as an explicit proxy; pc monitors have no dedicated category. Cans have no dedicated category. Each glass bottle copy and clone is a separately placed Blender mesh instance.",
+  "order": ["id","scene_kind","lighting","camera_yaw_offset_deg","placement"],
+  "queries": [
+    ["two_center_day","can_with_two_bottles","day",0,{"glass":[-0.67,-0.04],"target":[0,0],"metal":[0.69,-0.04]}],
+    ["two_left_day","can_with_two_bottles","day",2,{"target":[-0.68,0],"glass":[0,-0.04],"metal":[0.68,-0.04]}],
+    ["two_right_day","can_with_two_bottles","day",-2,{"metal":[-0.69,-0.04],"glass":[0,-0.04],"target":[0.68,0]}],
+    ["two_center_night","can_with_two_bottles","night_lit",3,{"metal":[-0.68,-0.04],"target":[0,0],"glass":[0.69,-0.04]}],
+    ["three_swap_night","can_with_three_bottles","night_lit",-3,{"glass":[-0.93,-0.1],"target":[-0.32,0],"metal":[0.29,-0.1],"glass2":[0.93,-0.08]}],
+    ["three_swap_day","can_with_three_bottles","day",4,{"glass2":[-0.93,-0.08],"metal":[-0.29,-0.1],"target":[0.32,0],"glass":[0.93,-0.1]}],
+    ["mixed_center_day","mixed_categories","day",-4,{"screen":[-0.99,-0.85],"target":[0,0.08],"metal":[0.72,0]}],
+    ["mixed_right_night","mixed_categories","night_lit",5,{"metal":[-0.77,0],"screen":[-0.15,-1.08],"target":[0.76,0.03]}],
+    ["occluded_left_day","partial_occlusion","day",-5,{"target":[-0.27,0],"glass":[-0.03,0.49],"metal":[0.8,-0.16]}],
+    ["occluded_right_night","partial_occlusion","night_lit",6,{"target":[0.27,0],"metal":[0.03,0.48],"glass":[-0.8,-0.16]}],
+    ["crowd_five_day","five_instances","day",-6,{"glass":[-1.03,-0.1],"other_can":[-0.50,0.05],"target":[0.08,-0.06],"metal":[0.7,0.03],"screen":[0.86,-1.05]}],
+    ["absent_two_day","only_two_bottles","day",7,{"glass":[-0.43,0],"metal":[0.43,-0.02]}],
+    ["absent_three_night","only_three_bottles","night_lit",-7,{"glass2":[-0.68,0],"metal":[0,0.05],"glass":[0.68,-0.04]}],
+    ["absent_mixed_day","absent_mixed","day",8,{"metal":[-0.65,0],"other_can":[0,0.06],"screen":[0.75,-0.85]}],
+    ["clone_center_day","clone_only","day",-8,{"metal":[-0.70,0],"clone":[0,0],"glass":[0.70,0]}],
+    ["clone_right_night","clone_only","night_lit",9,{"glass":[-0.70,0],"metal":[0,0],"clone":[0.7,0]}]
+  ]
+}

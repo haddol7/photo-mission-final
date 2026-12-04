@@ -1,0 +1,9 @@
+{
+  "status": "input_rejected",
+  "query": "two_center_day",
+  "frame": {
+    "path": "two_center_day_000.png",
+    "sha256": "63aa01004be569bfa11bac173f37b60624bb56dbedc814ee8433eead99823c98"
+  },
+  "note": "왼쪽에 병 여러 개와 흰 받침대, 타원형 판이 하나의 물체처럼 렌더링됐습니다. 이 메시의 전체 영역을 병 하나의 정답으로 사용할 수 없어 검출과 인증 채점을 중단했습니다."
+}

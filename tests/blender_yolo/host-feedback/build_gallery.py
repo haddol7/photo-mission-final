@@ -536,6 +536,174 @@ if all((improved/f'replay-{s}.json').is_file() for s in series):
                 arm = 'recapture-v5' if stage==recapture else 'shared'
                 add_paired_replay(stage/'replay-shared.json',read(stage/'detections.json')['frames'],holdout=arm)
 
+def add_multi_adoption(folder):
+    replay, manifest, detection, score = [read(folder/name) for name in ('replay.json','manifest.json','detections.json','score.json')]
+    prefix_file=folder/'first-finish.json'
+    pixel_file=folder/'pixel-audit.json'
+    prefixes=read(prefix_file) if prefix_file.exists() else None
+    pixels=read(pixel_file) if pixel_file.exists() else None
+    assert digest(folder/'manifest.json')==replay['manifest_sha256'] and digest(folder/'detections.json')==replay['detections_sha256']
+    target=manifest['targets'][0]
+    assert score['manifest_sha256']==replay['manifest_sha256'] and score['replay_sha256']==digest(folder/'replay.json')
+    reg=replay['registration']
+    host=next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==target['id']
+              and [f['p'] for f in c['frames']]==[f['sha256'] for f in target['registration']])
+    assert reg['artifact_sha256']==replay['bank_sha256']
+    assert [f['sha256'] for f in reg['trace']]==[f['p'] for f in host['frames']]
+    output_masks=OUT/'masks'
+    output_masks.mkdir(exist_ok=True)
+    verified_masks={}
+    def track_evidence(t,rgb):
+        data={k:t[k] for k in ('cls','box','observed_box','count','appearance','ready','consistent') if k in t}
+        key=t.get('observed_mask_sha256')
+        if key:
+            src=folder/t['observed_mask_path']
+            dest=output_masks/(key+'.png')
+            if key not in verified_masks:
+                assert digest(src)==key
+                if not dest.exists():shutil.copyfile(src,dest)
+                assert digest(dest)==key
+                with Image.open(dest) as im:
+                    verified_masks[key]=im.size
+                    assert im.format=='PNG'
+            with Image.open(PHOTOS/(rgb+'.png')) as original:
+                assert original.size==verified_masks[key]==tuple(t['observed_mask_size'])
+            data['mask']=key
+        return data
+    modes={'baseline':'기존 중앙 조준','central_guard':'외관 검사 포함 중앙 조준','yolo':'YOLOv5 후보 탐색'}
+    layouts={'can_with_two_bottles':'등록 캔과 병 두 개','can_with_three_bottles':'등록 캔과 병 세 개',
+             'mixed_categories':'병과 모니터가 함께 있는 장면','partial_occlusion':'물체가 일부 가려진 장면',
+             'five_instances':'다섯 물체가 모인 장면','only_two_bottles':'등록 캔 없이 병 두 개',
+             'only_three_bottles':'등록 캔 없이 병 세 개','absent_mixed':'등록 캔 없이 여러 종류의 물체',
+             'clone_only':'등록 캔 없이 외형이 같은 복제 캔'}
+    for scene in target['queries']:
+        qid=scene['id']
+        runs=replay['queries'][qid]
+        qscore=score['queries'][qid]
+        files=scene['frames']
+        assert [f['sha256'] for f in files]==[f['sha256'] for f in qscore['frames']]
+        peers=[]
+        for mode,title in modes.items():
+            r=runs[mode]
+            trace=r['trace']
+            if trace:
+                assert [f['sha256'] for f in trace]==[f['sha256'] for f in files]
+            else:assert r['status'] in ('not_registered','unexecuted','not_run')
+            frames=[]
+            for i,(item,truth) in enumerate(zip(files,qscore['frames'],strict=True)):
+                key=photo(folder,item)
+                t=trace[i] if trace else {}
+                f=frame(key,t)
+                f['timestamp']=item['timestamp']
+                f['sceneEvaluation']=truth
+                if mode=='yolo':
+                    f.update(proposals=detection['frames'][key]['dets'], selectedTrack=t.get('chosen_track'),
+                             tracks=[{'id':tr['track'],**track_evidence(tr,key)} for tr in t.get('tracks',[])],
+                             duplicates=t.get('duplicate_proposals',[]))
+                observation=track_evidence(t,key)
+                if observation.get('mask') or observation.get('observed_box'):
+                    f['observation']=observation
+                frames.append(f)
+            decision=qscore['decisions'][mode]
+            assert decision['status']==r['status']
+            reason=r['reason']
+            if decision.get('physical_false_accept'):
+                reason='물리적 개체 오승인. '+reason
+            if not trace:
+                reason='인증 미실행. '+reason
+            category=scene.get('scene_kind',qid)
+            kind=layouts.get(category,category)
+            slot=next((name for token,name in (('_left_','왼쪽'),('_right_','오른쪽'),('_center_','가운데')) if token in qid),None)
+            condition=kind+(' / '+('복제 캔' if category=='clone_only' else '등록 캔')+' '+slot if slot else '')
+            c=add('다중 물체 · '+title,target['id'],scene['label'],r['status'],condition,frames,refs=host['frames'][:1],
+                  note=reason,source=(folder/'replay.json').relative_to(AUDIT).as_posix(),parent=host['id'],lighting=scene['lighting'])
+            c.update(query=qid,method=mode,layout=kind,bankHash=replay['bank_sha256'],route=r.get('route'),usedFallback=r.get('fallback',False),timing=r.get('timing'),
+                     scoredDecision=decision,scoreSource=(folder/'score.json').relative_to(AUDIT).as_posix())
+            if prefixes and pixels:
+                assert prefixes['replay_sha256']==pixels['replay_sha256']==score['replay_sha256']
+                early=prefixes['queries'][qid][mode]
+                assert early['full_status']==r['status']
+                c['earlyFinish']={'tested':early['tested']}
+                if early['tested']:
+                    j=early['frame_index']
+                    actual=early['first_finish']
+                    p=pixels['queries'][qid][mode]['first_ready']
+                    assert early['rgb_sha256']==frames[j]['p']==p['frame_sha256']
+                    assert [f['sha256'] for f in actual['trace']]==[f['p'] for f in frames[:j+1]]
+                    m=track_evidence(actual,frames[j]['p']).get('mask')
+                    if actual['status']=='approved':
+                        assert m==actual['approved_mask_sha256']==Path(p['foreground_mask']).stem
+                    c['earlyFinish'].update(frame=j,timestamp=early['timestamp'],status=states[actual['status']],
+                                            reason=actual['reason'],instance=p['actual_id'],pixelStatus=p['status'],mask=m)
+            if not frames:c['cover']=host['frames'][0]['p']
+            if category=='clone_only':c['label']='외형이 같은 다른 개체'
+            if target['id'] in daily_names:credit_daily(c,target['id'])
+            peers.append(c)
+        for c in peers:c['armPeers']=[p['id'] for p in peers if p['id']!=c['id']]
+
+multi=pilot/'multi-adoption'
+if all((multi/name).is_file() for name in ('replay.json','manifest.json','detections.json','score.json')):
+    add_multi_adoption(multi)
+    host_path=multi/'bottle-hosts.json'
+    if host_path.is_file():
+        for record in read(host_path)['targets']:
+            manifest=AUDIT/record['manifest']
+            assert digest(manifest)==record['manifest_sha256']
+            reg=record['registration']
+            entries=read(manifest)['targets'][0]['registration']
+            fs=[]
+            for entry,step in zip(entries,reg['trace'],strict=True):
+                key=photo(manifest.parent,entry)
+                assert key==step['sha256']
+                fs.append(frame(key,step))
+            obj=record['model']
+            old=next(c for c in cases if c['objectKey']==obj and c['role']=='host'
+                     and [f['p'] for f in c['frames']]==[f['p'] for f in fs])
+            c=add('다중 물체 · 병 등록 재시험',obj,'enroll',reg['status'],'day',fs,note=reg['reason'],source=host_path.relative_to(AUDIT).as_posix())
+            c.update(previousCase=old['id'],previousState=old['state'],hostRecheck=True)
+            if obj=='CokeBottle':
+                c['note']='병 여러 개와 받침대가 포함된 원본 합본 입력입니다. 단일 병 등록 지표에서 제외했습니다. '+c['note']
+            if obj in daily_names:credit_daily(c,obj)
+    preflight=multi/'preflight-composite'/'input-check.json'
+    if preflight.is_file():
+        rejected=read(preflight)
+        states['input_rejected']='입력 검수에서 중단'
+        c=add('다중 물체 · 입력 검수','CokeCan','렌더 입력 검수','input_rejected','초도 장면',
+              [frame(photo(preflight.parent,rejected['frame']))],note=rejected['note'],source=preflight.relative_to(AUDIT).as_posix(),lighting='day')
+        c.update(query=rejected['query'],preflightInput=True)
+        credit_daily(c,'CokeCan')
+    supplement=multi/'bottle-supplement.json'
+    if supplement.is_file():
+        trial=read(supplement)
+        manifest=AUDIT/trial['manifest']
+        assert digest(manifest)==trial['manifest_sha256']
+        spec=read(manifest)['targets'][0]
+        reg=trial['registration']
+        inputs=spec['registration']
+        fs=[]
+        for x,t in zip(inputs,reg['trace'],strict=True):
+            k=photo(manifest.parent,x)
+            assert k==t['sha256']
+            fs.append(frame(k,t))
+        provenance=supplement.relative_to(AUDIT).as_posix()
+        clean=trial['model']
+        subjects[clean]='분리한 흰 병'
+        h=add('다중 물체 · 분리한 병 등록',clean,'enroll',reg['status'],'day',fs,note=reg['reason'],source=provenance)
+        h.update(cleanBottleHost=True,plannedQueries=trial['planned_query_ids'])
+        credit_daily(h,'CokeBottle')
+        if not trial['queries']:
+            assert reg['status']!='registered'
+            scenes=read(multi/'manifest.json')['targets'][0]['queries']
+            for qid in trial['planned_query_ids']:
+                scene=next(s for s in scenes if s['id']==qid)
+                present=any(s['id']=='glass' for s in scene['frames'][0]['instances'])
+                c=add('다중 물체 · 분리한 병 인증',clean,'same_instance' if present else 'target_absent',
+                      'not_registered','분리한 흰 병 인증 계획 · '+qid,[frame(photo(multi,f)) for f in scene['frames']],
+                      refs=h['frames'][:1],note='분리한 병의 방장 등록이 완료되지 않아 인증을 실행하지 않았습니다. 아래 사진은 미리 정한 시험 입력입니다.',
+                      source=provenance,parent=h['id'],lighting=scene['lighting'])
+                c.update(query=qid,layout='분리한 흰 병',plannedOnly=True)
+                credit_daily(c,'CokeBottle')
+
 for c in cases:
     for f in c['frames']+c['refs']:
         f['camera']=camera_angles.get(f['p'])

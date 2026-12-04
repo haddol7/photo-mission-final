@@ -1,0 +1,11 @@
+test_absent_target_clone_counts_as_false_accept (test_score.AssignmentTest.test_absent_target_clone_counts_as_false_accept) ... ok
+test_maximum_number_before_iou (test_score.AssignmentTest.test_maximum_number_before_iou) ... ok
+test_no_candidates (test_score.AssignmentTest.test_no_candidates) ... ok
+test_one_box_cannot_count_for_two_objects (test_score.AssignmentTest.test_one_box_cannot_count_for_two_objects) ... ok
+test_visible_target_approval_requires_foreground_evidence (test_score.AssignmentTest.test_visible_target_approval_requires_foreground_evidence) ... ok
+test_wrong_class_only_counts_for_localization (test_score.AssignmentTest.test_wrong_class_only_counts_for_localization) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

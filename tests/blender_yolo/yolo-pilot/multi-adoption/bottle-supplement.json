@@ -1,0 +1,219 @@
+{
+ "model": "CleanCokeBottle",
+ "manifest": "yolo-pilot/multi-adoption/clean-host/manifest.json",
+ "manifest_sha256": "6e7b33b4eed9fad044aaf343cf39740fef90bbd40ee07fda02ab51e29c7085c7",
+ "registration": {
+  "status": "retry",
+  "reason": "서로 다른 물체 관측 0/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+  "metrics": {},
+  "trace": [
+   {
+    "path": "000.png",
+    "timestamp": 0.0,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 3782.717,
+    "views": 0,
+    "accepted": false,
+    "sha256": "925de49b32d790d379fe21daa98f473c9ffaaadc5bb778dec7d7c2813de43244"
+   },
+   {
+    "path": "001.png",
+    "timestamp": 0.4,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2136.564,
+    "views": 0,
+    "accepted": false,
+    "sha256": "0303c2945109c9e5db5679377312966f18df139fdb504dfd4db3956d3d806028"
+   },
+   {
+    "path": "002.png",
+    "timestamp": 0.8,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1798.651,
+    "views": 0,
+    "accepted": false,
+    "sha256": "5e1bf3dd1c7cb880e9763da082809e809794f857c88f83e7983042a221fa3749"
+   },
+   {
+    "path": "003.png",
+    "timestamp": 1.2,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1758.735,
+    "views": 0,
+    "accepted": false,
+    "sha256": "9e835f57cf10240f6babf9443fc9869f1ee866fa61c4fbd31928b61c55423dfe"
+   },
+   {
+    "path": "004.png",
+    "timestamp": 1.6,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1695.484,
+    "views": 0,
+    "accepted": false,
+    "sha256": "7ef1f04799feeeb0644e1a7a60fe7c9bd30b5d5806a55812aaf6393086340d9a"
+   },
+   {
+    "path": "005.png",
+    "timestamp": 2.0,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1803.08,
+    "views": 0,
+    "accepted": false,
+    "sha256": "f572b28bb6b21989606e2b74fa57b271ba3fb22f7796122b73e9e7d0ffb15192"
+   },
+   {
+    "path": "006.png",
+    "timestamp": 2.4,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1968.015,
+    "views": 0,
+    "accepted": false,
+    "sha256": "27a97b1014d720735cdf0b86df09a0c8a28ee159892e78e80dbd503375167a9b"
+   },
+   {
+    "path": "007.png",
+    "timestamp": 2.8,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2089.85,
+    "views": 0,
+    "accepted": false,
+    "sha256": "7be28d94d5ae20090f5766520fbf2778210b433451831ceefa0a9d23e81756e5"
+   },
+   {
+    "path": "008.png",
+    "timestamp": 3.2,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2067.436,
+    "views": 0,
+    "accepted": false,
+    "sha256": "2a42001301a5fdd3a54b44a0a651a2ec8eebd492cc6f7f7f552c22d4389b5094"
+   },
+   {
+    "path": "009.png",
+    "timestamp": 3.6,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1988.595,
+    "views": 0,
+    "accepted": false,
+    "sha256": "85a31a763738ecb019df958cbfc27d025bdd343ba5420185943831209bafd4fb"
+   },
+   {
+    "path": "010.png",
+    "timestamp": 4.0,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1898.072,
+    "views": 0,
+    "accepted": false,
+    "sha256": "1efa562958d5b646abbcb0c9f3946528ae1e0b303e55f3441c9ed047cd64704f"
+   },
+   {
+    "path": "011.png",
+    "timestamp": 4.4,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2134.808,
+    "views": 0,
+    "accepted": false,
+    "sha256": "6dea0dc49c38862c3fe065034451294ea0863330bda93d4aa8ffca79eb4c924b"
+   },
+   {
+    "path": "012.png",
+    "timestamp": 4.8,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2042.985,
+    "views": 0,
+    "accepted": false,
+    "sha256": "752ba5567267db245bd73a1cc9d72b0e79fdb951c4d3313a92dff495fd4b4661"
+   },
+   {
+    "path": "013.png",
+    "timestamp": 5.2,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2153.849,
+    "views": 0,
+    "accepted": false,
+    "sha256": "fbaf76ee4e529fb4c38a5bcee509efc3a782d056f434d6f13457146bc2426a8a"
+   },
+   {
+    "path": "014.png",
+    "timestamp": 5.6,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1521.68,
+    "views": 0,
+    "accepted": false,
+    "sha256": "9614761cdbc85d4aaaa060ae226e7a380201dadd3be4898e918638cc2b8865b2"
+   },
+   {
+    "path": "015.png",
+    "timestamp": 6.0,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1376.095,
+    "views": 0,
+    "accepted": false,
+    "sha256": "9c1129fa5ea5e5e9e5bf19dd497b57fece12847be84763bf8383855c7f6d7c95"
+   },
+   {
+    "path": "016.png",
+    "timestamp": 6.4,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1592.592,
+    "views": 0,
+    "accepted": false,
+    "sha256": "30d2bc7984ca47100b998b87833a3a2b96f3d3db7c06529e81d604bc35aefbca"
+   },
+   {
+    "path": "017.png",
+    "timestamp": 6.8,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.",
+    "ready": false,
+    "processing_ms": 1486.317,
+    "views": 0,
+    "accepted": false,
+    "sha256": "d4dd35a96cc32cc81a3971e371ceae8ced854c6a110569da14ddce52fa159d7e"
+   }
+  ],
+  "attempted_frames": 18
+ },
+ "planned_query_ids": [
+  "two_left_day",
+  "two_right_day",
+  "absent_two_day",
+  "absent_three_night",
+  "mixed_center_day"
+ ],
+ "queries": {}
+}

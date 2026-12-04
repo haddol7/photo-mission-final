@@ -1,0 +1,31 @@
+{
+ "cases": 16,
+ "rgb_checked": 80,
+ "mask_checked": 80,
+ "instance_records": 255,
+ "out_of_frame": 0,
+ "partial_visibility": {
+  "occluded_left_day": [
+   0.66216,
+   0.79048,
+   0.89544,
+   0.95073,
+   1.0
+  ],
+  "occluded_right_night": [
+   0.46863,
+   0.34531,
+   0.21792,
+   0.08537,
+   0.01887
+  ]
+ },
+ "unique_yolo_frames": 98,
+ "query_cpu_ms_median": 145.368,
+ "query_wall_ms_median": 49.84,
+ "query_wall_ms_p95": 54.558,
+ "manifest_sha256": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "detector_sha256": "38be0b62c5fe136a3da1341ce04095a2ffbe4d6490711e800eb12c48ffb2b679",
+ "design_sha256": "2b7894814ed2fef5c64e75a5cf7aa255446612671fcc9426b15a6d0b644354f3",
+ "clean_host_inputs": 18
+}

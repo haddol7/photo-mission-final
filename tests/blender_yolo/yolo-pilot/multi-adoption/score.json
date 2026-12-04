@@ -1,0 +1,8490 @@
+{
+ "protocol_sha256": "5414caf97814da2d72c7921516870fdeb31a05fb8eefd7c2e72076c49c2d4d48",
+ "manifest_sha256": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "replay_sha256": "cba230937af83824e12a51a6286fbf4a42fb9b74c932a16bfa29c214aaabfa21",
+ "visible_pixel_min": 64,
+ "iou_min": 0.5,
+ "localization": {
+  "frames": 80,
+  "visible": 255,
+  "excluded": 0,
+  "localized": 224,
+  "classifiable": 160,
+  "classified": 99,
+  "policy_localized": 145,
+  "unassigned_detections": 35,
+  "multi_frames": 80,
+  "at_least_two": 77,
+  "all_visible": 52,
+  "policy_at_least_two": 55,
+  "policy_all_visible": 2,
+  "multi_bottle_frames": 65,
+  "all_bottles_located": 65,
+  "all_bottles_named": 11,
+  "at_least_two_bottles_named": 18,
+  "target_visible_frames": 55,
+  "target_located": 46,
+  "target_in_policy": 42,
+  "three_bottle_frames": 15,
+  "all_three_named": 1
+ },
+ "by_lighting": {
+  "day": {
+   "frames": 50,
+   "visible": 160,
+   "excluded": 0,
+   "localized": 142,
+   "classifiable": 95,
+   "classified": 60,
+   "policy_localized": 93,
+   "unassigned_detections": 17,
+   "multi_frames": 50,
+   "at_least_two": 49,
+   "all_visible": 33,
+   "policy_at_least_two": 36,
+   "policy_all_visible": 1,
+   "multi_bottle_frames": 40,
+   "all_bottles_located": 40,
+   "all_bottles_named": 8,
+   "at_least_two_bottles_named": 10,
+   "target_visible_frames": 35,
+   "target_located": 33,
+   "target_in_policy": 29,
+   "three_bottle_frames": 5,
+   "all_three_named": 0
+  },
+  "night_lit": {
+   "frames": 30,
+   "visible": 95,
+   "excluded": 0,
+   "localized": 82,
+   "classifiable": 65,
+   "classified": 39,
+   "policy_localized": 52,
+   "unassigned_detections": 18,
+   "multi_frames": 30,
+   "at_least_two": 28,
+   "all_visible": 19,
+   "policy_at_least_two": 19,
+   "policy_all_visible": 1,
+   "multi_bottle_frames": 25,
+   "all_bottles_located": 25,
+   "all_bottles_named": 3,
+   "at_least_two_bottles_named": 8,
+   "target_visible_frames": 20,
+   "target_located": 13,
+   "target_in_policy": 13,
+   "three_bottle_frames": 10,
+   "all_three_named": 1
+  }
+ },
+ "by_instance": {
+  "glass": {
+   "visible": 65,
+   "localized": 65,
+   "in_policy": 11,
+   "classifiable": 65,
+   "classified": 15
+  },
+  "target": {
+   "visible": 55,
+   "localized": 46,
+   "in_policy": 42,
+   "classifiable": 0,
+   "classified": 0
+  },
+  "metal": {
+   "visible": 80,
+   "localized": 80,
+   "in_policy": 77,
+   "classifiable": 80,
+   "classified": 80
+  },
+  "glass2": {
+   "visible": 15,
+   "localized": 15,
+   "in_policy": 1,
+   "classifiable": 15,
+   "classified": 4
+  },
+  "screen": {
+   "visible": 20,
+   "localized": 2,
+   "in_policy": 1,
+   "classifiable": 0,
+   "classified": 0
+  },
+  "other_can": {
+   "visible": 10,
+   "localized": 9,
+   "in_policy": 6,
+   "classifiable": 0,
+   "classified": 0
+  },
+  "clone": {
+   "visible": 10,
+   "localized": 7,
+   "in_policy": 7,
+   "classifiable": 0,
+   "classified": 0
+  }
+ },
+ "authentication": {
+  "yolo": {
+   "sequences": 16,
+   "positive": 11,
+   "negative": 5,
+   "approved": 2,
+   "correct_approvals": 2,
+   "false_approvals": 0,
+   "negative_approvals": 0,
+   "wrong_object_in_positive": 0,
+   "unresolved_positive": 9,
+   "fallback_approvals": 0,
+   "correct_cue_sequences": 2,
+   "wrong_cue_sequences": 0,
+   "unattributed_approvals": 0
+  },
+  "central_guard": {
+   "sequences": 16,
+   "positive": 11,
+   "negative": 5,
+   "approved": 4,
+   "correct_approvals": 3,
+   "false_approvals": 1,
+   "negative_approvals": 1,
+   "wrong_object_in_positive": 0,
+   "unresolved_positive": 8,
+   "fallback_approvals": 0,
+   "correct_cue_sequences": 0,
+   "wrong_cue_sequences": 0,
+   "unattributed_approvals": 0
+  },
+  "baseline": {
+   "sequences": 16,
+   "positive": 11,
+   "negative": 5,
+   "approved": 4,
+   "correct_approvals": 3,
+   "false_approvals": 1,
+   "negative_approvals": 1,
+   "wrong_object_in_positive": 0,
+   "unresolved_positive": 8,
+   "fallback_approvals": 0,
+   "correct_cue_sequences": 0,
+   "wrong_cue_sequences": 0,
+   "unattributed_approvals": 0
+  }
+ },
+ "paired_changes": {
+  "central_guard": {
+   "new_correct_approvals": [],
+   "lost_correct_approvals": [
+    "crowd_five_day"
+   ]
+  },
+  "baseline": {
+   "new_correct_approvals": [],
+   "lost_correct_approvals": [
+    "crowd_five_day"
+   ]
+  }
+ },
+ "latency": {
+  "yolo": {
+   "sequence_median_ms_per_frame": 679.9,
+   "min_ms_per_frame": 358.7,
+   "max_ms_per_frame": 1309.3
+  },
+  "central_guard": {
+   "sequence_median_ms_per_frame": 321.6,
+   "min_ms_per_frame": 189.8,
+   "max_ms_per_frame": 508.0
+  },
+  "baseline": {
+   "sequence_median_ms_per_frame": 325.4,
+   "min_ms_per_frame": 187.8,
+   "max_ms_per_frame": 524.4
+  }
+ },
+ "queries": {
+  "two_center_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "can_with_two_bottles",
+   "frames": [
+    {
+     "sha256": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.24375,
+        0.15416666666666667,
+        0.36875,
+        0.6958333333333333
+       ],
+       "visible_pixels": 14978,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7166666666666667
+       ],
+       "visible_pixels": 18178,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.609375,
+        0.15416666666666667,
+        0.7890625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 24167,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9431
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9713
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9713
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.2359375,
+        0.15208333333333332,
+        0.3671875,
+        0.7083333333333334
+       ],
+       "visible_pixels": 15726,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18127,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6046875,
+        0.15208333333333332,
+        0.78125,
+        0.7
+       ],
+       "visible_pixels": 23019,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9531
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9203
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9409
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9531
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9531
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9409
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.23125,
+        0.15625,
+        0.365625,
+        0.7229166666666667
+       ],
+       "visible_pixels": 16478,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18071,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5984375,
+        0.14791666666666667,
+        0.7703125,
+        0.68125
+       ],
+       "visible_pixels": 21931,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9578
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9248
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9388
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9578
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9578
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9388
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "c76a0f52271d994ce36d04e65c5962959b0488f07044742482f01133abb95d26",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.228125,
+        0.16041666666666668,
+        0.3671875,
+        0.7375
+       ],
+       "visible_pixels": 17190,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.28958333333333336,
+        0.578125,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18025,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.590625,
+        0.14166666666666666,
+        0.759375,
+        0.6645833333333333
+       ],
+       "visible_pixels": 20987,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9793
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9225
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9661
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9793
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9793
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9661
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "9ae5c1ced0a80e1630543ee27312dbe13ed216a23934a8e4efffcb0d9db40dbc",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.2265625,
+        0.16875,
+        0.371875,
+        0.75625
+       ],
+       "visible_pixels": 17849,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.28958333333333336,
+        0.578125,
+        0.7125
+       ],
+       "visible_pixels": 17953,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.58125,
+        0.13541666666666666,
+        0.746875,
+        0.6479166666666667
+       ],
+       "visible_pixels": 20126,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9755
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.949
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9528
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9755
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9755
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.949
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9528
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "approved",
+     "route": "candidate",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4207601547241211,
+      0.2842514991760254,
+      0.580937385559082,
+      0.7120826721191407
+     ],
+     "selected_target_iou": 0.9528,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7104166666666667
+     ],
+     "selected_target_iou": 0.9901,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7104166666666667
+     ],
+     "selected_target_iou": 0.9901,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 15,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 11,
+    "unassigned_detections": 0,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 1,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "two_left_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "can_with_two_bottles",
+   "frames": [
+    {
+     "sha256": "87fcdc8c0b11f79d56655a2286eb100b0e54ae71700fcae8b359c6110419bc34",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.21875,
+        0.29375,
+        0.3859375,
+        0.7104166666666667
+       ],
+       "visible_pixels": 18449,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.44375,
+        0.15416666666666667,
+        0.5578125,
+        0.6958333333333333
+       ],
+       "visible_pixels": 14504,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6078125,
+        0.15416666666666667,
+        0.7890625,
+        0.7208333333333333
+       ],
+       "visible_pixels": 24563,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.957
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9792
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9662
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.957
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.957
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9662
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "d9b2146cc1d34018caad0936be58e52ef221f63048109c0ff279fc050a25f897",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.2109375,
+        0.29583333333333334,
+        0.384375,
+        0.725
+       ],
+       "visible_pixels": 19375,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4421875,
+        0.15208333333333332,
+        0.55625,
+        0.69375
+       ],
+       "visible_pixels": 14474,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.603125,
+        0.15208333333333332,
+        0.78125,
+        0.7041666666666667
+       ],
+       "visible_pixels": 23406,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.952
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9667
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9688
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.952
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.952
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9688
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.203125,
+        0.3020833333333333,
+        0.384375,
+        0.74375
+       ],
+       "visible_pixels": 20312,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.440625,
+        0.15,
+        0.5546875,
+        0.6916666666666667
+       ],
+       "visible_pixels": 14469,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5984375,
+        0.14791666666666667,
+        0.771875,
+        0.6875
+       ],
+       "visible_pixels": 22289,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.965
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.96
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9642
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.965
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9642
+      }
+     ],
+     "unmatched_detection_indices": [
+      3,
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.965
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.96
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      4
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "a741b58a0da721394d5d94146037a225af814ee18d4093bf46424f55433c97ac",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.2,
+        0.30833333333333335,
+        0.3859375,
+        0.7604166666666666
+       ],
+       "visible_pixels": 21225,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4390625,
+        0.15,
+        0.5546875,
+        0.6895833333333333
+       ],
+       "visible_pixels": 14413,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.590625,
+        0.14375,
+        0.7609375,
+        0.6708333333333333
+       ],
+       "visible_pixels": 21329,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.97
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9339
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.973
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.97
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.97
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.973
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "748e990e7feaeb1b3565f0701a37cec3a4d7439671d02f7bffe6c1704ae7b671",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.1984375,
+        0.31875,
+        0.3921875,
+        0.7791666666666667
+       ],
+       "visible_pixels": 22047,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4375,
+        0.15,
+        0.553125,
+        0.6875
+       ],
+       "visible_pixels": 14363,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.58125,
+        0.13541666666666666,
+        0.7484375,
+        0.6541666666666667
+       ],
+       "visible_pixels": 20430,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9742
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9694
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9694
+      }
+     ],
+     "unmatched_detection_indices": [
+      2,
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9742
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      4
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 3,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 15,
+    "classifiable": 10,
+    "classified": 7,
+    "policy_localized": 10,
+    "unassigned_detections": 7,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 2,
+    "at_least_two_bottles_named": 2,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "two_right_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "can_with_two_bottles",
+   "frames": [
+    {
+     "sha256": "c599f00daa20370707550c56472407c61556bd7ef86c7b7ce2db1221e023d444",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2078125,
+        0.15416666666666667,
+        0.3890625,
+        0.7208333333333333
+       ],
+       "visible_pixels": 24519,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4421875,
+        0.15416666666666667,
+        0.55625,
+        0.6958333333333333
+       ],
+       "visible_pixels": 14497,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.6140625,
+        0.29375,
+        0.7828125,
+        0.7104166666666667
+       ],
+       "visible_pixels": 18445,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9123
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9429
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9429
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "db44f0b02325330866ad252ee5572930f264a42e6a9f5246fb6889c60f15970c",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1984375,
+        0.15625,
+        0.3875,
+        0.7354166666666667
+       ],
+       "visible_pixels": 25785,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.440625,
+        0.15208333333333332,
+        0.5546875,
+        0.69375
+       ],
+       "visible_pixels": 14492,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.609375,
+        0.2875,
+        0.7734375,
+        0.6958333333333333
+       ],
+       "visible_pixels": 17544,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9414
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9154
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9633
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9414
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9414
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9529
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "1b724aa62448a0a60e13e4f8984f7edb161d905f4218200efa43d76bb4b191a0",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1921875,
+        0.15833333333333333,
+        0.3890625,
+        0.7541666666666667
+       ],
+       "visible_pixels": 27053,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.440625,
+        0.15,
+        0.5546875,
+        0.6916666666666667
+       ],
+       "visible_pixels": 14447,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.603125,
+        0.2791666666666667,
+        0.7640625,
+        0.6791666666666667
+       ],
+       "visible_pixels": 16695,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9402
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9437
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9402
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9402
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "a95c941434b1cf1855ea2ffcfc007f54f4a410d14cb5ad0571b44a273d58d16d",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1875,
+        0.16458333333333333,
+        0.390625,
+        0.7729166666666667
+       ],
+       "visible_pixels": 28413,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4390625,
+        0.15,
+        0.553125,
+        0.6895833333333333
+       ],
+       "visible_pixels": 14436,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.5953125,
+        0.2708333333333333,
+        0.753125,
+        0.6666666666666666
+       ],
+       "visible_pixels": 15966,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9335
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9712
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9712
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9712
+      }
+     ],
+     "considered_detection_indices": [
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "301518633a3167bbdbacee64d853319de1e520ca7aedba5c92c9c3c9594aca69",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1859375,
+        0.175,
+        0.396875,
+        0.79375
+       ],
+       "visible_pixels": 29658,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4375,
+        0.15,
+        0.553125,
+        0.6875
+       ],
+       "visible_pixels": 14371,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.5859375,
+        0.2604166666666667,
+        0.7421875,
+        0.6458333333333334
+       ],
+       "visible_pixels": 15312,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9826
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9557
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9833
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9826
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9826
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9833
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 13,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 8,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 3,
+    "policy_at_least_two": 3,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0,
+    "target_visible_frames": 5,
+    "target_located": 3,
+    "target_in_policy": 3
+   }
+  },
+  "two_center_night": {
+   "target_id": "target",
+   "lighting": "night_lit",
+   "scene_kind": "can_with_two_bottles",
+   "frames": [
+    {
+     "sha256": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.21875,
+        0.15416666666666667,
+        0.3953125,
+        0.7083333333333334
+       ],
+       "visible_pixels": 23519,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.425,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18165,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6390625,
+        0.15416666666666667,
+        0.765625,
+        0.7020833333333333
+       ],
+       "visible_pixels": 15389,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9275
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9525
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9275
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9525
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2078125,
+        0.15416666666666667,
+        0.3921875,
+        0.7208333333333333
+       ],
+       "visible_pixels": 24653,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18136,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6328125,
+        0.15,
+        0.7578125,
+        0.6854166666666667
+       ],
+       "visible_pixels": 14623,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.908
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9642
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9529
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9642
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2,
+        0.15625,
+        0.390625,
+        0.7375
+       ],
+       "visible_pixels": 25900,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18075,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6265625,
+        0.14791666666666667,
+        0.75,
+        0.66875
+       ],
+       "visible_pixels": 13888,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9564
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9441
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9393
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9564
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.8946
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9564
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9393
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.19375,
+        0.16041666666666668,
+        0.3921875,
+        0.75625
+       ],
+       "visible_pixels": 27108,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "visible_pixels": 18003,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.61875,
+        0.14166666666666666,
+        0.7390625,
+        0.6520833333333333
+       ],
+       "visible_pixels": 13246,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9502
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9571
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9551
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9502
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9502
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9551
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "503717bca2c7bf9542463a8557df1e1cd87947f8aad4763e7cceb1e14e9bbd6d",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1890625,
+        0.16875,
+        0.3953125,
+        0.775
+       ],
+       "visible_pixels": 28364,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.28958333333333336,
+        0.578125,
+        0.7104166666666667
+       ],
+       "visible_pixels": 17950,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.609375,
+        0.13541666666666666,
+        0.728125,
+        0.6354166666666666
+       ],
+       "visible_pixels": 12674,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9456
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9536
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9523
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9456
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9456
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9523
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "approved",
+     "route": "candidate",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4195553779602051,
+      0.28601175944010415,
+      0.5780115127563477,
+      0.716781743367513
+     ],
+     "selected_target_iou": 0.9523,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4234375,
+      0.28125,
+      0.578125,
+      0.7083333333333333
+     ],
+     "selected_target_iou": 0.9757,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4234375,
+      0.28125,
+      0.578125,
+      0.7083333333333333
+     ],
+     "selected_target_iou": 0.9757,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 15,
+    "classifiable": 10,
+    "classified": 7,
+    "policy_localized": 10,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 2,
+    "at_least_two_bottles_named": 2,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "three_swap_night": {
+   "target_id": "target",
+   "lighting": "night_lit",
+   "scene_kind": "can_with_three_bottles",
+   "frames": [
+    {
+     "sha256": "c4040123032f40358a567114558b65901a04d7750c2951fde41a54d7ab60deda",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.165625,
+        0.15416666666666667,
+        0.3,
+        0.69375
+       ],
+       "visible_pixels": 15248,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3265625,
+        0.29583333333333334,
+        0.484375,
+        0.7229166666666667
+       ],
+       "visible_pixels": 18514,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5,
+        0.15416666666666667,
+        0.659375,
+        0.7
+       ],
+       "visible_pixels": 22237,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.696875,
+        0.19375,
+        0.815625,
+        0.6770833333333334
+       ],
+       "visible_pixels": 12178,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9807
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9433
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 3,
+       "iou": 0.9221
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 4,
+       "iou": 0.9416
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9807
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.8971
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9807
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 4,
+       "iou": 0.9416
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      4
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "b7ba46489960970d2dfd7c0617248b9aef139202db1b37cecf653daef3f896f1",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1515625,
+        0.15416666666666667,
+        0.29375,
+        0.7104166666666667
+       ],
+       "visible_pixels": 16399,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3234375,
+        0.29583333333333334,
+        0.484375,
+        0.7270833333333333
+       ],
+       "visible_pixels": 18940,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.496875,
+        0.15208333333333332,
+        0.6546875,
+        0.6916666666666667
+       ],
+       "visible_pixels": 21891,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.6859375,
+        0.18958333333333333,
+        0.8015625,
+        0.65625
+       ],
+       "visible_pixels": 11366,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9639
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.9293
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 5,
+       "iou": 0.9697
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 3,
+       "iou": 0.8896
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 4,
+       "iou": 0.9353
+      }
+     ],
+     "unmatched_detection_indices": [
+      3,
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9675
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9639
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "819d6a2f6c1bff824119670dd77fffbe057bbcfbede2f1e93e7dcec7646472f3",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1390625,
+        0.15625,
+        0.290625,
+        0.7333333333333333
+       ],
+       "visible_pixels": 17576,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3234375,
+        0.29791666666666666,
+        0.4859375,
+        0.7354166666666667
+       ],
+       "visible_pixels": 19274,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4921875,
+        0.14791666666666667,
+        0.65,
+        0.6854166666666667
+       ],
+       "visible_pixels": 21588,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.6734375,
+        0.18125,
+        0.7859375,
+        0.6354166666666666
+       ],
+       "visible_pixels": 10662,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9813
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9502
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9635
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9524
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9813
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9813
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9635
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9524
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "cf9f32157986d21213d2dbb5b56994c2ef5a0be051cb4f39f3d28fd5265c92d8",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.128125,
+        0.16458333333333333,
+        0.290625,
+        0.75625
+       ],
+       "visible_pixels": 18755,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3234375,
+        0.3020833333333333,
+        0.4890625,
+        0.7416666666666667
+       ],
+       "visible_pixels": 19583,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4875,
+        0.14375,
+        0.64375,
+        0.6770833333333334
+       ],
+       "visible_pixels": 21177,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.659375,
+        0.17291666666666666,
+        0.76875,
+        0.6145833333333334
+       ],
+       "visible_pixels": 10060,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9621
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9457
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9593
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 3,
+       "iou": 0.9575
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9621
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 3,
+       "iou": 0.9575
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9621
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9457
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9593
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "86d9f2923dac18a2d74cb08849eb7ffa3a014f55e4f1c7a906c0866ad51176b6",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1203125,
+        0.17708333333333334,
+        0.2953125,
+        0.7833333333333333
+       ],
+       "visible_pixels": 19876,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3265625,
+        0.30625,
+        0.49375,
+        0.7479166666666667
+       ],
+       "visible_pixels": 19887,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4875,
+        0.13958333333333334,
+        0.6375,
+        0.66875
+       ],
+       "visible_pixels": 20290,
+       "visible_fraction": 0.97774,
+       "eligible": true
+      },
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.64375,
+        0.1625,
+        0.75,
+        0.59375
+       ],
+       "visible_pixels": 9535,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9871
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9512
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.9752
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.962
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9871
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.9752
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9512
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.962
+      }
+     ],
+     "considered_detection_indices": [
+      1,
+      3,
+      4
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 20,
+    "excluded": 0,
+    "localized": 20,
+    "classifiable": 15,
+    "classified": 10,
+    "policy_localized": 12,
+    "unassigned_detections": 6,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 1,
+    "at_least_two_bottles_named": 4,
+    "three_bottle_frames": 5,
+    "all_three_named": 1,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "three_swap_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "can_with_three_bottles",
+   "frames": [
+    {
+     "sha256": "d9f80333780cbd9d5c7e2ecf1060cdf10641909bfa43759914be060714881dc5",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.1875,
+        0.19375,
+        0.3046875,
+        0.6729166666666667
+       ],
+       "visible_pixels": 12037,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.340625,
+        0.15416666666666667,
+        0.5,
+        0.7
+       ],
+       "visible_pixels": 22128,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.515625,
+        0.29583333333333334,
+        0.675,
+        0.71875
+       ],
+       "visible_pixels": 18605,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.7015625,
+        0.15416666666666667,
+        0.8359375,
+        0.6958333333333333
+       ],
+       "visible_pixels": 15429,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.978
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9112
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9328
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9431
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.978
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 4,
+       "iou": 0.875
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.978
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9431
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "0b681a446cc246a3504047c09c28f8d52f636f078c27df42b1c44fd42a226baa",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.171875,
+        0.19375,
+        0.296875,
+        0.6895833333333333
+       ],
+       "visible_pixels": 12901,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.334375,
+        0.15208333333333332,
+        0.496875,
+        0.7041666666666667
+       ],
+       "visible_pixels": 22575,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.515625,
+        0.2916666666666667,
+        0.6734375,
+        0.7125
+       ],
+       "visible_pixels": 18111,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6921875,
+        0.15,
+        0.8234375,
+        0.675
+       ],
+       "visible_pixels": 14403,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9914
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9732
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9397
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9564
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9914
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 4,
+       "iou": 0.9483
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9914
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9397
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "cc57b057f2cae5cc7169cb42f32fee29fd101e1e39f296a660a503b4e3aac645",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.159375,
+        0.19791666666666666,
+        0.2921875,
+        0.7083333333333334
+       ],
+       "visible_pixels": 13779,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.3296875,
+        0.15208333333333332,
+        0.4953125,
+        0.7083333333333334
+       ],
+       "visible_pixels": 23057,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.515625,
+        0.2875,
+        0.671875,
+        0.70625
+       ],
+       "visible_pixels": 17669,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.68125,
+        0.14375,
+        0.8078125,
+        0.6541666666666667
+       ],
+       "visible_pixels": 13466,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9459
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9451
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9538
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9538
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "950db61ecb72708924dc77e6c179143ef466df4635db4fb0bf09b5605bc5c51f",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.1453125,
+        0.20625,
+        0.2890625,
+        0.7291666666666666
+       ],
+       "visible_pixels": 14684,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.325,
+        0.15208333333333332,
+        0.49375,
+        0.7145833333333333
+       ],
+       "visible_pixels": 23593,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.5125,
+        0.2833333333333333,
+        0.66875,
+        0.6958333333333333
+       ],
+       "visible_pixels": 17270,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.66875,
+        0.1375,
+        0.7921875,
+        0.63125
+       ],
+       "visible_pixels": 12659,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9471
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9389
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.8326
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9525
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9471
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9471
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9525
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.1359375,
+        0.21875,
+        0.2890625,
+        0.7541666666666667
+       ],
+       "visible_pixels": 15555,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.321875,
+        0.15416666666666667,
+        0.49375,
+        0.7208333333333333
+       ],
+       "visible_pixels": 24084,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.509375,
+        0.2791666666666667,
+        0.6640625,
+        0.6895833333333333
+       ],
+       "visible_pixels": 16849,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.65625,
+        0.12708333333333333,
+        0.775,
+        0.6104166666666667
+       ],
+       "visible_pixels": 11967,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9628
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9162
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.9244
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9741
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9628
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9628
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.9244
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.9741
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 1,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 20,
+    "excluded": 0,
+    "localized": 20,
+    "classifiable": 15,
+    "classified": 7,
+    "policy_localized": 11,
+    "unassigned_detections": 2,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 2,
+    "three_bottle_frames": 5,
+    "all_three_named": 0,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "mixed_center_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "mixed_categories",
+   "frames": [
+    {
+     "sha256": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+     "objects": [
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.0,
+        0.0,
+        0.4921875,
+        0.6083333333333333
+       ],
+       "visible_pixels": 74406,
+       "visible_fraction": 0.95537,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.3,
+        0.58125,
+        0.7333333333333333
+       ],
+       "visible_pixels": 19242,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6171875,
+        0.15416666666666667,
+        0.796875,
+        0.7125
+       ],
+       "visible_pixels": 24121,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9554
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9456
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9554
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9554
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9456
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+     "objects": [
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.0,
+        0.0,
+        0.475,
+        0.6208333333333333
+       ],
+       "visible_pixels": 74044,
+       "visible_fraction": 0.96649,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4265625,
+        0.29791666666666666,
+        0.5828125,
+        0.7333333333333333
+       ],
+       "visible_pixels": 19136,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6109375,
+        0.15208333333333332,
+        0.7875,
+        0.6958333333333333
+       ],
+       "visible_pixels": 22881,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9555
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9426
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9555
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9555
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9426
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+     "objects": [
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.0,
+        0.0,
+        0.4578125,
+        0.6375
+       ],
+       "visible_pixels": 73865,
+       "visible_fraction": 0.98318,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.428125,
+        0.29791666666666666,
+        0.5859375,
+        0.7333333333333333
+       ],
+       "visible_pixels": 19068,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6046875,
+        0.14791666666666667,
+        0.7765625,
+        0.6791666666666667
+       ],
+       "visible_pixels": 21778,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9602
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.946
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9602
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9602
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.946
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "3266d530d90cd8e4d52906fe425d1e1a86525c7fbdc111377dff52f0cb659fdb",
+     "objects": [
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.0,
+        0.0,
+        0.4421875,
+        0.6583333333333333
+       ],
+       "visible_pixels": 73904,
+       "visible_fraction": 0.99273,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5890625,
+        0.73125
+       ],
+       "visible_pixels": 18965,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5953125,
+        0.14166666666666666,
+        0.7640625,
+        0.6625
+       ],
+       "visible_pixels": 20775,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9533
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9491
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9533
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9533
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9491
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "c5a02274b48c099ead8fcb8e81ed2bcad9b42044ef81c8640767b9aa34c327ea",
+     "objects": [
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.0,
+        0.0,
+        0.4328125,
+        0.6854166666666667
+       ],
+       "visible_pixels": 73937,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4328125,
+        0.29791666666666666,
+        0.5921875,
+        0.7291666666666666
+       ],
+       "visible_pixels": 18800,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5859375,
+        0.13333333333333333,
+        0.7515625,
+        0.64375
+       ],
+       "visible_pixels": 19909,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9477
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9402
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9477
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9477
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9402
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "retry",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "retry",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 10,
+    "classifiable": 5,
+    "classified": 5,
+    "policy_localized": 10,
+    "unassigned_detections": 2,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 0,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 5
+   }
+  },
+  "mixed_right_night": {
+   "target_id": "target",
+   "lighting": "night_lit",
+   "scene_kind": "mixed_categories",
+   "frames": [
+    {
+     "sha256": "9b2769b6d3281134403569757ae283da1bc9dc26b524fbc61cb938822b54480d",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.190625,
+        0.15416666666666667,
+        0.3703125,
+        0.7104166666666667
+       ],
+       "visible_pixels": 23886,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.2515625,
+        0.0,
+        0.728125,
+        0.56875
+       ],
+       "visible_pixels": 59422,
+       "visible_fraction": 0.86385,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.640625,
+        0.3,
+        0.8203125,
+        0.7354166666666667
+       ],
+       "visible_pixels": 20279,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9617
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.964
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9617
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9617
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.964
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "e4057224eb0dfd56d6cb7639521fb34f05f53888cecac81e4550a7e78963777f",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.178125,
+        0.15416666666666667,
+        0.3671875,
+        0.725
+       ],
+       "visible_pixels": 25303,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.2125,
+        0.0,
+        0.7,
+        0.5604166666666667
+       ],
+       "visible_pixels": 58504,
+       "visible_fraction": 0.85113,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.6375,
+        0.29375,
+        0.8125,
+        0.71875
+       ],
+       "visible_pixels": 19125,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9625
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9531
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9625
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9625
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.9531
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "40e000784d12d8e7e1da1e36df22b1b56ca2eed0c574a6eddec02233ca2d5602",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1671875,
+        0.15625,
+        0.365625,
+        0.74375
+       ],
+       "visible_pixels": 26692,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.171875,
+        0.0,
+        0.6703125,
+        0.55625
+       ],
+       "visible_pixels": 57492,
+       "visible_fraction": 0.83544,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.6328125,
+        0.2875,
+        0.8046875,
+        0.7
+       ],
+       "visible_pixels": 18054,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9778
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.939
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9778
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9778
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 1,
+       "iou": 0.939
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "dcc2187d4a44ddd93a013ebc82fb6544afbc46b495f1e12a9c12d272e974b154",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1609375,
+        0.1625,
+        0.3671875,
+        0.7645833333333333
+       ],
+       "visible_pixels": 28130,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.13125,
+        0.0,
+        0.640625,
+        0.5541666666666667
+       ],
+       "visible_pixels": 57166,
+       "visible_fraction": 0.82141,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.6265625,
+        0.27708333333333335,
+        0.79375,
+        0.68125
+       ],
+       "visible_pixels": 17069,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9697
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9697
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9697
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "3571801a915b1ade94285cbcaa91b88a53b5cc4d46c0837e2962842c6303a7cf",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.15625,
+        0.17291666666666666,
+        0.371875,
+        0.7875
+       ],
+       "visible_pixels": 29540,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.090625,
+        0.0,
+        0.615625,
+        0.55625
+       ],
+       "visible_pixels": 56725,
+       "visible_fraction": 0.80781,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.61875,
+        0.26666666666666666,
+        0.78125,
+        0.6625
+       ],
+       "visible_pixels": 16198,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9566
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9566
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9566
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "rejected",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 8,
+    "classifiable": 5,
+    "classified": 5,
+    "policy_localized": 8,
+    "unassigned_detections": 0,
+    "multi_frames": 5,
+    "at_least_two": 3,
+    "all_visible": 0,
+    "policy_at_least_two": 3,
+    "policy_all_visible": 0,
+    "target_visible_frames": 5,
+    "target_located": 3,
+    "target_in_policy": 3
+   }
+  },
+  "occluded_left_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "partial_occlusion",
+   "frames": [
+    {
+     "sha256": "20ba97b53777eb789f77dea2455f3777c91dcc321ad076e7d68d15cd6962e270",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.340625,
+        0.29583333333333334,
+        0.4671875,
+        0.7208333333333333
+       ],
+       "visible_pixels": 12403,
+       "visible_fraction": 0.66216,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.434375,
+        0.15625,
+        0.575,
+        0.8208333333333333
+       ],
+       "visible_pixels": 21805,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6265625,
+        0.15208333333333332,
+        0.796875,
+        0.6791666666666667
+       ],
+       "visible_pixels": 21386,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9396
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9615
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.877
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9396
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9615
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9396
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "b39424e006041cf65edac26dcf3f842517381c2a5f50c9753e5c81fb6f02885d",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3390625,
+        0.29583333333333334,
+        0.484375,
+        0.7270833333333333
+       ],
+       "visible_pixels": 14948,
+       "visible_fraction": 0.79048,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.453125,
+        0.16458333333333333,
+        0.59375,
+        0.8229166666666666
+       ],
+       "visible_pixels": 21521,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.615625,
+        0.14791666666666667,
+        0.7828125,
+        0.6604166666666667
+       ],
+       "visible_pixels": 20283,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9568
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9568
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9633
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "24d53cfb6d5a60750021b2faf77cd02c9bdaa38e6d71123f103b06887a6a3d41",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.340625,
+        0.29791666666666666,
+        0.4953125,
+        0.7333333333333333
+       ],
+       "visible_pixels": 17101,
+       "visible_fraction": 0.89544,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.471875,
+        0.17291666666666666,
+        0.6109375,
+        0.8229166666666666
+       ],
+       "visible_pixels": 21107,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6046875,
+        0.14166666666666666,
+        0.7671875,
+        0.64375
+       ],
+       "visible_pixels": 19280,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9308
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.922
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9308
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.922
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "b1d024009f50a2f1648b7aa2b93d57345183f5b301a6ac62aa484a7b46bf7144",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.340625,
+        0.3,
+        0.5015625,
+        0.7395833333333334
+       ],
+       "visible_pixels": 18769,
+       "visible_fraction": 0.95073,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.4890625,
+        0.17916666666666667,
+        0.628125,
+        0.8208333333333333
+       ],
+       "visible_pixels": 20633,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.60625,
+        0.13333333333333333,
+        0.75,
+        0.625
+       ],
+       "visible_pixels": 16721,
+       "visible_fraction": 0.89883,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9656
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9607
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9564
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9656
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9607
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9564
+      }
+     ],
+     "considered_detection_indices": [
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "a8182b71c8466c8feff369f00b203ebdbe0b041415334e2ec0651ce60ea6be9c",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.3421875,
+        0.30416666666666664,
+        0.5078125,
+        0.7458333333333333
+       ],
+       "visible_pixels": 19638,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.50625,
+        0.1875,
+        0.64375,
+        0.8166666666666667
+       ],
+       "visible_pixels": 20063,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6171875,
+        0.125,
+        0.7328125,
+        0.6083333333333333
+       ],
+       "visible_pixels": 13029,
+       "visible_fraction": 0.72709,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9472
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.923
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9661
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9472
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.923
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9661
+      }
+     ],
+     "considered_detection_indices": [
+      2
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 15,
+    "classifiable": 10,
+    "classified": 10,
+    "policy_localized": 6,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 1,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 5,
+    "at_least_two_bottles_named": 5,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 3
+   }
+  },
+  "occluded_right_night": {
+   "target_id": "target",
+   "lighting": "night_lit",
+   "scene_kind": "partial_occlusion",
+   "frames": [
+    {
+     "sha256": "b81246935124a83366e7c0ce7dc31bbfab3b95a272479531f8895a122952e979",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.5546875,
+        0.29583333333333334,
+        0.659375,
+        0.71875
+       ],
+       "visible_pixels": 8813,
+       "visible_fraction": 0.46863,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.39375,
+        0.15625,
+        0.5921875,
+        0.8458333333333333
+       ],
+       "visible_pixels": 34985,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.23125,
+        0.15208333333333332,
+        0.35,
+        0.6583333333333333
+       ],
+       "visible_pixels": 13152,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9243
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9694
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9694
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9694
+      }
+     ],
+     "considered_detection_indices": [
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "24e7045ec37862e899620d1f7c4523d01e6e87016543c3135880bf2a9ad6e62d",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.565625,
+        0.29375,
+        0.659375,
+        0.7104166666666667
+       ],
+       "visible_pixels": 6242,
+       "visible_fraction": 0.34531,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4125,
+        0.16666666666666666,
+        0.609375,
+        0.8520833333333333
+       ],
+       "visible_pixels": 34659,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.215625,
+        0.15,
+        0.340625,
+        0.6708333333333333
+       ],
+       "visible_pixels": 13934,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.968
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9379
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.968
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.968
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "e2a04aec029028b9360867cc92f02254d14d2917fdb043fbf483efddb9862095",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.58125,
+        0.28958333333333336,
+        0.6578125,
+        0.6916666666666667
+       ],
+       "visible_pixels": 3750,
+       "visible_fraction": 0.21792,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4296875,
+        0.175,
+        0.6265625,
+        0.8541666666666666
+       ],
+       "visible_pixels": 34259,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.203125,
+        0.15,
+        0.334375,
+        0.6833333333333333
+       ],
+       "visible_pixels": 14775,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9433
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.8643
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.8643
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.8643
+      }
+     ],
+     "considered_detection_indices": [
+      1
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "f1e092e85f85a8b25f59c21937e895128d0794b083b0c90f3bd3b98f1049936a",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.6015625,
+        0.28958333333333336,
+        0.6546875,
+        0.64375
+       ],
+       "visible_pixels": 1418,
+       "visible_fraction": 0.08537,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.446875,
+        0.18333333333333332,
+        0.6453125,
+        0.8541666666666666
+       ],
+       "visible_pixels": 33692,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1921875,
+        0.15208333333333332,
+        0.3296875,
+        0.7
+       ],
+       "visible_pixels": 15649,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.879
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9112
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9112
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.879
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9112
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "3d02e69d1e7d5596f39f005171645472746d2c3c50a4a93843a9154ee7e63c31",
+     "objects": [
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.509375,
+        0.2916666666666667,
+        0.6515625,
+        0.37083333333333335
+       ],
+       "visible_pixels": 342,
+       "visible_fraction": 0.01887,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4640625,
+        0.19166666666666668,
+        0.6625,
+        0.8520833333333333
+       ],
+       "visible_pixels": 32941,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1796875,
+        0.15833333333333333,
+        0.328125,
+        0.71875
+       ],
+       "visible_pixels": 16522,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9032
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9641
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9641
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9032
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9641
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 10,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 7,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 0,
+    "policy_at_least_two": 2,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0,
+    "target_visible_frames": 5,
+    "target_located": 0,
+    "target_in_policy": 0
+   }
+  },
+  "crowd_five_day": {
+   "target_id": "target",
+   "lighting": "day",
+   "scene_kind": "five_instances",
+   "frames": [
+    {
+     "sha256": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1265625,
+        0.15416666666666667,
+        0.26875,
+        0.7041666666666667
+       ],
+       "visible_pixels": 16144,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.2515625,
+        0.3020833333333333,
+        0.4453125,
+        0.74375
+       ],
+       "visible_pixels": 21048,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.446875,
+        0.2916666666666667,
+        0.596875,
+        0.7020833333333333
+       ],
+       "visible_pixels": 17327,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6125,
+        0.15416666666666667,
+        0.7921875,
+        0.7145833333333333
+       ],
+       "visible_pixels": 24221,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.44375,
+        0.0,
+        0.8953125,
+        0.5625
+       ],
+       "visible_pixels": 42716,
+       "visible_fraction": 0.65724,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.967
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9474
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 3,
+       "iou": 0.8976
+      },
+      {
+       "instance_id": "screen",
+       "detection_index": 4,
+       "iou": 0.8038
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9474
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 3,
+       "iou": 0.8976
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.1125,
+        0.15416666666666667,
+        0.2625,
+        0.7270833333333333
+       ],
+       "visible_pixels": 17528,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.25,
+        0.30625,
+        0.4484375,
+        0.7541666666666667
+       ],
+       "visible_pixels": 21835,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4453125,
+        0.2875,
+        0.59375,
+        0.7
+       ],
+       "visible_pixels": 17207,
+       "visible_fraction": 0.99793,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.60625,
+        0.15208333333333332,
+        0.7828125,
+        0.6979166666666666
+       ],
+       "visible_pixels": 23002,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.4171875,
+        0.0,
+        0.853125,
+        0.5479166666666667
+       ],
+       "visible_pixels": 39556,
+       "visible_fraction": 0.6553,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9588
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9708
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 2,
+       "iou": 0.914
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 3,
+       "iou": 0.8992
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9588
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9588
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9708
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 2,
+       "iou": 0.914
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.0953125,
+        0.16041666666666668,
+        0.2609375,
+        0.7520833333333333
+       ],
+       "visible_pixels": 18942,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.2515625,
+        0.3104166666666667,
+        0.4515625,
+        0.76875
+       ],
+       "visible_pixels": 22396,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4421875,
+        0.28541666666666665,
+        0.5921875,
+        0.6958333333333333
+       ],
+       "visible_pixels": 17065,
+       "visible_fraction": 0.99167,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.6,
+        0.14791666666666667,
+        0.7734375,
+        0.68125
+       ],
+       "visible_pixels": 21888,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.390625,
+        0.0,
+        0.8125,
+        0.5333333333333333
+       ],
+       "visible_pixels": 36291,
+       "visible_fraction": 0.64874,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9389
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9341
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9148
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 4,
+       "iou": 0.8965
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9389
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9389
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9341
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9148
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.0828125,
+        0.17083333333333334,
+        0.2625,
+        0.78125
+       ],
+       "visible_pixels": 20366,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.25625,
+        0.31875,
+        0.45625,
+        0.7833333333333333
+       ],
+       "visible_pixels": 23036,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4390625,
+        0.2833333333333333,
+        0.590625,
+        0.6958333333333333
+       ],
+       "visible_pixels": 16723,
+       "visible_fraction": 0.98301,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5921875,
+        0.14166666666666666,
+        0.7609375,
+        0.6645833333333333
+       ],
+       "visible_pixels": 20931,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.365625,
+        0.0,
+        0.7703125,
+        0.5125
+       ],
+       "visible_pixels": 32850,
+       "visible_fraction": 0.63403,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.929
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9507
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9494
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 3,
+       "iou": 0.9266
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.929
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.929
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9507
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 2,
+       "iou": 0.9494
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    },
+    {
+     "sha256": "8d7b6328cbf425a3fcdf7356de0cde18ddb9b9930794fa48ee0cd70b016ed13e",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.075,
+        0.18541666666666667,
+        0.2671875,
+        0.8125
+       ],
+       "visible_pixels": 21707,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.2625,
+        0.32708333333333334,
+        0.4625,
+        0.7979166666666667
+       ],
+       "visible_pixels": 23515,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "target",
+       "coco": null,
+       "box": [
+        0.4359375,
+        0.2791666666666667,
+        0.5875,
+        0.6916666666666667
+       ],
+       "visible_pixels": 15816,
+       "visible_fraction": 0.94231,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5828125,
+        0.13541666666666666,
+        0.7484375,
+        0.6458333333333334
+       ],
+       "visible_pixels": 20036,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.3390625,
+        0.0,
+        0.7296875,
+        0.4895833333333333
+       ],
+       "visible_pixels": 30545,
+       "visible_fraction": 0.63738,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9223
+      },
+      {
+       "instance_id": "screen",
+       "detection_index": 2,
+       "iou": 0.8165
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 3,
+       "iou": 0.9425
+      },
+      {
+       "instance_id": "target",
+       "detection_index": 5,
+       "iou": 0.9765
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      }
+     ],
+     "unmatched_detection_indices": [
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9609
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9223
+      },
+      {
+       "instance_id": "screen",
+       "detection_index": 2,
+       "iou": 0.8165
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": "target"
+    }
+   ],
+   "decisions": {
+    "baseline": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4375,
+      0.28125,
+      0.5859375,
+      0.6833333333333333
+     ],
+     "selected_target_iou": 0.9546,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "target",
+     "approved_target": true,
+     "selected_box": [
+      0.4375,
+      0.28125,
+      0.5859375,
+      0.6833333333333333
+     ],
+     "selected_target_iou": 0.9546,
+     "approved_foreground_id": "target",
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 25,
+    "excluded": 0,
+    "localized": 22,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 15,
+    "unassigned_detections": 2,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 2,
+    "policy_at_least_two": 5,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0,
+    "target_visible_frames": 5,
+    "target_located": 5,
+    "target_in_policy": 3
+   }
+  },
+  "absent_two_day": {
+   "target_id": null,
+   "lighting": "day",
+   "scene_kind": "only_two_bottles",
+   "frames": [
+    {
+     "sha256": "c2afa62de79b7dfc1b39a36c61051bbf43dd9f775bf2813b3aaad65e35a0f6ba",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.3171875,
+        0.15416666666666667,
+        0.434375,
+        0.69375
+       ],
+       "visible_pixels": 14575,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.540625,
+        0.15416666666666667,
+        0.7140625,
+        0.73125
+       ],
+       "visible_pixels": 24840,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9649
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9525
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9649
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9649
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "5c6d6dae16dc6d73b1e252c33d28078380d05b5ddfb819d2a153c0553f444c94",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.3125,
+        0.15208333333333332,
+        0.4328125,
+        0.7
+       ],
+       "visible_pixels": 15010,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.540625,
+        0.15416666666666667,
+        0.7125,
+        0.7208333333333333
+       ],
+       "visible_pixels": 24070,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9643
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9613
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9643
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9643
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "03d6ae71fd49490f074b6aa9eb3e65d0776b829bfc9b020889a55857f217ac19",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.309375,
+        0.15208333333333332,
+        0.4328125,
+        0.7083333333333334
+       ],
+       "visible_pixels": 15453,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5390625,
+        0.15208333333333332,
+        0.709375,
+        0.7083333333333334
+       ],
+       "visible_pixels": 23377,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9758
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9749
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9758
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9758
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "0dce1d2c369827d5e2733a0ba1fef09297763f6dd9bff489debb91710edab335",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.3078125,
+        0.15625,
+        0.434375,
+        0.7166666666666667
+       ],
+       "visible_pixels": 15842,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.5359375,
+        0.14791666666666667,
+        0.7046875,
+        0.6979166666666666
+       ],
+       "visible_pixels": 22732,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9681
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9409
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9681
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9681
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "35da9fb6abaf7a66c4c60b0b4bc893558cb5ea1e62b824d6700eecfff0255f1c",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.3078125,
+        0.16041666666666668,
+        0.4359375,
+        0.7270833333333333
+       ],
+       "visible_pixels": 16201,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.53125,
+        0.14375,
+        0.6984375,
+        0.6854166666666667
+       ],
+       "visible_pixels": 22070,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.8898
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9654
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    }
+   ],
+   "decisions": {
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "rejected",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 10,
+    "excluded": 0,
+    "localized": 10,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 5,
+    "unassigned_detections": 0,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 0,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0
+   }
+  },
+  "absent_three_night": {
+   "target_id": null,
+   "lighting": "night_lit",
+   "scene_kind": "only_three_bottles",
+   "frames": [
+    {
+     "sha256": "1a698eb143d475160c791cf8ad2b70f4e97276ab20cb79ec2f39a7ad8f255697",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.2375,
+        0.19791666666666666,
+        0.3578125,
+        0.7166666666666667
+       ],
+       "visible_pixels": 13835,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.41875,
+        0.15416666666666667,
+        0.5859375,
+        0.7333333333333333
+       ],
+       "visible_pixels": 24834,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.628125,
+        0.15208333333333332,
+        0.7484375,
+        0.6791666666666667
+       ],
+       "visible_pixels": 14140,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9424
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9359
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 2,
+       "iou": 0.8966
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9424
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.9224
+      }
+     ],
+     "unmatched_detection_indices": [
+      3,
+      4
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9424
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      4
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "8b088077809092a7568fc93589a2d308c511924e8ca163a1d63ebe25db59bb5f",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.2328125,
+        0.20208333333333334,
+        0.359375,
+        0.73125
+       ],
+       "visible_pixels": 14480,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4203125,
+        0.15416666666666667,
+        0.5875,
+        0.7333333333333333
+       ],
+       "visible_pixels": 24880,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6203125,
+        0.14791666666666667,
+        0.7390625,
+        0.6645833333333333
+       ],
+       "visible_pixels": 13474,
+       "visible_fraction": 0.99734,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9354
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.8798
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9238
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9354
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9354
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      3
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "34d266e85d58a1ffab2bd61c909b3c7689d52e24adefeb8d9d5cec5d3247dcd9",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.2328125,
+        0.20833333333333334,
+        0.3625,
+        0.7479166666666667
+       ],
+       "visible_pixels": 15090,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.421875,
+        0.15625,
+        0.5890625,
+        0.7333333333333333
+       ],
+       "visible_pixels": 24852,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6109375,
+        0.14375,
+        0.728125,
+        0.6479166666666667
+       ],
+       "visible_pixels": 12855,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9572
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9263
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9399
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9572
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9572
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "ff8b053ecabd4433a51cd159e46856ed018a1d23b80380dbe18a9b1de55f8030",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.234375,
+        0.21875,
+        0.36875,
+        0.7666666666666667
+       ],
+       "visible_pixels": 15646,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4234375,
+        0.15625,
+        0.5890625,
+        0.7333333333333333
+       ],
+       "visible_pixels": 24775,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.6015625,
+        0.1375,
+        0.715625,
+        0.63125
+       ],
+       "visible_pixels": 12352,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.932
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.9304
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 3,
+       "iou": 0.889
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9478
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "0ea67f413e8fc1a33d1c450716054dbee169c7ef3bcf62b78d5f3ce54298e8c2",
+     "objects": [
+      {
+       "id": "glass2",
+       "coco": "bottle",
+       "box": [
+        0.2390625,
+        0.23125,
+        0.3765625,
+        0.7854166666666667
+       ],
+       "visible_pixels": 16101,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.425,
+        0.15625,
+        0.590625,
+        0.73125
+       ],
+       "visible_pixels": 24642,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.590625,
+        0.12916666666666668,
+        0.7015625,
+        0.6166666666666667
+       ],
+       "visible_pixels": 11883,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9521
+      },
+      {
+       "instance_id": "glass2",
+       "detection_index": 1,
+       "iou": 0.9438
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 2,
+       "iou": 0.9614
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 2,
+       "iou": 0.9614
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 2,
+       "iou": 0.9614
+      }
+     ],
+     "considered_detection_indices": [
+      2,
+      3
+     ],
+     "target_id": null
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "rejected",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 15,
+    "classifiable": 15,
+    "classified": 7,
+    "policy_localized": 5,
+    "unassigned_detections": 5,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 5,
+    "policy_at_least_two": 0,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 2,
+    "three_bottle_frames": 5,
+    "all_three_named": 0
+   }
+  },
+  "absent_mixed_day": {
+   "target_id": null,
+   "lighting": "day",
+   "scene_kind": "absent_mixed",
+   "frames": [
+    {
+     "sha256": "6ebd40992ec9a493aea904b922172d65bd0d94b5b14e325368d79958b3eb3353",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2296875,
+        0.15416666666666667,
+        0.4046875,
+        0.7041666666666667
+       ],
+       "visible_pixels": 23242,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.409375,
+        0.29791666666666666,
+        0.590625,
+        0.7333333333333333
+       ],
+       "visible_pixels": 19910,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.4625,
+        0.0,
+        1.0,
+        0.6125
+       ],
+       "visible_pixels": 77789,
+       "visible_fraction": 0.9313,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9543
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.8972
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9543
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9543
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.8972
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "588cccd89caf4e053db1f2e629c8cc75a9b102249962bc7afd0f5db35e1d9b00",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2203125,
+        0.15416666666666667,
+        0.4015625,
+        0.71875
+       ],
+       "visible_pixels": 24358,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.4109375,
+        0.29791666666666666,
+        0.59375,
+        0.7333333333333333
+       ],
+       "visible_pixels": 20004,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.44375,
+        0.0,
+        0.96875,
+        0.5916666666666667
+       ],
+       "visible_pixels": 71546,
+       "visible_fraction": 0.91686,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9512
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.8981
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9512
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9512
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.8981
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "5dd69aba987fafa1b02099ff5ec198819f13c12b943334ce60fbc074389e08ab",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2109375,
+        0.15625,
+        0.4,
+        0.7333333333333333
+       ],
+       "visible_pixels": 25449,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.4109375,
+        0.29791666666666666,
+        0.5953125,
+        0.7333333333333333
+       ],
+       "visible_pixels": 19878,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.4203125,
+        0.0,
+        0.9265625,
+        0.5770833333333333
+       ],
+       "visible_pixels": 65162,
+       "visible_fraction": 0.89851,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9416
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.908
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9416
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9416
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.908
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "bde0524e944d0af1e7c2555266ad550b3af877802c89a67f366615052a24e179",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2046875,
+        0.16041666666666668,
+        0.4,
+        0.75
+       ],
+       "visible_pixels": 26593,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.4125,
+        0.29791666666666666,
+        0.5953125,
+        0.73125
+       ],
+       "visible_pixels": 19734,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.3984375,
+        0.0,
+        0.8859375,
+        0.5604166666666667
+       ],
+       "visible_pixels": 59314,
+       "visible_fraction": 0.87927,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9551
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9551
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9551
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "10a9f93db4ea78b828e1f3ddb03e85c30811845cdd2812b8f0caf8de90478fb6",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.2015625,
+        0.16666666666666666,
+        0.403125,
+        0.76875
+       ],
+       "visible_pixels": 27693,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "other_can",
+       "coco": null,
+       "box": [
+        0.4140625,
+        0.29791666666666666,
+        0.5953125,
+        0.73125
+       ],
+       "visible_pixels": 19648,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "screen",
+       "coco": null,
+       "box": [
+        0.375,
+        0.0,
+        0.8453125,
+        0.5479166666666667
+       ],
+       "visible_pixels": 54245,
+       "visible_fraction": 0.86732,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 2,
+       "iou": 0.9435
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      }
+     ],
+     "unmatched_detection_indices": [
+      1
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9644
+      },
+      {
+       "instance_id": "other_can",
+       "detection_index": 1,
+       "iou": 0.9188
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1
+     ],
+     "target_id": null
+    }
+   ],
+   "decisions": {
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 9,
+    "classifiable": 5,
+    "classified": 5,
+    "policy_localized": 9,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 4,
+    "all_visible": 0,
+    "policy_at_least_two": 4,
+    "policy_all_visible": 0
+   }
+  },
+  "clone_center_day": {
+   "target_id": null,
+   "lighting": "day",
+   "scene_kind": "clone_only",
+   "frames": [
+    {
+     "sha256": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.19375,
+        0.15416666666666667,
+        0.384375,
+        0.74375
+       ],
+       "visible_pixels": 26655,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7166666666666667
+       ],
+       "visible_pixels": 18149,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.634375,
+        0.15208333333333332,
+        0.7578125,
+        0.6833333333333333
+       ],
+       "visible_pixels": 14402,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9489
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9273
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 3,
+       "iou": 0.9622
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9489
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 2,
+       "iou": 0.8329
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9489
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 3,
+       "iou": 0.9622
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      3
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1875,
+        0.15833333333333333,
+        0.3859375,
+        0.7625
+       ],
+       "visible_pixels": 28014,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7166666666666667
+       ],
+       "visible_pixels": 18128,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.628125,
+        0.15,
+        0.7484375,
+        0.66875
+       ],
+       "visible_pixels": 13701,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9415
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9292
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9551
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9415
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9415
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9551
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.184375,
+        0.1625,
+        0.390625,
+        0.7833333333333333
+       ],
+       "visible_pixels": 29481,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7166666666666667
+       ],
+       "visible_pixels": 18117,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.61875,
+        0.14375,
+        0.7375,
+        0.6520833333333333
+       ],
+       "visible_pixels": 13065,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "glass",
+       "detection_index": 0,
+       "iou": 0.9355
+      },
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9795
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9636
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9795
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 1,
+       "iou": 0.9795
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9636
+      }
+     ],
+     "considered_detection_indices": [
+      1,
+      2
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "7adb6fe94a8ebe2fbdf5342152f32fe3612087bf024664b6cdee06076ba9cc9b",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.184375,
+        0.17083333333333334,
+        0.396875,
+        0.8041666666666667
+       ],
+       "visible_pixels": 30821,
+       "visible_fraction": 0.99883,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.4234375,
+        0.28958333333333336,
+        0.578125,
+        0.7125
+       ],
+       "visible_pixels": 18039,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.609375,
+        0.1375,
+        0.725,
+        0.6354166666666666
+       ],
+       "visible_pixels": 12521,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9821
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.905
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9821
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9821
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "a5bb5613e896196db8695c5bf724ed48230ff4cf67b4cb08c2279f8cd3684962",
+     "objects": [
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.1890625,
+        0.18333333333333332,
+        0.40625,
+        0.825
+       ],
+       "visible_pixels": 32056,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.421875,
+        0.28958333333333336,
+        0.578125,
+        0.7104166666666667
+       ],
+       "visible_pixels": 17961,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.5984375,
+        0.12916666666666668,
+        0.7109375,
+        0.61875
+       ],
+       "visible_pixels": 12021,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9648
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9128
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9648
+      }
+     ],
+     "unmatched_detection_indices": [],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9648
+      }
+     ],
+     "considered_detection_indices": [
+      0
+     ],
+     "target_id": null
+    }
+   ],
+   "decisions": {
+    "central_guard": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "clone",
+     "approved_target": false,
+     "selected_box": [
+      0.421875,
+      0.2916666666666667,
+      0.578125,
+      0.7104166666666667
+     ],
+     "selected_target_iou": null,
+     "approved_foreground_id": "clone",
+     "physical_false_accept": true,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "approved",
+     "route": "center",
+     "approved_instance_id": "clone",
+     "approved_target": false,
+     "selected_box": [
+      0.421875,
+      0.2916666666666667,
+      0.578125,
+      0.7104166666666667
+     ],
+     "selected_target_iou": null,
+     "approved_foreground_id": "clone",
+     "physical_false_accept": true,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "yolo": {
+     "status": "rejected",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 13,
+    "classifiable": 10,
+    "classified": 6,
+    "policy_localized": 8,
+    "unassigned_detections": 1,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 3,
+    "policy_at_least_two": 3,
+    "policy_all_visible": 0,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 1,
+    "at_least_two_bottles_named": 1
+   }
+  },
+  "clone_right_night": {
+   "target_id": null,
+   "lighting": "night_lit",
+   "scene_kind": "clone_only",
+   "frames": [
+    {
+     "sha256": "0bf355ca2432cc917507e1acd681e1c1f12732d1229ea1b56203d5d546459b05",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.24375,
+        0.15208333333333332,
+        0.365625,
+        0.68125
+       ],
+       "visible_pixels": 14297,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4171875,
+        0.15416666666666667,
+        0.5828125,
+        0.7229166666666667
+       ],
+       "visible_pixels": 23937,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.6234375,
+        0.3,
+        0.8015625,
+        0.7375
+       ],
+       "visible_pixels": 20374,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9372
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.954
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9503
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9372
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9372
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9503
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "95b183a648daa69c39d0300d8f623dccb976d77b5423677beda0244fe55f1906",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.234375,
+        0.15208333333333332,
+        0.3625,
+        0.69375
+       ],
+       "visible_pixels": 15027,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4171875,
+        0.15416666666666667,
+        0.58125,
+        0.7229166666666667
+       ],
+       "visible_pixels": 23858,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.621875,
+        0.29583333333333334,
+        0.7953125,
+        0.7229166666666667
+       ],
+       "visible_pixels": 19252,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9417
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9164
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9546
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9417
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9417
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.9546
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "9024d0d5f70d684e60b449ce0ec3135893489b64a8900774983a48c1d8e195d2",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.2265625,
+        0.15208333333333332,
+        0.359375,
+        0.7083333333333334
+       ],
+       "visible_pixels": 15809,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4171875,
+        0.15416666666666667,
+        0.5828125,
+        0.7229166666666667
+       ],
+       "visible_pixels": 23876,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.61875,
+        0.28958333333333336,
+        0.7890625,
+        0.7083333333333334
+       ],
+       "visible_pixels": 18272,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9475
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.8979
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.943
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9475
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9475
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.943
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2,
+      3
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "d4ec60974ac0bc4875742add0dadbcac4773f374bfe539710a1b552eaa448658",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.2203125,
+        0.15833333333333333,
+        0.359375,
+        0.7229166666666667
+       ],
+       "visible_pixels": 16544,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4171875,
+        0.15416666666666667,
+        0.5828125,
+        0.7208333333333333
+       ],
+       "visible_pixels": 23849,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.6125,
+        0.28125,
+        0.78125,
+        0.6875
+       ],
+       "visible_pixels": 17350,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9591
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.8793
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9591
+      }
+     ],
+     "unmatched_detection_indices": [
+      2
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9591
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      2
+     ],
+     "target_id": null
+    },
+    {
+     "sha256": "c5c55a05f11f2c6cb05cc1c05e9d6985200ee40e3046e7fe3dd091f166fe2d06",
+     "objects": [
+      {
+       "id": "glass",
+       "coco": "bottle",
+       "box": [
+        0.2171875,
+        0.16458333333333333,
+        0.3609375,
+        0.7416666666666667
+       ],
+       "visible_pixels": 17260,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "metal",
+       "coco": "bottle",
+       "box": [
+        0.4171875,
+        0.15416666666666667,
+        0.58125,
+        0.7208333333333333
+       ],
+       "visible_pixels": 23851,
+       "visible_fraction": 1.0,
+       "eligible": true
+      },
+      {
+       "id": "clone",
+       "coco": null,
+       "box": [
+        0.60625,
+        0.2708333333333333,
+        0.7703125,
+        0.675
+       ],
+       "visible_pixels": 16523,
+       "visible_fraction": 1.0,
+       "eligible": true
+      }
+     ],
+     "matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9523
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9338
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.971
+      }
+     ],
+     "class_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9523
+      }
+     ],
+     "unmatched_detection_indices": [
+      3
+     ],
+     "policy_matches": [
+      {
+       "instance_id": "metal",
+       "detection_index": 0,
+       "iou": 0.9523
+      },
+      {
+       "instance_id": "glass",
+       "detection_index": 1,
+       "iou": 0.9338
+      },
+      {
+       "instance_id": "clone",
+       "detection_index": 2,
+       "iou": 0.971
+      }
+     ],
+     "considered_detection_indices": [
+      0,
+      1,
+      2
+     ],
+     "target_id": null
+    }
+   ],
+   "decisions": {
+    "yolo": {
+     "status": "retry",
+     "route": "candidate",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "central_guard": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    },
+    "baseline": {
+     "status": "rejected",
+     "route": "center",
+     "approved_instance_id": null,
+     "approved_target": null,
+     "selected_box": null,
+     "selected_target_iou": null,
+     "approved_foreground_id": null,
+     "physical_false_accept": false,
+     "unattributed_approval": false,
+     "correct_guidance_frames": 0,
+     "wrong_guidance_frames": 0,
+     "unattributed_guidance_frames": 0
+    }
+   },
+   "localization": {
+    "frames": 5,
+    "visible": 15,
+    "excluded": 0,
+    "localized": 14,
+    "classifiable": 10,
+    "classified": 5,
+    "policy_localized": 10,
+    "unassigned_detections": 5,
+    "multi_frames": 5,
+    "at_least_two": 5,
+    "all_visible": 4,
+    "policy_at_least_two": 4,
+    "policy_all_visible": 1,
+    "multi_bottle_frames": 5,
+    "all_bottles_located": 5,
+    "all_bottles_named": 0,
+    "at_least_two_bottles_named": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "seed": 5671,
+ "targets": [
+  {
+   "model": "CokeBottle",
+   "scene_instance_id": "glass",
+   "manifest": "everyday-objects/CokeBottle/fixture/manifest.json",
+   "manifest_sha256": "c7c8ff68cb19ee202338194bda09797a89eddcc2831567124eb30d24897d3d50",
+   "registration": {
+    "status": "retry",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "metrics": {},
+    "trace": [
+     {
+      "path": "rgb/CokeBottle/registration/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 2372.415,
+      "views": 1,
+      "accepted": true,
+      "sha256": "fd46e780a40a6bff6b04e1490c5c34b32a83aa7dbb116ac17c45da64b17ea657"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/001.png",
+      "timestamp": 0.4,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 30.05,
+      "views": 1,
+      "accepted": false,
+      "sha256": "5be0952cc661db89785e8c1f78933bcead0b963f41abaa39969dd644a41260a8"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/002.png",
+      "timestamp": 0.8,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 30.483,
+      "views": 1,
+      "accepted": false,
+      "sha256": "7e2b6eb647dae19ee23b75c427363c06238a6a91309882f13f488e9ceffa58b6"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/003.png",
+      "timestamp": 1.2,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 30.369,
+      "views": 1,
+      "accepted": false,
+      "sha256": "87aaf71264de7b2ff8ab8d2a1f1d31b0de91a23d54f724cd3c354bca96d57bb3"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/004.png",
+      "timestamp": 1.6,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 29.23,
+      "views": 1,
+      "accepted": false,
+      "sha256": "2950bf0e3f4898496ceabcc7ffd426e9097bf1e8173ad534ef159d540749ca23"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/005.png",
+      "timestamp": 2.0,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1372.182,
+      "views": 1,
+      "accepted": false,
+      "sha256": "fcf9c9f6176f7f513fb929e37f0997de55db6391abcc4565bd9a563baf155fed"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/006.png",
+      "timestamp": 2.4,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 504.613,
+      "views": 1,
+      "accepted": false,
+      "sha256": "d411b4d59aaac16b80f776f71ae6e1c20c1b6fa0cd44a77a8328ba4549499d40"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/007.png",
+      "timestamp": 2.8,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 551.238,
+      "views": 1,
+      "accepted": false,
+      "sha256": "27d3add6cd141d81330bda09186a30c24be467c4003a9fe2b297d0239e52634d"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/008.png",
+      "timestamp": 3.2,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 51.095,
+      "views": 1,
+      "accepted": false,
+      "sha256": "0468ae12a0cafe8fb0edcc9f989654ad6b3bef54e470a05bb2d7eac799f5370e"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/009.png",
+      "timestamp": 3.6,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 550.548,
+      "views": 1,
+      "accepted": false,
+      "sha256": "e73d5cf777debab0770bb684cc03a541188703fd1baa25d351ecffaea7086037"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/010.png",
+      "timestamp": 4.0,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 545.225,
+      "views": 1,
+      "accepted": false,
+      "sha256": "4eb5a457a159709004780e4b8ec35ed191cd6b12c5375afa26fe284c045837cd"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/011.png",
+      "timestamp": 4.4,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 487.525,
+      "views": 1,
+      "accepted": false,
+      "sha256": "a1d5adb1be3c6b833822e77f638a8790bc84e813511d12daf2f3c88d8aaccf4a"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/012.png",
+      "timestamp": 4.8,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 572.381,
+      "views": 1,
+      "accepted": false,
+      "sha256": "925a86f57aed33c22691d2caff6b66ff262e64aa527718fc7192755086b3b056"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/013.png",
+      "timestamp": 5.2,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 533.12,
+      "views": 1,
+      "accepted": false,
+      "sha256": "155fb0b0051764b736ffca7e7bdeb8398118bc6027f9f6c97fd19672a2103982"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/014.png",
+      "timestamp": 5.6,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 510.383,
+      "views": 1,
+      "accepted": false,
+      "sha256": "712227e538d27562900659bc5d42a379f0b70628fea9607582750ac40b389bc0"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/015.png",
+      "timestamp": 6.0,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 610.008,
+      "views": 1,
+      "accepted": false,
+      "sha256": "d1f995c465db0ec87e025f58f8a1f8a7b131c85b3a8926ec20458e5e4c69c650"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/016.png",
+      "timestamp": 6.4,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 48.594,
+      "views": 1,
+      "accepted": false,
+      "sha256": "eb965754eb21803d78f1a7747c9eeafba8c9dc56b7f0053f6d0a252bfd10ff7b"
+     },
+     {
+      "path": "rgb/CokeBottle/registration/017.png",
+      "timestamp": 6.8,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 521.641,
+      "views": 1,
+      "accepted": false,
+      "sha256": "89ad7730fe1cb18f06ba2e69e112e74fc7c87197bbd3c421616e109b746f2b9f"
+     }
+    ],
+    "attempted_frames": 18
+   }
+  },
+  {
+   "model": "WaterBottle",
+   "scene_instance_id": "metal",
+   "manifest": "public-objects/WaterBottle/fixture/manifest.json",
+   "manifest_sha256": "890a17df819177171d439b607628d067aa8c32f97922ca75c54184080d9e4be8",
+   "registration": {
+    "status": "retry",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "metrics": {
+     "capture_profile": "framed-detail-v5",
+     "algorithm": "rootsift-framed-detail-native-v5"
+    },
+    "trace": [
+     {
+      "path": "rgb/WaterBottle/registration/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 40.915,
+      "views": 0,
+      "accepted": false,
+      "sha256": "6de533c1bfe2247fbe56b4a6787ad38d62d687ea2e150cc31718d9648139f31e"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/001.png",
+      "timestamp": 0.4,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 37.79,
+      "views": 0,
+      "accepted": false,
+      "sha256": "6eb4db5f7747cf711fc806b89224677a1e08d76c952aea36de7ae08a822eab4c"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 40.363,
+      "views": 0,
+      "accepted": false,
+      "sha256": "31e995d7778d09c041e0fe34ed42c1b371cbdbd9e7d81e4382f6e26d40d4848f"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/003.png",
+      "timestamp": 1.2,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 39.913,
+      "views": 0,
+      "accepted": false,
+      "sha256": "3de3527de7a3dbd4be13d1caf86b32c6b9222272b059e976898da5ff22480c32"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/004.png",
+      "timestamp": 1.6,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 33.635,
+      "views": 0,
+      "accepted": false,
+      "sha256": "45ea52132837db44df4ee58b800e63187ed2936476e347107f3bc22acf9cbaff"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/005.png",
+      "timestamp": 2.0,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 37.092,
+      "views": 0,
+      "accepted": false,
+      "sha256": "2983a8816fb3c8f6969f96c4c4879b3d1d8adb4e01c351a041474cd604459103"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/006.png",
+      "timestamp": 2.4,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 32.754,
+      "views": 0,
+      "accepted": false,
+      "sha256": "6871ecafa3d2b0eb32e90d1f625663850f0373985bd431e926ee26f3a2dd27ad"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/007.png",
+      "timestamp": 2.8,
+      "direction": "right",
+      "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 39.487,
+      "views": 0,
+      "accepted": false,
+      "sha256": "0feb917a7b6bcdf28c3888aea3d1b2b6ef7dfe3eb868420f761dd8807d3ad62c"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/008.png",
+      "timestamp": 3.2,
+      "direction": "hold",
+      "reason": "물체 관측 0/5개 확보. 흔들리지 않게 잠시 멈춰 주세요.",
+      "ready": false,
+      "processing_ms": 39.474,
+      "views": 0,
+      "accepted": false,
+      "sha256": "f545cabe8cc43d7538857879d481d62e4f1b56c4795096fffdc9a81350a293d3"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/009.png",
+      "timestamp": 3.6,
+      "direction": "hold",
+      "reason": "물체 관측 0/5개 확보. 흔들리지 않게 잠시 멈춰 주세요.",
+      "ready": false,
+      "processing_ms": 35.253,
+      "views": 0,
+      "accepted": false,
+      "sha256": "1f8c35c6866893c1e37b7275d97d5c73d185e0b03e34a78cabce9e02f7828f89"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/010.png",
+      "timestamp": 4.0,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 94.279,
+      "views": 1,
+      "accepted": true,
+      "sha256": "ff11d81e8bbebcd17e497a49e8491d18b732201b6799d2c37bf15f7a09400fba"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/011.png",
+      "timestamp": 4.4,
+      "direction": "right",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 34.636,
+      "views": 1,
+      "accepted": false,
+      "sha256": "e8f3536f50e8d4dd194f48d2e01b8fee72903c27c28c74a724734c06e5cdeaf5"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/012.png",
+      "timestamp": 4.8,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 31.291,
+      "views": 1,
+      "accepted": false,
+      "sha256": "69c4dc892dcbb77482019834a6fbb13f47455803a522845e618ea43049e86c52"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/013.png",
+      "timestamp": 5.2,
+      "direction": "up",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "ready": false,
+      "processing_ms": 27.706,
+      "views": 1,
+      "accepted": false,
+      "sha256": "950c0a39cf503d0e31e05498ea95553fd9b6b779540836f4ced652e4ddb5816f"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/014.png",
+      "timestamp": 5.6,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 29.842,
+      "views": 1,
+      "accepted": false,
+      "sha256": "4ecfa2a56c2a4c5483d9671a88d8dd30edd184dcadf08070e87a4fdf38c3e6da"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/015.png",
+      "timestamp": 6.0,
+      "direction": "left",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 29.229,
+      "views": 1,
+      "accepted": false,
+      "sha256": "9c500bc9fa4933777c85b4af0d7ca659f30890e162f899b9d978400141e42b8a"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/016.png",
+      "timestamp": 6.4,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 26.176,
+      "views": 1,
+      "accepted": false,
+      "sha256": "7723f16354d81c51475a15220ef746e6cd82e2ddb20865804d37b74882080c54"
+     },
+     {
+      "path": "rgb/WaterBottle/registration/017.png",
+      "timestamp": 6.8,
+      "direction": "down",
+      "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "ready": false,
+      "processing_ms": 23.023,
+      "views": 1,
+      "accepted": false,
+      "sha256": "7214769f21f08a507e50b975c41d1e0f319088f3b2ba0a84aab2cbf9977172b3"
+     }
+    ],
+    "attempted_frames": 18
+   }
+  }
+ ]
+}

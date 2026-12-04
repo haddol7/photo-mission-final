@@ -1,0 +1,15 @@
+two_center_day baseline t= 0.8 finish= approved full= approved
+two_center_day central_guard t= 0.8 finish= approved full= approved
+two_center_day yolo t= 0.8 finish= approved full= approved
+two_center_night baseline t= 1.2 finish= approved full= approved
+two_center_night central_guard t= 1.2 finish= approved full= approved
+two_center_night yolo t= 1.2 finish= approved full= approved
+mixed_center_day baseline t= 0.8 finish= approved full= retry
+mixed_center_day central_guard t= 0.8 finish= approved full= retry
+mixed_center_day yolo t= 0.8 finish= approved full= retry
+crowd_five_day baseline t= 1.2 finish= approved full= approved
+crowd_five_day central_guard t= 1.2 finish= approved full= approved
+crowd_five_day yolo t= 1.2 finish= approved full= retry
+clone_center_day baseline t= 0.8 finish= approved full= approved
+clone_center_day central_guard t= 0.8 finish= approved full= approved
+clone_center_day yolo t= 0.8 finish= approved full= rejected

@@ -7,3 +7,6 @@
 *.log -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # The executed script's CRLF bytes are also identified by the replay hashes.
 yolo-pilot/v2-probe/appearance_shared.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+yolo-pilot/multi-adoption/preflight-composite/input-check.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# The detector writes a trailing space in its original startup message.
+yolo-pilot/multi-adoption/inference.log -text -whitespace

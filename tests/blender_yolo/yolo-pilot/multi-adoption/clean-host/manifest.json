@@ -1,0 +1,632 @@
+{
+ "render_complete": true,
+ "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+ "registration_roi": [
+  0.2,
+  0.2,
+  0.6,
+  0.6
+ ],
+ "targets": [
+  {
+   "id": "CleanCokeBottle",
+   "registration": [
+    {
+     "path": "000.png",
+     "sha256": "925de49b32d790d379fe21daa98f473c9ffaaadc5bb778dec7d7c2813de43244",
+     "seconds": 2.775,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9993908,
+       0.0096197,
+       -0.0335477,
+       9.947917
+      ],
+      [
+       -0.0348997,
+       -0.2754692,
+       0.9606762,
+       -7.5085506
+      ],
+      [
+       0.0,
+       0.9612617,
+       0.2756372,
+       2.4456038
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 0.0
+    },
+    {
+     "path": "001.png",
+     "sha256": "0303c2945109c9e5db5679377312966f18df139fdb504dfd4db3956d3d806028",
+     "seconds": 2.291,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9975641,
+       -0.0203947,
+       0.0667082,
+       10.1035643
+      ],
+      [
+       0.0697562,
+       -0.2916594,
+       0.9539753,
+       -7.5189533
+      ],
+      [
+       1e-07,
+       0.9563048,
+       0.2923715,
+       2.4715838
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 0.4
+    },
+    {
+     "path": "002.png",
+     "sha256": "5e1bf3dd1c7cb880e9763da082809e809794f857c88f83e7983042a221fa3749",
+     "seconds": 2.199,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9848077,
+       -0.0565344,
+       0.1641879,
+       10.2549019
+      ],
+      [
+       0.1736485,
+       -0.3206221,
+       0.9311541,
+       -7.5543833
+      ],
+      [
+       0.0,
+       0.9455186,
+       0.3255683,
+       2.5231214
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 0.8
+    },
+    {
+     "path": "003.png",
+     "sha256": "9e835f57cf10240f6babf9443fc9869f1ee866fa61c4fbd31928b61c55423dfe",
+     "seconds": 1.992,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9612617,
+       -0.0987796,
+       0.2573296,
+       10.3995037
+      ],
+      [
+       0.2756374,
+       -0.3444851,
+       0.8974152,
+       -7.6067634
+      ],
+      [
+       -1e-07,
+       0.9335805,
+       0.3583677,
+       2.574043
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 1.2
+    },
+    {
+     "path": "004.png",
+     "sha256": "7ef1f04799feeeb0644e1a7a60fe7c9bd30b5d5806a55812aaf6393086340d9a",
+     "seconds": 2.104,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9271839,
+       -0.1463703,
+       0.3448271,
+       10.5353441
+      ],
+      [
+       0.3746065,
+       -0.3622794,
+       0.8534774,
+       -7.6749768
+      ],
+      [
+       -0.0,
+       0.920505,
+       0.3907309,
+       2.6242867
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 1.6
+    },
+    {
+     "path": "005.png",
+     "sha256": "f572b28bb6b21989606e2b74fa57b271ba3fb22f7796122b73e9e7d0ffb15192",
+     "seconds": 1.986,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.8829475,
+       -0.1909512,
+       0.4288839,
+       10.6658421
+      ],
+      [
+       0.4694718,
+       -0.3591267,
+       0.8066127,
+       -7.7477336
+      ],
+      [
+       0.0,
+       0.9135455,
+       0.4067363,
+       2.6491356
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 2.0
+    },
+    {
+     "path": "006.png",
+     "sha256": "27a97b1014d720735cdf0b86df09a0c8a28ee159892e78e80dbd503375167a9b",
+     "seconds": 2.095,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9063079,
+       -0.2113089,
+       0.3659978,
+       10.5682116
+      ],
+      [
+       0.4226179,
+       -0.4531541,
+       0.7848856,
+       -7.7814651
+      ],
+      [
+       1e-07,
+       0.8660254,
+       0.5,
+       2.7939267
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 2.4
+    },
+    {
+     "path": "007.png",
+     "sha256": "7be28d94d5ae20090f5766520fbf2778210b433451831ceefa0a9d23e81756e5",
+     "seconds": 2.044,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       -0.1637543,
+       0.2620614,
+       10.4068508
+      ],
+      [
+       0.3090173,
+       -0.5039832,
+       0.8065416,
+       -7.7478442
+      ],
+      [
+       -1e-07,
+       0.848048,
+       0.5299194,
+       2.8403764
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 2.8
+    },
+    {
+     "path": "008.png",
+     "sha256": "2a42001301a5fdd3a54b44a0a651a2ec8eebd492cc6f7f7f552c22d4389b5094",
+     "seconds": 1.957,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       -0.0982739,
+       0.1635552,
+       10.2539196
+      ],
+      [
+       0.190809,
+       -0.5055754,
+       0.8414187,
+       -7.6936979
+      ],
+      [
+       -0.0,
+       0.8571673,
+       0.515038,
+       2.8172731
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 3.2
+    },
+    {
+     "path": "009.png",
+     "sha256": "85a31a763738ecb019df958cbfc27d025bdd343ba5420185943831209bafd4fb",
+     "seconds": 1.867,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       -0.0327487,
+       0.0615915,
+       10.0956211
+      ],
+      [
+       0.0697567,
+       -0.4683281,
+       0.8807967,
+       -7.6325626
+      ],
+      [
+       1e-07,
+       0.8829474,
+       0.4694717,
+       2.7465315
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 3.6
+    },
+    {
+     "path": "010.png",
+     "sha256": "1efa562958d5b646abbcb0c9f3946528ae1e0b303e55f3441c9ed047cd64704f",
+     "seconds": 1.942,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       0.0294806,
+       -0.0632212,
+       9.9018488
+      ],
+      [
+       -0.0697569,
+       -0.4215887,
+       0.9041001,
+       -7.596385
+      ],
+      [
+       1e-07,
+       0.9063078,
+       0.4226182,
+       2.6737916
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 4.0
+    },
+    {
+     "path": "011.png",
+     "sha256": "6dea0dc49c38862c3fe065034451294ea0863330bda93d4aa8ffca79eb4c924b",
+     "seconds": 1.911,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       0.0714784,
+       -0.176915,
+       9.7253399
+      ],
+      [
+       -0.190809,
+       -0.3677238,
+       0.910149,
+       -7.5869942
+      ],
+      [
+       1e-07,
+       0.9271839,
+       0.3746064,
+       2.5992534
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 4.4
+    },
+    {
+     "path": "012.png",
+     "sha256": "752ba5567267db245bd73a1cc9d72b0e79fdb951c4d3313a92dff495fd4b4661",
+     "seconds": 2.026,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       0.1056904,
+       -0.2903814,
+       9.5491829
+      ],
+      [
+       -0.3090175,
+       -0.3252806,
+       0.8937007,
+       -7.6125298
+      ],
+      [
+       1e-07,
+       0.9396925,
+       0.3420204,
+       2.5486631
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 4.8
+    },
+    {
+     "path": "013.png",
+     "sha256": "fbaf76ee4e529fb4c38a5bcee509efc3a782d056f434d6f13457146bc2426a8a",
+     "seconds": 2.034,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9063078,
+       0.1305963,
+       -0.4019339,
+       9.3759975
+      ],
+      [
+       -0.4226183,
+       -0.2800646,
+       0.8619499,
+       -7.6618228
+      ],
+      [
+       0.0,
+       0.9510565,
+       0.3090171,
+       2.4974256
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 5.2
+    },
+    {
+     "path": "014.png",
+     "sha256": "9614761cdbc85d4aaaa060ae226e7a380201dadd3be4898e918638cc2b8865b2",
+     "seconds": 2.469,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.8480479,
+       0.1460655,
+       -0.5093914,
+       9.2091694
+      ],
+      [
+       -0.5299196,
+       -0.2337534,
+       0.815196,
+       -7.7344084
+      ],
+      [
+       0.0,
+       0.9612617,
+       0.2756371,
+       2.4456038
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 5.6
+    },
+    {
+     "path": "015.png",
+     "sha256": "9c1129fa5ea5e5e9e5bf19dd497b57fece12847be84763bf8383855c7f6d7c95",
+     "seconds": 1.944,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.8987942,
+       0.1783013,
+       -0.4004718,
+       9.3782673
+      ],
+      [
+       -0.4383709,
+       -0.3655722,
+       0.8210894,
+       -7.7252584
+      ],
+      [
+       0.0,
+       0.9135455,
+       0.4067363,
+       2.6491356
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 6.0
+    },
+    {
+     "path": "016.png",
+     "sha256": "30d2bc7984ca47100b998b87833a3a2b96f3d3db7c06529e81d604bc35aefbca",
+     "seconds": 1.756,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.9396927,
+       0.17101,
+       -0.296198,
+       9.5401525
+      ],
+      [
+       -0.34202,
+       -0.4698464,
+       0.8137977,
+       -7.7365789
+      ],
+      [
+       0.0,
+       0.8660254,
+       0.5000001,
+       2.7939267
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 6.4
+    },
+    {
+     "path": "017.png",
+     "sha256": "d4dd35a96cc32cc81a3971e371ceae8ced854c6a110569da14ddce52fa159d7e",
+     "seconds": 1.699,
+     "camera": "CleanBottleRegistration",
+     "camera_matrix_world": [
+      [
+       -0.97437,
+       0.1225173,
+       -0.1886601,
+       9.7071056
+      ],
+      [
+       -0.2249513,
+       -0.5306798,
+       0.8171755,
+       -7.7313352
+      ],
+      [
+       0.0,
+       0.8386707,
+       0.5446389,
+       2.8632288
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "b8238746709ec91c2e85d7a7b41b2c57c6646385dfd90f26a7592c30515398d0",
+     "timestamp": 6.8
+    }
+   ],
+   "queries": []
+  }
+ ],
+ "retained_asset_vertices": 11881,
+ "provenance": "Same central eight-component single-bottle mesh as multi-adoption/verified-rgb; same 18 reference camera angles, lens and timestamps, same query fixture dimensions. Camera spacing is scaled 1.35 with physical subject height."
+}

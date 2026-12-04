@@ -4,6 +4,7 @@ const cases=JSON.parse(byId('data').textContent);
 const objects=new Map(cases.map(c=>[c.objectKey,c.obj]));
 const roleName={host:'방장 등록',user:'유저 인증'};
 const directions={right:'→ 오른쪽',left:'← 왼쪽',up:'↑ 위',down:'↓ 아래',none:'이동 없음',hold:'유지',closer:'가까이'};
+const instanceNames={target:'등록 캔',clone:'복제 캔',glass:'유리병 1',glass2:'유리병 2',metal:'금속 물병',screen:'모니터',other_can:'다른 음료 캔'};
 const path=(key,full=false)=>full?'original/'+key+'.png':'preview/'+key+'.jpg';
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
 function link(text,href){const a=node('a',text);a.href=href;return a}
@@ -22,7 +23,7 @@ function home(){const area=byId('objects');area.replaceChildren();
     const label=node('label','후보 탐색 시험 '),sel=node('select'),objects=node('div');
     objects.className='trail';label.append(sel);
     for(const t of trials)sel.add(new Option(t,t));
-    for(const primary of ['공통 색상의 밝기를 비교하는 외관 검사','조명 조건을 반영한 외관 검사','외관 차이 검사','YOLOv5 후보 탐색 개선 2차']){
+    for(const primary of ['다중 물체 · YOLOv5 후보 탐색','공통 색상의 밝기를 비교하는 외관 검사','조명 조건을 반영한 외관 검사','외관 차이 검사','YOLOv5 후보 탐색 개선 2차']){
       if(trials.includes(primary)){sel.value=primary;break;}
     }
     const select=()=>{objects.replaceChildren();const name=sel.value;
@@ -32,6 +33,38 @@ function home(){const area=byId('objects');area.replaceChildren();
     sel.onchange=select;select();pilot.append(label,objects);
   }
   pilot.hidden=!pilot.children.length;
+  const multi=cases.filter(c=>c.armPeers&&c.method==='yolo');
+  byId('multitable').hidden=!multi.length;
+  if(multi.length){
+    const table=node('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+    for(const title of ['촬영 장면','중앙 조준','외관 검사 포함 중앙','YOLO 후보'])head.append(node('th',title));
+    table.createCaption().textContent='첫 줄은 1.6초에 촬영을 끝낸 판정입니다. 두 번째 줄은 첫 완료 준비 신호를 받자마자 종료해 얻은 판정입니다.';
+    for(const yolo of multi){
+      const tr=body.insertRow();tr.append(node('th',yolo.condition+' / '+yolo.lighting));
+      for(const item of [...yolo.armPeers.map(id=>cases.find(c=>c.id===id)),yolo]){
+        const d=item.scoredDecision;
+        const state=d.physical_false_accept?'오승인':d.unattributed_approval?'승인 위치 불명':item.state;
+        const cell=tr.insertCell();cell.append(link(state,'#case-'+item.id));
+        if(item.earlyFinish){const e=item.earlyFinish;cell.append(node('br'));
+          if(e.tested)cell.append(link(e.timestamp+'초 '+(e.pixelStatus==='wrong_object'&&e.status==='자동 승인'?'오승인':e.status),address({case:item.id,frame:e.frame+1})));
+          else cell.append(node('small','준비 신호 없음'));}
+      }
+    }
+    byId('multiruns').replaceChildren(table);
+    if(multi[0].earlyFinish){
+      const agg=node('ul');
+      for(const k of ['baseline','central_guard','yolo']){
+        const group=cases.filter(c=>c.armPeers&&c.method===k),early=group.flatMap(c=>c.earlyFinish?.tested?[c.earlyFinish]:[]);
+        const approved=early.filter(e=>e.status==='자동 승인');
+        const fixed=group.map(c=>c.scoredDecision);
+        agg.append(node('li',group[0].group.split(' · ').at(-1)+' · 1.6초 정품 승인 '+fixed.filter(d=>d.approved_target===true).length+'건, 오승인 '+fixed.filter(d=>d.physical_false_accept).length+
+          '건 / 첫 신호 종료 '+early.length+'건 중 정품 승인 '+approved.filter(e=>e.pixelStatus==='correct_target').length+'건, 오승인 '+approved.filter(e=>e.pixelStatus==='wrong_object').length+'건'));
+      }
+      byId('multiruns').prepend(agg);
+    }
+    const stopped=cases.find(c=>c.preflightInput);
+    if(stopped)byId('multiruns').append(link('복합 메시 때문에 검수를 중단한 최초 렌더 보기','#case-'+stopped.id));
+  }
   for(const [key,name] of objects){const group=cases.filter(c=>c.objectKey===key), hosts=group.filter(c=>c.role==='host');
     const representative=hosts.find(c=>c.state==='등록 성공')||hosts[0]||group[0];
     area.append(card(address({object:key,role:'host'}),representative.frames[0].p,name,
@@ -77,6 +110,54 @@ function listing(p){
   }
   if(!result.length)cards.append(node('p','이 조건에 기록된 사례가 없습니다.'));
 }
+function frameEvaluation(f){
+  const truth=f.sceneEvaluation,details=byId('truthdetails');
+  details.hidden=!truth;if(!truth)return;
+  const info=byId('truthinfo'),masks=byId('masklinks'),boxes=byId('boxes');
+  info.replaceChildren();masks.replaceChildren();
+  const show=byId('truthpoints'),raw=truth.matches,passed=truth.policy_matches;
+  const identified=!!f.proposals;
+  if(identified)info.append(node('p','위치를 맞힌 실제 물체 '+raw.length+' / '+truth.objects.filter(x=>x.eligible).length+
+    '개 · 인증 후보 선별 후 '+passed.length+'개'));
+  const list=node('ul');info.append(list);
+  for(const obj of truth.objects){
+    const name=instanceNames[obj.id]||obj.id,match=raw.find(m=>m.instance_id===obj.id),kept=passed.find(m=>m.instance_id===obj.id);
+    if(show.checked&&obj.box){
+      const [l,t,r,b]=obj.box,s=node('span');s.className='truthbox';
+      Object.assign(s.style,{left:100*l+'%',top:100*t+'%',width:100*(r-l)+'%',height:100*(b-t)+'%'});
+      s.append(node('span',name));boxes.append(s);
+    }
+    let note=obj.visible_pixels+'픽셀 보임';
+    if(!obj.eligible)note+=' / 보이는 영역이 작아 위치 채점 제외';
+    else if(identified){
+      if(match)note+=' / 후보 '+(match.detection_index+1)+' 위치 일치';
+      else note+=' / 위치 검출 누락';
+      if(match&&obj.coco)note+=truth.class_matches.some(m=>m.instance_id===obj.id)?' / 분류 일치':' / 분류 불일치';
+      if(match&&!obj.coco)note+=' / 캔 전용 COCO 클래스 없음';
+      if(kept)note+=' / 선별 후 후보 '+(kept.detection_index+1);
+      else if(match)note+=' / 선별 후 대응 없음';
+    }
+    if(obj.id==='screen')note+=' / 모니터 분류의 비교값은 tv';
+    list.append(node('li',name+' — '+note));
+  }
+  if(identified&&truth.unmatched_detection_indices.length)
+    info.append(node('p','시험 물체와 대응하지 않은 후보 '+truth.unmatched_detection_indices.map(i=>i+1).join(', ')));
+  const d=active.scoredDecision;
+  if(d?.selected_box&&d.status==='approved'&&frameIndex===active.frames.length-1){
+    const [l,t,r,b]=d.selected_box,s=node('span');s.className='approved-region';
+    Object.assign(s.style,{left:100*l+'%',top:100*t+'%',width:100*(r-l)+'%',height:100*(b-t)+'%'});
+    boxes.append(s);info.append(node('small','연두색 이중선은 최종 승인 판정에 사용한 영역입니다.'));
+  }
+  if(f.observation?.observed_box){
+    const [l,t,r,b]=f.observation.observed_box,s=node('span');s.className='observation';
+    Object.assign(s.style,{left:100*l+'%',top:100*t+'%',width:100*(r-l)+'%',height:100*(b-t)+'%'});
+    boxes.append(s);
+  }
+  function mask(name,key){if(key){const a=link(name,'masks/'+key+'.png');a.target='_blank';a.rel='noopener';masks.append(a);}}
+  mask('중앙 관찰 마스크',f.observation?.mask);
+  for(const t of f.tracks||[])mask('추적 '+t.id+' 관찰 마스크',t.mask);
+  if(masks.childElementCount)info.append(node('small','흰 점선은 인증기가 관찰한 전경입니다. 자홍 점선은 Blender의 정답 위치입니다.'));
+}
 function showFrame(i){
   frameIndex=i;const fs=active.frames,f=fs[i];
   byId('hero').src=path(f.p,true);byId('full').href=byId('original').href=path(f.p,true);
@@ -106,11 +187,12 @@ function showFrame(i){
     info.textContent=labels.length?'YOLOv5 후보 '+labels.join(' / '):'이 프레임에서 YOLOv5가 검출한 후보가 없습니다.';
     if(boxes.querySelector('.observation'))info.textContent+=' / 흰 점선은 인증기가 관찰한 전경 영역입니다.';
   }
+  frameEvaluation(f);
   byId('step').textContent=(i+1)+' / '+fs.length;byId('left').disabled=!i;byId('right').disabled=i===fs.length-1;
   byId('guide').textContent=[directions[f.guide]||f.guide,f.why].filter(Boolean).join(' · ')||'실행 안내 미기록';
-  byId('metrics').textContent=[angle(f.camera),delta(f.camera,active.refs[0]?.camera),
+  byId('metrics').textContent=[f.timestamp!=null?'영상 '+f.timestamp+'초':'',angle(f.camera),delta(f.camera,active.refs[0]?.camera),
     f.views!=null?'수집한 시점 '+f.views+'개':'',f.inliers!=null?'기하 검증 대응점 '+f.inliers+'개':'',
-    f.ready?'완료 준비됨':''].filter(Boolean).join(' / ');
+    f.ready?'완료 준비됨':f.sceneEvaluation?'완료 준비 전':''].filter(Boolean).join(' / ');
   Array.from(byId('strip').children).forEach((b,j)=>b.classList.toggle('on',i===j));
 }
 function detail(c,p){
@@ -121,6 +203,33 @@ function detail(c,p){
   if(c.usedFallback)byId('source').prepend(node('p','YOLO 유효 후보 없음 / 기존 중앙 인증 결과 적용'));
   if(c.route==='candidate')byId('source').prepend(node('p','검출 후보별로 인증 실행'));
   if(c.bankHash)byId('source').append(node('br'),node('span','공통 방장 등록 자료 SHA256 '+c.bankHash));
+  if(c.armPeers){
+    byId('meta').textContent+=' / '+c.layout+' / '+c.query;
+    const d=c.scoredDecision;
+    byId('note').append(node('p','정해진 촬영을 끝낸 '+c.frames.at(-1).timestamp+'초 시점의 판정입니다.'));
+    if(c.earlyFinish){const e=c.earlyFinish;
+      if(e.tested){
+        const tag=e.status==='자동 승인'&&e.pixelStatus==='wrong_object'?'오승인':e.status;
+        const a=link('첫 완료 준비 신호 '+e.timestamp+'초에 종료 · '+tag,address({case:c.id,frame:e.frame+1}));
+        byId('note').append(node('p'),a,node('br'),node('span','실제 관찰한 물체 · '+(instanceNames[e.instance]||e.instance||'위치 대응 없음')));
+        if(e.mask)byId('note').append(node('br'),link('첫 신호에서 종료한 실제 전경 마스크','masks/'+e.mask+'.png'));
+      }else byId('note').append(node('p','완료 준비 신호가 없어 첫 신호 종료 시험은 실행되지 않았습니다.'));
+    }
+    const selected=d.approved_instance_id?(instanceNames[d.approved_instance_id]||d.approved_instance_id):'위치 대응 없음';
+    if(d.status==='approved')byId('note').append(node('p','승인 위치의 실물 · '+selected+
+      (d.selected_target_iou!=null?' / 등록품과 위치 겹침 '+Math.round(d.selected_target_iou*100)+'%':'')));
+    byId('note').append(node('p','등록품 재조준 안내 '+d.correct_guidance_frames+'프레임 / 다른 물체 재조준 안내 '+d.wrong_guidance_frames+'프레임'));
+    if(c.timing)byId('note').append(node('p','고정 영상 '+c.timing.frame_count+'프레임 계산 '+(c.timing.serial_wall_ms/1000).toFixed(2)+'초 (WSL, 캐시 준비 후)'));
+    for(const id of c.armPeers){const p=cases.find(x=>x.id===id);byId('note').append(node('br'),link(p.group+' ('+p.state+')','#case-'+id));}
+    byId('source').append(node('br'),node('span','실물 대조 '+c.scoreSource));
+    byId('source').append(node('p','이 장면의 인증 대상은 방장이 등록한 음료 캔입니다. 병 여러 개의 위치와 분류도 따로 채점했습니다.'));
+    for(const h of cases.filter(x=>x.hostRecheck||x.cleanBottleHost))byId('source').append(link((h.cleanBottleHost?'분리한 흰 병':h.obj)+' 등록 재시험','#case-'+h.id),node('br'));
+  }
+  if(c.hostRecheck && c.state!=='등록 성공'){
+    byId('note').append(node('p','방장 등록 '+c.frames.length+'프레임 촬영. 이 병을 목표로 하는 참가자 인증은 등록 미완료로 실행되지 않았습니다.'));
+    byId('note').append(link('등록 캔 주변에서 병을 검출한 시험 보기',address({object:'CokeCan',role:'user',group:'다중 물체 · YOLOv5 후보 탐색'})));
+  }
+  if(c.cleanBottleHost)byId('note').append(node('p','단일 병의 실제 등록 입력 '+c.frames.length+'장 / 미리 정한 참가자 시험 '+c.plannedQueries.length+'개'));
   if(c.methodPair){
     const other=cases.find(row=>row.id===c.methodPair);
     byId('note').append(node('br'),link('같은 프레임으로 '+other.group+' 결과 보기 ('+other.state+')','#case-'+other.id));
@@ -175,8 +284,9 @@ function route(){
   const p=Object.fromEntries(new URLSearchParams(hash));const c=cases.find(x=>x.id===Number(legacy?legacy[1]:p.case));
   if(p.role!=='user')p.role='host';const list=objects.has(p.object)&&!c;
   byId('home').hidden=!!c||list;byId('list').hidden=!list;byId('detail').hidden=!c;
-  if(c)detail(c,p);else if(list)listing(p);else home();
+  if(c)detail(c,p);else if(list)listing(p);else{home();if(hash==='multi')byId('multitable').open=true;}
   window.scrollTo(0,0);
 }
 byId('left').onclick=()=>showFrame(frameIndex-1);byId('right').onclick=()=>showFrame(frameIndex+1);
+byId('truthpoints').onchange=()=>showFrame(frameIndex);
 window.addEventListener('hashchange',route);route();

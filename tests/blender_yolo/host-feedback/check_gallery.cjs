@@ -132,6 +132,63 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await until("byId('title').textContent.endsWith('#"+finalMark.previousCase+"')");
     console.log('PASS: final held-out marker conflict and previous comparison on case',finalMark.id);
   }
+  const multi=cases.find(c=>c.method==='yolo'&&c.armPeers&&c.frames.some(f=>f.tracks?.some(t=>t.mask)&&f.sceneEvaluation.objects.length>=3));
+  if(multi){
+    await ev("location.hash='multi'");
+    await until("byId('multitable').open&&byId('multiruns').querySelectorAll('tbody tr').length==="+cases.filter(x=>x.armPeers&&x.method==='yolo').length);
+    assert(await ev("document.documentElement.scrollWidth<=window.innerWidth"));
+    assert.equal(await ev("Array.from(byId('multiruns').querySelector('tbody tr').cells).filter(td=>td.querySelector('a')).length"),3);
+    const ix=multi.frames.findIndex(f=>f.tracks?.some(t=>t.mask)&&f.sceneEvaluation.objects.length>=3);
+    const f=multi.frames[ix];
+    await ev('location.hash='+JSON.stringify('case-'+multi.id));
+    await until("byId('title').textContent.endsWith('#"+multi.id+"')");
+    await ev("byId('strip').children["+ix+"].click()");
+    assert(await ev("byId('truthinfo').textContent.includes('인증 후보 선별 후')"));
+    assert.equal(await ev("byId('boxes').querySelectorAll('.truthbox').length"),f.sceneEvaluation.objects.filter(o=>o.box).length);
+    assert.equal(await ev("byId('boxes').querySelectorAll('.proposal').length"),f.proposals.length);
+    assert(await ev("byId('masklinks').querySelector('a').href.includes('/masks/')"));
+    await ev("byId('truthpoints').click()");
+    assert.equal(await ev("byId('boxes').querySelectorAll('.truthbox').length"),0);
+    assert.equal(await ev("byId('boxes').querySelectorAll('.proposal').length"),f.proposals.length);
+    await ev("byId('truthpoints').click()");
+    for(const id of multi.armPeers){
+      await ev("byId('note').querySelector('a[href=\"#case-"+id+"\"]').click()");
+      await until("byId('title').textContent.endsWith('#"+id+"')");
+      assert.equal(await ev("byId('boxes').querySelectorAll('.proposal').length"),0);
+      await ev("byId('note').querySelector('a[href=\"#case-"+multi.id+"\"]').click()");
+      await until("byId('title').textContent.endsWith('#"+multi.id+"')");
+    }
+    const absent=cases.find(c=>c.armPeers&&c.query==='absent_two_day'&&c.method==='yolo');
+    const clone=cases.find(c=>c.armPeers&&c.query==='clone_center_day'&&c.method==='yolo');
+    const centerClone=cases.find(c=>c.armPeers&&c.query==='clone_center_day'&&c.method==='baseline');
+    const guided=cases.find(c=>c.armPeers&&c.query==='two_left_day'&&c.method==='yolo');
+    const cue=guided.frames.findIndex(f=>f.selectedTrack!=null&&f.why.includes('해당 물체를 가운데'))+1;
+    assert(cue>0);
+    const crowd=cases.find(c=>c.armPeers&&c.query==='crowd_five_day'&&c.method==='yolo');
+    const endpoints=[[absent,1],[clone,clone.frames.length],[centerClone,centerClone.frames.length],[guided,cue]];
+    if(clone.earlyFinish?.tested){
+      endpoints.push([clone,clone.earlyFinish.frame+1],[crowd,crowd.earlyFinish.frame+1]);
+      assert.equal(clone.earlyFinish.pixelStatus,'wrong_object');
+      assert.equal(crowd.earlyFinish.pixelStatus,'correct_target');
+    }
+    for(const [c,frame] of endpoints){
+      const anchor='case='+c.id+'&frame='+frame;
+      await ev('location.hash='+JSON.stringify(anchor));
+      await until("byId('title').textContent.endsWith('#"+c.id+"') && byId('hero').complete && byId('hero').src.endsWith("+JSON.stringify(c.frames[frame-1].p+'.png')+") && byId('step').textContent.startsWith('"+frame+" /')");
+      if(c===absent){
+        assert(await ev("byId('boxinfo').textContent.includes('vase')&&byId('truthinfo').textContent.includes('분류 불일치')"));
+        assert(await ev("byId('truthinfo').textContent.includes('2 / 2개')"));
+      }
+      if(c.scoredDecision.physical_false_accept)assert(await ev("byId('note').textContent.includes('오승인')"));
+      if(c===guided)assert(await ev("byId('guide').textContent.includes('가운데')&&byId('boxinfo').textContent.includes('안내 대상')"));
+      if(c.earlyFinish?.tested&&frame===c.earlyFinish.frame+1){
+        assert(await ev("byId('metrics').textContent.includes('완료 준비됨') && byId('metrics').textContent.includes("+JSON.stringify('영상 '+c.earlyFinish.timestamp+'초')+")"));
+        assert(await ev("byId('note').textContent.includes("+JSON.stringify(c===clone?'0.8초에 종료 · 오승인':'첫 완료 준비 신호')+")"));
+      }
+      console.log('PASS:',url+'#'+anchor,c.query,c.state);
+    }
+    console.log('PASS: observed mask link, truth box toggle, detector box alignment and all three methods on case',multi.id);
+  }
   assert(await ev("document.documentElement.scrollWidth<=window.innerWidth"));
   console.log('PASS:',url,cases.length,'cases,',keys.length,'objects, both roles, night and angle filters, paired navigation, images and mobile width.');
   await call('Browser.close').catch(()=>{});

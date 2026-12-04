@@ -1,0 +1,4867 @@
+{
+ "replay_sha256": "cba230937af83824e12a51a6286fbf4a42fb9b74c932a16bfa29c214aaabfa21",
+ "manifest_sha256": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "detections_sha256": "38be0b62c5fe136a3da1341ce04095a2ffbe4d6490711e800eb12c48ffb2b679",
+ "bank_sha256": "66df8c466c2f6ed73dfe60a76864bfd010f42621a98f07afab72afe2388e13cd",
+ "code_sha256": "53ae3e6d4bd1521118a230f07039e274c9bd4a3004fdb1c1d4d48edcfdd4b112",
+ "queries": {
+  "two_center_day": {
+   "baseline": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_day/000.png",
+       "sha256": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 273.324,
+       "observed_mask_path": "masks/e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982.png",
+       "observed_mask_sha256": "e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17883,
+       "observed_mask_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_day/001.png",
+       "sha256": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 174.186,
+       "observed_mask_path": "masks/43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562.png",
+       "observed_mask_sha256": "43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17840,
+       "observed_mask_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_day/002.png",
+       "sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625000000001,
+        0.7145833333333333
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "processing_ms": 171.447,
+       "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+       "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17991,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625000000001,
+      0.7145833333333333
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center",
+     "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17991,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "approved_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ]
+    }
+   },
+   "central_guard": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_day/000.png",
+       "sha256": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.14131,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -0.1061,
+        "shared_fraction": 0.99988
+       },
+       "appearance_veto": false,
+       "processing_ms": 136.494,
+       "observed_mask_path": "masks/e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982.png",
+       "observed_mask_sha256": "e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17883,
+       "observed_mask_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_day/001.png",
+       "sha256": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.15828,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99994
+       },
+       "appearance_veto": false,
+       "processing_ms": 181.596,
+       "observed_mask_path": "masks/43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562.png",
+       "observed_mask_sha256": "43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17840,
+       "observed_mask_box": [
+        0.425,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_day/002.png",
+       "sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625000000001,
+        0.7145833333333333
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.16928,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99994
+       },
+       "appearance_veto": false,
+       "processing_ms": 181.688,
+       "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+       "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17991,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625000000001,
+      0.7145833333333333
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center_with_appearance",
+     "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17991,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "approved_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ]
+    }
+   },
+   "yolo": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_day/000.png",
+       "sha256": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+       "timestamp": 0.0,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6098994731903076,
+          0.14507780075073243,
+          0.7886373996734619,
+          0.7302438100179036
+         ],
+         "conf": 0.8925,
+         "observed_box": [
+          0.6078125000000001,
+          0.15208333333333332,
+          0.7875000000000001,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -128,
+          30
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.36217
+         },
+         "observed_mask_path": "masks/ded836eee5c550f4b155251978a363a993717e18df514f2efcc8717b8b3b019d.png",
+         "observed_mask_sha256": "ded836eee5c550f4b155251978a363a993717e18df514f2efcc8717b8b3b019d",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 23909,
+         "observed_mask_box": [
+          0.6078125,
+          0.15208333333333332,
+          0.7875,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.421604061126709,
+          0.2902700424194336,
+          0.5754611015319824,
+          0.7158763249715169
+         ],
+         "conf": 0.5575,
+         "observed_box": [
+          0.425,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.14131,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -0.1061,
+          "shared_fraction": 0.99988
+         },
+         "observed_mask_path": "masks/e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982.png",
+         "observed_mask_sha256": "e8cb73f257e142bfcbcdec60b814e3b7229592a7c813c36122b9d8605762b982",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17883,
+         "observed_mask_box": [
+          0.425,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 50.421,
+       "processing_ms": 1626.591,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/two_center_day/001.png",
+       "sha256": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+       "timestamp": 0.4,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6025532722473145,
+          0.1400594711303711,
+          0.78128023147583,
+          0.7079679489135742
+         ],
+         "conf": 0.8993,
+         "observed_box": [
+          0.6046875,
+          0.15,
+          0.7796874999999999,
+          0.7000000000000001
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -128,
+          30
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.35194
+         },
+         "observed_mask_path": "masks/b45862d4769ba4614f86a8890a9824597097ca10269b486fb30bf4a4dbfce404.png",
+         "observed_mask_sha256": "b45862d4769ba4614f86a8890a9824597097ca10269b486fb30bf4a4dbfce404",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 22755,
+         "observed_mask_box": [
+          0.6046875,
+          0.15,
+          0.7796875,
+          0.7
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.42366733551025393,
+          0.28508469263712566,
+          0.5789151191711426,
+          0.7249412536621094
+         ],
+         "conf": 0.4748,
+         "observed_box": [
+          0.425,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 2,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.15828,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99994
+         },
+         "observed_mask_path": "masks/43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562.png",
+         "observed_mask_sha256": "43040ed7b9643541adf1136120dbe73d3f04c737a3ab6407a0114e1633c1b562",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17840,
+         "observed_mask_box": [
+          0.425,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 49.604,
+       "processing_ms": 632.758,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/two_center_day/002.png",
+       "sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+       "timestamp": 0.8,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.5998622417449951,
+          0.14011942545572917,
+          0.7703335285186768,
+          0.6924081802368164
+         ],
+         "conf": 0.9126,
+         "observed_box": [
+          0.5984375,
+          0.14583333333333334,
+          0.76875,
+          0.68125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -128,
+          30
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.35322
+         },
+         "observed_mask_path": "masks/e20e6c060bbabfe77b5818d988007d1dbaf460b1031eafd3639d51e80cf33fab.png",
+         "observed_mask_sha256": "e20e6c060bbabfe77b5818d988007d1dbaf460b1031eafd3639d51e80cf33fab",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 21512,
+         "observed_mask_box": [
+          0.5984375,
+          0.14583333333333334,
+          0.76875,
+          0.68125
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4220864772796631,
+          0.28373260498046876,
+          0.5800162792205811,
+          0.7205101013183594
+         ],
+         "conf": 0.527,
+         "observed_box": [
+          0.4234375,
+          0.2916666666666667,
+          0.5765625000000001,
+          0.7145833333333333
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 3,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": true,
+         "ready": true,
+         "direction": "none",
+         "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.16928,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99994
+         },
+         "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+         "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17991,
+         "observed_mask_box": [
+          0.4234375,
+          0.2916666666666667,
+          0.5765625,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": 2,
+       "ready": true,
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "detector_ms": 52.979,
+       "processing_ms": 571.707,
+       "duplicate_proposals": []
+      }
+     ],
+     "final_tracks": [
+      {
+       "track": 1,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.5998622417449951,
+        0.14011942545572917,
+        0.7703335285186768,
+        0.6924081802368164
+       ],
+       "observed_box": [
+        0.5984375,
+        0.14583333333333334,
+        0.76875,
+        0.68125
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/e20e6c060bbabfe77b5818d988007d1dbaf460b1031eafd3639d51e80cf33fab.png",
+       "observed_mask_sha256": "e20e6c060bbabfe77b5818d988007d1dbaf460b1031eafd3639d51e80cf33fab",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 21512,
+       "observed_mask_box": [
+        0.5984375,
+        0.14583333333333334,
+        0.76875,
+        0.68125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 2,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.4220864772796631,
+        0.28373260498046876,
+        0.5800162792205811,
+        0.7205101013183594
+       ],
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625000000001,
+        0.7145833333333333
+       ],
+       "visual_status": "approved",
+       "status": "approved",
+       "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+       "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+       "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17991,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "selected_track": 2,
+     "fallback": false,
+     "route": "candidate",
+     "appearance_veto_tracks": [],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625000000001,
+      0.7145833333333333
+     ],
+     "selected_proposal_box": [
+      0.4220864772796631,
+      0.28373260498046876,
+      0.5800162792205811,
+      0.7205101013183594
+     ],
+     "observed_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "observed_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17991,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e.png",
+     "approved_mask_sha256": "1bd20e2378a328cad864fa1abd2677c24c0e85c1e6024c55dfa0f37b2bda9f3e",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.5765625,
+      0.7145833333333333
+     ]
+    }
+   }
+  },
+  "two_left_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "two_right_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "two_center_night": {
+   "baseline": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_night/000.png",
+       "sha256": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4265625,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 225.84,
+       "observed_mask_path": "masks/862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089.png",
+       "observed_mask_sha256": "862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17939,
+       "observed_mask_box": [
+        0.4265625,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/001.png",
+       "sha256": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.425,
+        0.2916666666666667,
+        0.5765625,
+        0.7125
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 356.122,
+       "observed_mask_path": "masks/e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83.png",
+       "observed_mask_sha256": "e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17887,
+       "observed_mask_box": [
+        0.425,
+        0.2916666666666667,
+        0.5765625,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/002.png",
+       "sha256": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.575,
+        0.7125
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 494.446,
+       "observed_mask_path": "masks/03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf.png",
+       "observed_mask_sha256": "03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17895,
+       "observed_mask_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.575,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/003.png",
+       "sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+       "timestamp": 1.2,
+       "observed_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625000000001,
+        0.7104166666666667
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "processing_ms": 215.123,
+       "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+       "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17761,
+       "observed_mask_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625,
+        0.7104166666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625000000001,
+      0.7104166666666667
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center",
+     "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17761,
+     "observed_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "approved_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "approved_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ]
+    }
+   },
+   "central_guard": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_night/000.png",
+       "sha256": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4265625,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": false,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "incomparable_foreground_exposure",
+        "query_y90_linear": 0.03725,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -2.0295,
+        "shared_fraction": 0.67179
+       },
+       "appearance_veto": false,
+       "processing_ms": 226.751,
+       "observed_mask_path": "masks/862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089.png",
+       "observed_mask_sha256": "862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17939,
+       "observed_mask_box": [
+        0.4265625,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/001.png",
+       "sha256": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.425,
+        0.2916666666666667,
+        0.5765625,
+        0.7125
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": false,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "incomparable_foreground_exposure",
+        "query_y90_linear": 0.03871,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -1.9743,
+        "shared_fraction": 0.69049
+       },
+       "appearance_veto": false,
+       "processing_ms": 361.75,
+       "observed_mask_path": "masks/e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83.png",
+       "observed_mask_sha256": "e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17887,
+       "observed_mask_box": [
+        0.425,
+        0.2916666666666667,
+        0.5765625,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/002.png",
+       "sha256": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.575,
+        0.7125
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": false,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "incomparable_foreground_exposure",
+        "query_y90_linear": 0.04192,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -1.8593,
+        "shared_fraction": 0.69623
+       },
+       "appearance_veto": false,
+       "processing_ms": 515.83,
+       "observed_mask_path": "masks/03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf.png",
+       "observed_mask_sha256": "03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17895,
+       "observed_mask_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.575,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/two_center_night/003.png",
+       "sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+       "timestamp": 1.2,
+       "observed_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625000000001,
+        0.7104166666666667
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "appearance": {
+        "available": false,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "incomparable_foreground_exposure",
+        "query_y90_linear": 0.04556,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -1.739,
+        "shared_fraction": 0.70213
+       },
+       "appearance_veto": false,
+       "processing_ms": 218.455,
+       "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+       "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17761,
+       "observed_mask_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625,
+        0.7104166666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625000000001,
+      0.7104166666666667
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center_with_appearance",
+     "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17761,
+     "observed_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "approved_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "approved_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ]
+    }
+   },
+   "yolo": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "trace": [
+      {
+       "path": "verified-rgb/two_center_night/000.png",
+       "sha256": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+       "timestamp": 0.0,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.21561808586120607,
+          0.1496835708618164,
+          0.39556183815002444,
+          0.7155357360839844
+         ],
+         "conf": 0.9224,
+         "observed_box": [
+          0.21874999999999997,
+          0.15416666666666667,
+          0.39531250000000007,
+          0.7083333333333334
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          124,
+          32
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.30727
+         },
+         "observed_mask_path": "masks/d28b3949f780b38acddf9ca7d8e265718995dfc98fb4c6ccd4bafca73f8965a7.png",
+         "observed_mask_sha256": "d28b3949f780b38acddf9ca7d8e265718995dfc98fb4c6ccd4bafca73f8965a7",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 23424,
+         "observed_mask_box": [
+          0.21875,
+          0.15416666666666667,
+          0.3953125,
+          0.7083333333333334
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.42123236656188967,
+          0.2873646418253581,
+          0.5754148960113525,
+          0.7139116923014323
+         ],
+         "conf": 0.4699,
+         "observed_box": [
+          0.4265625,
+          0.29375,
+          0.5765625,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.03725,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -2.0295,
+          "shared_fraction": 0.67179
+         },
+         "observed_mask_path": "masks/862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089.png",
+         "observed_mask_sha256": "862cd311bd6f89f3c34f108b55a1d530c742562c85a35da0fcd42c334953c089",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17939,
+         "observed_mask_box": [
+          0.4265625,
+          0.29375,
+          0.5765625,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 49.851,
+       "processing_ms": 621.379,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/two_center_night/001.png",
+       "sha256": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+       "timestamp": 0.4,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.20764055252075195,
+          0.1492028554280599,
+          0.38973407745361327,
+          0.7357011795043945
+         ],
+         "conf": 0.9275,
+         "observed_box": [
+          0.209375,
+          0.15416666666666667,
+          0.3921875,
+          0.7229166666666667
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          124,
+          32
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.29485
+         },
+         "observed_mask_path": "masks/4c273b66e052cbe692bb3aabe4065c92e92203491c90285289cdfcfb7b831819.png",
+         "observed_mask_sha256": "4c273b66e052cbe692bb3aabe4065c92e92203491c90285289cdfcfb7b831819",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 24541,
+         "observed_mask_box": [
+          0.209375,
+          0.15416666666666667,
+          0.3921875,
+          0.7229166666666667
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4199674606323242,
+          0.2904231389363607,
+          0.5770709991455079,
+          0.713297971089681
+         ],
+         "conf": 0.5142,
+         "observed_box": [
+          0.425,
+          0.2916666666666667,
+          0.5765625,
+          0.7125
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 2,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.03871,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -1.9743,
+          "shared_fraction": 0.69049
+         },
+         "observed_mask_path": "masks/e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83.png",
+         "observed_mask_sha256": "e6ef8fc8c5a88a5c930cce30f8e9678cf5b18efd51ef512b52bdc8e6fe4f6e83",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17887,
+         "observed_mask_box": [
+          0.425,
+          0.2916666666666667,
+          0.5765625,
+          0.7125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 54.288,
+       "processing_ms": 786.609,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/two_center_night/002.png",
+       "sha256": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+       "timestamp": 0.8,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.19725961685180665,
+          0.1517338752746582,
+          0.3885184288024902,
+          0.7443990071614583
+         ],
+         "conf": 0.9217,
+         "observed_box": [
+          0.2015625,
+          0.15416666666666667,
+          0.390625,
+          0.7375
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          124,
+          32
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.28141
+         },
+         "observed_mask_path": "masks/f8c9ddb300867e22bc45d45e868d8eebf2818d2374ecafc42c57b48cc28b561e.png",
+         "observed_mask_sha256": "f8c9ddb300867e22bc45d45e868d8eebf2818d2374ecafc42c57b48cc28b561e",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 25712,
+         "observed_mask_box": [
+          0.2015625,
+          0.15416666666666667,
+          0.390625,
+          0.7375
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4213099956512451,
+          0.28478597005208334,
+          0.5798765659332276,
+          0.7196043650309245
+         ],
+         "conf": 0.5635,
+         "observed_box": [
+          0.4234375,
+          0.28958333333333336,
+          0.575,
+          0.7125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 3,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.04192,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -1.8593,
+          "shared_fraction": 0.69623
+         },
+         "observed_mask_path": "masks/03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf.png",
+         "observed_mask_sha256": "03c9cbcb09c54fefc9f99f154710af7904849df1d661bca9ea972e7ce3725ecf",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17895,
+         "observed_mask_box": [
+          0.4234375,
+          0.28958333333333336,
+          0.575,
+          0.7125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 51.866,
+       "processing_ms": 828.917,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/two_center_night/003.png",
+       "sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+       "timestamp": 1.2,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.19059879779815675,
+          0.15440826416015624,
+          0.39149463176727295,
+          0.7696091334025065
+         ],
+         "conf": 0.8002,
+         "observed_box": [
+          0.19531249999999997,
+          0.16041666666666665,
+          0.390625,
+          0.7583333333333333
+         ],
+         "count": 4,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          124,
+          32
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.26004
+         },
+         "observed_mask_path": "masks/442051a381f852001c7b63ac6948a9be29c3617d16de53645b73b1aba14171dd.png",
+         "observed_mask_sha256": "442051a381f852001c7b63ac6948a9be29c3617d16de53645b73b1aba14171dd",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 26958,
+         "observed_mask_box": [
+          0.1953125,
+          0.16041666666666668,
+          0.390625,
+          0.7583333333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4221311569213867,
+          0.28599793116251626,
+          0.5807686805725097,
+          0.7155165354410807
+         ],
+         "conf": 0.2977,
+         "observed_box": [
+          0.4234375,
+          0.28958333333333336,
+          0.5765625000000001,
+          0.7104166666666667
+         ],
+         "count": 4,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 4,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": true,
+         "ready": true,
+         "direction": "none",
+         "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.04556,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -1.739,
+          "shared_fraction": 0.70213
+         },
+         "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+         "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17761,
+         "observed_mask_box": [
+          0.4234375,
+          0.28958333333333336,
+          0.5765625,
+          0.7104166666666667
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": 2,
+       "ready": true,
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "detector_ms": 52.772,
+       "processing_ms": 542.234,
+       "duplicate_proposals": []
+      }
+     ],
+     "final_tracks": [
+      {
+       "track": 1,
+       "count": 4,
+       "cls": "bottle",
+       "box": [
+        0.19059879779815675,
+        0.15440826416015624,
+        0.39149463176727295,
+        0.7696091334025065
+       ],
+       "observed_box": [
+        0.19531249999999997,
+        0.16041666666666665,
+        0.390625,
+        0.7583333333333333
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/442051a381f852001c7b63ac6948a9be29c3617d16de53645b73b1aba14171dd.png",
+       "observed_mask_sha256": "442051a381f852001c7b63ac6948a9be29c3617d16de53645b73b1aba14171dd",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 26958,
+       "observed_mask_box": [
+        0.1953125,
+        0.16041666666666668,
+        0.390625,
+        0.7583333333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 2,
+       "count": 4,
+       "cls": "bottle",
+       "box": [
+        0.4221311569213867,
+        0.28599793116251626,
+        0.5807686805725097,
+        0.7155165354410807
+       ],
+       "observed_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625000000001,
+        0.7104166666666667
+       ],
+       "visual_status": "approved",
+       "status": "approved",
+       "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+       "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+       "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17761,
+       "observed_mask_box": [
+        0.4234375,
+        0.28958333333333336,
+        0.5765625,
+        0.7104166666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "selected_track": 2,
+     "fallback": false,
+     "route": "candidate",
+     "appearance_veto_tracks": [],
+     "observed_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625000000001,
+      0.7104166666666667
+     ],
+     "selected_proposal_box": [
+      0.4221311569213867,
+      0.28599793116251626,
+      0.5807686805725097,
+      0.7155165354410807
+     ],
+     "observed_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "observed_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17761,
+     "observed_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21.png",
+     "approved_mask_sha256": "4bab58c2dde760bca587e870a56c3cf39bffdf35ed6937c90b0a703e27a51a21",
+     "approved_mask_box": [
+      0.4234375,
+      0.28958333333333336,
+      0.5765625,
+      0.7104166666666667
+     ]
+    }
+   }
+  },
+  "three_swap_night": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "three_swap_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "mixed_center_day": {
+   "baseline": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+    "full_status": "retry",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/mixed_center_day/000.png",
+       "sha256": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4234375,
+        0.3,
+        0.5796875,
+        0.73125
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 114.282,
+       "observed_mask_path": "masks/5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a.png",
+       "observed_mask_sha256": "5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18925,
+       "observed_mask_box": [
+        0.4234375,
+        0.3,
+        0.5796875,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/001.png",
+       "sha256": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4265625,
+        0.3,
+        0.5828125,
+        0.73125
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 183.772,
+       "observed_mask_path": "masks/e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4.png",
+       "observed_mask_sha256": "e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18942,
+       "observed_mask_box": [
+        0.4265625,
+        0.3,
+        0.5828125,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/002.png",
+       "sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "processing_ms": 184.766,
+       "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+       "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18959,
+       "observed_mask_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center",
+     "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 18959,
+     "observed_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "approved_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "approved_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ]
+    }
+   },
+   "central_guard": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+    "full_status": "retry",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/mixed_center_day/000.png",
+       "sha256": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4234375,
+        0.3,
+        0.5796875,
+        0.73125
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 6e-05,
+        "reason": "small_or_global_shift",
+        "hue_bin": 31,
+        "query_y90_linear": 0.15113,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -0.0091,
+        "shared_fraction": 0.99989
+       },
+       "appearance_veto": false,
+       "processing_ms": 118.217,
+       "observed_mask_path": "masks/5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a.png",
+       "observed_mask_sha256": "5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18925,
+       "observed_mask_box": [
+        0.4234375,
+        0.3,
+        0.5796875,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/001.png",
+       "sha256": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4265625,
+        0.3,
+        0.5828125,
+        0.73125
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.16209,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99983
+       },
+       "appearance_veto": false,
+       "processing_ms": 186.628,
+       "observed_mask_path": "masks/e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4.png",
+       "observed_mask_sha256": "e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18942,
+       "observed_mask_box": [
+        0.4265625,
+        0.3,
+        0.5828125,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/002.png",
+       "sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.17444,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99989
+       },
+       "appearance_veto": false,
+       "processing_ms": 190.405,
+       "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+       "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18959,
+       "observed_mask_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center_with_appearance",
+     "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 18959,
+     "observed_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "approved_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "approved_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ]
+    }
+   },
+   "yolo": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+    "full_status": "retry",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "trace": [
+      {
+       "path": "verified-rgb/mixed_center_day/000.png",
+       "sha256": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+       "timestamp": 0.0,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6179285049438477,
+          0.14572652180989584,
+          0.7982007980346679,
+          0.7235314687093098
+         ],
+         "conf": 0.9039,
+         "observed_box": [
+          0.61875,
+          0.15416666666666667,
+          0.7953125000000001,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -133,
+          31
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.36103
+         },
+         "observed_mask_path": "masks/21f75797fc570b0243ffb6be40871d50c131cbd3d93495b31177ffef464e0169.png",
+         "observed_mask_sha256": "21f75797fc570b0243ffb6be40871d50c131cbd3d93495b31177ffef464e0169",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 23899,
+         "observed_mask_box": [
+          0.61875,
+          0.15416666666666667,
+          0.7953125,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.419800329208374,
+          0.2884361267089844,
+          0.5813302516937255,
+          0.7361694971720377
+         ],
+         "conf": 0.6852,
+         "observed_box": [
+          0.4234375,
+          0.3,
+          0.5796875,
+          0.73125
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 6e-05,
+          "reason": "small_or_global_shift",
+          "hue_bin": 31,
+          "query_y90_linear": 0.15113,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -0.0091,
+          "shared_fraction": 0.99989
+         },
+         "observed_mask_path": "masks/5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a.png",
+         "observed_mask_sha256": "5a4a2e5370ce2ce924a215a1e4097b0915d8fe999b0fa7de88463a7c2b6ed70a",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 18925,
+         "observed_mask_box": [
+          0.4234375,
+          0.3,
+          0.5796875,
+          0.73125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 46.179,
+       "processing_ms": 532.082,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/001.png",
+       "sha256": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+       "timestamp": 0.4,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6125087261199951,
+          0.14385360081990559,
+          0.7873471736907959,
+          0.7075819651285807
+         ],
+         "conf": 0.9008,
+         "observed_box": [
+          0.6125,
+          0.15208333333333335,
+          0.7859375,
+          0.6979166666666666
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -133,
+          31
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.35363
+         },
+         "observed_mask_path": "masks/05ffb0c3abb3a4a1490336bd214e5a9214b557cb4f8699603266b4f1506f0387.png",
+         "observed_mask_sha256": "05ffb0c3abb3a4a1490336bd214e5a9214b557cb4f8699603266b4f1506f0387",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 22522,
+         "observed_mask_box": [
+          0.6125,
+          0.15208333333333332,
+          0.7859375,
+          0.6979166666666666
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.42354426383972166,
+          0.2898214340209961,
+          0.5855017185211182,
+          0.7354898452758789
+         ],
+         "conf": 0.5168,
+         "observed_box": [
+          0.4265625,
+          0.3,
+          0.5828125,
+          0.73125
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 2,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.16209,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99983
+         },
+         "observed_mask_path": "masks/e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4.png",
+         "observed_mask_sha256": "e0c75422c68edc2236b9230dd85994ed8148e5ead0a4ecde8d857b44299dacc4",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 18942,
+         "observed_mask_box": [
+          0.4265625,
+          0.3,
+          0.5828125,
+          0.73125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 48.807,
+       "processing_ms": 638.238,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/mixed_center_day/002.png",
+       "sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+       "timestamp": 0.8,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6063501358032226,
+          0.14315369923909504,
+          0.7763029098510742,
+          0.6904203414916992
+         ],
+         "conf": 0.91,
+         "observed_box": [
+          0.6046875,
+          0.14583333333333331,
+          0.7749999999999999,
+          0.68125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -133,
+          31
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.34767
+         },
+         "observed_mask_path": "masks/ebd3336939a4693d9775e01f42eb1519c75a5a73a0785a9e8619672850bbe121.png",
+         "observed_mask_sha256": "ebd3336939a4693d9775e01f42eb1519c75a5a73a0785a9e8619672850bbe121",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 21506,
+         "observed_mask_box": [
+          0.6046875,
+          0.14583333333333334,
+          0.775,
+          0.68125
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4254584312438965,
+          0.29110943476359047,
+          0.5889727592468261,
+          0.7353253682454427
+         ],
+         "conf": 0.5145,
+         "observed_box": [
+          0.4296875,
+          0.29791666666666666,
+          0.5859375,
+          0.73125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 3,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": true,
+         "ready": true,
+         "direction": "none",
+         "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.17444,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99989
+         },
+         "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+         "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 18959,
+         "observed_mask_box": [
+          0.4296875,
+          0.29791666666666666,
+          0.5859375,
+          0.73125
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 3,
+         "cls": "dining table",
+         "box": [
+          0.0,
+          0.43436447779337567,
+          0.8754949569702148,
+          0.9834337870279948
+         ],
+         "conf": 0.3437,
+         "observed_box": [
+          0.4296875,
+          0.29791666666666666,
+          0.5859375,
+          0.73125
+         ],
+         "count": 0,
+         "consistent": false,
+         "aimed": true,
+         "aimed_count": 0,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "unmatched_extent"
+         },
+         "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+         "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 18959,
+         "observed_mask_box": [
+          0.4296875,
+          0.29791666666666666,
+          0.5859375,
+          0.73125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": 2,
+       "ready": true,
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "detector_ms": 45.885,
+       "processing_ms": 1142.882,
+       "duplicate_proposals": []
+      }
+     ],
+     "final_tracks": [
+      {
+       "track": 1,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.6063501358032226,
+        0.14315369923909504,
+        0.7763029098510742,
+        0.6904203414916992
+       ],
+       "observed_box": [
+        0.6046875,
+        0.14583333333333331,
+        0.7749999999999999,
+        0.68125
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/ebd3336939a4693d9775e01f42eb1519c75a5a73a0785a9e8619672850bbe121.png",
+       "observed_mask_sha256": "ebd3336939a4693d9775e01f42eb1519c75a5a73a0785a9e8619672850bbe121",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 21506,
+       "observed_mask_box": [
+        0.6046875,
+        0.14583333333333334,
+        0.775,
+        0.68125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 2,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.4254584312438965,
+        0.29110943476359047,
+        0.5889727592468261,
+        0.7353253682454427
+       ],
+       "observed_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "visual_status": "approved",
+       "status": "approved",
+       "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+       "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+       "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 18959,
+       "observed_mask_box": [
+        0.4296875,
+        0.29791666666666666,
+        0.5859375,
+        0.73125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "selected_track": 2,
+     "fallback": false,
+     "route": "candidate",
+     "appearance_veto_tracks": [],
+     "observed_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "selected_proposal_box": [
+      0.4254584312438965,
+      0.29110943476359047,
+      0.5889727592468261,
+      0.7353253682454427
+     ],
+     "observed_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "observed_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 18959,
+     "observed_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb.png",
+     "approved_mask_sha256": "54caf8dd7184a2a17a3d601558083866a69bcdf01c95ffca4a5b8295462e01bb",
+     "approved_mask_box": [
+      0.4296875,
+      0.29791666666666666,
+      0.5859375,
+      0.73125
+     ]
+    }
+   }
+  },
+  "mixed_right_night": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   }
+  },
+  "occluded_left_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "occluded_right_night": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "crowd_five_day": {
+   "baseline": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/crowd_five_day/000.png",
+       "sha256": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4484375,
+        0.2916666666666667,
+        0.5953125,
+        0.7
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 143.129,
+       "observed_mask_path": "masks/57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b.png",
+       "observed_mask_sha256": "57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17003,
+       "observed_mask_box": [
+        0.4484375,
+        0.2916666666666667,
+        0.5953125,
+        0.7
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/001.png",
+       "sha256": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4359375,
+        0.28958333333333336,
+        0.59375,
+        0.6979166666666667
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 218.027,
+       "observed_mask_path": "masks/9501ecf4ae0f26ccdf43ac85076d48935996f697faf2f298fc03277c4bc7f51c.png",
+       "observed_mask_sha256": "9501ecf4ae0f26ccdf43ac85076d48935996f697faf2f298fc03277c4bc7f51c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17021,
+       "observed_mask_box": [
+        0.4359375,
+        0.28958333333333336,
+        0.59375,
+        0.6979166666666666
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/002.png",
+       "sha256": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4421875,
+        0.2833333333333333,
+        0.5921875,
+        0.6958333333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 304.368,
+       "observed_mask_path": "masks/e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5.png",
+       "observed_mask_sha256": "e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 16983,
+       "observed_mask_box": [
+        0.4421875,
+        0.2833333333333333,
+        0.5921875,
+        0.6958333333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/003.png",
+       "sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+       "timestamp": 1.2,
+       "observed_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "processing_ms": 260.615,
+       "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+       "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 16620,
+       "observed_mask_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center",
+     "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 16620,
+     "observed_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "approved_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "approved_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ]
+    }
+   },
+   "central_guard": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/crowd_five_day/000.png",
+       "sha256": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4484375,
+        0.2916666666666667,
+        0.5953125,
+        0.7
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.12743,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -0.2553,
+        "shared_fraction": 0.99994
+       },
+       "appearance_veto": false,
+       "processing_ms": 163.184,
+       "observed_mask_path": "masks/57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b.png",
+       "observed_mask_sha256": "57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17003,
+       "observed_mask_box": [
+        0.4484375,
+        0.2916666666666667,
+        0.5953125,
+        0.7
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/001.png",
+       "sha256": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4359375,
+        0.28958333333333336,
+        0.59375,
+        0.6979166666666667
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 6e-05,
+        "reason": "small_or_global_shift",
+        "hue_bin": 31,
+        "query_y90_linear": 0.13458,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -0.1765,
+        "shared_fraction": 0.99987
+       },
+       "appearance_veto": false,
+       "processing_ms": 285.129,
+       "observed_mask_path": "masks/9501ecf4ae0f26ccdf43ac85076d48935996f697faf2f298fc03277c4bc7f51c.png",
+       "observed_mask_sha256": "9501ecf4ae0f26ccdf43ac85076d48935996f697faf2f298fc03277c4bc7f51c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17021,
+       "observed_mask_box": [
+        0.4359375,
+        0.28958333333333336,
+        0.59375,
+        0.6979166666666666
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/002.png",
+       "sha256": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4421875,
+        0.2833333333333333,
+        0.5921875,
+        0.6958333333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.15529,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 1.0
+       },
+       "appearance_veto": false,
+       "processing_ms": 294.82,
+       "observed_mask_path": "masks/e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5.png",
+       "observed_mask_sha256": "e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 16983,
+       "observed_mask_box": [
+        0.4421875,
+        0.2833333333333333,
+        0.5921875,
+        0.6958333333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/003.png",
+       "sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+       "timestamp": 1.2,
+       "observed_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.18883,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 1.0
+       },
+       "appearance_veto": false,
+       "processing_ms": 248.989,
+       "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+       "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 16620,
+       "observed_mask_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center_with_appearance",
+     "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 16620,
+     "observed_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "approved_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "approved_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ]
+    }
+   },
+   "yolo": {
+    "tested": true,
+    "frame_index": 3,
+    "timestamp": 1.2,
+    "rgb_sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+    "full_status": "retry",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "trace": [
+      {
+       "path": "verified-rgb/crowd_five_day/000.png",
+       "sha256": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+       "timestamp": 0.0,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6129032135009765,
+          0.14010349909464517,
+          0.7919375419616699,
+          0.718551762898763
+         ],
+         "conf": 0.9103,
+         "observed_box": [
+          0.446875,
+          0.004166666666666666,
+          0.790625,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -130,
+          34
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "hold",
+         "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.40313,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 1.056,
+          "shared_fraction": 0.6419
+         },
+         "observed_mask_path": "masks/77df7d7318c5b89b9aa5e26c57c816536830ac3de92daa25dca28c0a54c61f58.png",
+         "observed_mask_sha256": "77df7d7318c5b89b9aa5e26c57c816536830ac3de92daa25dca28c0a54c61f58",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 54271,
+         "observed_mask_box": [
+          0.446875,
+          0.004166666666666667,
+          0.790625,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.44466843605041506,
+          0.27802375157674153,
+          0.5974306583404541,
+          0.7034076690673828
+         ],
+         "conf": 0.6304,
+         "observed_box": [
+          0.4484375,
+          0.2916666666666667,
+          0.5953125,
+          0.7
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.12743,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -0.2553,
+          "shared_fraction": 0.99994
+         },
+         "observed_mask_path": "masks/57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b.png",
+         "observed_mask_sha256": "57f3e930e614ee18561176d3bf9df2403ecaef85b452eff48a5402336f410f5b",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17003,
+         "observed_mask_box": [
+          0.4484375,
+          0.2916666666666667,
+          0.5953125,
+          0.7
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 3,
+         "cls": "bottle",
+         "box": [
+          0.248231840133667,
+          0.2934015909830729,
+          0.4351805686950684,
+          0.7527608235677083
+         ],
+         "conf": 0.4851,
+         "observed_box": [
+          0.25312500000000004,
+          0.3020833333333333,
+          0.4296875,
+          0.74375
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          101,
+          -11
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.29466,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.6038,
+          "shared_fraction": 0.9992
+         },
+         "observed_mask_path": "masks/ffd9740da851e433199a24be266f6a690a63591118cc9d428059dd76b3592c46.png",
+         "observed_mask_sha256": "ffd9740da851e433199a24be266f6a690a63591118cc9d428059dd76b3592c46",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 20550,
+         "observed_mask_box": [
+          0.253125,
+          0.3020833333333333,
+          0.4296875,
+          0.74375
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 50.043,
+       "processing_ms": 1452.69,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/001.png",
+       "sha256": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+       "timestamp": 0.4,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.6086202144622803,
+          0.14241625467936198,
+          0.7824440479278565,
+          0.7030874888102213
+         ],
+         "conf": 0.9084,
+         "observed_box": [
+          0.609375,
+          0.15,
+          0.7828125,
+          0.6979166666666667
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -130,
+          34
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "무늬가 보이는 면을 찾도록 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.34764
+         },
+         "observed_mask_path": "masks/209ee3025eed1409dceaf3f655cdc88003bcdb37ebac50435af3512afea663eb.png",
+         "observed_mask_sha256": "209ee3025eed1409dceaf3f655cdc88003bcdb37ebac50435af3512afea663eb",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 22681,
+         "observed_mask_box": [
+          0.609375,
+          0.15,
+          0.7828125,
+          0.6979166666666666
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 4,
+         "cls": "vase",
+         "box": [
+          0.1113395094871521,
+          0.15741872787475586,
+          0.26165099143981935,
+          0.7210405985514323
+         ],
+         "conf": 0.8569,
+         "observed_box": [
+          0.10781249999999998,
+          0.14791666666666667,
+          0.26093749999999993,
+          0.7270833333333334
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          201,
+          29
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.5046,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 1.3799,
+          "shared_fraction": 0.99653
+         },
+         "observed_mask_path": "masks/0433293256ff0256c3a7cd37f2a4008e16c72b0c6b4439571bbd034c0b221c47.png",
+         "observed_mask_sha256": "0433293256ff0256c3a7cd37f2a4008e16c72b0c6b4439571bbd034c0b221c47",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17605,
+         "observed_mask_box": [
+          0.1078125,
+          0.14791666666666667,
+          0.2609375,
+          0.7270833333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 3,
+         "cls": "cup",
+         "box": [
+          0.2457641839981079,
+          0.30896008809407555,
+          0.43761959075927737,
+          0.7573824564615885
+         ],
+         "conf": 0.4411,
+         "observed_box": [
+          0.2515625,
+          0.30624999999999997,
+          0.43281249999999993,
+          0.7562500000000001
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          101,
+          -11
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.31787,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.7132,
+          "shared_fraction": 0.99908
+         },
+         "observed_mask_path": "masks/04ad37a37bec0d5ebee5d4c5c87a4e066ffc448000a7a3f4386898dae1da4e73.png",
+         "observed_mask_sha256": "04ad37a37bec0d5ebee5d4c5c87a4e066ffc448000a7a3f4386898dae1da4e73",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 21231,
+         "observed_mask_box": [
+          0.2515625,
+          0.30625,
+          0.4328125,
+          0.75625
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 49.73,
+       "processing_ms": 1137.607,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/002.png",
+       "sha256": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+       "timestamp": 0.8,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.604609489440918,
+          0.15464353561401367,
+          0.7733150482177734,
+          0.6938573201497396
+         ],
+         "conf": 0.9037,
+         "observed_box": [
+          0.6015625,
+          0.14583333333333334,
+          0.771875,
+          0.6791666666666667
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -130,
+          34
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "무늬가 보이는 면을 찾도록 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.35469
+         },
+         "observed_mask_path": "masks/cc7c4a1aa6552a648d7e3e802d2e26aa10b633de4d7fb312a8d9da8036f3513f.png",
+         "observed_mask_sha256": "cc7c4a1aa6552a648d7e3e802d2e26aa10b633de4d7fb312a8d9da8036f3513f",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 21426,
+         "observed_mask_box": [
+          0.6015625,
+          0.14583333333333334,
+          0.771875,
+          0.6791666666666667
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 4,
+         "cls": "vase",
+         "box": [
+          0.09612982273101807,
+          0.1529929796854655,
+          0.26847400665283205,
+          0.7558952331542969
+         ],
+         "conf": 0.8306,
+         "observed_box": [
+          0.04218749999999999,
+          0.14791666666666667,
+          0.2265625,
+          0.5291666666666667
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          201,
+          29
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.5133,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 1.4046,
+          "shared_fraction": 1.0
+         },
+         "observed_mask_path": "masks/86806843f398c0f1e03cd0280659823b3406c81a33ae1c2a35c9ef2747e1f340.png",
+         "observed_mask_sha256": "86806843f398c0f1e03cd0280659823b3406c81a33ae1c2a35c9ef2747e1f340",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 9778,
+         "observed_mask_box": [
+          0.0421875,
+          0.14791666666666667,
+          0.2265625,
+          0.5291666666666667
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 5,
+         "cls": "bottle",
+         "box": [
+          0.4387482166290283,
+          0.27124748229980467,
+          0.5946876049041748,
+          0.7027854283650716
+         ],
+         "conf": 0.4597,
+         "observed_box": [
+          0.4421875,
+          0.2833333333333333,
+          0.5921875,
+          0.6958333333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.15529,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 1.0
+         },
+         "observed_mask_path": "masks/e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5.png",
+         "observed_mask_sha256": "e021b388fa7a23bfadd3aa04aa6b0ebe1738f746ed66e1d5e2621283316be4a5",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 16983,
+         "observed_mask_box": [
+          0.4421875,
+          0.2833333333333333,
+          0.5921875,
+          0.6958333333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 48.468,
+       "processing_ms": 820.096,
+       "duplicate_proposals": [
+        {
+         "cls": "cup",
+         "box": [
+          0.24833545684814454,
+          0.3019248008728027,
+          0.4382311820983887,
+          0.7722867329915365
+         ],
+         "representative": [
+          0.2478111505508423,
+          0.3035099665323893,
+          0.4374408721923828,
+          0.7721839269002279
+         ]
+        }
+       ]
+      },
+      {
+       "path": "verified-rgb/crowd_five_day/003.png",
+       "sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+       "timestamp": 1.2,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.5970748901367188,
+          0.14541978836059571,
+          0.7627527236938476,
+          0.6790301005045573
+         ],
+         "conf": 0.9097,
+         "observed_box": [
+          0.5921875,
+          0.13958333333333334,
+          0.7609375,
+          0.6625000000000001
+         ],
+         "count": 4,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          -130,
+          34
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "무늬가 보이는 면을 찾도록 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.34913
+         },
+         "observed_mask_path": "masks/0b949976e32e8bc86556d58c58f84469481fa473fd84e2467e5c54fe14b76729.png",
+         "observed_mask_sha256": "0b949976e32e8bc86556d58c58f84469481fa473fd84e2467e5c54fe14b76729",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 20754,
+         "observed_mask_box": [
+          0.5921875,
+          0.13958333333333334,
+          0.7609375,
+          0.6625
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 4,
+         "cls": "vase",
+         "box": [
+          0.08794317841529846,
+          0.16652949651082358,
+          0.26498727798461913,
+          0.7806336720784505
+         ],
+         "conf": 0.8502,
+         "observed_box": [
+          0.08281249999999996,
+          0.16874999999999998,
+          0.259375,
+          0.78125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          201,
+          29
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "incomparable_foreground_exposure",
+          "query_y90_linear": 0.51751,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 1.4164,
+          "shared_fraction": 1.0
+         },
+         "observed_mask_path": "masks/e41920b195476062303069976c67a1caa6e3857f5e49cc4f1be17089cc97304a.png",
+         "observed_mask_sha256": "e41920b195476062303069976c67a1caa6e3857f5e49cc4f1be17089cc97304a",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 19923,
+         "observed_mask_box": [
+          0.0828125,
+          0.16875,
+          0.259375,
+          0.78125
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 5,
+         "cls": "bottle",
+         "box": [
+          0.4389930725097656,
+          0.2751436233520508,
+          0.5930201530456543,
+          0.7026662826538086
+         ],
+         "conf": 0.3381,
+         "observed_box": [
+          0.440625,
+          0.2833333333333333,
+          0.5890625,
+          0.6916666666666667
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 2,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": true,
+         "ready": true,
+         "direction": "none",
+         "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.18883,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 1.0
+         },
+         "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+         "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 16620,
+         "observed_mask_box": [
+          0.440625,
+          0.2833333333333333,
+          0.5890625,
+          0.6916666666666667
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": 5,
+       "ready": true,
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "detector_ms": 46.291,
+       "processing_ms": 873.146,
+       "duplicate_proposals": []
+      }
+     ],
+     "final_tracks": [
+      {
+       "track": 1,
+       "count": 4,
+       "cls": "bottle",
+       "box": [
+        0.5970748901367188,
+        0.14541978836059571,
+        0.7627527236938476,
+        0.6790301005045573
+       ],
+       "observed_box": [
+        0.5921875,
+        0.13958333333333334,
+        0.7609375,
+        0.6625000000000001
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/0b949976e32e8bc86556d58c58f84469481fa473fd84e2467e5c54fe14b76729.png",
+       "observed_mask_sha256": "0b949976e32e8bc86556d58c58f84469481fa473fd84e2467e5c54fe14b76729",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 20754,
+       "observed_mask_box": [
+        0.5921875,
+        0.13958333333333334,
+        0.7609375,
+        0.6625
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 4,
+       "count": 3,
+       "cls": "vase",
+       "box": [
+        0.08794317841529846,
+        0.16652949651082358,
+        0.26498727798461913,
+        0.7806336720784505
+       ],
+       "observed_box": [
+        0.08281249999999996,
+        0.16874999999999998,
+        0.259375,
+        0.78125
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/e41920b195476062303069976c67a1caa6e3857f5e49cc4f1be17089cc97304a.png",
+       "observed_mask_sha256": "e41920b195476062303069976c67a1caa6e3857f5e49cc4f1be17089cc97304a",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 19923,
+       "observed_mask_box": [
+        0.0828125,
+        0.16875,
+        0.259375,
+        0.78125
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 5,
+       "count": 2,
+       "cls": "bottle",
+       "box": [
+        0.4389930725097656,
+        0.2751436233520508,
+        0.5930201530456543,
+        0.7026662826538086
+       ],
+       "observed_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "visual_status": "approved",
+       "status": "approved",
+       "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+       "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+       "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 16620,
+       "observed_mask_box": [
+        0.440625,
+        0.2833333333333333,
+        0.5890625,
+        0.6916666666666667
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "selected_track": 5,
+     "fallback": false,
+     "route": "candidate",
+     "appearance_veto_tracks": [],
+     "observed_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "selected_proposal_box": [
+      0.4389930725097656,
+      0.2751436233520508,
+      0.5930201530456543,
+      0.7026662826538086
+     ],
+     "observed_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "observed_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 16620,
+     "observed_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf.png",
+     "approved_mask_sha256": "8bcad7a2e61f401c6888a27da69711812f907e1834bb2a5647f323c1e783fecf",
+     "approved_mask_box": [
+      0.440625,
+      0.2833333333333333,
+      0.5890625,
+      0.6916666666666667
+     ]
+    }
+   }
+  },
+  "absent_two_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   }
+  },
+  "absent_three_night": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   }
+  },
+  "absent_mixed_day": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  },
+  "clone_center_day": {
+   "baseline": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/clone_center_day/000.png",
+       "sha256": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4265625,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 111.436,
+       "observed_mask_path": "masks/c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c.png",
+       "observed_mask_sha256": "c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17868,
+       "observed_mask_box": [
+        0.4265625,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/clone_center_day/001.png",
+       "sha256": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4234375,
+        0.29375,
+        0.5765625000000001,
+        0.7145833333333333
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "processing_ms": 187.087,
+       "observed_mask_path": "masks/fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c.png",
+       "observed_mask_sha256": "fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17950,
+       "observed_mask_box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/clone_center_day/002.png",
+       "sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "processing_ms": 175.148,
+       "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+       "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17868,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center",
+     "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17868,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "approved_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ]
+    }
+   },
+   "central_guard": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+    "full_status": "approved",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "native_status": "approved",
+     "trace": [
+      {
+       "path": "verified-rgb/clone_center_day/000.png",
+       "sha256": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+       "timestamp": 0.0,
+       "observed_box": [
+        0.4265625,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "direction": "right",
+       "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.1494,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": -0.0258,
+        "shared_fraction": 0.99988
+       },
+       "appearance_veto": false,
+       "processing_ms": 117.328,
+       "observed_mask_path": "masks/c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c.png",
+       "observed_mask_sha256": "c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17868,
+       "observed_mask_box": [
+        0.4265625,
+        0.29375,
+        0.575,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/clone_center_day/001.png",
+       "sha256": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+       "timestamp": 0.4,
+       "observed_box": [
+        0.4234375,
+        0.29375,
+        0.5765625000000001,
+        0.7145833333333333
+       ],
+       "direction": "up",
+       "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+       "ready": false,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.15337,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99976
+       },
+       "appearance_veto": false,
+       "processing_ms": 191.707,
+       "observed_mask_path": "masks/fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c.png",
+       "observed_mask_sha256": "fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17950,
+       "observed_mask_box": [
+        0.4234375,
+        0.29375,
+        0.5765625,
+        0.7145833333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "path": "verified-rgb/clone_center_day/002.png",
+       "sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+       "timestamp": 0.8,
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "ready": true,
+       "appearance": {
+        "available": true,
+        "conflict": false,
+        "fraction": 0.0,
+        "reason": "no_local_novel_color",
+        "query_y90_linear": 0.17777,
+        "bank_y90_linear": [
+         0.15209,
+         0.19389
+        ],
+        "signed_ev_outside": 0.0,
+        "shared_fraction": 0.99982
+       },
+       "appearance_veto": false,
+       "processing_ms": 180.018,
+       "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+       "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17868,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "fallback": false,
+     "selected_track": null,
+     "final_tracks": [],
+     "route": "center_with_appearance",
+     "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17868,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "approved_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ]
+    }
+   },
+   "yolo": {
+    "tested": true,
+    "frame_index": 2,
+    "timestamp": 0.8,
+    "rgb_sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+    "full_status": "rejected",
+    "first_finish": {
+     "status": "approved",
+     "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+     "trace": [
+      {
+       "path": "verified-rgb/clone_center_day/000.png",
+       "sha256": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+       "timestamp": 0.0,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.19239540100097657,
+          0.14451783498128254,
+          0.38338985443115237,
+          0.7584206899007161
+         ],
+         "conf": 0.9249,
+         "observed_box": [
+          0.19375,
+          0.15416666666666667,
+          0.384375,
+          0.7458333333333332
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          136,
+          23
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.39355
+         },
+         "observed_mask_path": "masks/6cee17b6965fe1c39ff806974cbe77d97ada3aa6aff0d56b761c9c04e0ddd0b6.png",
+         "observed_mask_sha256": "6cee17b6965fe1c39ff806974cbe77d97ada3aa6aff0d56b761c9c04e0ddd0b6",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 26398,
+         "observed_mask_box": [
+          0.19375,
+          0.15416666666666667,
+          0.384375,
+          0.7458333333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.42046079635620115,
+          0.28827924728393556,
+          0.5770345687866211,
+          0.7152173360188802
+         ],
+         "conf": 0.3925,
+         "observed_box": [
+          0.4265625,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "count": 1,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 1,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.1494,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": -0.0258,
+          "shared_fraction": 0.99988
+         },
+         "observed_mask_path": "masks/c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c.png",
+         "observed_mask_sha256": "c7f91df4d022f617e8c8b93137eebd7031cf75fa22d039fa271fa2d680c2d76c",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17868,
+         "observed_mask_box": [
+          0.4265625,
+          0.29375,
+          0.575,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 48.078,
+       "processing_ms": 489.85,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/clone_center_day/001.png",
+       "sha256": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+       "timestamp": 0.4,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.18576515913009645,
+          0.1459038734436035,
+          0.3866402626037598,
+          0.7798395792643229
+         ],
+         "conf": 0.9033,
+         "observed_box": [
+          0.1890625,
+          0.15833333333333333,
+          0.384375,
+          0.7624999999999998
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          136,
+          23
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.37853
+         },
+         "observed_mask_path": "masks/b2cdd342cb84a4c86c558007393645a7c24efdb9e2387974d8c06b91d20f09ee.png",
+         "observed_mask_sha256": "b2cdd342cb84a4c86c558007393645a7c24efdb9e2387974d8c06b91d20f09ee",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 27602,
+         "observed_mask_box": [
+          0.1890625,
+          0.15833333333333333,
+          0.384375,
+          0.7625
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.4224855899810791,
+          0.28734397888183594,
+          0.5799170017242432,
+          0.7180362701416015
+         ],
+         "conf": 0.3524,
+         "observed_box": [
+          0.4234375,
+          0.29375,
+          0.5765625000000001,
+          0.7145833333333333
+         ],
+         "count": 2,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 2,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "up",
+         "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.15337,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99976
+         },
+         "observed_mask_path": "masks/fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c.png",
+         "observed_mask_sha256": "fcfcfc7175ec32c11ee4bf1044429a450480be42edcdb1a8f72ece9a0059816c",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17950,
+         "observed_mask_box": [
+          0.4234375,
+          0.29375,
+          0.5765625,
+          0.7145833333333333
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": null,
+       "ready": false,
+       "direction": "closer",
+       "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+       "detector_ms": 50.526,
+       "processing_ms": 521.048,
+       "duplicate_proposals": []
+      },
+      {
+       "path": "verified-rgb/clone_center_day/002.png",
+       "sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+       "timestamp": 0.8,
+       "tracks": [
+        {
+         "track": 1,
+         "cls": "bottle",
+         "box": [
+          0.1830994725227356,
+          0.16299257278442383,
+          0.38939270973205564,
+          0.7881760915120443
+         ],
+         "conf": 0.8669,
+         "observed_box": [
+          0.1859375,
+          0.16458333333333333,
+          0.3890625,
+          0.7833333333333333
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": false,
+         "aimed_count": 0,
+         "shift_px": [
+          136,
+          23
+         ],
+         "visual_ready": false,
+         "ready": false,
+         "direction": "right",
+         "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+         "appearance": {
+          "available": false,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "insufficient_shared_exposure_reference",
+          "shared_fraction": 0.37154
+         },
+         "observed_mask_path": "masks/6d2e1d815ccdb4f425a16f8aaabba7c385ea3736be14e35f85794e49f3776807.png",
+         "observed_mask_sha256": "6d2e1d815ccdb4f425a16f8aaabba7c385ea3736be14e35f85794e49f3776807",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 29066,
+         "observed_mask_box": [
+          0.1859375,
+          0.16458333333333333,
+          0.3890625,
+          0.7833333333333333
+         ],
+         "acceptance_lane": "primary"
+        },
+        {
+         "track": 2,
+         "cls": "bottle",
+         "box": [
+          0.42174472808837893,
+          0.2878175099690755,
+          0.5807126998901367,
+          0.7163320541381836
+         ],
+         "conf": 0.3836,
+         "observed_box": [
+          0.4234375,
+          0.2916666666666667,
+          0.578125,
+          0.7125
+         ],
+         "count": 3,
+         "consistent": true,
+         "aimed": true,
+         "aimed_count": 3,
+         "shift_px": [
+          0,
+          0
+         ],
+         "visual_ready": true,
+         "ready": true,
+         "direction": "none",
+         "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+         "appearance": {
+          "available": true,
+          "conflict": false,
+          "fraction": 0.0,
+          "reason": "no_local_novel_color",
+          "query_y90_linear": 0.17777,
+          "bank_y90_linear": [
+           0.15209,
+           0.19389
+          ],
+          "signed_ev_outside": 0.0,
+          "shared_fraction": 0.99982
+         },
+         "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+         "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+         "observed_mask_size": [
+          640,
+          480
+         ],
+         "observed_mask_pixels": 17868,
+         "observed_mask_box": [
+          0.4234375,
+          0.2916666666666667,
+          0.578125,
+          0.7125
+         ],
+         "acceptance_lane": "primary"
+        }
+       ],
+       "chosen_track": 2,
+       "ready": true,
+       "direction": "none",
+       "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+       "detector_ms": 48.655,
+       "processing_ms": 523.212,
+       "duplicate_proposals": []
+      }
+     ],
+     "final_tracks": [
+      {
+       "track": 1,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.1830994725227356,
+        0.16299257278442383,
+        0.38939270973205564,
+        0.7881760915120443
+       ],
+       "observed_box": [
+        0.1859375,
+        0.16458333333333333,
+        0.3890625,
+        0.7833333333333333
+       ],
+       "visual_status": "rejected",
+       "status": "rejected",
+       "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+       "observed_mask_path": "masks/6d2e1d815ccdb4f425a16f8aaabba7c385ea3736be14e35f85794e49f3776807.png",
+       "observed_mask_sha256": "6d2e1d815ccdb4f425a16f8aaabba7c385ea3736be14e35f85794e49f3776807",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 29066,
+       "observed_mask_box": [
+        0.1859375,
+        0.16458333333333333,
+        0.3890625,
+        0.7833333333333333
+       ],
+       "acceptance_lane": "primary"
+      },
+      {
+       "track": 2,
+       "count": 3,
+       "cls": "bottle",
+       "box": [
+        0.42174472808837893,
+        0.2878175099690755,
+        0.5807126998901367,
+        0.7163320541381836
+       ],
+       "observed_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "visual_status": "approved",
+       "status": "approved",
+       "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+       "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+       "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+       "observed_mask_size": [
+        640,
+        480
+       ],
+       "observed_mask_pixels": 17868,
+       "observed_mask_box": [
+        0.4234375,
+        0.2916666666666667,
+        0.578125,
+        0.7125
+       ],
+       "acceptance_lane": "primary"
+      }
+     ],
+     "selected_track": 2,
+     "fallback": false,
+     "route": "candidate",
+     "appearance_veto_tracks": [],
+     "observed_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "selected_proposal_box": [
+      0.42174472808837893,
+      0.2878175099690755,
+      0.5807126998901367,
+      0.7163320541381836
+     ],
+     "observed_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "observed_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "observed_mask_size": [
+      640,
+      480
+     ],
+     "observed_mask_pixels": 17868,
+     "observed_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ],
+     "acceptance_lane": "primary",
+     "approved_mask_path": "masks/1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889.png",
+     "approved_mask_sha256": "1e8adbee8e40006ff313e2ad94f3f691b5934f71d984d60efc6024ce766e2889",
+     "approved_mask_box": [
+      0.4234375,
+      0.2916666666666667,
+      0.578125,
+      0.7125
+     ]
+    }
+   }
+  },
+  "clone_right_night": {
+   "baseline": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "central_guard": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "rejected"
+   },
+   "yolo": {
+    "tested": false,
+    "reason": "no_ready_signal",
+    "full_status": "retry"
+   }
+  }
+ }
+}

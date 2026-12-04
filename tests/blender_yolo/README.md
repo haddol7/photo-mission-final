@@ -26,3 +26,13 @@ python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v
 `improved-v1`부터 `improved-v5`까지 같은 일곱 입력 목록을 사용했다. v1과 v2를 재생하려면 별도 실험 디렉터리에서 `improved-v1/improved_candidates.py`를 `improved_candidates.py`로 복사한다. `recapture/render_followup.py`와 `recapture/replay_followup.py`도 이때의 소스 해시를 확인한다. v3 이후에는 상위 `improved_candidates.py`를 사용한다. `run_improved.py`의 각 버전 실행 옵션은 차례로 기본 모드, `--deduplicate`, `--appearance`, `--applicable`, `--shared`이다. 실행 시간은 장비 부하에 따라 달라진다.
 
 `recapture/manifest.json`은 첫 촬영에서 실제로 표시된 안내와 가상 카메라의 후속 촬영을 연결한다. `recapture/replay.json`, `replay-appearance.json`, `replay-applicable.json`, `replay-shared.json`에는 v1, v3, v4, v5의 재촬영 결과가 있다. `v2-probe/marked`와 `marked-holdout`은 표식이 있는 별도 물체로 같은 외관 검사 규칙을 평가한 자료다. `replay*.json`의 `trace`는 프레임별 판정, `final_tracks`는 마지막에 남은 후보, `selected_track`은 승인한 후보를 나타낸다.
+
+## 한 화면에 놓인 여러 물체 비교
+
+등록한 물체가 있는 촬영과 복제 캔만 있는 촬영을 포함한 16개 사례의 [비교 결과와 설계 채택 판단](ADOPTION.md).
+
+`yolo-pilot/multi-adoption/PROTOCOL.md`에 사전 판정 기준이 있다. `manifest.json`은 장면별로 보이는 물체와 촬영 조건을 기록한다. `detections.json`에는 YOLOv5가 RGB에서 찾아낸 상자가, `replay.json`에는 같은 영상을 세 가지 방식으로 처리한 결과가 있다. `baseline`은 중앙 인증, `central_guard`는 같은 중앙 인증에 외관 차이 검사를 더한 경우, `yolo`는 YOLO 후보마다 인증과 외관 검사를 수행한 경우다. `masks/`에는 인증기가 본 전경을 원본 좌표와 해상도로 저장했다. 각 마스크 파일 이름은 PNG 바이트의 SHA-256이다.
+
+`python3 tests/blender_yolo/yolo-pilot/multi-adoption/score.py`로 관측 기록과 가시 영역에서 채점 결과를 다시 계산할 수 있다. `replay.json`의 `timing_summary`는 입력별로 분할과 특징점 캐시를 먼저 채운 WSL 재생 시간이다. 카메라를 조작하는 실제 사용자의 소요 시간은 별도 현장 측정이 필요하다.
+
+`first-finish.json`은 완료 안내가 처음 켜진 프레임에서 실제 인증기를 종료한 결과다. `verified-rgb/`에 들어 있는 `*-index.npz`는 Blender에서 보이는 픽셀마다 물체 번호를 기록한 압축 배열이다. OpenCV와 NumPy가 있는 Python에서 `python3 tests/blender_yolo/yolo-pilot/multi-adoption/pixel_audit.py`를 실행하면 이 배열과 전경 PNG를 겹쳐 같은 물체를 승인했는지 다시 채점한다. `masks/`에는 인증기가 본 픽셀, `*-index.npz`에는 채점에 쓰는 정답이 있다. 실행 로그의 개인 로컬 경로를 치환한 경우 `manifest.json`에 원본 및 보관본 해시를 구분해 기록했다.

@@ -1,0 +1,30 @@
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_5m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_5m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_11m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_11m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_384 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+<WSL_HOME>/.venvs/final_project/lib/python3.12/site-packages/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_512 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+two_center_day {'yolo': 'approved', 'central_guard': 'approved', 'baseline': 'approved'} 18.1
+two_left_day {'baseline': 'rejected', 'yolo': 'retry', 'central_guard': 'rejected'} 44.3
+two_right_day {'central_guard': 'rejected', 'baseline': 'rejected', 'yolo': 'retry'} 67.7
+two_center_night {'yolo': 'approved', 'central_guard': 'approved', 'baseline': 'approved'} 94.0
+three_swap_night {'baseline': 'rejected', 'yolo': 'retry', 'central_guard': 'rejected'} 131.6
+three_swap_day {'central_guard': 'rejected', 'baseline': 'rejected', 'yolo': 'retry'} 158.3
+mixed_center_day {'yolo': 'retry', 'central_guard': 'retry', 'baseline': 'retry'} 180.9
+mixed_right_night {'baseline': 'rejected', 'yolo': 'rejected', 'central_guard': 'rejected'} 207.7
+occluded_left_day {'central_guard': 'rejected', 'baseline': 'rejected', 'yolo': 'retry'} 233.0
+occluded_right_night {'yolo': 'retry', 'central_guard': 'rejected', 'baseline': 'rejected'} 251.7
+crowd_five_day {'baseline': 'approved', 'yolo': 'retry', 'central_guard': 'approved'} 279.0
+absent_two_day {'central_guard': 'rejected', 'baseline': 'rejected', 'yolo': 'rejected'} 297.5
+absent_three_night {'yolo': 'rejected', 'central_guard': 'rejected', 'baseline': 'rejected'} 311.9
+absent_mixed_day {'baseline': 'rejected', 'yolo': 'retry', 'central_guard': 'rejected'} 334.9
+clone_center_day {'central_guard': 'approved', 'baseline': 'approved', 'yolo': 'rejected'} 349.1
+clone_right_night {'yolo': 'retry', 'central_guard': 'rejected', 'baseline': 'rejected'} 370.6
