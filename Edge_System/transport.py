@@ -5,13 +5,16 @@ import json
 import logging
 import os
 from uuid import UUID
+import cv2
 import numpy as np
 
 from aiortc import RTCConfiguration, RTCIceServer, RTCPeerConnection, RTCSessionDescription
 from aiortc.mediastreams import MediaStreamError
 
 from capture import MAX_ARTIFACT_SIZE, Guide, Outcome, Registration, Target, Verification
-from matching import parse_region
+from matching import DEFAULT_REGION, parse_region
+from candidate_recommendation import CandidateRecommendation
+from candidate_search import DetectorUnavailable, SNAPSHOT_TTL, SearchSnapshots, load_detector
 from server import ApiError
 
 
@@ -71,6 +74,12 @@ class CaptureConnection:
         self.framing_sent = False
         self.registration_pace = RegistrationPace()
         self.next_region = None
+        self.target = None
+        self.search_mode = "center"
+        self.mode_revision = 0
+        self.snapshots = SearchSnapshots()
+        self.recommender = None
+        self.selection = None
         self.frame_count = 0
         self.seq = 0
         self.last_guide = None
@@ -102,17 +111,104 @@ class CaptureConnection:
                 self.lost.set()
 
     def on_message(self, message):
-        if self.finished.is_set() or len(message) > 1024:
+        if self.finished.is_set() or not isinstance(message, (str, bytes)) or len(message) > 1024:
             return
         try:
             data = json.loads(message)
             kind = data.get("type") if isinstance(data, dict) else None
             if kind == "finish":
-                self.finished.set()
-            elif kind == "roi" and self.purpose == "register":
-                self.next_region = parse_region(data[key] for key in ("x", "y", "w", "h"))
+                if self.search_mode == "search":
+                    self.candidate_message(reason="물체를 선택하거나 중앙 촬영으로 전환해 주세요.")
+                else:
+                    self.finished.set()
+            elif kind == "search" and type(data.get("enabled")) is bool:
+                if data["enabled"]:
+                    if self.search_mode != "search":
+                        self.change_capture_mode("search")
+                    self.candidate_message(reason="화면에서 촬영할 물체를 선택해 주세요.")
+                else:
+                    if self.search_mode != "center":
+                        self.change_capture_mode("center")
+                    self.candidate_message(reason="중앙 촬영을 사용합니다.")
+            elif kind == "select_candidate" and self.search_mode == "search":
+                now = asyncio.get_running_loop().time()
+                region = self.snapshots.region(data.get("source_frame_id"), data.get("id"), now)
+                if region is None:
+                    self.candidate_message(code="stale_selection", reason="후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요.")
+                else:
+                    self.select_region(parse_region(region))
+            elif kind == "roi":
+                self.select_region(parse_region(data[key] for key in ("x", "y", "w", "h")))
         except (ValueError, TypeError, KeyError) as error:
             log.debug("session=%s ignored control message: %s", self.session_id, type(error).__name__)
+
+    def change_capture_mode(self, mode, region=None):
+        self.search_mode = mode
+        self.mode_revision += 1
+        self.selection = region
+        self.next_region = region if region is not None else DEFAULT_REGION
+        self.recommender = None
+        self.snapshots = SearchSnapshots()
+        self.last_guide = None
+        self.registration_pace = RegistrationPace()
+
+    def select_region(self, region):
+        if self.selection != region or self.search_mode != "selected":
+            self.change_capture_mode("selected", region)
+        self.candidate_message(code="selected", reason="선택한 물체를 여러 각도에서 촬영해 주세요.")
+
+    def candidate_message(self, *, code=None, reason="", mode=None):
+        mode = mode or self.search_mode
+        frame_id = self.frame_count
+        boxes = []
+        ttl = int(SNAPSHOT_TTL * 1000)
+        if mode == "search" and self.snapshots.frames:
+            frame_id = max(self.snapshots.frames)
+            captured, latest = self.snapshots.frames[frame_id]
+            remaining = SNAPSHOT_TTL - (asyncio.get_running_loop().time() - captured)
+            if remaining > 0:
+                boxes = latest
+                ttl = max(1, int(remaining * 1000))
+        return self.send(dict(type="candidates", mode=mode, code=code, session_id=self.session_id,
+                              source_frame_id=frame_id, ttl_ms=ttl, boxes=boxes, region=self.selection, reason=reason))
+
+    async def find_candidates(self, video, revision):
+        frame_id, timestamp, frame = video
+        bgr = frame.to_ndarray(format="bgr24")
+
+        def detect_image():
+            return load_detector().detect(bgr)
+
+        try:
+            boxes = await asyncio.to_thread(detect_image)
+        except (DetectorUnavailable, OSError, RuntimeError, ValueError, cv2.error) as error:
+            if revision == self.mode_revision:
+                log.warning("session=%s candidate search unavailable: %s", self.session_id, type(error).__name__)
+                self.change_capture_mode("center")
+                self.candidate_message(mode="unavailable", reason="후보 탐색을 사용할 수 없어 중앙 촬영으로 전환했습니다.")
+            return
+        loop = asyncio.get_running_loop()
+        if revision != self.mode_revision or loop.time() - timestamp >= SNAPSHOT_TTL:
+            return
+        self.snapshots.add(frame_id, timestamp, boxes)
+        self.candidate_message(reason=("촬영할 물체를 선택해 주세요." if boxes else
+                              "후보가 없습니다. 물체에 가까이 가거나 촬영 영역을 직접 지정해 주세요."))
+        if not boxes:
+            self.recommender = None
+        if not boxes or self.purpose != "verify" or self.target is None:
+            return
+        if self.recommender is None:
+            self.recommender = CandidateRecommendation(self.target)
+        try:
+            recommended = await asyncio.to_thread(self.recommender.observe, bgr, timestamp, boxes)
+        except (RuntimeError, ValueError, cv2.error) as error:
+            log.warning("session=%s candidate recommendation unavailable: %s", self.session_id, type(error).__name__)
+            self.recommender = None
+            return
+        if recommended is not None and revision == self.mode_revision and loop.time() - timestamp < SNAPSHOT_TTL:
+            for box in boxes:
+                box['recommended'] = box['id'] == recommended
+            self.candidate_message(reason="등록 모습과 일치하는 후보입니다. 해당 물체를 선택해 가까이 촬영해 주세요.")
 
     async def receive(self, track):
         loop = asyncio.get_running_loop()
@@ -191,13 +287,19 @@ class CaptureConnection:
         return self.connection.localDescription
 
     async def initialize_capture(self):
-        if self.purpose == "register":
-            self.capture = Registration(framing=self.framing)
-        elif self.purpose == "verify" and self.target_url:
+        if self.purpose == "verify" and self.target_url:
             content = await self.api.call("GET", self.target_url, download_limit=MAX_ARTIFACT_SIZE)
-            self.capture = Verification(await asyncio.to_thread(Target.decode, content))
-        else:
+            self.target = await asyncio.to_thread(Target.decode, content)
+        elif self.purpose != "register":
             raise ValueError("Capture does not have a supported purpose or target")
+        self.reset_capture(DEFAULT_REGION)
+
+    def reset_capture(self, region):
+        # A different object cannot inherit frames, motion or readiness from the
+        # previous selection. Reset both classical and learned evidence together.
+        self.capture = Registration(framing=self.framing) if self.purpose == "register" else Verification(self.target)
+        if region != DEFAULT_REGION:
+            self.capture.set_region(region)
 
     def analyze(self, video):
         _, timestamp, frame = video
@@ -214,17 +316,25 @@ class CaptureConnection:
                 return Outcome("retry", "촬영 시간이 끝났습니다. 다시 시작해 주세요.")
             region, self.next_region = self.next_region, None
             if region is not None:
-                if region != self.capture.region:
-                    self.registration_pace = RegistrationPace()
-                self.capture.set_region(region)
+                self.reset_capture(region)
+                previous_frame = 0
+                next_sample = now
             video = self.latest_frame
+            revision = self.mode_revision
+            if self.search_mode == "search":
+                if video and video[0] != previous_frame and now >= next_sample and now - video[1] < MAX_FRAME_AGE:
+                    previous_frame = video[0]
+                    await self.find_candidates(video, revision)
+                    next_sample = now + .35
+                await asyncio.sleep(.04)
+                continue
             if video is not None and now - video[1] > MAX_FRAME_AGE:
                 self.guide(Guide("hold", "새 영상이 도착하면 안내를 계속합니다."), 0, now)
             elif video is not None and video[0] != previous_frame and now >= next_sample:
                 previous_frame = video[0]
                 result = await asyncio.to_thread(self.analyze, video)
                 display_at = loop.time()
-                if display_at - video[1] <= MAX_FRAME_AGE and not self.remote_ended.is_set():
+                if revision == self.mode_revision and display_at - video[1] <= MAX_FRAME_AGE and not self.remote_ended.is_set():
                     self.guide(result, previous_frame, display_at)
                 next_sample = now + 0.22
             elif self.latest_frame is None and now - start > 3:
@@ -234,6 +344,10 @@ class CaptureConnection:
             return None
         if self.finished.is_set() and self.latest_frame is not None:
             video = self.latest_frame
+            if self.next_region is not None:
+                self.reset_capture(self.next_region)
+                self.next_region = None
+                previous_frame = 0
             if loop.time() - video[1] > MAX_FRAME_AGE:
                 return Outcome("retry", "최근 영상이 도착하지 않았습니다. 다시 촬영해 주세요.")
             if (self.purpose == "verify" or self.framing == "detail") and video[0] != previous_frame:

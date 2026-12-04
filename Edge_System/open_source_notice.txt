@@ -39,3 +39,21 @@ This optional runtime runs on the Python Edge. It does not add a model server,
 paid API, PythonAnywhere worker, training requirement or Windows Python package
 installation. Public 3D benchmark asset provenance is recorded separately in
 the benchmark manifest and is not a MobileSAM training-data claim.
+
+YOLOv5s candidate search on the Python Edge
+
+Upstream YOLOv5 v7.0 by Ultralytics and its contributors:
+https://github.com/ultralytics/yolov5/tree/v7.0
+Original v7.0 COCO checkpoint:
+https://github.com/ultralytics/yolov5/releases/download/v7.0/yolov5s.pt
+The source snapshot includes the GNU GPL v3. Its license is reproduced in
+models/YOLOv5-LICENSE.txt. Preserve the notice with the re-exported model.
+Original checkpoint SHA256:
+8b3b748c1e592ddd8868022e8732fde20025197328490623cc16c6f24d0782ee
+
+tools/export_candidate_model.py exports the three raw YOLOv5 detection heads
+and their labels, anchors and strides from this checkpoint. The installed
+Edge reads models/yolov5s-heads.onnx through OpenCV DNN. candidate_search.py
+decodes each head and maps boxes into the original camera image. Candidate
+locations support user selection. Registration and final verification use
+the same independent capture logic as central or manually selected framing.
