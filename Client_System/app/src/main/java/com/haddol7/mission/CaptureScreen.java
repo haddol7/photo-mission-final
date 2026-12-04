@@ -1,23 +1,16 @@
 package com.haddol7.mission;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.location.Location;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.json.JSONObject;
-import org.webrtc.SurfaceViewRenderer;
 
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
@@ -37,7 +30,8 @@ final class CaptureScreen implements AutoCloseable {
     private final long startedAt = SystemClock.elapsedRealtime();
     private final TextView status;
     private final Button finish;
-    private final Aim aim;
+    private final CapturePreview preview;
+    private final CaptureTargets targets;
     private final LiveCamera camera;
     private volatile boolean closed;
     private String session = "";
@@ -77,24 +71,22 @@ final class CaptureScreen implements AutoCloseable {
             }));
         }
 
-        FrameLayout cameraFrame = new FrameLayout(activity);
-        cameraFrame.setBackgroundColor(Color.parseColor("#172B27"));
-        SurfaceViewRenderer preview = new SurfaceViewRenderer(activity);
-        cameraFrame.addView(preview, new FrameLayout.LayoutParams(-1, -1));
-        aim = new Aim(activity);
-        cameraFrame.addView(aim, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout cameraPane = new FrameLayout(activity);
+        preview = new CapturePreview(activity);
+        cameraPane.addView(preview, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, 0, 1f);
         previewParams.topMargin = activity.dp(12);
-        layout.addView(cameraFrame, previewParams);
+        layout.addView(cameraPane, previewParams);
 
         status = activity.label("카메라와 분석 장치를 연결하고 있습니다.", 14, MainActivity.MUTED);
         status.setGravity(Gravity.CENTER_VERTICAL);
         status.setMinHeight(activity.dp(48));
+        camera = new LiveCamera(preview.renderer, listener);
+        targets = new CaptureTargets(activity, layout, cameraPane, preview.overlay, status, main, camera::send, this::resetGuide);
         layout.addView(status);
         finish = activity.button(registering ? "등록 완료" : "인증 요청", true, this::finishCapture);
         finish.setEnabled(false);
         layout.addView(finish);
-        camera = new LiveCamera(preview, listener);
     }
 
     void start(String iceUrl, String iceUsername, String iceCredential) {
@@ -116,7 +108,7 @@ final class CaptureScreen implements AutoCloseable {
                 main.removeCallbacks(connectTimeout);
                 main.removeCallbacks(captureTimeout);
                 main.postDelayed(captureTimeout, TIMEOUT_MS);
-                camera.send(MainActivity.object("type", "roi", "x", 0.2, "y", 0.2, "w", 0.6, "h", 0.6));
+                targets.connected();
                 status.setText(registering
                         ? (closeup ? "볼트나 접합부처럼 구별되는 부분을 가까이에서 담아 주세요."
                                    : "목표 물체의 전체 모습을 사각형 안에 맞춰 주세요.")
@@ -127,7 +119,7 @@ final class CaptureScreen implements AutoCloseable {
 
         @Override public void frameSize(int width, int height) {
             main.post(() -> {
-                if (!closed) aim.videoSize(width, height);
+                if (!closed) preview.videoSize(width, height);
             });
         }
 
@@ -218,13 +210,18 @@ final class CaptureScreen implements AutoCloseable {
             main.postDelayed(storeTimeout, TIMEOUT_MS);
             status.setText("서버 저장 결과를 확인하고 있습니다.");
             settling = true;
+            targets.lock();
             finish.setEnabled(false);
-            aim.direction("");
+            preview.overlay.direction("");
             return;
         }
         String sourceSession = message.optString("session_id");
+        if ("candidates".equals(type)) {
+            if (!settling && !session.isEmpty() && session.equals(sourceSession)) targets.receive(message);
+            return;
+        }
         if ("framing".equals(type)) {
-            if (!settling && guideSeq <= 0 && session.equals(sourceSession)) {
+            if (!settling && targets.capturing() && guideSeq <= 0 && session.equals(sourceSession)) {
                 status.setText(message.optString("reason"));
             }
             return;
@@ -233,9 +230,10 @@ final class CaptureScreen implements AutoCloseable {
         if (!"guide".equals(type) || settling || current <= guideSeq
                 || (!sourceSession.isEmpty() && !sourceSession.equals(session))) return;
         guideSeq = current;
+        if (!targets.capturing()) return;
         ready = message.optBoolean("ready");
         String direction = message.optString("direction");
-        aim.direction(direction);
+        preview.overlay.direction(direction);
         String detail = message.optString("reason", "");
         status.setText(detail.trim().isEmpty() ? guidance(direction) : detail);
         finish.setText(registering ? "등록 완료" : ready ? "인증 요청" : "현재 장면으로 판정 요청");
@@ -245,11 +243,16 @@ final class CaptureScreen implements AutoCloseable {
         main.postDelayed(expireGuide, lifetime);
     }
 
-    private void clearGuide() {
-        if (closed || settling) return;
+    private void resetGuide() {
+        main.removeCallbacks(expireGuide);
         ready = false;
-        aim.direction("");
+        preview.overlay.direction("");
         finish.setEnabled(false);
+    }
+
+    private void clearGuide() {
+        if (closed || settling || !targets.capturing()) return;
+        resetGuide();
         status.setText("촬영 안내를 기다리고 있습니다.");
     }
 
@@ -265,7 +268,7 @@ final class CaptureScreen implements AutoCloseable {
     }
 
     private void finishCapture() {
-        if (closed || settling || !connected) return;
+        if (closed || settling || !connected || !targets.capturing()) return;
         if (!registering && !ready) {
             new android.app.AlertDialog.Builder(activity).setMessage("아직 촬영 근거가 부족합니다. 현재 장면으로 판정을 요청할까요?")
                     .setNegativeButton("촬영 계속", null).setPositiveButton("판정 요청", (d,w) -> submitCapture()).show();
@@ -275,17 +278,18 @@ final class CaptureScreen implements AutoCloseable {
     }
 
     private void submitCapture() {
-        if (closed || settling || !connected) return;
+        if (closed || settling || !connected || !targets.capturing()) return;
         if (!camera.send(MainActivity.object("type", "finish"))) {
             status.setText("Edge 연결을 확인해 주세요.");
             return;
         }
         settling = true;
+        targets.lock();
         main.removeCallbacks(captureTimeout);
         main.postDelayed(storeTimeout, TIMEOUT_MS);
         main.removeCallbacks(expireGuide);
         finish.setEnabled(false);
-        aim.direction("");
+        preview.overlay.direction("");
         status.setText("분석 결과를 저장하고 있습니다.");
     }
 
@@ -299,6 +303,7 @@ final class CaptureScreen implements AutoCloseable {
     @Override public void close() {
         if (closed) return;
         closed = true;
+        targets.lock();
         main.removeCallbacksAndMessages(null);
         camera.close();
         if (!stored && !session.isEmpty()) cancel(session);
@@ -319,66 +324,6 @@ final class CaptureScreen implements AutoCloseable {
             api.post("sessions/" + id + "/cancel/", new JSONObject());
         } catch (Exception ignored) {
             // The server will expire abandoned capture sessions.
-        }
-    }
-
-    private static final class Aim extends View {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF box = new RectF();
-        private int videoWidth;
-        private int videoHeight;
-        private String direction = "";
-
-        Aim(Context context) {
-            super(context);
-            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
-
-        void videoSize(int width, int height) {
-            videoWidth = width;
-            videoHeight = height;
-            invalidate();
-        }
-
-        void direction(String value) {
-            direction = value;
-            invalidate();
-        }
-
-        @Override protected void onDraw(Canvas canvas) {
-            super.onDraw(canvas);
-            float width = getWidth();
-            float height = getHeight();
-            if (videoWidth > 0 && videoHeight > 0) {
-                float scale = Math.min(width / videoWidth, height / videoHeight);
-                width = scale * videoWidth;
-                height = scale * videoHeight;
-            }
-            float cx = getWidth() / 2f;
-            float cy = getHeight() / 2f;
-            box.set(cx - width * 0.3f, cy - height * 0.3f,
-                    cx + width * 0.3f, cy + height * 0.3f);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(4f);
-            paint.setColor(Color.WHITE);
-            canvas.drawRoundRect(box, 16f, 16f, paint);
-            String arrow;
-            switch (direction) {
-                case "left": arrow = "←"; break;
-                case "right": arrow = "→"; break;
-                case "up": arrow = "↑"; break;
-                case "down": arrow = "↓"; break;
-                case "closer": arrow = "가까이"; break;
-                default: return;
-            }
-            float size = Math.min(width, height) * 0.18f;
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.argb(190, 12, 57, 48));
-            canvas.drawCircle(cx, cy, size * 0.67f, paint);
-            paint.setColor(Color.WHITE);
-            paint.setTextSize("closer".equals(direction) ? size * 0.31f : size);
-            paint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(arrow, cx, cy - (paint.ascent() + paint.descent()) / 2f, paint);
         }
     }
 }

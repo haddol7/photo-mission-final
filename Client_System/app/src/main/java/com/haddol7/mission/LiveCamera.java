@@ -78,6 +78,7 @@ final class LiveCamera implements AutoCloseable {
             }
         });
         previewInitialized = true;
+        preview.setMirror(false);
         preview.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
         preview.setEnableHardwareScaler(false);
         factory = PeerConnectionFactory.builder()

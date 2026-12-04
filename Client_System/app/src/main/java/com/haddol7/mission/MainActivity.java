@@ -131,6 +131,10 @@ public final class MainActivity extends Activity {
         LinearLayout form = dialogBody();
         EditText service = input(form, "미션 서버 주소", login.endpoint(), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         service.setEnabled(api == null);
+        if (api == null) {
+            String publicUrl = BuildConfig.SERVICE_URL.isEmpty() ? "https://daejinha.pythonanywhere.com" : BuildConfig.SERVICE_URL;
+            form.addView(button("공개 서버 주소 사용", false, () -> service.setText(publicUrl)));
+        }
         EditText url = input(form, "STUN/TURN 주소 (선택)", iceUrl, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         EditText user = input(form, "TURN 사용자 이름", iceUsername, InputType.TYPE_CLASS_TEXT);
         EditText password = input(form, "TURN 비밀번호", iceCredential, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -295,6 +299,11 @@ public final class MainActivity extends Activity {
         geo.setOrientation(LinearLayout.VERTICAL);
         form.addView(geo);
         EditText radius = input(geo, "허용 반경 (10~500 m)", "50", InputType.TYPE_CLASS_NUMBER);
+        CheckBox browserLocation = new CheckBox(this);
+        browserLocation.setText("브라우저 위치 허용");
+        browserLocation.setChecked(true);
+        geo.addView(browserLocation);
+        small(geo, "브라우저에서는 모의 위치 여부를 확인할 수 없습니다. 선택을 해제하면 Android 앱에서만 촬영할 수 있습니다.");
         geo.setVisibility(View.GONE);
         Button submit = button("미션 만들기", true, () -> {
             String name = value(title);
@@ -324,7 +333,7 @@ public final class MainActivity extends Activity {
                 }
                 Runnable create = () -> {
                     JSONObject data = object("name", value(title), "condition", value(condition),
-                            "gps_enabled", true, "radius_m", metres);
+                            "gps_enabled", true, "radius_m", metres, "allow_browser_location", browserLocation.isChecked());
                     call(() -> {
                         CurrentLocation.putFix(data, location, accuracy);
                         return api.post(route, data);
@@ -344,7 +353,9 @@ public final class MainActivity extends Activity {
     }
 
     private String gpsLabel(JSONObject mission) {
-        return mission.optBoolean("gps_enabled") ? "GPS 적용" : "GPS 미적용";
+        if (!mission.optBoolean("gps_enabled")) return "GPS 미적용";
+        if (!mission.has("allow_browser_location")) return "GPS 적용";
+        return mission.optBoolean("allow_browser_location") ? "GPS 적용 (앱, 웹)" : "GPS 적용 (Android 전용)";
     }
 
     private void mission(JSONObject room, JSONObject mission) {
