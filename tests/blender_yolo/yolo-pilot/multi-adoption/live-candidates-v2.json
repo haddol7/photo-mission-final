@@ -1,0 +1,2780 @@
+{
+ "bank": "66df8c466c2f6ed73dfe60a76864bfd010f42621a98f07afab72afe2388e13cd",
+ "manifest": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "model": "1756087ed8297764c4b963771c8bc76f5c9c13f3f525ce8ee243e87eb9179e8d",
+ "code": {
+  "candidate_search.py": "c3e312e3559b8f94b2a243c7171c6d201fe13da3166a4dfc547ee37866c85024",
+  "candidate_recommendation.py": "fbe5a869c97cc7abada01ee0730b224b6dd74e66082849d339d55da6985daba2",
+  "candidate_appearance.py": "90c1b19c51d6de842226ea6b24aa4dadbbe88cc93754d13996eaefb32c80fa1f"
+ },
+ "queries": {
+  "two_center_day": [
+   {
+    "sha256": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.609899534098804,
+       0.14507780969142914,
+       0.7886373357847334,
+       0.7302438169717789
+      ],
+      "label": "bottle",
+      "confidence": 0.8925,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4216040508821607,
+       0.2902699951082468,
+       0.5754611117765307,
+       0.7158763285726308
+      ],
+      "label": "bottle",
+      "confidence": 0.5575,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 2.325
+   },
+   {
+    "sha256": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6025532748550176,
+       0.14005943884452185,
+       0.7812802407890558,
+       0.7079680686195692
+      ],
+      "label": "bottle",
+      "confidence": 0.8993,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4236673524603248,
+       0.2850847229361534,
+       0.5789151022210717,
+       0.7249412074685097
+      ],
+      "label": "bottle",
+      "confidence": 0.4748,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.676
+   },
+   {
+    "sha256": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5998623050749302,
+       0.14011937926212947,
+       0.7703334651887417,
+       0.6924080754319827
+      ],
+      "label": "bottle",
+      "confidence": 0.9126,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4220864618197083,
+       0.28373262534538907,
+       0.5800162708386778,
+       0.720510112742583
+      ],
+      "label": "bottle",
+      "confidence": 0.527,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.669
+   },
+   {
+    "sha256": "c76a0f52271d994ce36d04e65c5962959b0488f07044742482f01133abb95d26",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5921584445983171,
+       0.1406743422150612,
+       0.7585940163582563,
+       0.6673897847533226
+      ],
+      "label": "bottle",
+      "confidence": 0.883,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4228650274686515,
+       0.28575849371651807,
+       0.5804179039783776,
+       0.7176491832981506
+      ],
+      "label": "bottle",
+      "confidence": 0.3254,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.763
+   },
+   {
+    "sha256": "9ae5c1ced0a80e1630543ee27312dbe13ed216a23934a8e4efffcb0d9db40dbc",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.583444925583899,
+       0.13116323351860046,
+       0.7468816732987762,
+       0.6496383488178253
+      ],
+      "label": "bottle",
+      "confidence": 0.8988,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.22639755494892597,
+       0.1635391021768252,
+       0.37740975730121135,
+       0.7592694814006488
+      ],
+      "label": "vase",
+      "confidence": 0.8158,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.4207601834088564,
+       0.2842514803012212,
+       0.580937422439456,
+       0.7120826830466589
+      ],
+      "label": "bottle",
+      "confidence": 0.3348,
+      "recommended": false
+     }
+    ],
+    "recommended": 3,
+    "matched_instance": "target",
+    "computation_s": 0.75
+   }
+  ],
+  "two_left_day": [
+   {
+    "sha256": "87fcdc8c0b11f79d56655a2286eb100b0e54ae71700fcae8b359c6110419bc34",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6061838287860155,
+       0.14671911001205445,
+       0.7888363402336835,
+       0.7328930020332336
+      ],
+      "label": "bottle",
+      "confidence": 0.9082,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.21634797004517167,
+       0.289557991673549,
+       0.3872121557826176,
+       0.7093177455166976
+      ],
+      "label": "bottle",
+      "confidence": 0.5517,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.1879831035931905,
+       0.9455522482283413,
+       0.967576245466868
+      ],
+      "label": "dining table",
+      "confidence": 0.2528,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.721
+   },
+   {
+    "sha256": "d9b2146cc1d34018caad0936be58e52ef221f63048109c0ff279fc050a25f897",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6009134611114859,
+       0.14293300757805508,
+       0.7816729137673973,
+       0.714401018122832
+      ],
+      "label": "bottle",
+      "confidence": 0.9274,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.20832638470456005,
+       0.29340900691847005,
+       0.3838770714588463,
+       0.7285687793046236
+      ],
+      "label": "bottle",
+      "confidence": 0.6376,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.17198523630698523,
+       0.9456397468224168,
+       0.986008207499981
+      ],
+      "label": "dining table",
+      "confidence": 0.2705,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.152
+   },
+   {
+    "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5993542851880193,
+       0.14045850386222203,
+       0.772068208269775,
+       0.6960990672310193
+      ],
+      "label": "bottle",
+      "confidence": 0.9238,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.19998437948524952,
+       0.29623490311205386,
+       0.38583220653235917,
+       0.7425789024680853
+      ],
+      "label": "bottle",
+      "confidence": 0.6971,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.179620407273372,
+       0.9636019445955752,
+       0.9808051603535811
+      ],
+      "label": "dining table",
+      "confidence": 0.3649,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 1.071
+   },
+   {
+    "sha256": "a741b58a0da721394d5d94146037a225af814ee18d4093bf46424f55433c97ac",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5909971598535776,
+       0.1389356069266796,
+       0.7619248028844594,
+       0.6780094929039479
+      ],
+      "label": "bottle",
+      "confidence": 0.9024,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.19811848253011705,
+       0.30598672678073247,
+       0.38764686733484266,
+       0.7589944397409757
+      ],
+      "label": "bottle",
+      "confidence": 0.6836,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.16566537618637084,
+       0.942941855918616,
+       0.9792007883389791
+      ],
+      "label": "dining table",
+      "confidence": 0.329,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.967
+   },
+   {
+    "sha256": "748e990e7feaeb1b3565f0701a37cec3a4d7439671d02f7bffe6c1704ae7b671",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.582608594186604,
+       0.13512168576320013,
+       0.7497741801664233,
+       0.6627894019087156
+      ],
+      "label": "bottle",
+      "confidence": 0.9114,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.1967384371906519,
+       0.3180664564172427,
+       0.3941074337810278,
+       0.7762992913524309
+      ],
+      "label": "bottle",
+      "confidence": 0.7278,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.15561971738934516,
+       0.9669823081232608,
+       0.9882636062800885
+      ],
+      "label": "dining table",
+      "confidence": 0.3815,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.659
+   }
+  ],
+  "two_right_day": [
+   {
+    "sha256": "c599f00daa20370707550c56472407c61556bd7ef86c7b7ce2db1221e023d444",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.20622220262885094,
+       0.1506375533839067,
+       0.39114792123436926,
+       0.736626618852218
+      ],
+      "label": "bottle",
+      "confidence": 0.9066,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6129149625077843,
+       0.282925392066439,
+       0.7859852841123938,
+       0.7070881914347411
+      ],
+      "label": "bottle",
+      "confidence": 0.3566,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.735
+   },
+   {
+    "sha256": "db44f0b02325330866ad252ee5572930f264a42e6a9f5246fb6889c60f15970c",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1958974689245224,
+       0.1465142086148262,
+       0.3861799269914627,
+       0.7495186492800713
+      ],
+      "label": "bottle",
+      "confidence": 0.9023,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6063361237756908,
+       0.27900041043758395,
+       0.7746072513051331,
+       0.6968133916457495
+      ],
+      "label": "bottle",
+      "confidence": 0.3958,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.624
+   },
+   {
+    "sha256": "1b724aa62448a0a60e13e4f8984f7edb161d905f4218200efa43d76bb4b191a0",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.18945154026150704,
+       0.14925393015146254,
+       0.38706935569643974,
+       0.7681714162230491
+      ],
+      "label": "bottle",
+      "confidence": 0.8671,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.395
+   },
+   {
+    "sha256": "a95c941434b1cf1855ea2ffcfc007f54f4a410d14cb5ad0571b44a273d58d16d",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1839260444045067,
+       0.1623426449795564,
+       0.3913055315613747,
+       0.7758350280423959
+      ],
+      "label": "bottle",
+      "confidence": 0.7303,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.425
+   },
+   {
+    "sha256": "301518633a3167bbdbacee64d853319de1e520ca7aedba5c92c9c3c9594aca69",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1840680094435811,
+       0.1733261341849963,
+       0.39569870512932537,
+       0.7940583313504855
+      ],
+      "label": "bottle",
+      "confidence": 0.8687,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.5852914256975055,
+       0.2600431834657987,
+       0.7434623437002301,
+       0.6444018130501111
+      ],
+      "label": "vase",
+      "confidence": 0.6297,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.577
+   }
+  ],
+  "two_center_night": [
+   {
+    "sha256": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.21561805587261915,
+       0.14968350380659104,
+       0.39556185621768236,
+       0.7155356839299202
+      ],
+      "label": "bottle",
+      "confidence": 0.9224,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4212324040941894,
+       0.28736470825970173,
+       0.5754149002023041,
+       0.7139116854717333
+      ],
+      "label": "bottle",
+      "confidence": 0.4699,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.878
+   },
+   {
+    "sha256": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.2076405119150877,
+       0.14920275459686916,
+       0.38973405845463277,
+       0.7357013280193011
+      ],
+      "label": "bottle",
+      "confidence": 0.9275,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4199675059877336,
+       0.2904229905456305,
+       0.5770709955133497,
+       0.7132981234540543
+      ],
+      "label": "bottle",
+      "confidence": 0.5142,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.953
+   },
+   {
+    "sha256": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.19725962430238725,
+       0.15173393736282983,
+       0.38851844519376755,
+       0.7443990881244341
+      ],
+      "label": "bottle",
+      "confidence": 0.9217,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4213100137189031,
+       0.28478593478600184,
+       0.5798765717074275,
+       0.7196043367187182
+      ],
+      "label": "bottle",
+      "confidence": 0.5635,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.122
+   },
+   {
+    "sha256": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.19059876669198275,
+       0.15440838237603505,
+       0.3914946628734469,
+       0.7696090151866277
+      ],
+      "label": "bottle",
+      "confidence": 0.8002,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42213119892403483,
+       0.28599780090153215,
+       0.580768617708236,
+       0.7155167253067096
+      ],
+      "label": "bottle",
+      "confidence": 0.2977,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.771
+   },
+   {
+    "sha256": "503717bca2c7bf9542463a8557df1e1cd87947f8aad4763e7cceb1e14e9bbd6d",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.18322578463703393,
+       0.16257419909040133,
+       0.39558413233608003,
+       0.7852825450400511
+      ],
+      "label": "bottle",
+      "confidence": 0.8626,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.41955543756484986,
+       0.28601171349485716,
+       0.5780114948749542,
+       0.716781805207332
+      ],
+      "label": "bottle",
+      "confidence": 0.2579,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.776
+   }
+  ],
+  "three_swap_night": [
+   {
+    "sha256": "c4040123032f40358a567114558b65901a04d7750c2951fde41a54d7ab60deda",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5002539683133364,
+       0.14608098566532135,
+       0.6598170589655638,
+       0.6997469514608383
+      ],
+      "label": "bottle",
+      "confidence": 0.8859,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.3221456384286284,
+       0.2886731496701638,
+       0.48219982627779245,
+       0.7218937087804078
+      ],
+      "label": "bottle",
+      "confidence": 0.5112,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.932
+   },
+   {
+    "sha256": "b7ba46489960970d2dfd7c0617248b9aef139202db1b37cecf653daef3f896f1",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4946799697354436,
+       0.1498828207453092,
+       0.6563575444743037,
+       0.6942484502991041
+      ],
+      "label": "bottle",
+      "confidence": 0.9001,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.3209599788300693,
+       0.29502436829109985,
+       0.4865153108723462,
+       0.7299415616939465
+      ],
+      "label": "bottle",
+      "confidence": 0.7322,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.88
+   },
+   {
+    "sha256": "819d6a2f6c1bff824119670dd77fffbe057bbcfbede2f1e93e7dcec7646472f3",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4923937706276774,
+       0.14480992257595063,
+       0.6509642453864217,
+       0.6885153442621231
+      ],
+      "label": "bottle",
+      "confidence": 0.9011,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.3216611325740814,
+       0.29545642832914987,
+       0.48864600360393523,
+       0.7373419453700383
+      ],
+      "label": "bottle",
+      "confidence": 0.7303,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.1372577218338847,
+       0.15750529492894808,
+       0.2954827638342976,
+       0.731148778150479
+      ],
+      "label": "vase",
+      "confidence": 0.719,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.0027443310245871544,
+       0.2200854666531086,
+       0.9422979632392525,
+       0.9752367767194907
+      ],
+      "label": "dining table",
+      "confidence": 0.2821,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 2.026
+   },
+   {
+    "sha256": "cf9f32157986d21213d2dbb5b56994c2ef5a0be051cb4f39f3d28fd5265c92d8",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4891748663038015,
+       0.13972614333033562,
+       0.6451904956251383,
+       0.6832154460251332
+      ],
+      "label": "bottle",
+      "confidence": 0.8871,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.12616351265460252,
+       0.16439947759111723,
+       0.296683525852859,
+       0.7605900478859742
+      ],
+      "label": "vase",
+      "confidence": 0.7014,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.3227574838325381,
+       0.30068136056264244,
+       0.49348152447491883,
+       0.7452364285786948
+      ],
+      "label": "bottle",
+      "confidence": 0.6888,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.452
+   },
+   {
+    "sha256": "86d9f2923dac18a2d74cb08849eb7ffa3a014f55e4f1c7a906c0866ad51176b6",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1185671279206872,
+       0.17337462281187374,
+       0.301185249350965,
+       0.7841373664637407
+      ],
+      "label": "vase",
+      "confidence": 0.8382,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.32530751125887036,
+       0.30416170693933964,
+       0.4975693385116756,
+       0.7497666206210851
+      ],
+      "label": "bottle",
+      "confidence": 0.6119,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0013800648972392081,
+       0.21089824363589288,
+       0.9707380743697286,
+       0.9593317317465941
+      ],
+      "label": "dining table",
+      "confidence": 0.2634,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 4.37
+   }
+  ],
+  "three_swap_day": [
+   {
+    "sha256": "d9f80333780cbd9d5c7e2ecf1060cdf10641909bfa43759914be060714881dc5",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.33945455867797136,
+       0.15097656846046448,
+       0.5009162394329906,
+       0.7018795907497406
+      ],
+      "label": "bottle",
+      "confidence": 0.9091,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.5113632247783244,
+       0.28976988047361374,
+       0.6752064420841635,
+       0.7115633085370063
+      ],
+      "label": "bottle",
+      "confidence": 0.6528,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.731
+   },
+   {
+    "sha256": "0b681a446cc246a3504047c09c28f8d52f636f078c27df42b1c44fd42a226baa",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.3338574288412929,
+       0.15123512744903564,
+       0.4969271006062627,
+       0.7061498403549195
+      ],
+      "label": "bottle",
+      "confidence": 0.8983,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.5123788812197745,
+       0.28630467963715395,
+       0.6759835801087319,
+       0.7066423087070386
+      ],
+      "label": "bottle",
+      "confidence": 0.6703,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.735
+   },
+   {
+    "sha256": "cc57b057f2cae5cc7169cb42f32fee29fd101e1e39f296a660a503b4e3aac645",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.3289727883413434,
+       0.1468847284714381,
+       0.49502381514757876,
+       0.720867712299029
+      ],
+      "label": "bottle",
+      "confidence": 0.886,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.5126297105103731,
+       0.28186301526923974,
+       0.6733463298529386,
+       0.7037760482480129
+      ],
+      "label": "bottle",
+      "confidence": 0.5467,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.707
+   },
+   {
+    "sha256": "950db61ecb72708924dc77e6c179143ef466df4635db4fb0bf09b5605bc5c51f",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.32325627822428943,
+       0.14344601954023042,
+       0.4960178850218654,
+       0.7236036586264769
+      ],
+      "label": "bottle",
+      "confidence": 0.8986,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.5099316416308284,
+       0.27787878960371015,
+       0.6713213743641973,
+       0.6944915249943733
+      ],
+      "label": "bottle",
+      "confidence": 0.4428,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.76
+   },
+   {
+    "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.32043974604457615,
+       0.15019473334153494,
+       0.492817966081202,
+       0.7307752360900244
+      ],
+      "label": "bottle",
+      "confidence": 0.9142,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.14116631988435985,
+       0.21347354600826898,
+       0.2921781873330474,
+       0.7621582473317782
+      ],
+      "label": "vase",
+      "confidence": 0.7904,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.50874651838094,
+       0.27672623644272487,
+       0.6650223119184375,
+       0.6854135925571123
+      ],
+      "label": "vase",
+      "confidence": 0.3858,
+      "recommended": false
+     }
+    ],
+    "recommended": 3,
+    "matched_instance": "target",
+    "computation_s": 1.029
+   }
+  ],
+  "mixed_center_day": [
+   {
+    "sha256": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6179284289479255,
+       0.14572630673646927,
+       0.7982008561491967,
+       0.7235315725207329
+      ],
+      "label": "bottle",
+      "confidence": 0.9039,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4198003213852644,
+       0.2884361806015174,
+       0.5813302595168353,
+       0.7361694234112899
+      ],
+      "label": "bottle",
+      "confidence": 0.6852,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.643
+   },
+   {
+    "sha256": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6125087210908532,
+       0.1438535898923874,
+       0.7873471429571509,
+       0.707581952214241
+      ],
+      "label": "bottle",
+      "confidence": 0.9008,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42354424884542824,
+       0.2898212503641844,
+       0.5855017156340182,
+       0.7354899415125449
+      ],
+      "label": "bottle",
+      "confidence": 0.5168,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.752
+   },
+   {
+    "sha256": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.606350170634687,
+       0.1431537762284279,
+       0.7763029107823969,
+       0.6904203042387962
+      ],
+      "label": "bottle",
+      "confidence": 0.91,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42545838579535483,
+       0.29110930636525156,
+       0.5889727391302586,
+       0.7353255085647106
+      ],
+      "label": "bottle",
+      "confidence": 0.5145,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.43436450685064,
+       0.87549499720335,
+       0.9834336626032988
+      ],
+      "label": "dining table",
+      "confidence": 0.3437,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.935
+   },
+   {
+    "sha256": "3266d530d90cd8e4d52906fe425d1e1a86525c7fbdc111377dff52f0cb659fdb",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5979426333680748,
+       0.1364507461587588,
+       0.764601974748075,
+       0.6728034550944963
+      ],
+      "label": "bottle",
+      "confidence": 0.9043,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42699333736672995,
+       0.290573646624883,
+       0.591403794195503,
+       0.7331526180108388
+      ],
+      "label": "bottle",
+      "confidence": 0.5023,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "target",
+    "computation_s": 0.804
+   },
+   {
+    "sha256": "c5a02274b48c099ead8fcb8e81ed2bcad9b42044ef81c8640767b9aa34c327ea",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5924942668527364,
+       0.1294640300174554,
+       0.7518349770456552,
+       0.6461123866339524
+      ],
+      "label": "bottle",
+      "confidence": 0.8654,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4305338411591947,
+       0.2941394615918398,
+       0.5967148334719241,
+       0.7340505074709653
+      ],
+      "label": "bottle",
+      "confidence": 0.2827,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 2.767
+   }
+  ],
+  "mixed_right_night": [
+   {
+    "sha256": "9b2769b6d3281134403569757ae283da1bc9dc26b524fbc61cb938822b54480d",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.18906495906412601,
+       0.1479594091574351,
+       0.37222803495824336,
+       0.7153943518797556
+      ],
+      "label": "bottle",
+      "confidence": 0.9025,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6384846022352576,
+       0.29339501199622947,
+       0.8213969955220819,
+       0.7371108359346787
+      ],
+      "label": "bottle",
+      "confidence": 0.5676,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.941
+   },
+   {
+    "sha256": "e4057224eb0dfd56d6cb7639521fb34f05f53888cecac81e4550a7e78963777f",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.17565853465348483,
+       0.15272176538904508,
+       0.36899489294737575,
+       0.7326932323475679
+      ],
+      "label": "bottle",
+      "confidence": 0.9123,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6376061098650098,
+       0.2856800228357315,
+       0.816678954474628,
+       0.7209445049365362
+      ],
+      "label": "bottle",
+      "confidence": 0.4303,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.91
+   },
+   {
+    "sha256": "40e000784d12d8e7e1da1e36df22b1b56ca2eed0c574a6eddec02233ca2d5602",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1646960409358144,
+       0.1580571082731088,
+       0.36587007325142623,
+       0.7471402895947298
+      ],
+      "label": "bottle",
+      "confidence": 0.8453,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.632075114455074,
+       0.2763807512819767,
+       0.8088541314937174,
+       0.7034795306622982
+      ],
+      "label": "bottle",
+      "confidence": 0.308,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.028
+   },
+   {
+    "sha256": "dcc2187d4a44ddd93a013ebc82fb6544afbc46b495f1e12a9c12d272e974b154",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1590773280709982,
+       0.1610140696167946,
+       0.3635944131761789,
+       0.7635130032896995
+      ],
+      "label": "bottle",
+      "confidence": 0.8424,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.773
+   },
+   {
+    "sha256": "3571801a915b1ade94285cbcaa91b88a53b5cc4d46c0837e2962842c6303a7cf",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.15304267201572658,
+       0.17821282719572384,
+       0.3685677966102958,
+       0.7840109807749589
+      ],
+      "label": "bottle",
+      "confidence": 0.851,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.054
+   }
+  ],
+  "occluded_left_day": [
+   {
+    "sha256": "20ba97b53777eb789f77dea2455f3777c91dcc321ad076e7d68d15cd6962e270",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6252162336371839,
+       0.15349845041831334,
+       0.7989197433926165,
+       0.7006515428423882
+      ],
+      "label": "bottle",
+      "confidence": 0.9151,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.469
+   },
+   {
+    "sha256": "b39424e006041cf65edac26dcf3f842517381c2a5f50c9753e5c81fb6f02885d",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.616909908130765,
+       0.14859641840060553,
+       0.7815704476088285,
+       0.671344426771005
+      ],
+      "label": "bottle",
+      "confidence": 0.8922,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.523
+   },
+   {
+    "sha256": "24d53cfb6d5a60750021b2faf77cd02c9bdaa38e6d71123f103b06887a6a3d41",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.606760018505156,
+       0.13441857397556306,
+       0.7671210115775466,
+       0.6483565539121627
+      ],
+      "label": "bottle",
+      "confidence": 0.895,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.3390634381212294,
+       0.2901736923803886,
+       0.4984810090623796,
+       0.7484077266107003
+      ],
+      "label": "bottle",
+      "confidence": 0.6313,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.697
+   },
+   {
+    "sha256": "b1d024009f50a2f1648b7aa2b93d57345183f5b301a6ac62aa484a7b46bf7144",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.3395138420164585,
+       0.2979393031448126,
+       0.5041013084352016,
+       0.7473614666610957
+      ],
+      "label": "bottle",
+      "confidence": 0.5046,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.491
+   },
+   {
+    "sha256": "a8182b71c8466c8feff369f00b203ebdbe0b041415334e2ec0651ce60ea6be9c",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.3427288609556854,
+       0.3029111971457799,
+       0.5111656677909195,
+       0.7495343337456385
+      ],
+      "label": "bottle",
+      "confidence": 0.5329,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.899
+   }
+  ],
+  "occluded_right_night": [
+   {
+    "sha256": "b81246935124a83366e7c0ce7dc31bbfab3b95a272479531f8895a122952e979",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.39194362685084344,
+       0.16121567537387213,
+       0.5947823353111744,
+       0.8472556387384733
+      ],
+      "label": "bottle",
+      "confidence": 0.8857,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.545
+   },
+   {
+    "sha256": "24e7045ec37862e899620d1f7c4523d01e6e87016543c3135880bf2a9ad6e62d",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.41022806633263825,
+       0.16473624060551326,
+       0.61136664878577,
+       0.8578243876496952
+      ],
+      "label": "bottle",
+      "confidence": 0.8873,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.577
+   },
+   {
+    "sha256": "e2a04aec029028b9360867cc92f02254d14d2917fdb043fbf483efddb9862095",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.42637829538434746,
+       0.16237228388587635,
+       0.6454613948240877,
+       0.8685328515867392
+      ],
+      "label": "bottle",
+      "confidence": 0.8147,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.576
+   },
+   {
+    "sha256": "f1e092e85f85a8b25f59c21937e895128d0794b083b0c90f3bd3b98f1049936a",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1897258698940277,
+       0.1570333018898964,
+       0.340724116563797,
+       0.7149965271353722
+      ],
+      "label": "vase",
+      "confidence": 0.9024,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.44572879690676925,
+       0.1753823424379031,
+       0.6575326738879084,
+       0.8650969679156939
+      ],
+      "label": "bottle",
+      "confidence": 0.7716,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.17838457028071086,
+       0.9366409034468234,
+       0.9067171374956767
+      ],
+      "label": "dining table",
+      "confidence": 0.3596,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.057
+   },
+   {
+    "sha256": "3d02e69d1e7d5596f39f005171645472746d2c3c50a4a93843a9154ee7e63c31",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.17868513483554124,
+       0.1527117021381855,
+       0.3364144055172801,
+       0.7366198254128298
+      ],
+      "label": "vase",
+      "confidence": 0.9238,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.46282422691583636,
+       0.18703168431917827,
+       0.6635196134448051,
+       0.8643469313780466
+      ],
+      "label": "bottle",
+      "confidence": 0.7718,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.681
+   }
+  ],
+  "crowd_five_day": [
+   {
+    "sha256": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6129031999036669,
+       0.14010349959135054,
+       0.7919375317171216,
+       0.718551690876484
+      ],
+      "label": "bottle",
+      "confidence": 0.9103,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4446684245951474,
+       0.27802388643225034,
+       0.5974306459538639,
+       0.7034075898428758
+      ],
+      "label": "bottle",
+      "confidence": 0.6304,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.2482318790629506,
+       0.2934016718218724,
+       0.43518053498119114,
+       0.7527607665707667
+      ],
+      "label": "bottle",
+      "confidence": 0.4851,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.44482762217521665,
+       0.025843776762485504,
+       0.8993435740470885,
+       0.48232271522283554
+      ],
+      "label": "refrigerator",
+      "confidence": 0.2942,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 4.114
+   },
+   {
+    "sha256": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6086202258244157,
+       0.14241622885068259,
+       0.7824440842494369,
+       0.7030874987443289
+      ],
+      "label": "bottle",
+      "confidence": 0.9084,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.11133948974311351,
+       0.1574188659588496,
+       0.261650987342,
+       0.7210404763619105
+      ],
+      "label": "vase",
+      "confidence": 0.8569,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.2457641893532127,
+       0.30896021525065104,
+       0.43761958540417256,
+       0.7573824008305867
+      ],
+      "label": "cup",
+      "confidence": 0.4411,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.4409391107968986,
+       0.2705976542085409,
+       0.5971667286939919,
+       0.7064758244901896
+      ],
+      "label": "bottle",
+      "confidence": 0.4229,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.294
+   },
+   {
+    "sha256": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6046094716526568,
+       0.15464347824454308,
+       0.7733150183223187,
+       0.6938573695719242
+      ],
+      "label": "bottle",
+      "confidence": 0.9037,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.09612981248646975,
+       0.15299314831693966,
+       0.26847404073923825,
+       0.7558951598902544
+      ],
+      "label": "vase",
+      "confidence": 0.8306,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.43874817760661244,
+       0.2712474334985018,
+       0.5946876260451972,
+       0.7027854851136606
+      ],
+      "label": "bottle",
+      "confidence": 0.4597,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.2478111362317577,
+       0.30351002998650073,
+       0.43744093419518326,
+       0.7721837680786847
+      ],
+      "label": "bottle",
+      "confidence": 0.3325,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 2.39
+   },
+   {
+    "sha256": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.597074904665351,
+       0.14541983157396315,
+       0.7627527598291636,
+       0.6790301129221916
+      ],
+      "label": "bottle",
+      "confidence": 0.9097,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.08794317077845334,
+       0.16652929584185283,
+       0.2649872677400708,
+       0.7806337455908458
+      ],
+      "label": "vase",
+      "confidence": 0.8502,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.4389930596575141,
+       0.275143663585186,
+       0.5930201957002282,
+       0.7026663059989611
+      ],
+      "label": "bottle",
+      "confidence": 0.3381,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.25354720731265845,
+       0.31403320878744123,
+       0.44643287281505767,
+       0.784762475391229
+      ],
+      "label": "cup",
+      "confidence": 0.2518,
+      "recommended": false
+     }
+    ],
+    "recommended": 3,
+    "matched_instance": "target",
+    "computation_s": 3.16
+   },
+   {
+    "sha256": "8d7b6328cbf425a3fcdf7356de0cde18ddb9b9930794fa48ee0cd70b016ed13e",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5862751619890332,
+       0.12955600321292876,
+       0.7484827918931841,
+       0.6496954292058945
+      ],
+      "label": "bottle",
+      "confidence": 0.8968,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.08277337476611138,
+       0.18100265165170035,
+       0.2710410960018635,
+       0.8042222311099371
+      ],
+      "label": "vase",
+      "confidence": 0.827,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.34089906588196756,
+       0.00032586206992467245,
+       0.7255851112306118,
+       0.4062372927864393
+      ],
+      "label": "refrigerator",
+      "confidence": 0.5163,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.2620916774496436,
+       0.31891670351227125,
+       0.45633999798446895,
+       0.8024878886838753
+      ],
+      "label": "bottle",
+      "confidence": 0.4089,
+      "recommended": false
+     },
+     {
+      "id": 5,
+      "box": [
+       0.43560209944844247,
+       0.2771778866648674,
+       0.5898546211421489,
+       0.6922314837574959
+      ],
+      "label": "bottle",
+      "confidence": 0.2993,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.08
+   }
+  ],
+  "absent_two_day": [
+   {
+    "sha256": "c2afa62de79b7dfc1b39a36c61051bbf43dd9f775bf2813b3aaad65e35a0f6ba",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5424298057332635,
+       0.14945574328303338,
+       0.7148446431383491,
+       0.7387907929718495
+      ],
+      "label": "bottle",
+      "confidence": 0.8521,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.405
+   },
+   {
+    "sha256": "5c6d6dae16dc6d73b1e252c33d28078380d05b5ddfb819d2a153c0553f444c94",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5394761370494962,
+       0.1470484619339307,
+       0.7138446999713779,
+       0.72628057350715
+      ],
+      "label": "bottle",
+      "confidence": 0.8891,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.362
+   },
+   {
+    "sha256": "03d6ae71fd49490f074b6aa9eb3e65d0776b829bfc9b020889a55857f217ac19",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5388980673626065,
+       0.14573343321681023,
+       0.7101827515289187,
+       0.7125633902847767
+      ],
+      "label": "bottle",
+      "confidence": 0.8618,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.494
+   },
+   {
+    "sha256": "0dce1d2c369827d5e2733a0ba1fef09297763f6dd9bff489debb91710edab335",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5342522749677301,
+       0.14456790288289387,
+       0.7057414641603827,
+       0.7036019881566365
+      ],
+      "label": "bottle",
+      "confidence": 0.8849,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.487
+   },
+   {
+    "sha256": "35da9fb6abaf7a66c4c60b0b4bc893558cb5ea1e62b824d6700eecfff0255f1c",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.5304333388805389,
+       0.13955147167046864,
+       0.6993580222129822,
+       0.6948782612880071
+      ],
+      "label": "bottle",
+      "confidence": 0.8983,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.446
+   }
+  ],
+  "absent_three_night": [
+   {
+    "sha256": "1a698eb143d475160c791cf8ad2b70f4e97276ab20cb79ec2f39a7ad8f255697",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4150504184886813,
+       0.14765728761752447,
+       0.5857386933639646,
+       0.7482090269525846
+      ],
+      "label": "bottle",
+      "confidence": 0.9017,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.0,
+       0.18787795454263687,
+       0.9774496386758983,
+       0.9769274100661278
+      ],
+      "label": "dining table",
+      "confidence": 0.2928,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.785
+   },
+   {
+    "sha256": "8b088077809092a7568fc93589a2d308c511924e8ca163a1d63ebe25db59bb5f",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.41622323598712685,
+       0.1574502152701219,
+       0.5895303348079324,
+       0.7481698033710321
+      ],
+      "label": "bottle",
+      "confidence": 0.904,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.0,
+       0.2071508007744948,
+       0.9795926781371235,
+       0.9636801006893316
+      ],
+      "label": "dining table",
+      "confidence": 0.2555,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.637
+   },
+   {
+    "sha256": "34d266e85d58a1ffab2bd61c909b3c7689d52e24adefeb8d9d5cec5d3247dcd9",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4207516437396407,
+       0.15411827291051547,
+       0.5908225769177079,
+       0.7468113052348296
+      ],
+      "label": "bottle",
+      "confidence": 0.9048,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.402
+   },
+   {
+    "sha256": "ff8b053ecabd4433a51cd159e46856ed018a1d23b80380dbe18a9b1de55f8030",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.42258320841938257,
+       0.15109514345725378,
+       0.5920052668079734,
+       0.7463340525825819
+      ],
+      "label": "bottle",
+      "confidence": 0.9018,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.36
+   },
+   {
+    "sha256": "0ea67f413e8fc1a33d1c450716054dbee169c7ef3bcf62b78d5f3ce54298e8c2",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4255668087862432,
+       0.1627281752725442,
+       0.5920157716609538,
+       0.7407817753652731
+      ],
+      "label": "bottle",
+      "confidence": 0.8299,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.0,
+       0.2040079521636168,
+       0.9836362709291279,
+       0.951595377177
+      ],
+      "label": "dining table",
+      "confidence": 0.2613,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.761
+   }
+  ],
+  "absent_mixed_day": [
+   {
+    "sha256": "6ebd40992ec9a493aea904b922172d65bd0d94b5b14e325368d79958b3eb3353",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.2296173132956028,
+       0.14994095265865326,
+       0.4025483511388302,
+       0.7192540317773819
+      ],
+      "label": "bottle",
+      "confidence": 0.91,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4061697221361101,
+       0.28376523616413274,
+       0.5834634923376143,
+       0.742698339993755
+      ],
+      "label": "cup",
+      "confidence": 0.4516,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.799
+   },
+   {
+    "sha256": "588cccd89caf4e053db1f2e629c8cc75a9b102249962bc7afd0f5db35e1d9b00",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.21734378449618816,
+       0.14751984427372614,
+       0.4015373278409242,
+       0.731453242401282
+      ],
+      "label": "bottle",
+      "confidence": 0.9172,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.40562361339107156,
+       0.2860357517997424,
+       0.58744688173756,
+       0.7415961270531019
+      ],
+      "label": "cup",
+      "confidence": 0.3537,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.597
+   },
+   {
+    "sha256": "5dd69aba987fafa1b02099ff5ec198819f13c12b943334ce60fbc074389e08ab",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.20849338546395302,
+       0.14447502593199413,
+       0.40036950930953025,
+       0.7483347783486048
+      ],
+      "label": "bottle",
+      "confidence": 0.9257,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4073000301606953,
+       0.2923532494654258,
+       0.5880488227121532,
+       0.7447129002461831
+      ],
+      "label": "cup",
+      "confidence": 0.2732,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.694
+   },
+   {
+    "sha256": "bde0524e944d0af1e7c2555266ad550b3af877802c89a67f366615052a24e179",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.2024327266961336,
+       0.1534255305926005,
+       0.4018629144877195,
+       0.7579972306887308
+      ],
+      "label": "bottle",
+      "confidence": 0.8918,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.424
+   },
+   {
+    "sha256": "10a9f93db4ea78b828e1f3ddb03e85c30811845cdd2812b8f0caf8de90478fb6",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.20006144009530544,
+       0.16467730204264322,
+       0.4067637030035257,
+       0.7734797398249308
+      ],
+      "label": "bottle",
+      "confidence": 0.8709,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4177178621292114,
+       0.2904413009683291,
+       0.5902619242668152,
+       0.7402001435558001
+      ],
+      "label": "bottle",
+      "confidence": 0.2663,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.896
+   }
+  ],
+  "clone_center_day": [
+   {
+    "sha256": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.19239541888237,
+       0.1445178454120954,
+       0.3833898603916168,
+       0.7584207271536192
+      ],
+      "label": "bottle",
+      "confidence": 0.9249,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42046078890562055,
+       0.28827918159464994,
+       0.5770345464348793,
+       0.7152174533655247
+      ],
+      "label": "bottle",
+      "confidence": 0.3925,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.476
+   },
+   {
+    "sha256": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1857651386409998,
+       0.14590384562810263,
+       0.3866402950137854,
+       0.7798396547635397
+      ],
+      "label": "bottle",
+      "confidence": 0.9033,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42248556604608895,
+       0.287343942373991,
+       0.5799170733429492,
+       0.7180363662540913
+      ],
+      "label": "bottle",
+      "confidence": 0.3524,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.495
+   },
+   {
+    "sha256": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.18309943303465842,
+       0.16299257377783458,
+       0.38939270153641703,
+       0.7881762812534968
+      ],
+      "label": "bottle",
+      "confidence": 0.8668,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4217447039671242,
+       0.2878175813704729,
+       0.5807127120904625,
+       0.7163319072375696
+      ],
+      "label": "bottle",
+      "confidence": 0.3836,
+      "recommended": false
+     }
+    ],
+    "recommended": 2,
+    "matched_instance": "clone",
+    "computation_s": 0.532
+   },
+   {
+    "sha256": "7adb6fe94a8ebe2fbdf5342152f32fe3612087bf024664b6cdee06076ba9cc9b",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.1822676058858633,
+       0.17139237945278485,
+       0.3963559214025736,
+       0.8072869834800561
+      ],
+      "label": "bottle",
+      "confidence": 0.8939,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.384
+   },
+   {
+    "sha256": "a5bb5613e896196db8695c5bf724ed48230ff4cf67b4cb08c2279f8cd3684962",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.18889704812318087,
+       0.17551039730509121,
+       0.4074673159047961,
+       0.8363795054455598
+      ],
+      "label": "bottle",
+      "confidence": 0.9087,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.496
+   }
+  ],
+  "clone_right_night": [
+   {
+    "sha256": "0bf355ca2432cc917507e1acd681e1c1f12732d1229ea1b56203d5d546459b05",
+    "timestamp": 0.0,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4192049099132419,
+       0.14437136600414913,
+       0.5852477477863431,
+       0.7354446257154147
+      ],
+      "label": "bottle",
+      "confidence": 0.9089,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6205150586552918,
+       0.2942192231615384,
+       0.8040132748894393,
+       0.7411176845431328
+      ],
+      "label": "bottle",
+      "confidence": 0.6878,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.1882296659052372,
+       0.9510427019558847,
+       0.9760540706415972
+      ],
+      "label": "dining table",
+      "confidence": 0.282,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.006
+   },
+   {
+    "sha256": "95b183a648daa69c39d0300d8f623dccb976d77b5423677beda0244fe55f1906",
+    "timestamp": 0.4,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4146297866478562,
+       0.1557928572098414,
+       0.5834193741902709,
+       0.7395498106877009
+      ],
+      "label": "bottle",
+      "confidence": 0.9175,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6185113995335996,
+       0.289531292890509,
+       0.7975533963181078,
+       0.7228992080936829
+      ],
+      "label": "bottle",
+      "confidence": 0.6232,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.186602949599425,
+       0.9596122310496866,
+       0.9900553946693739
+      ],
+      "label": "dining table",
+      "confidence": 0.321,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.132
+   },
+   {
+    "sha256": "9024d0d5f70d684e60b449ce0ec3135893489b64a8900774983a48c1d8e195d2",
+    "timestamp": 0.8,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.4143070291727781,
+       0.14862491935491562,
+       0.5818522769957781,
+       0.7353119626641273
+      ],
+      "label": "bottle",
+      "confidence": 0.9035,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.6147375181317329,
+       0.2867024930814902,
+       0.7918929621577263,
+       0.7029531923433145
+      ],
+      "label": "bottle",
+      "confidence": 0.37,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.0,
+       0.1689409740269184,
+       0.9702844019047916,
+       0.9914003682633241
+      ],
+      "label": "dining table",
+      "confidence": 0.2944,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.172
+   },
+   {
+    "sha256": "d4ec60974ac0bc4875742add0dadbcac4773f374bfe539710a1b552eaa448658",
+    "timestamp": 1.2,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.415196324326098,
+       0.14990475823481877,
+       0.5827432682737708,
+       0.7335033272703488
+      ],
+      "label": "bottle",
+      "confidence": 0.9028,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.0,
+       0.18055572311083476,
+       0.9756115578114987,
+       0.9898376643657685
+      ],
+      "label": "dining table",
+      "confidence": 0.2674,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 0.664
+   },
+   {
+    "sha256": "c5c55a05f11f2c6cb05cc1c05e9d6985200ee40e3046e7fe3dd091f166fe2d06",
+    "timestamp": 1.6,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.41558317709714176,
+       0.15064049313465755,
+       0.5826675219461321,
+       0.7349311615029971
+      ],
+      "label": "bottle",
+      "confidence": 0.9005,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.21337690465152265,
+       0.16599033027887344,
+       0.36607983000576494,
+       0.7449841722846031
+      ],
+      "label": "vase",
+      "confidence": 0.8954,
+      "recommended": false
+     },
+     {
+      "id": 3,
+      "box": [
+       0.604924806766212,
+       0.2675613754739364,
+       0.7713855834677815,
+       0.677789478128155
+      ],
+      "label": "bottle",
+      "confidence": 0.2591,
+      "recommended": false
+     },
+     {
+      "id": 4,
+      "box": [
+       0.0,
+       0.18988383238514264,
+       0.9732826697640121,
+       0.9834742583334446
+      ],
+      "label": "dining table",
+      "confidence": 0.2526,
+      "recommended": false
+     }
+    ],
+    "recommended": null,
+    "matched_instance": null,
+    "computation_s": 1.124
+   }
+  ]
+ }
+}

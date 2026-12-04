@@ -1,0 +1,909 @@
+{
+ "model": "1756087ed8297764c4b963771c8bc76f5c9c13f3f525ce8ee243e87eb9179e8d",
+ "summary": {
+  "pytorch": 168,
+  "opencv": 168,
+  "matched": 168
+ },
+ "worst_iou": 0.9999985936392507,
+ "frames": [
+  {
+   "query": "two_center_day",
+   "sha": "fef4732073e7cac7f3be31daa5881d2a497fd015e63acef72ef05833f93738cf",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992746240732
+  },
+  {
+   "query": "two_center_day",
+   "sha": "9b063c963dc12979bdbc055bc0c67f7880d08004dbe72201ca0e479391da86e8",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999996077349468
+  },
+  {
+   "query": "two_center_day",
+   "sha": "0bd46a1995b3fd4b8172ec36a6e8cb0e84f04ec3a1127f4deb8c633a797981f2",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999989835971571
+  },
+  {
+   "query": "two_center_day",
+   "sha": "c76a0f52271d994ce36d04e65c5962959b0488f07044742482f01133abb95d26",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999993779188543
+  },
+  {
+   "query": "two_center_day",
+   "sha": "9ae5c1ced0a80e1630543ee27312dbe13ed216a23934a8e4efffcb0d9db40dbc",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999995210125451
+  },
+  {
+   "query": "two_left_day",
+   "sha": "87fcdc8c0b11f79d56655a2286eb100b0e54ae71700fcae8b359c6110419bc34",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999987681990361
+  },
+  {
+   "query": "two_left_day",
+   "sha": "d9b2146cc1d34018caad0936be58e52ef221f63048109c0ff279fc050a25f897",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999988166343466
+  },
+  {
+   "query": "two_left_day",
+   "sha": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999988516577186
+  },
+  {
+   "query": "two_left_day",
+   "sha": "a741b58a0da721394d5d94146037a225af814ee18d4093bf46424f55433c97ac",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999990565926625
+  },
+  {
+   "query": "two_left_day",
+   "sha": "748e990e7feaeb1b3565f0701a37cec3a4d7439671d02f7bffe6c1704ae7b671",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999988172823147
+  },
+  {
+   "query": "two_right_day",
+   "sha": "c599f00daa20370707550c56472407c61556bd7ef86c7b7ce2db1221e023d444",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999991476005701
+  },
+  {
+   "query": "two_right_day",
+   "sha": "db44f0b02325330866ad252ee5572930f264a42e6a9f5246fb6889c60f15970c",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999995780333422
+  },
+  {
+   "query": "two_right_day",
+   "sha": "1b724aa62448a0a60e13e4f8984f7edb161d905f4218200efa43d76bb4b191a0",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.999999509435519
+  },
+  {
+   "query": "two_right_day",
+   "sha": "a95c941434b1cf1855ea2ffcfc007f54f4a410d14cb5ad0571b44a273d58d16d",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999994016804852
+  },
+  {
+   "query": "two_right_day",
+   "sha": "301518633a3167bbdbacee64d853319de1e520ca7aedba5c92c9c3c9594aca69",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999991942272266
+  },
+  {
+   "query": "two_center_night",
+   "sha": "7b4bb4f0984d90450e1716a2839eb6570c304984c6427ae46ebbe91939338060",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999995222654401
+  },
+  {
+   "query": "two_center_night",
+   "sha": "f747fccee552726340d609df3200b29456a059f76a861767346a36f93d7717f9",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.999998976968439
+  },
+  {
+   "query": "two_center_night",
+   "sha": "538329a711bf91aba64312523ea5a13713309523412bbe9ee7d5041c773d3593",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999996339732572
+  },
+  {
+   "query": "two_center_night",
+   "sha": "edd57fe4bb44092288391d9750d51310b2e355d1e8a6b1db8c8fcf5181574ec2",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999985936392507
+  },
+  {
+   "query": "two_center_night",
+   "sha": "503717bca2c7bf9542463a8557df1e1cd87947f8aad4763e7cceb1e14e9bbd6d",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999989086497435
+  },
+  {
+   "query": "three_swap_night",
+   "sha": "c4040123032f40358a567114558b65901a04d7750c2951fde41a54d7ab60deda",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990813150647
+  },
+  {
+   "query": "three_swap_night",
+   "sha": "b7ba46489960970d2dfd7c0617248b9aef139202db1b37cecf653daef3f896f1",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999991772887548
+  },
+  {
+   "query": "three_swap_night",
+   "sha": "819d6a2f6c1bff824119670dd77fffbe057bbcfbede2f1e93e7dcec7646472f3",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.999999115306313
+  },
+  {
+   "query": "three_swap_night",
+   "sha": "cf9f32157986d21213d2dbb5b56994c2ef5a0be051cb4f39f3d28fd5265c92d8",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999989467901962
+  },
+  {
+   "query": "three_swap_night",
+   "sha": "86d9f2923dac18a2d74cb08849eb7ffa3a014f55e4f1c7a906c0866ad51176b6",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999988870658335
+  },
+  {
+   "query": "three_swap_day",
+   "sha": "d9f80333780cbd9d5c7e2ecf1060cdf10641909bfa43759914be060714881dc5",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999993397065854
+  },
+  {
+   "query": "three_swap_day",
+   "sha": "0b681a446cc246a3504047c09c28f8d52f636f078c27df42b1c44fd42a226baa",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999988758486735
+  },
+  {
+   "query": "three_swap_day",
+   "sha": "cc57b057f2cae5cc7169cb42f32fee29fd101e1e39f296a660a503b4e3aac645",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990460040639
+  },
+  {
+   "query": "three_swap_day",
+   "sha": "950db61ecb72708924dc77e6c179143ef466df4635db4fb0bf09b5605bc5c51f",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990216629543
+  },
+  {
+   "query": "three_swap_day",
+   "sha": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999986154532972
+  },
+  {
+   "query": "mixed_center_day",
+   "sha": "3dda65b9997eea19a3ad97f7409da0bb48af5a1fa1357927d96fc1050a2836b8",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999987041784503
+  },
+  {
+   "query": "mixed_center_day",
+   "sha": "86384cd40b4dbe1db28f8d5583c5caf343d3114b4c35b35eb12a2116c917e890",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992615617425
+  },
+  {
+   "query": "mixed_center_day",
+   "sha": "ec2c2d55f4a974954799d2395fa73c785ac4d79791d34e3be0583ac8e357e4c0",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999989941004535
+  },
+  {
+   "query": "mixed_center_day",
+   "sha": "3266d530d90cd8e4d52906fe425d1e1a86525c7fbdc111377dff52f0cb659fdb",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999994123109932
+  },
+  {
+   "query": "mixed_center_day",
+   "sha": "c5a02274b48c099ead8fcb8e81ed2bcad9b42044ef81c8640767b9aa34c327ea",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999995181214821
+  },
+  {
+   "query": "mixed_right_night",
+   "sha": "9b2769b6d3281134403569757ae283da1bc9dc26b524fbc61cb938822b54480d",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992469473129
+  },
+  {
+   "query": "mixed_right_night",
+   "sha": "e4057224eb0dfd56d6cb7639521fb34f05f53888cecac81e4550a7e78963777f",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992801072787
+  },
+  {
+   "query": "mixed_right_night",
+   "sha": "40e000784d12d8e7e1da1e36df22b1b56ca2eed0c574a6eddec02233ca2d5602",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990059109949
+  },
+  {
+   "query": "mixed_right_night",
+   "sha": "dcc2187d4a44ddd93a013ebc82fb6544afbc46b495f1e12a9c12d272e974b154",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999995411485841
+  },
+  {
+   "query": "mixed_right_night",
+   "sha": "3571801a915b1ade94285cbcaa91b88a53b5cc4d46c0837e2962842c6303a7cf",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999996359349935
+  },
+  {
+   "query": "occluded_left_day",
+   "sha": "20ba97b53777eb789f77dea2455f3777c91dcc321ad076e7d68d15cd6962e270",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999990495465044
+  },
+  {
+   "query": "occluded_left_day",
+   "sha": "b39424e006041cf65edac26dcf3f842517381c2a5f50c9753e5c81fb6f02885d",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.999999255581678
+  },
+  {
+   "query": "occluded_left_day",
+   "sha": "24d53cfb6d5a60750021b2faf77cd02c9bdaa38e6d71123f103b06887a6a3d41",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992675764316
+  },
+  {
+   "query": "occluded_left_day",
+   "sha": "b1d024009f50a2f1648b7aa2b93d57345183f5b301a6ac62aa484a7b46bf7144",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999995976735127
+  },
+  {
+   "query": "occluded_left_day",
+   "sha": "a8182b71c8466c8feff369f00b203ebdbe0b041415334e2ec0651ce60ea6be9c",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999997867721134
+  },
+  {
+   "query": "occluded_right_night",
+   "sha": "b81246935124a83366e7c0ce7dc31bbfab3b95a272479531f8895a122952e979",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999991863028324
+  },
+  {
+   "query": "occluded_right_night",
+   "sha": "24e7045ec37862e899620d1f7c4523d01e6e87016543c3135880bf2a9ad6e62d",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999996283360326
+  },
+  {
+   "query": "occluded_right_night",
+   "sha": "e2a04aec029028b9360867cc92f02254d14d2917fdb043fbf483efddb9862095",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999994013080042
+  },
+  {
+   "query": "occluded_right_night",
+   "sha": "f1e092e85f85a8b25f59c21937e895128d0794b083b0c90f3bd3b98f1049936a",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999993631713417
+  },
+  {
+   "query": "occluded_right_night",
+   "sha": "3d02e69d1e7d5596f39f005171645472746d2c3c50a4a93843a9154ee7e63c31",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999996588261033
+  },
+  {
+   "query": "crowd_five_day",
+   "sha": "ad703937f5da81ef6c1811229a479fe04f9e4ccf0df87b39fb5c7c6044af1c23",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.9999986172722338
+  },
+  {
+   "query": "crowd_five_day",
+   "sha": "b793b8f59d0fed8f1cbef6add3d8ffb2662385c106c83c2b0c046ecebe3442ed",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.9999993795961657
+  },
+  {
+   "query": "crowd_five_day",
+   "sha": "5a59a86316452432c3d00fced98000b835977b7aa53586e21f37169d105d88d7",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.9999991232570512
+  },
+  {
+   "query": "crowd_five_day",
+   "sha": "a7934908fa7bd49063be15eb5177bfe120cbcc6e68d07edc1cd34eacbd1d599c",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.9999992698990839
+  },
+  {
+   "query": "crowd_five_day",
+   "sha": "8d7b6328cbf425a3fcdf7356de0cde18ddb9b9930794fa48ee0cd70b016ed13e",
+   "pytorch": 5,
+   "opencv": 5,
+   "matched": 5,
+   "min_iou": 0.9999992582412127
+  },
+  {
+   "query": "absent_two_day",
+   "sha": "c2afa62de79b7dfc1b39a36c61051bbf43dd9f775bf2813b3aaad65e35a0f6ba",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999992061257296
+  },
+  {
+   "query": "absent_two_day",
+   "sha": "5c6d6dae16dc6d73b1e252c33d28078380d05b5ddfb819d2a153c0553f444c94",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999995224443525
+  },
+  {
+   "query": "absent_two_day",
+   "sha": "03d6ae71fd49490f074b6aa9eb3e65d0776b829bfc9b020889a55857f217ac19",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999996761621543
+  },
+  {
+   "query": "absent_two_day",
+   "sha": "0dce1d2c369827d5e2733a0ba1fef09297763f6dd9bff489debb91710edab335",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999996684335233
+  },
+  {
+   "query": "absent_two_day",
+   "sha": "35da9fb6abaf7a66c4c60b0b4bc893558cb5ea1e62b824d6700eecfff0255f1c",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999997484435391
+  },
+  {
+   "query": "absent_three_night",
+   "sha": "1a698eb143d475160c791cf8ad2b70f4e97276ab20cb79ec2f39a7ad8f255697",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990596896339
+  },
+  {
+   "query": "absent_three_night",
+   "sha": "8b088077809092a7568fc93589a2d308c511924e8ca163a1d63ebe25db59bb5f",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999991933623275
+  },
+  {
+   "query": "absent_three_night",
+   "sha": "34d266e85d58a1ffab2bd61c909b3c7689d52e24adefeb8d9d5cec5d3247dcd9",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999990584052062
+  },
+  {
+   "query": "absent_three_night",
+   "sha": "ff8b053ecabd4433a51cd159e46856ed018a1d23b80380dbe18a9b1de55f8030",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999995371723738
+  },
+  {
+   "query": "absent_three_night",
+   "sha": "0ea67f413e8fc1a33d1c450716054dbee169c7ef3bcf62b78d5f3ce54298e8c2",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999987541983264
+  },
+  {
+   "query": "absent_mixed_day",
+   "sha": "6ebd40992ec9a493aea904b922172d65bd0d94b5b14e325368d79958b3eb3353",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999995522685208
+  },
+  {
+   "query": "absent_mixed_day",
+   "sha": "588cccd89caf4e053db1f2e629c8cc75a9b102249962bc7afd0f5db35e1d9b00",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999994265824015
+  },
+  {
+   "query": "absent_mixed_day",
+   "sha": "5dd69aba987fafa1b02099ff5ec198819f13c12b943334ce60fbc074389e08ab",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.999999022839137
+  },
+  {
+   "query": "absent_mixed_day",
+   "sha": "bde0524e944d0af1e7c2555266ad550b3af877802c89a67f366615052a24e179",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999997617250407
+  },
+  {
+   "query": "absent_mixed_day",
+   "sha": "10a9f93db4ea78b828e1f3ddb03e85c30811845cdd2812b8f0caf8de90478fb6",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999994314691933
+  },
+  {
+   "query": "clone_center_day",
+   "sha": "c5fe213a8027098cd7230810b360949f823081a6dda43c66ab2be4a979ae6fbe",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999993809421505
+  },
+  {
+   "query": "clone_center_day",
+   "sha": "a231c48fc522d5e08b8d98a0b5b2fdec83de795669b897d7f6010cdd398c2eef",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999990851225665
+  },
+  {
+   "query": "clone_center_day",
+   "sha": "589d819d71508f3d43887f4560d8f833aca77df0e2840eb0ac02ac96764e89e1",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999992620776694
+  },
+  {
+   "query": "clone_center_day",
+   "sha": "7adb6fe94a8ebe2fbdf5342152f32fe3612087bf024664b6cdee06076ba9cc9b",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999999311852985
+  },
+  {
+   "query": "clone_center_day",
+   "sha": "a5bb5613e896196db8695c5bf724ed48230ff4cf67b4cb08c2279f8cd3684962",
+   "pytorch": 1,
+   "opencv": 1,
+   "matched": 1,
+   "min_iou": 0.9999995737396842
+  },
+  {
+   "query": "clone_right_night",
+   "sha": "0bf355ca2432cc917507e1acd681e1c1f12732d1229ea1b56203d5d546459b05",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999991418896113
+  },
+  {
+   "query": "clone_right_night",
+   "sha": "95b183a648daa69c39d0300d8f623dccb976d77b5423677beda0244fe55f1906",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999989403523991
+  },
+  {
+   "query": "clone_right_night",
+   "sha": "9024d0d5f70d684e60b449ce0ec3135893489b64a8900774983a48c1d8e195d2",
+   "pytorch": 3,
+   "opencv": 3,
+   "matched": 3,
+   "min_iou": 0.9999994693911177
+  },
+  {
+   "query": "clone_right_night",
+   "sha": "d4ec60974ac0bc4875742add0dadbcac4773f374bfe539710a1b552eaa448658",
+   "pytorch": 2,
+   "opencv": 2,
+   "matched": 2,
+   "min_iou": 0.9999994956171075
+  },
+  {
+   "query": "clone_right_night",
+   "sha": "c5c55a05f11f2c6cb05cc1c05e9d6985200ee40e3046e7fe3dd091f166fe2d06",
+   "pytorch": 4,
+   "opencv": 4,
+   "matched": 4,
+   "min_iou": 0.9999991070202567
+  }
+ ],
+ "protocol": {
+  "register": [
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "화면에서 촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 4,
+    "ttl_ms": 1896,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.609899534098804,
+       0.14507780969142914,
+       0.7886373357847334,
+       0.7302438169717789
+      ],
+      "label": "bottle",
+      "confidence": 0.8925,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4216040508821607,
+       0.2902699951082468,
+       0.5754611117765307,
+       0.7158763285726308
+      ],
+      "label": "bottle",
+      "confidence": 0.5575,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": "stale_selection",
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 4,
+    "ttl_ms": 1896,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.609899534098804,
+       0.14507780969142914,
+       0.7886373357847334,
+       0.7302438169717789
+      ],
+      "label": "bottle",
+      "confidence": 0.8925,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4216040508821607,
+       0.2902699951082468,
+       0.5754611117765307,
+       0.7158763285726308
+      ],
+      "label": "bottle",
+      "confidence": 0.5575,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.609899534098804,
+     0.14507780969142914,
+     0.17873780168592934,
+     0.5851660072803497
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.1,
+     0.2,
+     0.4,
+     0.4
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "center",
+    "code": null,
+    "session_id": "0198bbef-b537-4a9f-9918-2fad5e1bb881",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "중앙 촬영을 사용합니다."
+   }
+  ],
+  "verify": [
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "화면에서 촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 4,
+    "ttl_ms": 1913,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.609899534098804,
+       0.14507780969142914,
+       0.7886373357847334,
+       0.7302438169717789
+      ],
+      "label": "bottle",
+      "confidence": 0.8925,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4216040508821607,
+       0.2902699951082468,
+       0.5754611117765307,
+       0.7158763285726308
+      ],
+      "label": "bottle",
+      "confidence": 0.5575,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": "stale_selection",
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 4,
+    "ttl_ms": 1913,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.609899534098804,
+       0.14507780969142914,
+       0.7886373357847334,
+       0.7302438169717789
+      ],
+      "label": "bottle",
+      "confidence": 0.8925,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.4216040508821607,
+       0.2902699951082468,
+       0.5754611117765307,
+       0.7158763285726308
+      ],
+      "label": "bottle",
+      "confidence": 0.5575,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.609899534098804,
+     0.14507780969142914,
+     0.17873780168592934,
+     0.5851660072803497
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.1,
+     0.2,
+     0.4,
+     0.4
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "center",
+    "code": null,
+    "session_id": "176ed1f4-5db8-48a4-8e82-5c536ebcb729",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "중앙 촬영을 사용합니다."
+   }
+  ]
+ }
+}

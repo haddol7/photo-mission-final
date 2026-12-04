@@ -1,0 +1,264 @@
+{
+ "register": {
+  "received_video_frames": 48,
+  "events": [
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 0,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "화면에서 촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 1,
+    "ttl_ms": 455,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6091403093189001,
+       0.1482347369194031,
+       0.7891526136547327,
+       0.7300169587135314
+      ],
+      "label": "bottle",
+      "confidence": 0.8958,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42299898266792296,
+       0.286702132721742,
+       0.5784094631671906,
+       0.7129517709215483
+      ],
+      "label": "bottle",
+      "confidence": 0.5499,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": "stale_selection",
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 1,
+    "ttl_ms": 454,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6091403093189001,
+       0.1482347369194031,
+       0.7891526136547327,
+       0.7300169587135314
+      ],
+      "label": "bottle",
+      "confidence": 0.8958,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42299898266792296,
+       0.286702132721742,
+       0.5784094631671906,
+       0.7129517709215483
+      ],
+      "label": "bottle",
+      "confidence": 0.5499,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 48,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.6091403093189001,
+     0.1482347369194031,
+     0.1800123043358326,
+     0.5817822217941284
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 48,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.1,
+     0.2,
+     0.4,
+     0.4
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "center",
+    "code": null,
+    "session_id": "3dd989fc-836a-46f3-81e5-c640e82d113a",
+    "source_frame_id": 48,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "중앙 촬영을 사용합니다."
+   }
+  ]
+ },
+ "verify": {
+  "received_video_frames": 9,
+  "events": [
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 3,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "화면에서 촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": null,
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 3,
+    "ttl_ms": 1807,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6090875329449773,
+       0.14855267455180485,
+       0.7891112564131617,
+       0.7300845121343931
+      ],
+      "label": "bottle",
+      "confidence": 0.8972,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42312268521636726,
+       0.2861674204468727,
+       0.5785533139482141,
+       0.713700495660305
+      ],
+      "label": "bottle",
+      "confidence": 0.5507,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "촬영할 물체를 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "search",
+    "code": "stale_selection",
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 3,
+    "ttl_ms": 1774,
+    "boxes": [
+     {
+      "id": 1,
+      "box": [
+       0.6090875329449773,
+       0.14855267455180485,
+       0.7891112564131617,
+       0.7300845121343931
+      ],
+      "label": "bottle",
+      "confidence": 0.8972,
+      "recommended": false
+     },
+     {
+      "id": 2,
+      "box": [
+       0.42312268521636726,
+       0.2861674204468727,
+       0.5785533139482141,
+       0.713700495660305
+      ],
+      "label": "bottle",
+      "confidence": 0.5507,
+      "recommended": false
+     }
+    ],
+    "region": null,
+    "reason": "후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 8,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.6090875329449773,
+     0.14855267455180485,
+     0.1800237234681844,
+     0.5815318375825882
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "selected",
+    "code": "selected",
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 8,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": [
+     0.1,
+     0.2,
+     0.4,
+     0.4
+    ],
+    "reason": "선택한 물체를 여러 각도에서 촬영해 주세요."
+   },
+   {
+    "type": "candidates",
+    "mode": "center",
+    "code": null,
+    "session_id": "3d21e8a9-0b50-4a0e-8937-f6ef1aeee01d",
+    "source_frame_id": 8,
+    "ttl_ms": 2000,
+    "boxes": [],
+    "region": null,
+    "reason": "중앙 촬영을 사용합니다."
+   }
+  ]
+ }
+}

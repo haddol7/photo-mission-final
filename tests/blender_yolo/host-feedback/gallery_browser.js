@@ -211,7 +211,7 @@ function showFrame(i){
       Object.assign(box.style,{left:(100*x1)+'%',top:(100*y1)+'%',width:(100*(x2-x1))+'%',height:(100*(y2-y1))+'%'});
       box.append(node('span',j+1));boxes.append(box);
       const tr=f.tracks?.find(t=>t.cls===p.cls&&t.box.every((x,i)=>x===p.box[i]));
-      if(tr&&tr.id===f.selectedTrack){box.style.borderColor='#54efd0';box.firstChild.style.background='#54efd0';}
+      if(p.recommended||(tr&&tr.id===f.selectedTrack)){box.style.borderColor='#54efd0';box.firstChild.style.background='#54efd0';}
       if(tr?.observed_box){
         const outline=node('span'),[l,t,r,b]=tr.observed_box;
         outline.className='observation';Object.assign(outline.style,{left:100*l+'%',top:100*t+'%',width:100*(r-l)+'%',height:100*(b-t)+'%'});
@@ -223,7 +223,7 @@ function showFrame(i){
       const a=tr?.appearance;
       const appearance=a?.available?' / 전경의 새 색상 영역 '+(a.fraction*100).toFixed(1)+'%'+(a.conflict?' (외관 차이 감지)':''):
         a?.reason==='incomparable_foreground_exposure'?' / 등록 때와 밝기 차이가 커 색상 비교를 건너뜀':'';
-      return (j+1)+'. '+p.cls+' '+Math.round(p.conf*100)+'%'+tracking+(duplicate?' (중복 후보 제외)':'')+appearance;
+      return (j+1)+'. '+p.cls+' '+Math.round(p.conf*100)+'%'+(p.recommended?' (등록 모습과 유사)':'')+tracking+(duplicate?' (중복 후보 제외)':'')+appearance;
     });
     info.textContent=labels.length?'YOLOv5 후보 '+labels.join(' / '):'이 프레임에서 YOLOv5가 검출한 후보가 없습니다.';
     if(boxes.querySelector('.observation'))info.textContent+=' / 흰 점선은 인증기가 관찰한 전경 영역입니다.';

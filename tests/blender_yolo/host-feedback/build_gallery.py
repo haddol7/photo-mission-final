@@ -800,6 +800,38 @@ search=multi/'search-utility'
 if all((search/(name+'.json')).is_file() for name in ('manifest','detections','replay','framing','judgments')):
     add_search_utility(search)
 
+states.update(appearance_hint='등록품 추천',no_hint='추천 없음',wrong_hint='다른 물체 추천')
+for run_file, group in [('live-candidates-result.json','제품 후보 추천 · 최초 이식'),
+                        ('live-candidates-v2.json','제품 후보 추천 · 웹 및 앱')]:
+    if not (multi/run_file).is_file():
+        continue
+    result = read(multi/run_file)
+    assert result['manifest'] == digest(multi/'manifest.json')
+    origins = {c['query']:c for c in cases if c.get('armPeers') and c['method']=='yolo'}
+    for q in read(multi/'manifest.json')['targets'][0]['queries']:
+        origin = origins[q['id']]
+        frames, suggested = [], []
+        for item, trace in zip(q['frames'],result['queries'][q['id']],strict=True):
+            assert item['sha256']==trace['sha256']
+            pick = trace['recommended']
+            guide = ('후보 '+str(pick)+'번의 외관이 등록 모습과 닮았습니다.' if pick is not None
+                     else '번호가 표시된 후보를 직접 선택할 수 있습니다.')
+            f = frame(photo(multi,item),dict(reason=guide))
+            f.update(timestamp=trace['timestamp'], proposals=[
+                dict(box=b['box'],cls=b['label'],conf=b['confidence'],recommended=b['id']==pick)
+                for b in trace['boxes']])
+            if pick is not None:
+                suggested.append(trace['matched_instance'])
+            frames.append(f)
+        state = ('wrong_hint' if any(i!='target' for i in suggested) else
+                 'appearance_hint' if suggested else 'no_hint')
+        c = add(group,origin['objectKey'],q['label'],state,q['condition'],frames,
+                source=(multi/run_file).relative_to(AUDIT).as_posix(), lighting=q['lighting'],
+                refs=origin['refs'],parent=origin['hostId'],
+                note='등록 캔 기준으로 제품용 엣지에서 후보 위치와 추천을 검사했습니다. 이 시험은 사용자 선택 전까지 진행했습니다.')
+        c.update(query=q['id'],sourceCase=origin['id'],layout=origin['layout'])
+        credit_daily(c,origin['objectKey'])
+
 for c in cases:
     for f in c['frames']+c['refs']:
         f['camera']=camera_angles.get(f['p'])
