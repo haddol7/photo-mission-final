@@ -1,0 +1,31 @@
+{% extends 'missions/base.html' %}
+{% block title %}{{ record.session.mission.title }} · 사진 미션{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'image-blog' %}">촬영 기록</a>
+<h1>{{ record.session.mission.title }}</h1>
+<article class="record-detail">
+    {% if record.image_size %}<img class="detail-image" src="{% url 'image-file' record.pk %}" alt="미션의 대표 사진">{% endif %}
+    <dl class="facts">
+        <dt>방</dt><dd>{{ record.session.mission.room.name }}</dd>
+        <dt>계정</dt><dd>{{ record.session.user.username }}</dd>
+        <dt>기록 시각</dt><dd>{{ record.created_at|date:'Y.m.d H:i:s' }}</dd>
+        <dt>미션 결과</dt><dd><span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span></dd>
+        {% if record.object_verdict %}<dt>물체 판정</dt><dd>{{ record.object_result_label }}{% if record.object_reason %}<br>{{ record.object_reason }}{% endif %}</dd>{% endif %}
+        {% if record.location_status and record.location_status != 'not_required' %}<dt>위치 조건</dt><dd>{{ record.get_location_status_display }}{% if record.location_reason %}<br>{{ record.location_reason }}{% endif %}</dd>{% endif %}
+        {% if record.reason and record.reason != record.object_reason and record.reason != record.location_reason %}<dt>결과 사유</dt><dd>{{ record.reason }}</dd>{% endif %}
+        {% if record.review_reason %}<dt>방장 확인 사유</dt><dd>{{ record.review_reason }}</dd>{% endif %}
+    </dl>
+    {% if can_review %}
+    <form method="post" class="review-form">
+        {% csrf_token %}
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <label for="reason">확인 사유 <span>(선택)</span></label>
+        <textarea id="reason" name="reason" maxlength="500" rows="2"></textarea>
+        <div class="actions">
+            <button type="submit" name="decision" value="approve">인증 승인</button>
+            <button class="secondary" type="submit" name="decision" value="reject">불일치 처리</button>
+        </div>
+    </form>
+    {% endif %}
+</article>
+{% endblock %}

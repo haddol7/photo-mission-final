@@ -1,0 +1,4 @@
+aiortc>=1.14,<2
+numpy>=1.26,<3
+opencv-python-headless>=4.10,<5
+requests>=2.32,<3

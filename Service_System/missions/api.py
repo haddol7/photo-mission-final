@@ -1,0 +1,338 @@
+from django.contrib.auth import authenticate, get_user_model
+from django.db import IntegrityError, transaction
+from django.db.models import Count, Exists, OuterRef, Q, Subquery
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from django.utils import timezone
+from rest_framework.authtoken.models import Token
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.negotiation import DefaultContentNegotiation
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.views import APIView
+
+from . import serializers as inputs
+from . import services
+from .models import Attempt, CaptureSession, Completion, Membership, Mission, Room, TargetVersion
+from .security import member_rooms, require_edge, require_host, visible_attempts
+
+
+class FileContentNegotiation(DefaultContentNegotiation):
+    def select_renderer(self, request, renderers, format_suffix=None):
+        # File endpoints return an HttpResponse with their own media type. DRF still renders errors.
+        renderer = renderers[0]
+        return renderer, renderer.media_type
+
+
+def image_url(request, attempt_id):
+    return request.build_absolute_uri(reverse("image-file", args=[attempt_id]))
+
+
+def room_data(room, user):
+    host = room.owner_id == user.pk
+    return {
+        "id": room.pk, "name": room.name, "kind": room.kind, "closed": room.closed,
+        "role": "host" if host else "participant",
+        "invite_code": room.invite_code if host and room.kind != Room.Kind.PERSONAL else "",
+    }
+
+
+def mission_cards(room, user):
+    photos = Attempt.objects.filter(session__mission_id=OuterRef("pk"), verdict=Attempt.Verdict.REGISTERED)
+    cards = room.missions.annotate(
+        photo_id=Subquery(photos.order_by("-created_at", "-pk").values("pk")[:1]),
+        is_completed=Exists(Completion.objects.filter(mission_id=OuterRef("pk"), user=user)),
+        is_registered=Exists(TargetVersion.objects.filter(mission_id=OuterRef("pk"))),
+    )
+    if room.owner_id == user.pk:
+        cards = cards.annotate(review_count=Count("capturesession__attempt", filter=Q(
+            capturesession__attempt__verdict=Attempt.Verdict.REVIEW, capturesession__attempt__reviewed_at__isnull=True)))
+    else:
+        cards = cards.filter(is_registered=True)
+    return cards.order_by("-created_at", "-pk")
+
+
+def mission_data(mission, user):
+    status = "active" if mission.is_registered else "draft"
+    if mission.closed or mission.room.closed:
+        status = "closed"
+    photo_id = mission.photo_id
+    return {
+        "id": mission.pk, "name": mission.title, "condition": mission.condition,
+        "status": status, "gps_enabled": mission.gps_enabled,
+        "radius_m": mission.radius_m, "completed": mission.is_completed,
+        "map_center": {"latitude": mission.latitude, "longitude": mission.longitude}
+        if mission.gps_enabled and mission.latitude is not None and mission.longitude is not None else None,
+        "reference_image_url": reverse("image-file", args=[photo_id]) if photo_id else None,
+        "pending_reviews": getattr(mission, "review_count", 0) if mission.room.owner_id == user.pk else None,
+    }
+
+
+def attempt_data(request, attempt, *, include_conditions=True):
+    length = getattr(attempt, "image_size", None)
+    has_image = bool(attempt.image) if length is None else length > 0
+    response = {
+        "id": attempt.pk, "status": attempt.effective_verdict,
+        "reason": (attempt.review_reason or attempt.reason) if attempt.reviewed_at else attempt.reason,
+        "username": attempt.session.user.get_username(), "mission_name": attempt.session.mission.title,
+        "image_url": image_url(request, attempt.pk) if has_image else None,
+        "created_at": attempt.created_at.isoformat(), "purpose": attempt.session.purpose,
+        "metrics": attempt.metrics,
+    }
+    if include_conditions:
+        response["object_result"] = {
+            "status": attempt.object_verdict, "label": attempt.object_result_label, "reason": attempt.object_reason,
+        } if attempt.object_verdict else None
+        response["location_result"] = {
+            "status": attempt.location_status, "label": attempt.get_location_status_display(),
+            "reason": attempt.location_reason,
+        } if attempt.location_status else None
+    return response
+
+
+def capture_data(request, session, *, include_conditions=True):
+    response = {"id": str(session.pk), "answer": session.answer or None, "reason": ""}
+    if session.state == CaptureSession.State.COMPLETED:
+        outcome = attempt_data(request, session.attempt, include_conditions=include_conditions)
+        response.update(status=outcome["status"], reason=outcome["reason"], image_url=outcome["image_url"])
+        if include_conditions:
+            response.update(object_result=outcome["object_result"], location_result=outcome["location_result"])
+    elif session.state == CaptureSession.State.CANCELLED:
+        response.update(status="failed", reason="촬영을 취소했습니다.")
+    elif session.expires_at <= timezone.now():
+        response.update(status="failed", reason="연결 또는 촬영 시간이 지나 세션이 종료됐습니다.")
+    elif session.mission.closed or session.mission.room.closed:
+        response.update(status="failed", reason="미션이 종료됐습니다.")
+    else:
+        response["status"] = "active" if session.state == CaptureSession.State.PROCESSING else "pending"
+    return response
+
+
+class Register(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "signup"
+
+    def post(self, request):
+        data = inputs.cleaned(inputs.Registration, request.data)
+        try:
+            with transaction.atomic():
+                user = get_user_model().objects.create_user(**data)
+                token = Token.objects.create(user=user)
+        except IntegrityError as exc:
+            raise ValidationError({"username": "사용 중인 사용자 이름입니다."}) from exc
+        return Response({"token": token.key, "username": user.get_username()}, status=201)
+
+
+class Login(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "login"
+
+    def post(self, request):
+        user = authenticate(request=request, **inputs.cleaned(inputs.Credentials, request.data))
+        if user is None:
+            return Response({"detail": "사용자 이름이나 비밀번호를 확인해 주세요."}, status=401)
+        token, _ = Token.objects.get_or_create(user=user)
+        return Response({"token": token.key, "username": user.get_username()})
+
+
+class Logout(APIView):
+    def post(self, request):
+        if isinstance(request.auth, Token):
+            request.auth.delete()
+        return Response(status=204)
+
+
+class Me(APIView):
+    def get(self, request):
+        return Response({"username": request.user.get_username()})
+
+
+class Rooms(APIView):
+    def get(self, request):
+        return Response([room_data(room, request.user) for room in member_rooms(request.user).order_by("-created_at")])
+
+    def post(self, request):
+        data = inputs.cleaned(inputs.RoomInput, request.data)
+        with transaction.atomic():
+            room = Room.objects.create(owner=request.user, **data)
+            Membership.objects.create(room=room, user=request.user)
+        return Response(room_data(room, request.user), status=201)
+
+
+class JoinRoom(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "join"
+
+    def post(self, request):
+        data = inputs.cleaned(inputs.JoinInput, request.data)
+        room = get_object_or_404(
+            Room.objects.exclude(kind=Room.Kind.PERSONAL), invite_code=data["invite_code"].lower(), closed=False,
+        )
+        Membership.objects.get_or_create(room=room, user=request.user)
+        return Response(room_data(room, request.user))
+
+
+class RoomMissions(APIView):
+    def get(self, request, room_id):
+        room = get_object_or_404(member_rooms(request.user), pk=room_id)
+        missions = mission_cards(room, request.user)
+        return Response([mission_data(mission, request.user) for mission in missions])
+
+    def post(self, request, room_id):
+        room = get_object_or_404(member_rooms(request.user), pk=room_id)
+        require_host(request.user, room)
+        if room.closed:
+            raise services.Conflict("방이 종료됐습니다.")
+        serializer = inputs.MissionInput(data=request.data, context={
+            "browser_center": isinstance(request.successful_authenticator, SessionAuthentication)
+        })
+        serializer.is_valid(raise_exception=True)
+        data = dict(serializer.validated_data)
+        mission = Mission.objects.create(room=room, title=data.pop("name"), **data)
+        mission = mission_cards(room, request.user).get(pk=mission.pk)
+        return Response(mission_data(mission, request.user), status=201)
+
+
+class RoomProgress(APIView):
+    def get(self, request, room_id):
+        room = get_object_or_404(member_rooms(request.user), pk=room_id)
+        mission_ids = list(room.missions.filter(targets__isnull=False).values_list("id", flat=True).distinct())
+        users = room.memberships.order_by("user__username").values_list("user_id", "user__username")
+        completion = set(Completion.objects.filter(mission__room=room).values_list("mission_id", "user_id"))
+        return Response([
+            {"username": username, "mission_id": mission_id, "completed": (mission_id, user_id) in completion}
+            for user_id, username in users for mission_id in mission_ids
+        ])
+
+
+class MissionAttempts(APIView):
+    def get(self, request, mission_id):
+        if not Mission.objects.filter(room__memberships__user=request.user, pk=mission_id).exists():
+            raise NotFound()
+        attempts = visible_attempts(request.user).filter(session__mission_id=mission_id).order_by("-created_at")[:100]
+        return Response([attempt_data(request, attempt) for attempt in attempts])
+
+
+class Review(APIView):
+    def post(self, request, attempt_id):
+        data = inputs.cleaned(inputs.ReviewInput, request.data)
+        attempt = services.review_attempt(request.user, attempt_id, **data)
+        return Response(attempt_data(request, attempt))
+
+
+class CloseMission(APIView):
+    def post(self, request, mission_id):
+        mission = get_object_or_404(Mission.objects.select_related("room"), pk=mission_id)
+        require_host(request.user, mission.room)
+        mission.closed = True
+        mission.save(update_fields=["closed"])
+        mission = mission_cards(mission.room, request.user).get(pk=mission.pk)
+        return Response(mission_data(mission, request.user))
+
+
+class StartCapture(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "capture"
+
+    def post(self, request, mission_id):
+        data = inputs.cleaned(inputs.SessionInput, request.data)
+        if isinstance(request.successful_authenticator, SessionAuthentication):
+            data.update(browser_location=True, location_mocked=None)
+        capture = services.start_session(request.user, mission_id, data)
+        return Response({"id": str(capture.pk)}, status=201)
+
+
+class UserCapture(APIView):
+    def get(self, request, session_id):
+        session = get_object_or_404(
+            CaptureSession.objects.select_related("mission__room"), pk=session_id, user=request.user,
+        )
+        return Response(capture_data(request, session))
+
+
+class CancelCapture(APIView):
+    def post(self, request, session_id):
+        sessions = CaptureSession.objects.filter(pk=session_id, user=request.user)
+        states = (CaptureSession.State.CREATED, CaptureSession.State.PROCESSING)
+        sessions.filter(state__in=states).update(state=CaptureSession.State.CANCELLED, offer={}, answer={})
+        return Response(capture_data(request, get_object_or_404(sessions)))
+
+
+class EdgeView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        require_edge(request)
+
+
+class PendingCaptures(EdgeView):
+    def get(self, request):
+        pending = CaptureSession.objects.filter(
+            state=CaptureSession.State.CREATED, expires_at__gt=timezone.now(), mission__closed=False,
+            mission__room__closed=False,
+        ).select_related("mission").order_by("created_at")[:12]
+        return Response([{
+            "id": str(session.pk), "purpose": session.purpose, "offer": session.offer,
+            "mission_name": session.mission.title,
+            **({"framing": session.framing} if session.framing != CaptureSession.Framing.AUTO else {}),
+            "target_url": request.build_absolute_uri(reverse("edge-target", args=[session.pk]))
+            if session.target_id else None,
+        } for session in pending])
+
+
+class EdgeCapture(EdgeView):
+    def get(self, request, session_id):
+        session = get_object_or_404(CaptureSession.objects.select_related("mission__room"), pk=session_id)
+        return Response(capture_data(request, session, include_conditions=False))
+
+
+class EdgeAnswer(EdgeView):
+    def post(self, request, session_id):
+        data = inputs.validate_description(request.data, "answer")
+        services.take_session(session_id, data)
+        return Response({"id": str(session_id), "status": "active"})
+
+
+class EdgeTarget(EdgeView):
+    content_negotiation_class = FileContentNegotiation
+
+    def get(self, request, session_id):
+        session = get_object_or_404(CaptureSession.objects.select_related("mission__room"), pk=session_id)
+        services.ensure_live(session)
+        target = get_object_or_404(TargetVersion, pk=session.target_id)
+        return binary_response(target.artifact, "application/octet-stream")
+
+
+class EdgeResult(EdgeView):
+    def post(self, request, session_id):
+        data = inputs.cleaned(inputs.ResultInput, request.data)
+        photo, artifact = services.result_files(data)
+        attempt = services.save_result(session_id, data["status"], data["reason"], photo, artifact, data["metrics"])
+        return Response(attempt_data(request, attempt, include_conditions=False))
+
+
+def binary_response(data, content_type):
+    return HttpResponse(bytes(data), content_type=content_type, headers={"Cache-Control": "private, no-store"})
+
+
+class Images(APIView):
+    def get(self, request):
+        images = visible_attempts(request.user).filter(image_size__gt=0).order_by("-created_at")[:100]
+        return Response([attempt_data(request, attempt) for attempt in images])
+
+
+class ImageFile(APIView):
+    content_negotiation_class = FileContentNegotiation
+
+    def get(self, request, attempt_id):
+        attempt = get_object_or_404(visible_attempts(request.user).filter(image_size__gt=0), pk=attempt_id)
+        return binary_response(attempt.image, "image/jpeg")

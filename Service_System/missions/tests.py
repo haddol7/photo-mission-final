@@ -1,0 +1,394 @@
+from datetime import timedelta
+from io import BytesIO
+from zipfile import ZipFile, ZipInfo
+
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase, override_settings
+from django.urls import reverse
+from django.utils import timezone
+from geographiclib.geodesic import Geodesic
+from PIL import Image
+from rest_framework.test import APIClient, APITestCase
+
+from .models import Attempt, CaptureSession, Completion, Mission, TargetVersion
+from .services import check_location
+
+
+PREFIX = "/api/v1/"
+OFFER = {"type": "offer", "sdp": "v=0\r\ns=fixture offer\r\n"}
+ANSWER = {"type": "answer", "sdp": "v=0\r\ns=fixture answer\r\n"}
+GPS_FIX = {
+    "latitude": 37.5,
+    "longitude": 127.1,
+    "accuracy_m": 5,
+    "location_age_ms": 1_500,
+    "location_mocked": False,
+}
+
+
+def jpeg():
+    stream = BytesIO()
+    Image.new("RGB", (32, 32), (18, 112, 78)).save(stream, "JPEG")
+    return stream.getvalue()
+
+
+def npz_fixture():
+    stream = BytesIO()
+    with ZipFile(stream, "w") as archive:
+        # Fix ZIP member time so byte equality tests cannot cross a clock tick.
+        archive.writestr(ZipInfo("reference.npy"), b"fixture artifact: uploaded by test edge")
+    return stream.getvalue()
+
+
+class GeofenceBoundaryTests(SimpleTestCase):
+    def test_wgs84_boundary_stress(self):
+        centers = (
+            (37.5665, 126.9780), (0.0, 32.58), (89.99, -15.0),
+            (-69.0, 39.5), (-10.0, 179.9998),
+        )
+        for latitude, longitude in centers:
+            for radius in (10, 50, 500):
+                mission = Mission(
+                    gps_enabled=True, latitude=latitude, longitude=longitude,
+                    radius_m=radius, center_accuracy_m=4,
+                )
+                # Center accuracy plus the participant's reported accuracy gives 9 m of uncertainty.
+                cases = (
+                    (radius - 9, (None, "retry")),
+                    (radius + 9, ("retry", "rejected")),
+                )
+                for bearing in range(0, 360, 45):
+                    for boundary, (before, after) in cases:
+                        for offset in (-0.25, -0.10, 0.10, 0.25):
+                            distance = boundary + offset
+                            point = Geodesic.WGS84.Direct(latitude, longitude, bearing, distance)
+                            session = CaptureSession(
+                                mission=mission, latitude=point["lat2"], longitude=point["lon2"],
+                                accuracy_m=5, location_age_ms=2_000, location_mocked=False,
+                            )
+                            with self.subTest(center=(latitude, longitude), radius=radius, bearing=bearing, distance=distance):
+                                outcome = check_location(session)
+                                self.assertEqual(outcome[0] if outcome else None, before if offset < 0 else after)
+
+
+@override_settings(EDGE_TOKEN="test-edge-value")
+class MissionFlowTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        users = get_user_model().objects
+        self.host = users.create_user(username="host5671", password="SafeFixture81@")
+        self.participant = users.create_user(username="member", password="MemberFixture82@")
+        self.outsider = users.create_user(username="outside", password="OutsideFixture83@")
+        self.client.force_authenticate(self.host)
+        self.member_client = APIClient()
+        self.member_client.force_authenticate(self.participant)
+        self.outsider_client = APIClient()
+        self.outsider_client.force_authenticate(self.outsider)
+        self.edge = APIClient(HTTP_AUTHORIZATION="Bearer test-edge-value")
+        self.room = self.client.post(PREFIX + "rooms/", {"name": "안내판 찾기", "kind": "gathering"}, format="json").json()
+        self.member_client.post(PREFIX + "rooms/join/", {"invite_code": self.room["invite_code"]}, format="json")
+
+    def mission(self, **options):
+        response = self.client.post(
+            PREFIX + f'rooms/{self.room["id"]}/missions/', {"name": "안내판 5671", **options}, format="json",
+        )
+        self.assertEqual(response.status_code, 201, response.content)
+        return response.json()["id"]
+
+    def test_pc_room_camera_permissions_and_browser_location(self):
+        browser = APIClient(enforce_csrf_checks=True)
+        browser.force_login(self.host)
+        self.assertContains(browser.get("/"), self.room["name"])
+        room_url = f'/rooms/{self.room["id"]}/'
+        self.assertContains(browser.get(room_url), "미션 만들기")
+        fix = {k: v for k, v in GPS_FIX.items() if k != "location_mocked"}
+        data = {"name": "PC 위치 미션", "gps_enabled": True, "allow_browser_location": True, **fix}
+        url = PREFIX + f'rooms/{self.room["id"]}/missions/'
+        self.assertEqual(browser.post(url, data, format="json").status_code, 403)
+        csrf = {"HTTP_X_CSRFTOKEN": browser.cookies["csrftoken"].value}
+        mission = browser.post(url, data, format="json", **csrf).json()["id"]
+        camera = f"{room_url}{mission}/register/"
+        self.assertContains(browser.get(camera), "카메라 켜고 시작")
+        link = PREFIX + f"missions/{mission}/sessions/"
+        capture = {"purpose":"register", "offer": OFFER, **fix}
+        session_id = browser.post(link, capture, format="json", **csrf).json()["id"]
+        session = CaptureSession.objects.get(pk=session_id)
+        self.assertIsNone(session.location_mocked)
+        self.assertIsNone(check_location(session))
+        strict = self.mission(gps_enabled=True, **GPS_FIX)
+        self.assertEqual(browser.post(PREFIX + f"missions/{strict}/sessions/", capture, format="json", **csrf).status_code, 409)
+        browser.force_login(self.participant)
+        self.assertNotContains(browser.get(room_url), "미션 만들기")
+        self.assertEqual(browser.get(camera).status_code, 404)
+        self.assertEqual(browser.get(f"{room_url}{mission}/verify/").status_code, 404)
+        self.answer(session_id)
+        self.result(session_id, "registered")
+        self.assertContains(browser.get(f"{room_url}{mission}/verify/"), "카메라 켜고 시작")
+        browser.force_login(self.outsider)
+        self.assertEqual(browser.get(room_url).status_code, 404)
+
+    def session(self, client, mission, purpose, **options):
+        response = client.post(PREFIX + f"missions/{mission}/sessions/", {
+            "purpose": purpose, "offer": OFFER, **options,
+        }, format="json")
+        self.assertEqual(response.status_code, 201, response.content)
+        return response.json()["id"]
+
+    def answer(self, session):
+        result = self.edge.post(PREFIX + f"edge/sessions/{session}/answer/", ANSWER, format="json")
+        self.assertEqual(result.status_code, 200, result.content)
+
+    def result(self, session, status, reason="확인", image=True):
+        payload = {"status": status, "reason": reason, "metrics": '{"views": 3}'}
+        if image:
+            payload["image"] = SimpleUploadedFile("representative.jpg", jpeg(), content_type="image/jpeg")
+        if status == "registered":
+            payload["target"] = SimpleUploadedFile("target.npz", npz_fixture())
+        return self.edge.post(PREFIX + f"edge/sessions/{session}/result/", payload, format="multipart")
+
+    def register_target(self, mission, **location):
+        session = self.session(self.client, mission, "register", **location)
+        self.answer(session)
+        outcome = self.result(session, "registered")
+        self.assertEqual(outcome.status_code, 200, outcome.content)
+        self.assertEqual(outcome.json()["status"], "registered", outcome.content)
+        return outcome.json()["id"]
+
+    def test_account_key_authentication_and_revocation(self):
+        client = APIClient()
+        response = client.post(PREFIX + "auth/register/", {
+            "username": "new-member", "password": "Ni6Uz7Fr23!68D",
+        }, format="json")
+        self.assertEqual(response.status_code, 201)
+        client.credentials(HTTP_AUTHORIZATION=f'Token {response.json()["token"]}')
+        self.assertEqual(client.get(PREFIX + "auth/me/").json(), {"username": "new-member"})
+        self.assertEqual(client.post(PREFIX + "auth/logout/").status_code, 204)
+        self.assertEqual(client.get(PREFIX + "rooms/").status_code, 401)
+        response = client.post(PREFIX + "auth/login/", {
+            "username": "new-member", "password": "Ni6Uz7Fr23!68D",
+        }, format="json")
+        self.assertEqual(response.status_code, 200)
+
+    def test_members_see_registration_photo_and_only_opted_in_map_center(self):
+        route = PREFIX + f'rooms/{self.room["id"]}/missions/'
+        local = self.mission()
+        gps = self.mission(gps_enabled=True, radius_m=100, **GPS_FIX)
+        self.register_target(local)
+        photo = self.register_target(gps, **GPS_FIX)
+        rows = {item["id"]: item for item in self.member_client.get(route).json()}
+        self.assertIsNone(rows[local]["map_center"])
+        self.assertEqual(rows[gps]["map_center"], {k: GPS_FIX[k] for k in ("latitude", "longitude")})
+        self.assertEqual(rows[gps]["radius_m"], 100)
+        self.assertIsNone(rows[gps]["pending_reviews"])
+        url = rows[gps]["reference_image_url"]
+        self.assertEqual(url, reverse("image-file", args=[photo]))
+        self.assertEqual(self.member_client.get(url).content, jpeg())
+        self.assertEqual(self.outsider_client.get(route).status_code, 404)
+        self.assertEqual(self.outsider_client.get(url).status_code, 404)
+
+    def test_registration_and_repeatable_approval_yield_one_completion(self):
+        mission = self.mission()
+        self.register_target(mission)
+        session = self.session(self.member_client, mission, "verify")
+        self.assertEqual(self.client.get(PREFIX + f"sessions/{session}/").status_code, 404)
+        self.assertEqual(self.member_client.get(PREFIX + "edge/pending/").status_code, 403)
+        pending = self.edge.get(PREFIX + "edge/pending/").json()
+        self.assertEqual([row["id"] for row in pending], [session])
+        self.assertEqual(self.edge.get(pending[0]["target_url"]).content, npz_fixture())
+        self.answer(session)
+        state = self.member_client.get(PREFIX + f"sessions/{session}/").json()
+        self.assertEqual(state["status"], "active")
+        self.assertEqual(state["answer"], ANSWER)
+        first = self.result(session, "approved")
+        self.assertEqual(first.status_code, 200, first.content)
+        self.assertEqual(first.json()["metrics"], {"views": 3})
+        self.assertEqual(self.result(session, "approved").json()["id"], first.json()["id"])
+        self.assertEqual(self.result(session, "approved", "다른 판정 사유").status_code, 409)
+        new_session = self.session(self.member_client, mission, "verify")
+        self.answer(new_session)
+        self.assertEqual(self.result(new_session, "approved").status_code, 200)
+        self.assertEqual(Completion.objects.filter(mission_id=mission, user=self.participant).count(), 1)
+        image_url = first.json()["image_url"]
+        self.assertEqual(self.client.get(image_url).content, jpeg())
+        self.assertEqual(self.member_client.get(image_url).status_code, 200)
+        self.assertEqual(self.outsider_client.get(image_url).status_code, 404)
+        progress = self.client.get(PREFIX + f'rooms/{self.room["id"]}/progress/').json()
+        self.assertIn({"mission_id": mission, "username": "member", "completed": True}, progress)
+
+    def test_gps_gate_and_host_review(self):
+        mission = self.mission(gps_enabled=True, radius_m=50, **GPS_FIX)
+        self.register_target(mission, **GPS_FIX)
+        far = self.session(self.member_client, mission, "verify", **{**GPS_FIX, "latitude": 38.0})
+        self.answer(far)
+        self.assertEqual(self.result(far, "approved").json()["status"], "rejected")
+        close = self.session(self.member_client, mission, "verify", **GPS_FIX)
+        self.answer(close)
+        pending = self.result(close, "review").json()
+        self.assertEqual(pending["status"], "review")
+        self.assertFalse(Completion.objects.exists())
+        route = PREFIX + f'attempts/{pending["id"]}/review/'
+        self.assertEqual(self.member_client.post(route, {"approved": True}, format="json").status_code, 403)
+        reviewed = self.client.post(route, {"approved": True}, format="json").json()
+        self.assertEqual(reviewed["status"], "approved")
+        self.assertEqual(reviewed["object_result"]["status"], "review")
+        self.assertEqual(self.client.post(route, {"approved": False}, format="json").status_code, 409)
+        self.assertEqual(Completion.objects.count(), 1)
+
+    def test_origin_requires_recent_precise_location(self):
+        route = PREFIX + f'rooms/{self.room["id"]}/missions/'
+        options = {"name": "위치 검사 미션", "gps_enabled": True, "radius_m": 50, **GPS_FIX}
+        cases = (
+            {"accuracy_m": None}, {"location_mocked": None}, {"location_mocked": True},
+            {"location_age_ms": 30_001}, {"accuracy_m": 30.01}, {"radius_m": 10, "accuracy_m": 10},
+        )
+        for change in cases:
+            with self.subTest(change=change):
+                response = self.client.post(route, {**options, **change}, format="json")
+                self.assertEqual(response.status_code, 400, response.content)
+        self.assertFalse(Mission.objects.exists())
+        mission = self.mission(gps_enabled=True, **{**GPS_FIX, "location_age_ms": 30_000, "accuracy_m": 30})
+        self.assertEqual(Mission.objects.get(pk=mission).center_accuracy_m, 30)
+
+    def test_target_cannot_register_outside_the_geofence(self):
+        mission = self.mission(gps_enabled=True, **GPS_FIX)
+        outside = self.session(self.client, mission, "register", **{**GPS_FIX, "latitude": 37.501})
+        self.answer(outside)
+        for _ in range(2):
+            response = self.result(outside, "registered")
+            self.assertEqual(response.status_code, 200, response.content)
+            self.assertEqual(response.json()["status"], "rejected", response.content)
+        self.assertEqual(Attempt.objects.filter(session_id=outside).count(), 1)
+        self.assertFalse(TargetVersion.objects.filter(mission_id=mission).exists())
+        verify = self.member_client.post(PREFIX + f"missions/{mission}/sessions/", {
+            "purpose": "verify", "offer": OFFER, **GPS_FIX,
+        }, format="json")
+        self.assertEqual(verify.status_code, 409)
+        self.register_target(mission, **GPS_FIX)
+        self.assertEqual(TargetVersion.objects.filter(mission_id=mission).count(), 1)
+
+    def test_location_errors_block_approval_and_review(self):
+        mission = self.mission(gps_enabled=True, **GPS_FIX)
+        self.register_target(mission, **GPS_FIX)
+        cases = (
+            ({}, "retry", "위치를 가져온"),
+            ({**GPS_FIX, "location_age_ms": None}, "retry", "불완전"),
+            ({**GPS_FIX, "location_mocked": True}, "retry", "모의 위치"),
+            ({**GPS_FIX, "location_age_ms": 30_001}, "retry", "오래된"),
+            ({**GPS_FIX, "accuracy_m": 35}, "retry", "정확한 위치"),
+            ({**GPS_FIX, "latitude": 37.50040}, "retry", "경계"),
+            ({**GPS_FIX, "latitude": 37.50100}, "rejected", "범위를 벗어났습니다"),
+        )
+        for fix, status, reason in cases:
+            with self.subTest(fix=fix):
+                session = self.session(self.member_client, mission, "verify", **fix)
+                self.answer(session)
+                for outgoing in ("review", "review"):
+                    response = self.result(session, outgoing)
+                    self.assertEqual(response.status_code, 200, response.content)
+                    self.assertEqual(response.json()["status"], status, response.content)
+                    self.assertIn(reason, response.json()["reason"])
+                review_route = PREFIX + f'attempts/{response.json()["id"]}/review/'
+                self.assertEqual(self.client.post(review_route, {"approved": True}, format="json").status_code, 409)
+        self.assertFalse(Completion.objects.filter(mission_id=mission).exists())
+
+    def test_old_review_without_fix_metadata_cannot_become_completion(self):
+        mission = self.mission(gps_enabled=True, **GPS_FIX)
+        self.register_target(mission, **GPS_FIX)
+        session = self.session(self.member_client, mission, "verify", **GPS_FIX)
+        self.answer(session)
+        pending = self.result(session, "review").json()
+        CaptureSession.objects.filter(pk=session).update(location_age_ms=None, location_mocked=None)
+        route = PREFIX + f'attempts/{pending["id"]}/review/'
+        self.assertEqual(self.client.post(route, {"approved": True}, format="json").status_code, 409)
+        self.assertFalse(Completion.objects.filter(mission_id=mission).exists())
+
+    def test_video_verdict_is_preserved_while_location_only_gates_mission_completion(self):
+        mission = self.mission(gps_enabled=True, **GPS_FIX)
+        self.register_target(mission, **GPS_FIX)
+        cases = (
+            ("approved", {}, "unverified", "retry"),
+            ("approved", {**GPS_FIX, "latitude": 38.0}, "outside", "rejected"),
+            ("rejected", GPS_FIX, "passed", "rejected"),
+            ("review", GPS_FIX, "passed", "review"),
+            ("retry", GPS_FIX, "passed", "retry"),
+            ("approved", GPS_FIX, "passed", "approved"),
+        )
+        for video_status, fix, location_status, mission_status in cases:
+            with self.subTest(video=video_status, location=location_status):
+                session = self.session(self.member_client, mission, "verify", **fix)
+                pending = self.edge.get(PREFIX + "edge/pending/").json()
+                self.assertEqual(set(pending[0]), {"id", "purpose", "offer", "mission_name", "target_url"})
+                self.answer(session)
+                reason = f"Edge 영상 결과 {video_status}"
+                response = self.result(session, video_status, reason).json()
+                self.assertNotIn("location_result", response)
+                result = self.member_client.get(PREFIX + f"sessions/{session}/").json()
+                self.assertEqual(result["status"], mission_status)
+                self.assertEqual(result["object_result"]["status"], video_status)
+                self.assertEqual(result["object_result"]["reason"], reason)
+                self.assertEqual(result["location_result"]["status"], location_status)
+                history = self.member_client.get(PREFIX + f"missions/{mission}/attempts/").json()
+                saved = next(attempt for attempt in history if attempt["id"] == response["id"])
+                self.assertEqual(saved["object_result"], result["object_result"])
+                self.assertEqual(saved["location_result"], result["location_result"])
+                self.assertEqual(Completion.objects.filter(attempt_id=response["id"]).exists(),
+                                 mission_status == "approved")
+
+    def test_only_host_can_request_closeup_registration_and_edge_receives_the_mode(self):
+        mission = self.mission()
+        route = PREFIX + f"missions/{mission}/sessions/"
+        detail = {"purpose": "register", "offer": OFFER, "framing": "detail"}
+        self.assertEqual(self.member_client.post(route, detail, format="json").status_code, 403)
+        self.assertEqual(self.client.post(route, {**detail, "purpose": "verify"}, format="json").status_code, 400)
+        standard_id = self.session(self.client, mission, "register")
+        detail_id = self.session(self.client, mission, "register", framing="detail")
+        self.assertNotEqual(standard_id, detail_id)
+        self.assertEqual(self.session(self.client, mission, "register", framing="detail"), detail_id)
+        pending = self.edge.get(PREFIX + "edge/pending/").json()
+        self.assertEqual([(job["id"], job["framing"]) for job in pending], [(detail_id, "detail")])
+
+    def test_gps_off_discards_coordinates_and_accepts_matching_target(self):
+        mission = self.mission(**GPS_FIX)
+        self.register_target(mission, **GPS_FIX)
+        fix = {**GPS_FIX, "location_age_ms": 60_000, "location_mocked": True}
+        session = self.session(self.member_client, mission, "verify", **fix)
+        state = CaptureSession.objects.get(pk=session)
+        self.assertIsNone(state.latitude)
+        self.assertIsNone(state.location_age_ms)
+        self.assertIsNone(state.location_mocked)
+        self.answer(session)
+        self.assertEqual(self.result(session, "approved").json()["status"], "approved")
+        outcome = self.member_client.get(PREFIX + f"sessions/{session}/").json()
+        self.assertEqual(outcome["object_result"]["status"], "approved")
+        self.assertEqual(outcome["location_result"]["status"], "not_required")
+
+    def test_cancellation_expiry_and_private_room_scope(self):
+        mission = self.mission()
+        self.assertEqual(self.member_client.get(PREFIX + f'rooms/{self.room["id"]}/missions/').json(), [])
+        self.assertEqual(self.member_client.post(PREFIX + f"missions/{mission}/sessions/", {
+            "offer": OFFER, "purpose": "register",
+        }, format="json").status_code, 403)
+        session = self.session(self.client, mission, "register")
+        path = PREFIX + f"sessions/{session}/cancel/"
+        self.assertEqual(self.outsider_client.post(path).status_code, 404)
+        self.assertEqual(self.client.post(path).json()["status"], "failed")
+        self.assertEqual(self.edge.get(PREFIX + "edge/pending/").json(), [])
+        session = self.session(self.client, mission, "register")
+        self.answer(session)
+        CaptureSession.objects.filter(pk=session).update(expires_at=timezone.now() - timedelta(minutes=1))
+        self.assertEqual(self.result(session, "registered").status_code, 409)
+        self.assertFalse(TargetVersion.objects.exists())
+        self.assertFalse(Attempt.objects.exists())
+
+    def test_authenticated_image_blog_renders_and_uses_protected_image(self):
+        mission = self.mission()
+        attempt_id = self.register_target(mission)
+        client = APIClient()
+        self.assertEqual(client.get("/").status_code, 302)
+        client.force_login(self.host)
+        response = client.get("/")
+        self.assertContains(response, "안내판 5671")
+        self.assertContains(response, f"/api/v1/images/{attempt_id}/file/")
+        self.assertContains(client.get(f"/records/{attempt_id}/"), "목표 등록 완료")

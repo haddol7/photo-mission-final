@@ -1,0 +1,282 @@
+"""Receive a WebRTC camera stream and send mission guidance over SCTP."""
+
+import asyncio
+import json
+import logging
+import os
+from uuid import UUID
+import numpy as np
+
+from aiortc import RTCConfiguration, RTCIceServer, RTCPeerConnection, RTCSessionDescription
+from aiortc.mediastreams import MediaStreamError
+
+from capture import MAX_ARTIFACT_SIZE, Guide, Outcome, Registration, Target, Verification
+from matching import parse_region
+from server import ApiError
+
+
+log = logging.getLogger(__name__)
+MAX_SESSION_SECONDS = 125
+OFFER_TIMEOUT_SECONDS = 25
+MAX_FRAME_AGE = 2.0
+CONTROL_CHANNEL = "mission"
+
+
+class RegistrationPace:
+    """Keep adjacent views close; suggest a wider step after prolonged stagnation."""
+
+    def __init__(self):
+        self.views = None
+        self.since = None
+
+    def scale(self, guide, now):
+        if guide.ready or guide.direction not in ('right', 'left', 'up', 'down'):
+            return 1.
+        if guide.captured_views != self.views or now < self.since:
+            self.since = now
+        elif now - self.since >= 4.:
+            # Give one larger movement a chance, then look for nearby references again.
+            self.since = now
+            return 1.
+        self.views = guide.captured_views
+        return .5
+
+
+def rtc_configuration():
+    urls = os.environ.get("EDGE_ICE_URLS", "stun:stun.l.google.com:19302")
+    username = os.environ.get("EDGE_ICE_USERNAME")
+    credential = os.environ.get("EDGE_ICE_CREDENTIAL")
+    servers = [
+        RTCIceServer(url, username=username, credential=credential)
+        if url.startswith(("turn:", "turns:")) else RTCIceServer(url)
+        for item in urls.split(",") if (url := item.strip())
+    ]
+    return RTCConfiguration(iceServers=servers)
+
+
+class CaptureConnection:
+    def __init__(self, api, publisher, pending, configuration):
+        self.api = api
+        self.publisher = publisher
+        self.session_id = str(UUID(str(pending["id"])))
+        self.purpose = pending["purpose"]
+        self.framing = pending.get("framing", "auto")
+        self.offer = pending["offer"]
+        self.target_url = pending.get("target_url")
+        self.connection = RTCPeerConnection(configuration)
+        self.channel = None
+        self.capture = None
+        self.receive_task = None
+        self.latest_frame = None
+        self.framing_sent = False
+        self.registration_pace = RegistrationPace()
+        self.next_region = None
+        self.frame_count = 0
+        self.seq = 0
+        self.last_guide = None
+        self.last_guidance = 0
+        self.finished = asyncio.Event()
+        self.lost = asyncio.Event()
+        self.remote_ended = asyncio.Event()
+        self.bind_peer_events()
+
+    def bind_peer_events(self):
+        @self.connection.on("track")
+        def on_track(track):
+            if track.kind == "video" and self.receive_task is None:
+                self.receive_task = asyncio.create_task(self.receive(track))
+
+        @self.connection.on("datachannel")
+        def on_channel(channel):
+            if channel.label != CONTROL_CHANNEL or self.channel is not None:
+                channel.close()
+                return
+            self.channel = channel
+            channel.on("message", self.on_message)
+
+        @self.connection.on("connectionstatechange")
+        async def state_changed():
+            state = self.connection.connectionState
+            log.info("session=%s transport=%s", self.session_id, state)
+            if state in ("failed", "closed"):
+                self.lost.set()
+
+    def on_message(self, message):
+        if self.finished.is_set() or len(message) > 1024:
+            return
+        try:
+            data = json.loads(message)
+            kind = data.get("type") if isinstance(data, dict) else None
+            if kind == "finish":
+                self.finished.set()
+            elif kind == "roi" and self.purpose == "register":
+                self.next_region = parse_region(data[key] for key in ("x", "y", "w", "h"))
+        except (ValueError, TypeError, KeyError) as error:
+            log.debug("session=%s ignored control message: %s", self.session_id, type(error).__name__)
+
+    async def receive(self, track):
+        loop = asyncio.get_running_loop()
+        try:
+            while True:
+                frame = await track.recv()
+                self.frame_count += 1
+                self.latest_frame = self.frame_count, loop.time(), frame
+                if (not self.framing_sent and self.last_guide is None
+                        and self.channel is not None and self.channel.readyState == "open"):
+                    gray = frame.reformat(width=64, height=48, format="gray").to_ndarray()
+                    high = np.percentile(gray[12:36, 16:48], 90)
+                    reason = ("화면 중앙이 어둡습니다. 물체에 빛이 닿도록 해 주세요." if high < 45
+                              else "영상이 도착했습니다. 물체를 중앙에 두고 첫 안내를 기다려 주세요.")
+                    self.framing_sent = self.send(dict(type="framing", session_id=self.session_id,
+                                                       source_frame_id=self.frame_count, reason=reason))
+                if self.frame_count == 1:
+                    log.info("session=%s live first frame %sx%s", self.session_id, frame.width, frame.height)
+        except MediaStreamError:
+            pass
+
+    def send(self, data):
+        if self.channel is None or self.channel.readyState != "open":
+            return False
+        self.channel.send(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+        return True
+
+    def guide(self, guide, frame_id, now):
+        scale = self.registration_pace.scale(guide, now) if self.purpose == 'register' else 1.
+        if (guide, scale) == self.last_guide and now - self.last_guidance < 1.0:
+            return
+        reason = guide.reason
+        if self.purpose == 'register' and guide.direction in ('right','left','up','down') and not guide.ready:
+            reason += (" 한 번에 짧은 거리만 움직여 주세요." if scale < 1.
+                       else " 같은 면이 반복됩니다. 이번에는 이동 폭을 조금 늘려 주세요.")
+        self.seq += 1
+        if self.send({
+            "type": "guide",
+            "session_id": self.session_id,
+            "seq": self.seq,
+            "source_frame_id": frame_id,
+            "direction": guide.direction,
+            "reason": reason,
+            "motion_scale": scale,
+            "ready": guide.ready,
+            "captured_views": guide.captured_views,
+            "required_views": guide.required_views,
+            "ttl_ms": 2000,
+        }):
+            self.last_guide = (guide, scale)
+            self.last_guidance = now
+
+    async def watch_session(self):
+        while True:
+            await asyncio.sleep(20)
+            try:
+                state = await self.api.status(self.session_id)
+            except ApiError as error:
+                if error.status == 404:
+                    self.remote_ended.set()
+                if error.blocked or self.remote_ended.is_set():
+                    return
+                continue
+            if isinstance(state, dict) and state.get("status") not in ("active", "pending"):
+                self.remote_ended.set()
+                return
+
+    async def create_answer(self):
+        if not isinstance(self.offer, dict) or self.offer.get("type") != "offer":
+            raise ValueError("Expected an SDP offer")
+        sdp = self.offer["sdp"]
+        if not isinstance(sdp, str) or len(sdp) > 96_000:
+            raise ValueError("Invalid SDP offer")
+        await self.connection.setRemoteDescription(RTCSessionDescription(sdp, "offer"))
+        await self.connection.setLocalDescription(await self.connection.createAnswer())
+        return self.connection.localDescription
+
+    async def initialize_capture(self):
+        if self.purpose == "register":
+            self.capture = Registration(framing=self.framing)
+        elif self.purpose == "verify" and self.target_url:
+            content = await self.api.call("GET", self.target_url, download_limit=MAX_ARTIFACT_SIZE)
+            self.capture = Verification(await asyncio.to_thread(Target.decode, content))
+        else:
+            raise ValueError("Capture does not have a supported purpose or target")
+
+    def analyze(self, video):
+        _, timestamp, frame = video
+        return self.capture.observe(frame.to_ndarray(format="bgr24"), timestamp)
+
+    async def capture_result(self):
+        previous_frame = 0
+        loop = asyncio.get_running_loop()
+        start = loop.time()
+        next_sample = start
+        while not (self.finished.is_set() or self.lost.is_set() or self.remote_ended.is_set()):
+            now = loop.time()
+            if now - start >= MAX_SESSION_SECONDS:
+                return Outcome("retry", "촬영 시간이 끝났습니다. 다시 시작해 주세요.")
+            region, self.next_region = self.next_region, None
+            if region is not None:
+                if region != self.capture.region:
+                    self.registration_pace = RegistrationPace()
+                self.capture.set_region(region)
+            video = self.latest_frame
+            if video is not None and now - video[1] > MAX_FRAME_AGE:
+                self.guide(Guide("hold", "새 영상이 도착하면 안내를 계속합니다."), 0, now)
+            elif video is not None and video[0] != previous_frame and now >= next_sample:
+                previous_frame = video[0]
+                result = await asyncio.to_thread(self.analyze, video)
+                display_at = loop.time()
+                if display_at - video[1] <= MAX_FRAME_AGE and not self.remote_ended.is_set():
+                    self.guide(result, previous_frame, display_at)
+                next_sample = now + 0.22
+            elif self.latest_frame is None and now - start > 3:
+                self.guide(Guide("hold", "카메라 영상 연결을 기다리는 중입니다."), 0, now)
+            await asyncio.sleep(0.04)
+        if self.remote_ended.is_set():
+            return None
+        if self.finished.is_set() and self.latest_frame is not None:
+            video = self.latest_frame
+            if loop.time() - video[1] > MAX_FRAME_AGE:
+                return Outcome("retry", "최근 영상이 도착하지 않았습니다. 다시 촬영해 주세요.")
+            if (self.purpose == "verify" or self.framing == "detail") and video[0] != previous_frame:
+                await asyncio.to_thread(self.analyze, video)
+            return await asyncio.to_thread(self.capture.finish)
+        return Outcome("retry", "영상 연결이 끊어졌습니다. 다시 촬영해 주세요.")
+
+    async def run(self):
+        monitor = None
+        try:
+            async with asyncio.timeout(OFFER_TIMEOUT_SECONDS):
+                answer = await self.create_answer()
+            await self.api.answer(self.session_id, answer)
+            try:
+                await self.initialize_capture()
+                monitor = asyncio.create_task(self.watch_session())
+                outcome = await self.capture_result()
+            except Exception as error:
+                log.error("session=%s analysis error: %s", self.session_id, type(error).__name__)
+                outcome = Outcome("failed", "분석을 시작하거나 완료할 수 없습니다.")
+            if outcome is None:
+                return
+            try:
+                response = await self.publisher.publish(self.session_id, outcome)
+            except ApiError as error:
+                log.warning("session=%s publication: %s", self.session_id, error)
+                self.send({
+                    "type": "result", "session_id": self.session_id,
+                    "status": "pending" if error.retryable else "failed",
+                    "reason": "서비스 저장을 기다리는 중입니다." if error.retryable else "결과를 저장하지 못했습니다.",
+                })
+                return
+            self.send({
+                "type": "result", "session_id": self.session_id,
+                "status": response["status"], "reason": response.get("reason", outcome.reason),
+            })
+            if self.channel is not None and self.channel.readyState == "open":
+                await asyncio.sleep(0.4)
+        except (TimeoutError, ValueError, ApiError) as error:
+            log.warning("session=%s negotiation failed: %s", self.session_id, type(error).__name__)
+        finally:
+            tasks = [task for task in (monitor, self.receive_task) if task is not None]
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            await self.connection.close()

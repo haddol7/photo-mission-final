@@ -1,0 +1,17 @@
+{% extends 'missions/base.html' %}
+{% block title %}로그인 · 사진 미션{% endblock %}
+{% block content %}
+<section class="login">
+    <h1>로그인</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}<p class="error" role="alert">사용자 이름과 비밀번호를 확인해 주세요.</p>{% endif %}
+        <label for="id_username">사용자 이름</label>
+        {{ form.username }}
+        <label for="id_password">비밀번호</label>
+        {{ form.password }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">로그인</button>
+    </form>
+</section>
+{% endblock %}

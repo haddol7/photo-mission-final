@@ -1,0 +1,41 @@
+Optional foreground segmentation runtime
+
+MobileSAM
+Official project: https://github.com/ChaoningZhang/MobileSAM
+Authors: Chaoning Zhang and the MobileSAM contributors
+Source commit: f706ad9c4eb7f219c00d9050e46328518ffb65d2
+Distribution version: 1.0
+License: Apache License 2.0, as included in the original repository LICENSE.
+License text: https://github.com/ChaoningZhang/MobileSAM/blob/f706ad9c4eb7f219c00d9050e46328518ffb65d2/LICENSE
+Paper: Faster Segment Anything: Towards Lightweight SAM for Mobile Applications
+https://arxiv.org/abs/2306.14289
+
+We reuse the pretrained vit_t image encoder and SAM prompt/mask decoder. We do
+not train or fine-tune a model. The checkpoint is downloaded separately from
+the official repository. Source and checkpoint integrity are checked before use.
+The upstream source and weights are not embedded in this project source tree.
+Keep the upstream license and notices with any later distribution of those files.
+
+Fixed source archive SHA256:
+bdcd4f3fa3b906d502439f6694a5e29b3faaf3f3a768d1c2f4633e0c7e71c4e9
+Official mobile_sam.pt SHA256:
+6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f
+
+Project-written integration:
+foreground.py uses user framing, RGB-only proposals, prior-shape ranking,
+failure handling, source/model integrity checks and content-addressed caching.
+object_matching.py extracts features and colors only inside RGB-derived masks.
+The pretrained mask output is not proof of identity or physical presence.
+
+Supporting runtime dependencies and their upstream licenses:
+PyTorch 2.6.0+cpu: https://github.com/pytorch/pytorch (BSD-style)
+TorchVision 0.21.0+cpu: https://github.com/pytorch/vision (BSD 3-Clause)
+timm 1.0.31: https://github.com/huggingface/pytorch-image-models (Apache 2.0)
+einops 0.8.2: https://github.com/arogozhnikov/einops (MIT)
+OpenCV: https://github.com/opencv/opencv (Apache 2.0 for OpenCV 4.5+)
+NumPy: https://github.com/numpy/numpy (BSD 3-Clause)
+
+This optional runtime runs on the Python Edge. It does not add a model server,
+paid API, PythonAnywhere worker, training requirement or Windows Python package
+installation. Public 3D benchmark asset provenance is recorded separately in
+the benchmark manifest and is not a MobileSAM training-data claim.

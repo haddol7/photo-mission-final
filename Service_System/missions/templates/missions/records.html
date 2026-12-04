@@ -1,0 +1,45 @@
+{% extends 'missions/base.html' %}
+{% block title %}촬영 기록 · 사진 미션{% endblock %}
+{% block content %}
+{% load static %}
+<h1>내 미션방</h1>
+<div class="room-grid">
+{% for room in rooms %}
+    <a class="panel room-link" href="{% url 'mission-room' room.pk %}"><span class="eyeline">{{ room.get_kind_display }} / {% if room.owner_id == user.pk %}방장{% else %}팀원{% endif %}</span><h2>{{ room.name }}</h2><span>미션 보기 ›</span></a>
+{% empty %}<p>참여 중인 방이 없습니다. 방을 만들거나 초대 코드로 참여하세요.</p>{% endfor %}
+</div>
+<div class="options">
+    <details><summary>방 만들기</summary><form data-action="create-room">{% csrf_token %}
+    <label>방 이름<input name="name" maxlength="100" required></label><label>종류<select name="kind">{% for value,label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+    <button>방 만들기</button><output role="status"></output></form></details>
+    <details><summary>초대 코드로 참여</summary><form data-action="join">{% csrf_token %}
+    <label>초대 코드<input name="invite_code" maxlength="10" minlength="10" required></label><button>참여하기</button><output role="status"></output></form></details>
+</div>
+<script defer src="{% static 'missions/portal.js' %}"></script>
+<h2 id="records" class="section-title">촬영 기록</h2>
+{% if page %}
+    <div class="record-grid">
+        {% for record in page %}
+        <article class="record-card">
+            <a href="{% url 'record-detail' record.pk %}">
+                <img src="{% url 'image-file' record.pk %}" alt="{{ record.session.mission.title }} 대표 사진" loading="lazy">
+                <div class="card-copy">
+                    <h2>{{ record.session.mission.title }}</h2>
+                    <p class="metadata">{{ record.session.user.username }} <time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:'m.d H:i' }}</time></p>
+                    <span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% if page.has_other_pages %}
+        <nav class="pagination" aria-label="촬영 기록 페이지">
+            {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">이전</a>{% endif %}
+            <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}<a href="?page={{ page.next_page_number }}">다음</a>{% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <section class="empty-state">아직 촬영 기록이 없습니다. 미션방에서 목표물을 등록하거나 인증해 보세요.</section>
+{% endif %}
+{% endblock %}

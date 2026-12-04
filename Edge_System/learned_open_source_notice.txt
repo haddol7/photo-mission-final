@@ -1,0 +1,35 @@
+Learned local feature comparison runtime
+
+LightGlue official source
+https://github.com/cvg/LightGlue/tree/5a650c444718caffc2669dc0094cde908f42dd73
+Commit: 5a650c444718caffc2669dc0094cde908f42dd73
+Official pinned archive SHA256:
+c3f6b0b5b445aeade511bf1470255404a0094fefbdae9e2c599c03c8e3830a8b
+Installed Python source tree SHA256:
+8182c5cb46dd21e1e7c51cb789d77a5433c89f4d068d8b3eb4408d9fa0393771
+
+LightGlue implementation and pretrained ALIKED-LightGlue matcher weights are
+released under Apache License 2.0, copyright ETH Zurich.
+https://github.com/cvg/LightGlue/blob/5a650c444718caffc2669dc0094cde908f42dd73/LICENSE
+
+ALIKED feature detector implementation and pretrained detector weights were
+published under the BSD 3-Clause License, copyright Zhao Xiaoming.
+https://github.com/Shiaoming/ALIKED
+https://github.com/Shiaoming/ALIKED/blob/main/LICENSE
+The BSD notice is also retained in the unmodified official lightglue/aliked.py.
+
+The agent reuses these pretrained components without model training. Project
+work handles object masking, foreground-only feature coordinates, geometric
+verification, hypothesis integration and REST/WebRTC application flow.
+The official third-party inference code is installed without modification.
+
+The setup tool provisions only aliked-n16.pth and the ALIKED-LightGlue matcher
+checkpoint. It does not provision or instantiate SuperPoint weights. The
+official package retains other extractor modules and their original notices;
+this project's runtime does not claim those unused models under its scope.
+
+Full Apache and BSD license texts are copied to LICENSES in the private learned
+runtime directory by tools/setup_learned_runtime.py. Models, downloaded source
+and private runtime data are kept outside the source tree by default.
+No paid API is used by these local components. This notice does not assert
+general recognition accuracy or capture authenticity.

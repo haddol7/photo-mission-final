@@ -1,0 +1,29 @@
+{% extends 'missions/base.html' %}{% load static %}
+{% block title %}{{ room.name }} · 사진 미션{% endblock %}
+{% block content %}
+<a class="back" href="/">‹ 내 미션방</a>
+<header class="room-heading"><div><p class="eyeline">{{ room.get_kind_display }} / {% if host %}방장{% else %}팀원{% endif %}</p><h1>{{ room.name }}</h1></div>
+{% if host and room.kind != 'personal' %}<p>초대 코드 <strong>{{ room.invite_code }}</strong></p>{% endif %}</header>
+{% if host and not room.closed %}
+<details class="panel"><summary>미션 만들기</summary><form data-action="mission" data-room="{{ room.pk }}">{% csrf_token %}
+<label>미션 이름<input name="name" maxlength="120" required placeholder="어떤 물건을 찾을까요?"></label>
+<label>완료 조건 <small>(선택)</small><input name="condition" maxlength="500"></label>
+<label><input type="checkbox" name="gps_enabled"> 현재 위치에서만 인증</label>
+<label hidden>인증 반경 (m)<input type="number" name="radius_m" value="50" min="10" max="500"></label>
+<label hidden><input type="checkbox" name="allow_browser_location"> 브라우저 위치 허용 <small>PC는 모의 위치 여부를 확인할 수 없습니다. 기준 위치는 현재 PC에서 측정합니다.</small></label>
+<button>미션 만들기</button><output role="status"></output></form></details>
+{% endif %}
+<h2 class="section-title">미션</h2><div class="room-grid">
+{% for m in missions %}<article class="panel">
+{% if m.reference_image_url %}<img class="reference" src="{{ m.reference_image_url }}" alt="{{ m.name }} 기준 사진">{% endif %}
+<p class="eyeline">{% if m.status == 'closed' %}종료{% elif m.status == 'draft' %}목표 등록 대기{% elif m.completed %}인증 완료{% else %}진행 중{% endif %}{% if m.gps_enabled %} / 위치 인증 {{ m.radius_m }}m{% endif %}</p>
+<h2>{{ m.name }}</h2><p>{{ m.condition }}</p>
+{% if m.map_center %}<p><a href="https://www.openstreetmap.org/?mlat={{ m.map_center.latitude|stringformat:'f' }}&amp;mlon={{ m.map_center.longitude|stringformat:'f' }}" rel="noreferrer" target="_blank">기준 위치 지도 보기</a></p>{% endif %}
+<div class="actions">
+{% if m.status != 'closed' and host %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'register' %}">{% if m.status == 'draft' %}목표물 촬영{% else %}목표물 다시 등록{% endif %}</a>{% endif %}
+{% if m.status == 'active' %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'verify' %}">촬영해서 인증</a>{% endif %}
+</div>{% if m.pending_reviews %}<p>방장 확인 대기 {{ m.pending_reviews }}건</p>{% endif %}
+</article>{% empty %}<p>{% if host %}첫 미션을 만든 뒤 기준이 될 물체를 촬영하세요.{% else %}방장이 목표물을 등록하면 여기서 인증할 수 있습니다.{% endif %}</p>{% endfor %}
+</div><a class="back" href="/#records">전체 촬영 기록 보기</a>
+<script defer src="{% static 'missions/portal.js' %}"></script>
+{% endblock %}
