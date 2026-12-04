@@ -1,10 +1,11 @@
 from django.urls import path
 
-from . import api
+from . import api, web
 
 
 urlpatterns = [
     path("auth/register/", api.Register.as_view()),
+    path("auth/browser-register/", web.BrowserRegister.as_view(), name="browser-signup"),
     path("auth/login/", api.Login.as_view()),
     path("auth/logout/", api.Logout.as_view()),
     path("auth/me/", api.Me.as_view()),

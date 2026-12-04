@@ -12,6 +12,31 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const labels = {registered:"목표 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
 const arrows = {left:"←", right:"→", up:"↑", down:"↓", closer:"가까이"};
 let current = null;
+function iceConfiguration() {
+    const urls=document.querySelector("#turn-url").value.trim();
+    const username=document.querySelector("#turn-user").value.trim();
+    const credential=document.querySelector("#turn-password").value;
+    const iceServers=[{urls:"stun:stun.l.google.com:19302"}];
+    if (urls || username || credential) {
+        if (!/^turns?:[^\s/@?#]+(?:\?transport=(?:tcp|udp))?$/i.test(urls) || !username || !credential)
+            throw new Error("중계 서버의 TURN 주소, 사용자 이름과 비밀번호를 모두 확인해 주세요.");
+        iceServers.push({urls,username,credential});
+    }
+    return {iceServers};
+}
+const aim = cameraAim(video, message => {
+    if (!current || current.submitted || current.channel?.readyState !== "open") return false;
+    current.channel.send(JSON.stringify(message));
+    return true;
+}, () => {
+    finish.disabled = true;
+    guide.textContent = "";
+    if (current) clearTimeout(current.guideTimer);
+});
+function allowManualDecision(run) {
+    return !registering && !run.submitted && run.connected && aim.canFinish() &&
+        run.stream?.active && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+}
 
 function end(run, message, cancelServer = false) {
     if (current !== run) return;
@@ -20,7 +45,8 @@ function end(run, message, cancelServer = false) {
     run.stream?.getTracks().forEach(track => track.stop());
     run.pc?.close();
     video.srcObject = null;
-    guide.textContent = "";
+    aim.reset();
+    document.querySelector("#relay-fields").disabled=false;
     start.hidden = false;
     cancel.hidden = finish.hidden = true;
     finish.disabled = true;
@@ -35,22 +61,29 @@ function guidance(run, event) {
     if (msg.session_id !== run.id) return;
     if (msg.type === "result") {
         run.submitted = true;
+        aim.lock();
         guide.textContent = "";
         finish.disabled = true;
         statusLine.textContent = "서버에 저장된 결과를 확인하고 있습니다.";
+    } else if (msg.type === "candidates" && !run.submitted) {
+        aim.candidates(msg);
+        if (msg.source_frame_id > 0 && ["search","selected","center","unavailable"].includes(msg.mode))
+            statusLine.textContent = msg.mode === "search" ? "영상에서 물체를 찾고 있습니다." :
+                msg.mode === "selected" ? "선택한 영역에서 물체를 촬영하고 있습니다." : "화면 중앙에서 물체를 촬영하고 있습니다.";
+        if (allowManualDecision(run)) finish.disabled=false;
     } else if (msg.type === "framing" && !run.submitted && !run.seq) {
         statusLine.textContent = msg.reason;
     } else if (msg.type === "guide" && !run.submitted && msg.seq > run.seq) {
         run.seq = msg.seq;
         statusLine.textContent = msg.reason;
         guide.textContent = arrows[msg.direction] || "";
-        finish.disabled = registering && !msg.ready;
+        finish.disabled = !aim.canFinish() || (registering && !msg.ready);
         clearTimeout(run.guideTimer);
         run.guideTimer = setTimeout(() => {
             if (current !== run || run.submitted) return;
             guide.textContent = "";
-            finish.disabled = true;
-            statusLine.textContent = "다음 촬영 안내를 기다립니다.";
+            finish.disabled = !allowManualDecision(run);
+            statusLine.textContent = allowManualDecision(run) ? "추가로 촬영하거나 현재 영상으로 판정을 요청하세요." : "다음 촬영 안내를 기다립니다.";
         }, Math.min(5000, Math.max(250, msg.ttl_ms || 2000)));
     }
 }
@@ -58,11 +91,12 @@ function guidance(run, event) {
 async function capture(run) {
     if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection)
         throw new Error("카메라를 지원하는 브라우저에서 HTTPS 주소를 열어 주세요.");
-    const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15,max:24}}});
+    const ice=iceConfiguration();
+    const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"},width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15,max:24}}});
     if (current !== run) { stream.getTracks().forEach(track => track.stop()); return; }
     run.stream = stream;
     video.srcObject = stream;
-    const pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    const pc = new RTCPeerConnection(ice);
     run.pc = pc;
     stream.getVideoTracks().forEach(track => pc.addTrack(track, stream));
     const channel = pc.createDataChannel("mission");
@@ -71,6 +105,7 @@ async function capture(run) {
     channel.onopen = () => {
         if (current !== run) return;
         run.connected = true;
+        aim.open();
         statusLine.textContent = "영상이 연결됐습니다. 물체를 중앙에 맞춰 주세요.";
     };
     await pc.setLocalDescription(await pc.createOffer());
@@ -93,12 +128,13 @@ async function capture(run) {
         if (current !== run) return;
         if (Object.hasOwn(labels, state.status)) {
             end(run, [labels[state.status], state.reason].filter(Boolean).join(" · "));
-            results.hidden = !state.image_url;
+            if (state.record_url) results.href = state.record_url;
+            results.hidden = !state.record_url && !state.image_url;
             return;
         }
         if (state.answer && !pc.remoteDescription) await pc.setRemoteDescription(state.answer);
         if (!run.connected && Date.now() - began > 60000)
-            throw new Error("분석 PC와 연결되지 않았습니다. 클라우드용 분석 프로그램과 네트워크를 확인한 뒤 다시 시작하세요.");
+            throw new Error("분석 PC에 연결할 수 없습니다. 분석 프로그램 실행 상태를 확인하고, 다른 네트워크에서는 영상 중계 서버 설정을 확인하세요.");
         if (Date.now() - began > 190000) throw new Error("촬영 시간이 지났습니다. 다시 시작해 주세요.");
     }
 }
@@ -107,6 +143,7 @@ start.onclick = async () => {
     if (current) return;
     const run = {seq:0, submitted:false};
     current = run;
+    document.querySelector("#relay-fields").disabled=true;
     start.hidden = results.hidden = true;
     cancel.hidden = finish.hidden = false;
     finish.disabled = true;
@@ -120,12 +157,14 @@ start.onclick = async () => {
     }
 };
 finish.onclick = () => {
-    if (!current || finish.disabled || current.channel.readyState !== "open") return;
+    if (!current || finish.disabled || !aim.canFinish() || current.channel.readyState !== "open") return;
     current.channel.send(JSON.stringify({type:"finish"}));
     current.submitted = true;
+    aim.lock();
     finish.disabled = true;
     guide.textContent = "";
     statusLine.textContent = "촬영 결과를 확인하고 있습니다.";
 };
 cancel.onclick = () => { if (current) end(current, "촬영을 취소했습니다.", true); };
 window.addEventListener("pagehide", () => { if (current) end(current, "", true); });
+start.disabled=false;

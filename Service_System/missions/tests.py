@@ -10,6 +10,7 @@ from django.urls import reverse
 from django.utils import timezone
 from geographiclib.geodesic import Geodesic
 from PIL import Image
+from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient, APITestCase
 
 from .models import Attempt, CaptureSession, Completion, Mission, TargetVersion
@@ -108,7 +109,9 @@ class MissionFlowTests(APITestCase):
         url = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertEqual(browser.post(url, data, format="json").status_code, 403)
         csrf = {"HTTP_X_CSRFTOKEN": browser.cookies["csrftoken"].value}
-        mission = browser.post(url, data, format="json", **csrf).json()["id"]
+        created = browser.post(url, data, format="json", **csrf).json()
+        self.assertIs(created["allow_browser_location"], True)
+        mission = created["id"]
         camera = f"{room_url}{mission}/register/"
         self.assertContains(browser.get(camera), "카메라 켜고 시작")
         link = PREFIX + f"missions/{mission}/sessions/"
@@ -118,6 +121,8 @@ class MissionFlowTests(APITestCase):
         self.assertIsNone(session.location_mocked)
         self.assertIsNone(check_location(session))
         strict = self.mission(gps_enabled=True, **GPS_FIX)
+        cards = browser.get(url).json()
+        self.assertIs(next(m for m in cards if m["id"] == strict)["allow_browser_location"], False)
         self.assertEqual(browser.post(PREFIX + f"missions/{strict}/sessions/", capture, format="json", **csrf).status_code, 409)
         browser.force_login(self.participant)
         self.assertNotContains(browser.get(room_url), "미션 만들기")
@@ -392,3 +397,33 @@ class MissionFlowTests(APITestCase):
         self.assertContains(response, "안내판 5671")
         self.assertContains(response, f"/api/v1/images/{attempt_id}/file/")
         self.assertContains(client.get(f"/records/{attempt_id}/"), "목표 등록 완료")
+
+    def test_browser_signup_creates_a_session_with_csrf_and_without_an_android_key(self):
+        browser = APIClient(enforce_csrf_checks=True)
+        url = PREFIX + "auth/browser-register/"
+        signup = {"username": "web-player", "password": "Fixture-web-82@only"}
+        page = browser.get("/accounts/login/")
+        self.assertContains(page, 'data-action="signup" method="post"')
+        self.assertEqual(browser.post(url, signup, format="json").status_code, 403)
+        headers = {"HTTP_X_CSRFTOKEN": browser.cookies["csrftoken"].value}
+        created = browser.post(url, signup, format="json", **headers)
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.json(), {"username": signup["username"]})
+        self.assertEqual(browser.get(PREFIX + "auth/me/").json()["username"], signup["username"])
+        self.assertFalse(Token.objects.filter(user__username=signup["username"]).exists())
+
+    def test_web_progress_and_attempts_follow_membership_and_capture_permissions(self):
+        mission = self.mission()
+        base = f"/rooms/{self.room['id']}/"
+        records = f"{base}{mission}/records/"
+        member = APIClient()
+        member.force_login(self.participant)
+        self.assertEqual(member.get(records).status_code, 404)
+        photo = self.register_target(mission)
+        self.assertContains(member.get(base), 'href="'+records+'"')
+        self.assertContains(member.get(records), f"/records/{photo}/")
+        self.assertContains(member.get(base+"progress/"), "미완료")
+        self.assertNotContains(member.get(base), 'data-action="close"')
+        member.force_login(self.outsider)
+        self.assertEqual(member.get(base+"progress/").status_code, 404)
+        self.assertEqual(member.get(records).status_code, 404)

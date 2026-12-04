@@ -62,7 +62,7 @@ def mission_data(mission, user):
     photo_id = mission.photo_id
     return {
         "id": mission.pk, "name": mission.title, "condition": mission.condition,
-        "status": status, "gps_enabled": mission.gps_enabled,
+        "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
         "radius_m": mission.radius_m, "completed": mission.is_completed,
         "map_center": {"latitude": mission.latitude, "longitude": mission.longitude}
         if mission.gps_enabled and mission.latitude is not None and mission.longitude is not None else None,
@@ -99,7 +99,8 @@ def capture_data(request, session, *, include_conditions=True):
         outcome = attempt_data(request, session.attempt, include_conditions=include_conditions)
         response.update(status=outcome["status"], reason=outcome["reason"], image_url=outcome["image_url"])
         if include_conditions:
-            response.update(object_result=outcome["object_result"], location_result=outcome["location_result"])
+            response.update(object_result=outcome["object_result"], location_result=outcome["location_result"],
+                            record_url=reverse("record-detail", args=[outcome["id"]]))
     elif session.state == CaptureSession.State.CANCELLED:
         response.update(status="failed", reason="촬영을 취소했습니다.")
     elif session.expires_at <= timezone.now():
@@ -117,14 +118,18 @@ class Register(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "signup"
 
-    def post(self, request):
+    def create_account(self, request):
         data = inputs.cleaned(inputs.Registration, request.data)
         try:
             with transaction.atomic():
-                user = get_user_model().objects.create_user(**data)
-                token = Token.objects.create(user=user)
+                return get_user_model().objects.create_user(**data)
         except IntegrityError as exc:
             raise ValidationError({"username": "사용 중인 사용자 이름입니다."}) from exc
+
+    def post(self, request):
+        with transaction.atomic():
+            user = self.create_account(request)
+            token = Token.objects.create(user=user)
         return Response({"token": token.key, "username": user.get_username()}, status=201)
 
 
@@ -200,16 +205,20 @@ class RoomMissions(APIView):
         return Response(mission_data(mission, request.user), status=201)
 
 
+def room_progress(room):
+    mission_ids = list(room.missions.filter(targets__isnull=False).values_list("id", flat=True).distinct())
+    users = room.memberships.order_by("user__username").values_list("user_id", "user__username")
+    completion = set(Completion.objects.filter(mission__room=room).values_list("mission_id", "user_id"))
+    return [
+        {"username": username, "mission_id": mission_id, "completed": (mission_id, user_id) in completion}
+        for user_id, username in users for mission_id in mission_ids
+    ]
+
+
 class RoomProgress(APIView):
     def get(self, request, room_id):
         room = get_object_or_404(member_rooms(request.user), pk=room_id)
-        mission_ids = list(room.missions.filter(targets__isnull=False).values_list("id", flat=True).distinct())
-        users = room.memberships.order_by("user__username").values_list("user_id", "user__username")
-        completion = set(Completion.objects.filter(mission__room=room).values_list("mission_id", "user_id"))
-        return Response([
-            {"username": username, "mission_id": mission_id, "completed": (mission_id, user_id) in completion}
-            for user_id, username in users for mission_id in mission_ids
-        ])
+        return Response(room_progress(room))
 
 
 class MissionAttempts(APIView):

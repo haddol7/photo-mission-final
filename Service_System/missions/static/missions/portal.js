@@ -30,23 +30,41 @@ async function currentPosition() {
 
 for (const form of document.querySelectorAll("form[data-action]")) {
     const gps = form.elements.gps_enabled;
-    if (gps) gps.onchange = () => {
-        for (const name of ["radius_m", "allow_browser_location"]) form.elements[name].parentElement.hidden = !gps.checked;
-    };
+    if (gps) {
+        const submit=form.querySelector("button");
+        gps.onchange = () => {
+            for (const name of ["radius_m", "allow_browser_location"]) form.elements[name].parentElement.hidden = !gps.checked;
+            submit.textContent=gps.checked?"지도에서 위치 확인":"미션 만들기";
+        };
+        gps.onchange();submit.disabled=false;
+    }
     form.addEventListener("submit", async event => {
         event.preventDefault();
         const button = form.querySelector("button");
         const status = form.querySelector("output");
         if (button.disabled) return;
+        if (form.dataset.action === "close" && !window.confirm("이 미션의 등록과 인증을 종료할까요?")) return;
         button.disabled = true;
         status.textContent = "처리 중…";
         try {
-            if (form.dataset.action === "mission") {
+            if (form.dataset.action === "signup") {
+                await missionAPI("auth/browser-register/", {username: form.elements.username.value, password: form.elements.password.value});
+                form.reset();
+                location.assign("/");
+            } else if (form.dataset.action === "close") {
+                await missionAPI("missions/" + form.dataset.mission + "/close/", {});
+                location.reload();
+            } else if (form.dataset.action === "mission") {
                 const data = {name: form.elements.name.value, condition: form.elements.condition.value, gps_enabled: gps.checked};
                 if (gps.checked) {
                     status.textContent = "현재 기준 위치를 측정하고 있습니다.";
-                    Object.assign(data, await currentPosition(), {radius_m: Number(form.elements.radius_m.value),
-                        allow_browser_location: form.elements.allow_browser_location.checked});
+                    const fix=await currentPosition(),measuredAt=Date.now(),radius=Number(form.elements.radius_m.value);
+                    if (!gps.checked) throw new Error("GPS 설정이 변경되었습니다. 다시 시도해 주세요.");
+                    const confirmed=await missionMap.show(fix,radius,true);
+                    if (!confirmed) { status.textContent="";button.disabled=false;return; }
+                    fix.location_age_ms+=Math.max(0,Date.now()-measuredAt);
+                    if(fix.location_age_ms>30000)throw new Error("측정한 지 30초가 지났습니다. 기준 위치를 다시 확인하세요.");
+                    Object.assign(data, fix, {radius_m: radius, allow_browser_location: form.elements.allow_browser_location.checked});
                 }
                 await missionAPI("rooms/" + form.dataset.room + "/missions/", data);
                 location.reload();
@@ -63,3 +81,18 @@ for (const form of document.querySelectorAll("form[data-action]")) {
         }
     });
 }
+
+const share = document.querySelector("#share-room");
+if(share)share.onclick=async()=>{
+    const output=document.querySelector("#share-status"), code=share.dataset.code;
+    try {
+        if(navigator.share) {
+            await navigator.share({title:share.dataset.room,text:share.dataset.room+" 사진 미션 초대 코드 "+code});
+            output.textContent="공유했습니다.";
+        } else {
+            await navigator.clipboard.writeText(code);output.textContent="초대 코드를 복사했습니다.";
+        }
+    } catch(error){
+        output.textContent=error.name==="AbortError"?"":"초대 코드를 직접 복사하세요. "+code;
+    }
+};
