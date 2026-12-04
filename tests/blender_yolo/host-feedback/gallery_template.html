@@ -8,6 +8,10 @@ body{font-family:"Malgun Gothic",sans-serif;background:#f4f6f4}main{padding:clam
 @media(max-width:800px){#objects{grid-template-columns:repeat(2,minmax(0,1fr))}.filters select{max-width:160px}.filters{gap:7px}.wrap{grid-template-columns:minmax(0,1fr)}#refImg{max-width:190px;max-height:120px}#detail aside{grid-row:1}#back{padding:4px 10px}.roles{margin:8px 0}}
 .image-area{position:relative;display:inline-block;max-width:100%;vertical-align:middle;line-height:0}.image-area #hero{display:block;width:auto;height:auto;max-width:100%;max-height:min(47vh,460px)}#boxes{position:absolute;inset:0;pointer-events:none}.proposal{position:absolute;display:block;border:2px solid #ffcf4b;box-shadow:0 0 0 1px #5a3900}.proposal span{position:absolute;top:0;left:0;line-height:1.3;font:700 12px/1.3 sans-serif;background:#ffcf4b;color:#242014;padding:0 3px}#boxinfo{font-size:.88rem;color:#415b54}
 </style>
+<style>
+#pilot-links{display:grid;gap:.2em}#pilot-links .trail{margin-bottom:0}
+#boxes{overflow:hidden}.observation{position:absolute;border:2px dashed white;filter:drop-shadow(0 0 1px #111)}#source{overflow-wrap:anywhere}
+</style>
 <main><h1>사진 미션 테스트</h1><p>내부 3D 시뮬레이션 · 시험 @@COUNT@@건 · 원본 @@ORIGINALS@@장</p>
 <section id="home"><nav id="pilot-links" aria-label="YOLOv5 비교 재검증" hidden></nav><h2>물건 선택</h2><div id="objects"></div></section>
 <section id="list" hidden><div class="trail"><a href="#">모든 물건</a><h2 id="objectTitle"></h2></div><nav class="roles" id="roles" aria-label="촬영 역할"></nav><p id="rolesummary"></p>

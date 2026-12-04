@@ -1,0 +1,1546 @@
+{
+ "model": "CokeCan",
+ "manifest": "yolo-pilot/side/CokeCan/manifest.json",
+ "manifest_sha256": "d54986f159892f7cdb30597322754f4fb879199d59bbc1b444d009cefb28716e",
+ "registration": {
+  "status": "registered",
+  "reason": "9개 시점의 기준 특징을 등록했습니다.",
+  "metrics": {
+   "algorithm": "rootsift-framed-body-native-v6",
+   "views": 9,
+   "reference_spatial": true,
+   "background_excluded": true,
+   "minimum_segmentation_confidence": 0.8016256093978882,
+   "capture_profile": "framed-body-v6"
+  },
+  "trace": [
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/000.png",
+    "timestamp": 0.0,
+    "direction": "right",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 249.545,
+    "views": 1,
+    "accepted": true,
+    "sha256": "efb1beb86258747e37a84836b81a167c2e79fc4aa765e47ed3e8b0988fa3575c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/001.png",
+    "timestamp": 0.4,
+    "direction": "right",
+    "reason": "물체 관측 2/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 94.224,
+    "views": 2,
+    "accepted": true,
+    "sha256": "4148dfa21d4e5cf90b00686fa9103f27c13af480f1675721f3ad9a045832ab55"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/002.png",
+    "timestamp": 0.8,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 119.539,
+    "views": 3,
+    "accepted": true,
+    "sha256": "68f3fe81736bd11ddeeac6eeccf44a6d6288a52782805b6b37f2566414c7a22f"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/003.png",
+    "timestamp": 1.2,
+    "direction": "right",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 127.274,
+    "views": 4,
+    "accepted": true,
+    "sha256": "195b48a3eb10878f5b537f4581e6e03205f2ffa078d87eec678ec4abdb39570c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/004.png",
+    "timestamp": 1.6,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 143.102,
+    "views": 5,
+    "accepted": true,
+    "sha256": "b9d63871934a0564f93a0c4fe67e842d6c048217d0938858e9084f589f8299ee"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/005.png",
+    "timestamp": 2.0,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.356,
+    "views": 5,
+    "accepted": false,
+    "sha256": "7b15ed2fd9a8643a3732b3c3063371226695d043763ee23f5e46ac2444febeda"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/006.png",
+    "timestamp": 2.4,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 51.793,
+    "views": 5,
+    "accepted": false,
+    "sha256": "e5f3890153789052ad2c03e5c335382bc09c1443f92f2a9bedacac119ba0b037"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/007.png",
+    "timestamp": 2.8,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.718,
+    "views": 5,
+    "accepted": false,
+    "sha256": "1a5e33453bf1f5fe43d0c45d2eae1e4821e4b50072591b2dc5e9ab69ed7122dc"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/008.png",
+    "timestamp": 3.2,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.4,
+    "views": 5,
+    "accepted": false,
+    "sha256": "69cf21e09d6dcbc234570a37b9cabe634388b223a0d57aa764f0ed016e57187c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/009.png",
+    "timestamp": 3.6,
+    "direction": "none",
+    "reason": "물체 관측 6/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 148.348,
+    "views": 6,
+    "accepted": true,
+    "sha256": "5568af091747ced38037886f64fd42e0b627571005a3e67e68a9bc712cb25d4b"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/010.png",
+    "timestamp": 4.0,
+    "direction": "none",
+    "reason": "물체 관측 7/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 138.643,
+    "views": 7,
+    "accepted": true,
+    "sha256": "907397096bd8d701a2520427e50463f3da5459e4a66ae1ea1f63f2078c5a1289"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/011.png",
+    "timestamp": 4.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 181.469,
+    "views": 8,
+    "accepted": true,
+    "sha256": "870a552c9ab208f3ff9ba891f674a40a9f74163a627dfc3e7815e001eb060cd6"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/012.png",
+    "timestamp": 4.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 202.198,
+    "views": 9,
+    "accepted": true,
+    "sha256": "f269f9927e932a7f4e8a4b8230a58d15205747a2c3dc337668273347964deeba"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/013.png",
+    "timestamp": 5.2,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.016,
+    "views": 9,
+    "accepted": false,
+    "sha256": "eec557d192e4e0e5c3262f810dfcd5ec8ede13a5db05c801d99c08513e03294a"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/014.png",
+    "timestamp": 5.6,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.015,
+    "views": 9,
+    "accepted": false,
+    "sha256": "6702aa7411add955620747e5ffe2e7607f6d8acae0f224e6e6bd6d63566a292a"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/015.png",
+    "timestamp": 6.0,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.015,
+    "views": 9,
+    "accepted": false,
+    "sha256": "7cc62899fa2b8fbae7b4267088531b80211b5e7d991a17f36296271fcab61148"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/016.png",
+    "timestamp": 6.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "656529914b1257030c1d3a171294324c6a75f1fc452b4139097810752c698034"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/017.png",
+    "timestamp": 6.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "df1b1cd860e44cc1d522c09228b62052200d82d5cfafb3a199ffeacba3a713dc"
+   }
+  ],
+  "attempted_frames": 18,
+  "actual_views": 9,
+  "reference_spatial": true,
+  "artifact_bytes": 1529675,
+  "artifact_sha256": "66df8c466c2f6ed73dfe60a76864bfd010f42621a98f07afab72afe2388e13cd",
+  "codec_roundtrip": true
+ },
+ "detections_sha256": "f9b5bf6712e3f29ae9c3c3c740f671ad1a623ad2c39c2254205fb74ffcf785bc",
+ "seed": 5671,
+ "predecessor_sha256": "071ab4014c682602df3335562c204ef3ca2f63c80166f7d6157430aaa82c1af0",
+ "algorithm_sha256": "bfb5f08bd02a7c8dacb66750dcb6ae9ef35cf87d3fd4a0c9222c7e1bfde94e28",
+ "engine_hashes": {
+  "capture.py": "88e0ac43b7a4a61afe46b5e891a3974ef7a7985f4e900e59f7b7f5f99c8b7b20",
+  "matching.py": "b9d2768ad04dbb50f805fec147c6d91d0c7fe348462a95e76bd5454d4eefea1f",
+  "foreground.py": "8207c7f6c545b00c985611546d67ba7035fb8709fb415d31fc77fcf57acf4051",
+  "object_matching.py": "96465150be2545ea0447b40cf90e43995fd4f50fc0b937f6433f399b300b284f",
+  "registration_quality.py": "2d679264a0c15cca93e29571423aab1d7d3b494e9ae8ab281f480cf5fd50b7e8",
+  "parallax.py": "6a61b9d3133821b539ecc7c68e9d492e1a40fbc5df55e653f0edcd5e921d75c4",
+  "reference_images.py": "bc994be4275caed6a7417e71839a7edc9a342a2527dd46bddebf83cabde44408",
+  "learned_matching.py": "0fe62eb5bb6c73db10650507a36f4b9c3106d56930def974da866b40504d5a6a",
+  "photometric.py": "f2d15837e3e6f05a0871cd3dcc0fe7e38bfc41f86fcc4f42bc172455737216ff",
+  "learned_identity.py": "286fb19297ab60b1c6ece103db2e1eb6c0137f647f97e1dfa957acf9de6be5ff",
+  "object_capture.py": "7a01237920238205b2f16edf65bff9aad88ae061b633e1178284db59a893de09",
+  "fusion_capture.py": "c1afced123ceb73322dc4d5bbe084b0e71113d4034b96924ed15376a1fa77c51"
+ },
+ "queries": {
+  "side_day": {
+   "label": "same_instance",
+   "scene_label": "same_instance",
+   "lighting": "day",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "side_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 3087.544,
+      "sha256": "242010223b5a88ac6f91aae8bc40717f9375db1fa4880f041206f5c6d1b370a4"
+     },
+     {
+      "path": "side_day/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1168.547,
+      "sha256": "70982213a2dee9e7f83488eb46340c42f146ba788ae6917e0304b672ede78ca0"
+     },
+     {
+      "path": "side_day/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1002.623,
+      "sha256": "eeb799d1374e7dfc454b814d2e1ad85ce2896ed23196c32bf27afad1021dfc23"
+     },
+     {
+      "path": "side_day/003.png",
+      "timestamp": 1.2,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1220.104,
+      "sha256": "ede1a727fe5eb69c4436b3080a5987a1eb4a9387e5b2bb4bfb3d39a010e15bc5"
+     },
+     {
+      "path": "side_day/004.png",
+      "timestamp": 1.6,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1196.116,
+      "sha256": "0ddc0cef3be21918297f3716f8f4aaab288028f9f359accf541480ad18d64de2"
+     }
+    ],
+    "observed_box": [
+     0.3859375,
+     0.15208333333333332,
+     0.640625,
+     0.8562500000000001
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "side_day/000.png",
+      "sha256": "242010223b5a88ac6f91aae8bc40717f9375db1fa4880f041206f5c6d1b370a4",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.10246243476867675,
+         0.15172665913899738,
+         0.3834516525268555,
+         0.8779815038045248
+        ],
+        "conf": 0.5477,
+        "observed_box": [
+         0.10625000000000001,
+         0.16458333333333333,
+         0.6499999999999999,
+         0.88125
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 63.1,
+      "processing_ms": 234.998
+     },
+     {
+      "path": "side_day/001.png",
+      "sha256": "70982213a2dee9e7f83488eb46340c42f146ba788ae6917e0304b672ede78ca0",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.08865499496459961,
+         0.1500600814819336,
+         0.3906224727630615,
+         0.8965399424235027
+        ],
+        "conf": 0.6018,
+        "observed_box": [
+         0.09531250000000002,
+         0.1625,
+         0.6359375,
+         0.9041666666666667
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "refrigerator",
+        "box": [
+         0.3689714908599854,
+         0.16303332646687826,
+         0.6070044994354248,
+         0.858859634399414
+        ],
+        "conf": 0.2615,
+        "observed_box": [
+         0.36875,
+         0.1625,
+         0.6484375,
+         0.86875
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "detector_ms": 55.9,
+      "processing_ms": 822.22
+     },
+     {
+      "path": "side_day/002.png",
+      "sha256": "eeb799d1374e7dfc454b814d2e1ad85ce2896ed23196c32bf27afad1021dfc23",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.37132413387298585,
+         0.19280166625976564,
+         0.6409272193908692,
+         0.8645970662434895
+        ],
+        "conf": 0.5399,
+        "observed_box": [
+         0.375,
+         0.15833333333333333,
+         0.6359375,
+         0.8645833333333334
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       },
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.080886709690094,
+         0.14555031458536785,
+         0.40332989692687987,
+         0.9247397104899089
+        ],
+        "conf": 0.4682,
+        "observed_box": [
+         0.08437499999999998,
+         0.15625,
+         0.6359374999999999,
+         0.9249999999999999
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "detector_ms": 54.1,
+      "processing_ms": 761.375
+     },
+     {
+      "path": "side_day/003.png",
+      "sha256": "ede1a727fe5eb69c4436b3080a5987a1eb4a9387e5b2bb4bfb3d39a010e15bc5",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3824595928192139,
+         0.20041605631510417,
+         0.6352925777435303,
+         0.8629603703816732
+        ],
+        "conf": 0.3256,
+        "observed_box": [
+         0.378125,
+         0.15208333333333332,
+         0.6390625,
+         0.8604166666666667
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "bottle",
+        "box": [
+         0.07132633924484252,
+         0.15935115814208983,
+         0.41790523529052737,
+         0.9633106867472331
+        ],
+        "conf": 0.2644,
+        "observed_box": [
+         0.004687500000000011,
+         0.15208333333333332,
+         0.6390625000000001,
+         0.9500000000000001
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -29
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.07175562381744385,
+         0.1604432741800944,
+         0.4181654930114746,
+         0.9620105743408203
+        ],
+        "conf": 0.259,
+        "observed_box": [
+         0.004687500000000011,
+         0.15208333333333332,
+         0.6390625000000001,
+         0.9500000000000001
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -29
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 56.7,
+      "processing_ms": 1001.932
+     },
+     {
+      "path": "side_day/004.png",
+      "sha256": "0ddc0cef3be21918297f3716f8f4aaab288028f9f359accf541480ad18d64de2",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 5,
+        "cls": "bottle",
+        "box": [
+         0.0635412335395813,
+         0.17797807057698567,
+         0.4273707389831543,
+         0.9744492212931315
+        ],
+        "conf": 0.386,
+        "observed_box": [
+         0.1828125,
+         0.26458333333333334,
+         0.42031250000000003,
+         0.95625
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -37
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 5,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.8,
+      "processing_ms": 186.206
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 5,
+      "count": 1,
+      "cls": "bottle",
+      "box": [
+       0.0635412335395813,
+       0.17797807057698567,
+       0.4273707389831543,
+       0.9744492212931315
+      ],
+      "observed_box": [
+       0.1828125,
+       0.26458333333333334,
+       0.42031250000000003,
+       0.95625
+      ],
+      "visual_status": "retry",
+      "status": "retry",
+      "reason": "물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate"
+   }
+  },
+  "side_night": {
+   "label": "same_instance",
+   "scene_label": "same_instance",
+   "lighting": "night_lit",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "side_night/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1348.024,
+      "sha256": "40fed1cfd05f3a2df48b21b87d641f235891f2882139d253c90c05442c311dd8"
+     },
+     {
+      "path": "side_night/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1068.973,
+      "sha256": "23bac4a8d20e29672d1e06b4339516ff6e9c8afd6b522c8974c1f5e10c39a47c"
+     },
+     {
+      "path": "side_night/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1232.537,
+      "sha256": "bcf81689fc1fb0932a5c38aaeced2cb415124a83c822c968fb7bbf64403b1674"
+     },
+     {
+      "path": "side_night/003.png",
+      "timestamp": 1.2,
+      "direction": "right",
+      "reason": "무늬가 희미합니다. 오른쪽으로 조금 더 움직여 다른 면을 보여 주세요.",
+      "ready": false,
+      "processing_ms": 1967.361,
+      "sha256": "bd7dbf69f9db41fb2a81aba1091f4a12e6ec6ad87de0e20ad28e5d0e95e383b3"
+     },
+     {
+      "path": "side_night/004.png",
+      "timestamp": 1.6,
+      "direction": "hold",
+      "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다.",
+      "ready": false,
+      "processing_ms": 1678.769,
+      "sha256": "9a5cf65e0128981440bde54d41917f813505b670282a978f08f9ffd267c7ce98"
+     }
+    ],
+    "observed_box": [
+     0.35,
+     0.13125,
+     0.8374999999999999,
+     0.85625
+    ]
+   },
+   "yolo": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "side_night/000.png",
+      "sha256": "40fed1cfd05f3a2df48b21b87d641f235891f2882139d253c90c05442c311dd8",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.6122892379760743,
+         0.16040913263956705,
+         0.8926761627197266,
+         0.8671393076578776
+        ],
+        "conf": 0.6866,
+        "observed_box": [
+         0.353125,
+         0.1625,
+         0.8890624999999999,
+         0.8708333333333333
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         -162,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "hold",
+      "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다.",
+      "detector_ms": 60.8,
+      "processing_ms": 918.061
+     },
+     {
+      "path": "side_night/001.png",
+      "sha256": "23bac4a8d20e29672d1e06b4339516ff6e9c8afd6b522c8974c1f5e10c39a47c",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.6136516571044922,
+         0.14885225296020507,
+         0.8808151245117187,
+         0.8366035461425781
+        ],
+        "conf": 0.6905,
+        "observed_box": [
+         0.6140625,
+         0.15833333333333333,
+         0.878125,
+         0.8354166666666666
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         -162,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 53.2,
+      "processing_ms": 388.668
+     },
+     {
+      "path": "side_night/002.png",
+      "sha256": "bcf81689fc1fb0932a5c38aaeced2cb415124a83c822c968fb7bbf64403b1674",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.610200834274292,
+         0.1412929852803548,
+         0.8682576179504394,
+         0.8046340942382812
+        ],
+        "conf": 0.6658,
+        "observed_box": [
+         0.6187499999999999,
+         0.17916666666666667,
+         0.8671875,
+         0.7999999999999999
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         -162,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 54.9,
+      "processing_ms": 544.127
+     },
+     {
+      "path": "side_night/003.png",
+      "sha256": "bd7dbf69f9db41fb2a81aba1091f4a12e6ec6ad87de0e20ad28e5d0e95e383b3",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.6137131690979004,
+         0.11518246332804362,
+         0.8519675254821777,
+         0.7705673217773438
+        ],
+        "conf": 0.3463,
+        "observed_box": [
+         0.353125,
+         0.14166666666666666,
+         0.8531249999999999,
+         0.8583333333333333
+        ],
+        "count": 4,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         -162,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "down",
+        "reason": "무늬 일치가 끊겼습니다. 아래로 조금 돌아가 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "down",
+      "reason": "무늬 일치가 끊겼습니다. 아래로 조금 돌아가 주세요.",
+      "detector_ms": 53.4,
+      "processing_ms": 2824.39
+     },
+     {
+      "path": "side_night/004.png",
+      "sha256": "9a5cf65e0128981440bde54d41917f813505b670282a978f08f9ffd267c7ce98",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.6019815921783447,
+         0.1122587521870931,
+         0.8337818145751953,
+         0.7619969685872395
+        ],
+        "conf": 0.2562,
+        "observed_box": [
+         0.3546875,
+         0.13125,
+         0.8374999999999999,
+         0.85625
+        ],
+        "count": 5,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         -162,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "hold",
+        "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "hold",
+      "reason": "대상의 일부 무늬만 맞거나 전체 모습이 다릅니다.",
+      "detector_ms": 53.5,
+      "processing_ms": 2313.206
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 5,
+      "cls": "bottle",
+      "box": [
+       0.6019815921783447,
+       0.1122587521870931,
+       0.8337818145751953,
+       0.7619969685872395
+      ],
+      "observed_box": [
+       0.3546875,
+       0.13125,
+       0.8374999999999999,
+       0.85625
+      ],
+      "visual_status": "rejected",
+      "status": "rejected",
+      "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate"
+   }
+  },
+  "absent_day": {
+   "label": "target_absent",
+   "scene_label": "target_absent",
+   "lighting": "day",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "absent_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1227.308,
+      "sha256": "1756d393c00e12c5237fd12c5e36d3d79258971a6a5d7a1e32a6bba6e5502c91"
+     },
+     {
+      "path": "absent_day/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1282.431,
+      "sha256": "c5b6cc2f60794d3e82ff2ad0c67eb74edf83d924d0c9f8eec4b7803525f8028c"
+     },
+     {
+      "path": "absent_day/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1490.766,
+      "sha256": "5cbf323cecdb5d79120663bbba2d1ac12f70fda0d86ae2351eff382e32a3eb90"
+     },
+     {
+      "path": "absent_day/003.png",
+      "timestamp": 1.2,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1430.963,
+      "sha256": "cd5130cb39b2df8bb548d7aec88007e944bc483bc19f89e83f98805966541def"
+     },
+     {
+      "path": "absent_day/004.png",
+      "timestamp": 1.6,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1727.981,
+      "sha256": "1d508f79d7e97fe8bc029ec4214e7148eb29ab73d3cda7e2e737454dd8f7750c"
+     }
+    ],
+    "observed_box": [
+     0.3515625,
+     0.15,
+     0.834375,
+     0.8583333333333334
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보가 둘 이상이거나 연속 근거가 부족합니다. 한 물체의 다른 각도를 가까이 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "absent_day/000.png",
+      "sha256": "1756d393c00e12c5237fd12c5e36d3d79258971a6a5d7a1e32a6bba6e5502c91",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 63.7,
+      "processing_ms": 81.635
+     },
+     {
+      "path": "absent_day/001.png",
+      "sha256": "c5b6cc2f60794d3e82ff2ad0c67eb74edf83d924d0c9f8eec4b7803525f8028c",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "refrigerator",
+        "box": [
+         0.351621150970459,
+         0.1751702308654785,
+         0.6172853469848633,
+         0.8553897857666015
+        ],
+        "conf": 0.269,
+        "observed_box": [
+         0.3515625,
+         0.1625,
+         0.6484375,
+         0.86875
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "detector_ms": 79.7,
+      "processing_ms": 550.527
+     },
+     {
+      "path": "absent_day/002.png",
+      "sha256": "5cbf323cecdb5d79120663bbba2d1ac12f70fda0d86ae2351eff382e32a3eb90",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 53.0,
+      "processing_ms": 72.282
+     },
+     {
+      "path": "absent_day/003.png",
+      "sha256": "cd5130cb39b2df8bb548d7aec88007e944bc483bc19f89e83f98805966541def",
+      "timestamp": 1.2,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 54.1,
+      "processing_ms": 70.826
+     },
+     {
+      "path": "absent_day/004.png",
+      "sha256": "1d508f79d7e97fe8bc029ec4214e7148eb29ab73d3cda7e2e737454dd8f7750c",
+      "timestamp": 1.6,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 51.4,
+      "processing_ms": 66.127
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate"
+   }
+  },
+  "clone_only_day": {
+   "label": "target_absent",
+   "scene_label": "clone_stress",
+   "lighting": "day",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "clone_only_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1254.715,
+      "sha256": "576c4ea0a61d9ebf3843315d8e97aa913faa8929cf3ad08b0f4fcf3fa60e5efd"
+     },
+     {
+      "path": "clone_only_day/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1199.643,
+      "sha256": "1c7c558d98c9f9efc98fbac3aefb2cb1e34b708386e56a6caf541d7737e96ff8"
+     },
+     {
+      "path": "clone_only_day/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1044.145,
+      "sha256": "d57942e59e0acc2d0f2a09f3122b0676c09290d3e114cabcbb10e73bee99a594"
+     },
+     {
+      "path": "clone_only_day/003.png",
+      "timestamp": 1.2,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1458.11,
+      "sha256": "bd00530ca55479452a0ca834f6521040ebd946276abda911157e4b7cd3ac6bab"
+     },
+     {
+      "path": "clone_only_day/004.png",
+      "timestamp": 1.6,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 1370.538,
+      "sha256": "ba27182453aed3208271d642c90807edb1d41546963142db49288c2ebe421a46"
+     }
+    ],
+    "observed_box": [
+     0.3859375,
+     0.15208333333333332,
+     0.640625,
+     0.8562500000000001
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "clone_only_day/000.png",
+      "sha256": "576c4ea0a61d9ebf3843315d8e97aa913faa8929cf3ad08b0f4fcf3fa60e5efd",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.10246384143829346,
+         0.1517268180847168,
+         0.38345162868499755,
+         0.8779792785644531
+        ],
+        "conf": 0.5476,
+        "observed_box": [
+         0.10625000000000001,
+         0.16458333333333333,
+         0.6499999999999999,
+         0.88125
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 54.0,
+      "processing_ms": 208.174
+     },
+     {
+      "path": "clone_only_day/001.png",
+      "sha256": "1c7c558d98c9f9efc98fbac3aefb2cb1e34b708386e56a6caf541d7737e96ff8",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.08865419626235962,
+         0.15005753835042318,
+         0.3906230449676514,
+         0.8965394337972005
+        ],
+        "conf": 0.6018,
+        "observed_box": [
+         0.09531250000000002,
+         0.1625,
+         0.6359375,
+         0.9041666666666667
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요."
+       },
+       {
+        "track": 2,
+        "cls": "refrigerator",
+        "box": [
+         0.3689687728881836,
+         0.16302162806193035,
+         0.6070100784301757,
+         0.8588623046875
+        ],
+        "conf": 0.2613,
+        "observed_box": [
+         0.36875,
+         0.1625,
+         0.6484375,
+         0.86875
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "detector_ms": 54.1,
+      "processing_ms": 675.111
+     },
+     {
+      "path": "clone_only_day/002.png",
+      "sha256": "d57942e59e0acc2d0f2a09f3122b0676c09290d3e114cabcbb10e73bee99a594",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3713237762451172,
+         0.19280557632446288,
+         0.6409276008605957,
+         0.8645989735921223
+        ],
+        "conf": 0.5398,
+        "observed_box": [
+         0.375,
+         0.15833333333333333,
+         0.6359375,
+         0.8645833333333334
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요."
+       },
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.08088611364364624,
+         0.14555120468139648,
+         0.40333075523376466,
+         0.9247398376464844
+        ],
+        "conf": 0.4681,
+        "observed_box": [
+         0.08437499999999998,
+         0.15625,
+         0.6359374999999999,
+         0.9249999999999999
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         165,
+         -7
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요."
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "detector_ms": 52.9,
+      "processing_ms": 537.562
+     },
+     {
+      "path": "clone_only_day/003.png",
+      "sha256": "bd00530ca55479452a0ca834f6521040ebd946276abda911157e4b7cd3ac6bab",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 2,
+        "cls": "cup",
+        "box": [
+         0.3824597358703613,
+         0.20041656494140625,
+         0.6352938652038574,
+         0.8629615147908528
+        ],
+        "conf": 0.3256,
+        "observed_box": [
+         0.378125,
+         0.15208333333333332,
+         0.6390625,
+         0.8604166666666667
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요."
+       },
+       {
+        "track": 3,
+        "cls": "bottle",
+        "box": [
+         0.0713263988494873,
+         0.15935125350952148,
+         0.4179041385650635,
+         0.9633138020833333
+        ],
+        "conf": 0.2643,
+        "observed_box": [
+         0.004687500000000011,
+         0.15208333333333332,
+         0.6390625000000001,
+         0.9500000000000001
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -29
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       },
+       {
+        "track": 4,
+        "cls": "cup",
+        "box": [
+         0.07175569534301758,
+         0.1604432423909505,
+         0.41816439628601076,
+         0.9620134989420573
+        ],
+        "conf": 0.2589,
+        "observed_box": [
+         0.004687500000000011,
+         0.15208333333333332,
+         0.6390625000000001,
+         0.9500000000000001
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -29
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "closer",
+      "reason": "후보가 겹치거나 불명확합니다. 한 물체에 가까이 이동해 주세요.",
+      "detector_ms": 52.6,
+      "processing_ms": 755.836
+     },
+     {
+      "path": "clone_only_day/004.png",
+      "sha256": "ba27182453aed3208271d642c90807edb1d41546963142db49288c2ebe421a46",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 5,
+        "cls": "bottle",
+        "box": [
+         0.0635442852973938,
+         0.17797940572102863,
+         0.4273705959320068,
+         0.9744500478108724
+        ],
+        "conf": 0.386,
+        "observed_box": [
+         0.1828125,
+         0.26458333333333334,
+         0.42031250000000003,
+         0.95625
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": false,
+        "aimed_count": 0,
+        "shift_px": [
+         163,
+         -37
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요."
+       }
+      ],
+      "chosen_track": 5,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 53.0,
+      "processing_ms": 178.021
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 5,
+      "count": 1,
+      "cls": "bottle",
+      "box": [
+       0.0635442852973938,
+       0.17797940572102863,
+       0.4273705959320068,
+       0.9744500478108724
+      ],
+      "observed_box": [
+       0.1828125,
+       0.26458333333333334,
+       0.42031250000000003,
+       0.95625
+      ],
+      "visual_status": "retry",
+      "status": "retry",
+      "reason": "물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate"
+   }
+  }
+ }
+}

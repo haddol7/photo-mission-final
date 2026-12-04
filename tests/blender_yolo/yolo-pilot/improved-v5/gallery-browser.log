@@ -1,0 +1,4 @@
+PASS: proposed boxes, guidance and paired baseline on case 575
+PASS: followed exact recapture trigger frame and displayed empty unexecuted capture
+PASS: final held-out marker conflict and previous comparison on case 1065
+PASS: http://127.0.0.1:8567/ 1070 cases, 17 objects, both roles, night and angle filters, paired navigation, images and mobile width.

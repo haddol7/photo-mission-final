@@ -1,0 +1,1321 @@
+{
+ "model": "CokeCan",
+ "manifest": "yolo-pilot/v2-probe/marked-holdout/manifest.json",
+ "manifest_sha256": "081bb5ffc391409976b2511b5be6dc963c0807d8b442d14b16664131de2e4fe1",
+ "registration": {
+  "status": "registered",
+  "reason": "9개 시점의 기준 특징을 등록했습니다.",
+  "metrics": {
+   "algorithm": "rootsift-framed-body-native-v6",
+   "views": 9,
+   "reference_spatial": true,
+   "background_excluded": true,
+   "minimum_segmentation_confidence": 0.8016256093978882,
+   "capture_profile": "framed-body-v6"
+  },
+  "trace": [
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/000.png",
+    "timestamp": 0.0,
+    "direction": "right",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 249.545,
+    "views": 1,
+    "accepted": true,
+    "sha256": "efb1beb86258747e37a84836b81a167c2e79fc4aa765e47ed3e8b0988fa3575c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/001.png",
+    "timestamp": 0.4,
+    "direction": "right",
+    "reason": "물체 관측 2/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 94.224,
+    "views": 2,
+    "accepted": true,
+    "sha256": "4148dfa21d4e5cf90b00686fa9103f27c13af480f1675721f3ad9a045832ab55"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/002.png",
+    "timestamp": 0.8,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 119.539,
+    "views": 3,
+    "accepted": true,
+    "sha256": "68f3fe81736bd11ddeeac6eeccf44a6d6288a52782805b6b37f2566414c7a22f"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/003.png",
+    "timestamp": 1.2,
+    "direction": "right",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 127.274,
+    "views": 4,
+    "accepted": true,
+    "sha256": "195b48a3eb10878f5b537f4581e6e03205f2ffa078d87eec678ec4abdb39570c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/004.png",
+    "timestamp": 1.6,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 143.102,
+    "views": 5,
+    "accepted": true,
+    "sha256": "b9d63871934a0564f93a0c4fe67e842d6c048217d0938858e9084f589f8299ee"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/005.png",
+    "timestamp": 2.0,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.356,
+    "views": 5,
+    "accepted": false,
+    "sha256": "7b15ed2fd9a8643a3732b3c3063371226695d043763ee23f5e46ac2444febeda"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/006.png",
+    "timestamp": 2.4,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 51.793,
+    "views": 5,
+    "accepted": false,
+    "sha256": "e5f3890153789052ad2c03e5c335382bc09c1443f92f2a9bedacac119ba0b037"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/007.png",
+    "timestamp": 2.8,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.718,
+    "views": 5,
+    "accepted": false,
+    "sha256": "1a5e33453bf1f5fe43d0c45d2eae1e4821e4b50072591b2dc5e9ab69ed7122dc"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/008.png",
+    "timestamp": 3.2,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 52.4,
+    "views": 5,
+    "accepted": false,
+    "sha256": "69cf21e09d6dcbc234570a37b9cabe634388b223a0d57aa764f0ed016e57187c"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/009.png",
+    "timestamp": 3.6,
+    "direction": "none",
+    "reason": "물체 관측 6/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 148.348,
+    "views": 6,
+    "accepted": true,
+    "sha256": "5568af091747ced38037886f64fd42e0b627571005a3e67e68a9bc712cb25d4b"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/010.png",
+    "timestamp": 4.0,
+    "direction": "none",
+    "reason": "물체 관측 7/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 138.643,
+    "views": 7,
+    "accepted": true,
+    "sha256": "907397096bd8d701a2520427e50463f3da5459e4a66ae1ea1f63f2078c5a1289"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/011.png",
+    "timestamp": 4.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 181.469,
+    "views": 8,
+    "accepted": true,
+    "sha256": "870a552c9ab208f3ff9ba891f674a40a9f74163a627dfc3e7815e001eb060cd6"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/012.png",
+    "timestamp": 4.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 202.198,
+    "views": 9,
+    "accepted": true,
+    "sha256": "f269f9927e932a7f4e8a4b8230a58d15205747a2c3dc337668273347964deeba"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/013.png",
+    "timestamp": 5.2,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.016,
+    "views": 9,
+    "accepted": false,
+    "sha256": "eec557d192e4e0e5c3262f810dfcd5ec8ede13a5db05c801d99c08513e03294a"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/014.png",
+    "timestamp": 5.6,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.015,
+    "views": 9,
+    "accepted": false,
+    "sha256": "6702aa7411add955620747e5ffe2e7607f6d8acae0f224e6e6bd6d63566a292a"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/015.png",
+    "timestamp": 6.0,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.015,
+    "views": 9,
+    "accepted": false,
+    "sha256": "7cc62899fa2b8fbae7b4267088531b80211b5e7d991a17f36296271fcab61148"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/016.png",
+    "timestamp": 6.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "656529914b1257030c1d3a171294324c6a75f1fc452b4139097810752c698034"
+   },
+   {
+    "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/017.png",
+    "timestamp": 6.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "df1b1cd860e44cc1d522c09228b62052200d82d5cfafb3a199ffeacba3a713dc"
+   }
+  ],
+  "attempted_frames": 18,
+  "actual_views": 9,
+  "reference_spatial": true,
+  "artifact_bytes": 1529675,
+  "artifact_sha256": "66df8c466c2f6ed73dfe60a76864bfd010f42621a98f07afab72afe2388e13cd",
+  "codec_roundtrip": true
+ },
+ "bank_sha256": "66df8c466c2f6ed73dfe60a76864bfd010f42621a98f07afab72afe2388e13cd",
+ "bank_source": "replay-CokeCan.json",
+ "detections_sha256": "e0e51de0c37e529c703315830247a04d98472d6c0c3f1e15dd6a29fec60d5d74",
+ "algorithm_sha256": "b0efd1ef096130a6e48f6d9f2f11cad4e5e6631de3e632b512be892f64dab045",
+ "seed": 5671,
+ "pixel_check": [
+  {
+   "marked_rgb_delta16_fraction_of_bbox": 0.12063659544535303,
+   "clone_rgb_delta16_fraction_of_bbox": 0.0,
+   "clone_exact_decoded": false
+  },
+  {
+   "marked_rgb_delta16_fraction_of_bbox": 0.11148491339169306,
+   "clone_rgb_delta16_fraction_of_bbox": 0.0,
+   "clone_exact_decoded": false
+  },
+  {
+   "marked_rgb_delta16_fraction_of_bbox": 0.10425375508815816,
+   "clone_rgb_delta16_fraction_of_bbox": 0.0,
+   "clone_exact_decoded": false
+  },
+  {
+   "marked_rgb_delta16_fraction_of_bbox": 0.09762999646268129,
+   "clone_rgb_delta16_fraction_of_bbox": 0.0,
+   "clone_exact_decoded": false
+  },
+  {
+   "marked_rgb_delta16_fraction_of_bbox": 0.09376607396798822,
+   "clone_rgb_delta16_fraction_of_bbox": 0.0,
+   "clone_exact_decoded": false
+  }
+ ],
+ "queries": {
+  "registered_a": {
+   "label": "same_instance",
+   "scene_label": "same_instance",
+   "lighting": "day",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "registered_a/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 310.374,
+      "sha256": "3c378ec2d5ab17a27db1b5c21fb5022fe1f0758681c25526f6a9d4ff5753c27c"
+     },
+     {
+      "path": "registered_a/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 206.761,
+      "sha256": "c93082fe6840b6a269acffd303e8677f958eedc0de68a4a682f184c3d45eb49e"
+     },
+     {
+      "path": "registered_a/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 201.347,
+      "sha256": "095bd986fa3a85c6309dfdf2edd801ae473d3d5e64ff1eb7de24d7cbe6ddd1c1"
+     },
+     {
+      "path": "registered_a/003.png",
+      "timestamp": 1.2,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 259.778,
+      "sha256": "d126e7009a7ce773d83f4b542083ad3fe6a454389b72007c36a0303bbfb95451"
+     },
+     {
+      "path": "registered_a/004.png",
+      "timestamp": 1.6,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 352.721,
+      "sha256": "8f726fff5345da53d067fbc3d856790330b1f5bf1d3774ddd6b019e4911c32e5"
+     }
+    ],
+    "observed_box": [
+     0.365625,
+     0.14791666666666667,
+     0.6343749999999999,
+     0.84375
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "registered_a/000.png",
+      "sha256": "3c378ec2d5ab17a27db1b5c21fb5022fe1f0758681c25526f6a9d4ff5753c27c",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3737366199493408,
+         0.15695120493570963,
+         0.6356687068939209,
+         0.8585646311442058
+        ],
+        "conf": 0.5757,
+        "observed_box": [
+         0.3734375,
+         0.1625,
+         0.6296875,
+         0.8604166666666666
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 4e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.0,
+      "processing_ms": 207.427,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "registered_a/001.png",
+      "sha256": "c93082fe6840b6a269acffd303e8677f958eedc0de68a4a682f184c3d45eb49e",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3751336097717285,
+         0.15103816986083984,
+         0.6402814865112305,
+         0.8489589691162109
+        ],
+        "conf": 0.3678,
+        "observed_box": [
+         0.371875,
+         0.15833333333333333,
+         0.6312500000000001,
+         0.85625
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 6e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.0,
+      "processing_ms": 298.852,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "registered_a/002.png",
+      "sha256": "095bd986fa3a85c6309dfdf2edd801ae473d3d5e64ff1eb7de24d7cbe6ddd1c1",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3674943447113037,
+         0.1378708839416504,
+         0.6385766506195069,
+         0.8625788370768229
+        ],
+        "conf": 0.3778,
+        "observed_box": [
+         0.36875,
+         0.15625,
+         0.6328125,
+         0.8520833333333333
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.0,
+         "reason": "no_local_novel_color"
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.3,
+      "processing_ms": 298.818,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "registered_a/003.png",
+      "sha256": "d126e7009a7ce773d83f4b542083ad3fe6a454389b72007c36a0303bbfb95451",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.36843912601470946,
+         0.1307899792989095,
+         0.6362668991088867,
+         0.8607793172200521
+        ],
+        "conf": 0.4658,
+        "observed_box": [
+         0.36875,
+         0.15208333333333332,
+         0.6328125,
+         0.8458333333333333
+        ],
+        "count": 4,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 4,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 2e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.5,
+      "processing_ms": 405.401,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "registered_a/004.png",
+      "sha256": "8f726fff5345da53d067fbc3d856790330b1f5bf1d3774ddd6b019e4911c32e5",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3648797035217285,
+         0.13474725087483724,
+         0.6379501342773437,
+         0.8482083638509115
+        ],
+        "conf": 0.3378,
+        "observed_box": [
+         0.365625,
+         0.14791666666666667,
+         0.6343749999999999,
+         0.84375
+        ],
+        "count": 5,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 5,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 2e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 51.7,
+      "processing_ms": 455.456,
+      "duplicate_proposals": [
+       {
+        "cls": "vase",
+        "box": [
+         0.36649212837219236,
+         0.12751172383626302,
+         0.6386051654815674,
+         0.8355090459187825
+        ],
+        "representative": [
+         0.3648797035217285,
+         0.13474725087483724,
+         0.6379501342773437,
+         0.8482083638509115
+        ]
+       }
+      ]
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 5,
+      "cls": "bottle",
+      "box": [
+       0.3648797035217285,
+       0.13474725087483724,
+       0.6379501342773437,
+       0.8482083638509115
+      ],
+      "observed_box": [
+       0.365625,
+       0.14791666666666667,
+       0.6343749999999999,
+       0.84375
+      ],
+      "visual_status": "approved",
+      "status": "approved",
+      "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다."
+     }
+    ],
+    "selected_track": 1,
+    "fallback": false,
+    "route": "candidate",
+    "appearance_veto_tracks": []
+   }
+  },
+  "same_brand_marked_b": {
+   "label": "different_instance",
+   "scene_label": "different_instance",
+   "lighting": "day",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "same_brand_marked_b/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 167.874,
+      "sha256": "1b0609bdf0a9931f5f1114812c38247a2e169e661aa7dc0d35627008267a9534"
+     },
+     {
+      "path": "same_brand_marked_b/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 242.11,
+      "sha256": "346a5911b14dfd47e672424f6e8506e4563b2cd75961cecbef98648854dc6738"
+     },
+     {
+      "path": "same_brand_marked_b/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 206.838,
+      "sha256": "c2d5ecec769f247a8c98c9b3664fd9daffa63d2d200faa76add0933c1093d149"
+     },
+     {
+      "path": "same_brand_marked_b/003.png",
+      "timestamp": 1.2,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 265.551,
+      "sha256": "401d29f4cc14cadb0998055051ba5195d287aa37226df4b62a894ab754fc6710"
+     },
+     {
+      "path": "same_brand_marked_b/004.png",
+      "timestamp": 1.6,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 306.331,
+      "sha256": "6349213d01764d527ab3987c3e934a8c368c101a983b04772e45a62bfd2ed04e"
+     }
+    ],
+    "observed_box": [
+     0.3671875,
+     0.14791666666666667,
+     0.634375,
+     0.8416666666666667
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "same_brand_marked_b/000.png",
+      "sha256": "1b0609bdf0a9931f5f1114812c38247a2e169e661aa7dc0d35627008267a9534",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3753798484802246,
+         0.14224913914998372,
+         0.6363786697387696,
+         0.871252695719401
+        ],
+        "conf": 0.7423,
+        "observed_box": [
+         0.371875,
+         0.1625,
+         0.6296875,
+         0.8604166666666666
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": true,
+         "fraction": 0.19222,
+         "reason": "novel_patch",
+         "hue_bin": 3
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.5,
+      "processing_ms": 203.274,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "same_brand_marked_b/001.png",
+      "sha256": "346a5911b14dfd47e672424f6e8506e4563b2cd75961cecbef98648854dc6738",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.37553701400756834,
+         0.1442538579305013,
+         0.641119384765625,
+         0.8525161107381185
+        ],
+        "conf": 0.6871,
+        "observed_box": [
+         0.371875,
+         0.15833333333333333,
+         0.6312500000000001,
+         0.85625
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": true,
+         "fraction": 0.1909,
+         "reason": "novel_patch",
+         "hue_bin": 3
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+      "detector_ms": 50.7,
+      "processing_ms": 341.008,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "same_brand_marked_b/002.png",
+      "sha256": "c2d5ecec769f247a8c98c9b3664fd9daffa63d2d200faa76add0933c1093d149",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.37249276638031004,
+         0.1422633171081543,
+         0.6415507316589355,
+         0.8364177703857422
+        ],
+        "conf": 0.5991,
+        "observed_box": [
+         0.36875,
+         0.15625,
+         0.6328125,
+         0.8520833333333333
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": true,
+         "fraction": 0.19216,
+         "reason": "novel_patch",
+         "hue_bin": 3
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+      "detector_ms": 50.3,
+      "processing_ms": 336.852,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "same_brand_marked_b/003.png",
+      "sha256": "401d29f4cc14cadb0998055051ba5195d287aa37226df4b62a894ab754fc6710",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.36938133239746096,
+         0.13338136672973633,
+         0.6374394416809082,
+         0.863650131225586
+        ],
+        "conf": 0.7311,
+        "observed_box": [
+         0.36875,
+         0.15208333333333332,
+         0.6328125,
+         0.8458333333333333
+        ],
+        "count": 4,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 4,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": true,
+         "fraction": 0.1885,
+         "reason": "novel_patch",
+         "hue_bin": 3
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+      "detector_ms": 51.8,
+      "processing_ms": 447.579,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "same_brand_marked_b/004.png",
+      "sha256": "6349213d01764d527ab3987c3e934a8c368c101a983b04772e45a62bfd2ed04e",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3659541368484497,
+         0.13379214604695638,
+         0.6387514114379883,
+         0.8517377217610677
+        ],
+        "conf": 0.7209,
+        "observed_box": [
+         0.3671875,
+         0.14791666666666667,
+         0.634375,
+         0.8416666666666667
+        ],
+        "count": 5,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 5,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": false,
+        "direction": "closer",
+        "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": true,
+         "fraction": 0.18734,
+         "reason": "novel_patch",
+         "hue_bin": 3
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "closer",
+      "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요.",
+      "detector_ms": 49.8,
+      "processing_ms": 443.464,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 5,
+      "cls": "bottle",
+      "box": [
+       0.3659541368484497,
+       0.13379214604695638,
+       0.6387514114379883,
+       0.8517377217610677
+      ],
+      "observed_box": [
+       0.3671875,
+       0.14791666666666667,
+       0.634375,
+       0.8416666666666667
+      ],
+      "visual_status": "approved",
+      "status": "retry",
+      "reason": "등록 전경에서 보지 못한 색상의 무늬가 여러 장면에 보입니다. 해당 부분을 가까이 다시 촬영해 주세요."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate",
+    "appearance_veto_tracks": [
+     1
+    ]
+   }
+  },
+  "exact_clone_c": {
+   "label": "different_instance",
+   "scene_label": "clone_stress",
+   "lighting": "day",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "exact_clone_c/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 160.011,
+      "sha256": "551717eef01f4e0bca42b4ff57a3354e77a3709757ebd5c9444add3c53f2316d"
+     },
+     {
+      "path": "exact_clone_c/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 293.348,
+      "sha256": "0316f86ee67b01125298bcf122b6b3b13d98f2a59665a9eea1d37bf7c2e702e5"
+     },
+     {
+      "path": "exact_clone_c/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 213.77,
+      "sha256": "346630db39591f1af5c745e69680a42e705783a13617bb2d639d34660f4fee69"
+     },
+     {
+      "path": "exact_clone_c/003.png",
+      "timestamp": 1.2,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 413.102,
+      "sha256": "fd8b506a182e72f9036e7a5f43274adcf5fea310659109d870b958bb3a7dc72f"
+     },
+     {
+      "path": "exact_clone_c/004.png",
+      "timestamp": 1.6,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 438.665,
+      "sha256": "6c8c4307d726583319666286f5d67665d740c80dce17b7250ddf068b867e5164"
+     }
+    ],
+    "observed_box": [
+     0.365625,
+     0.14791666666666667,
+     0.6343749999999999,
+     0.84375
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "exact_clone_c/000.png",
+      "sha256": "551717eef01f4e0bca42b4ff57a3354e77a3709757ebd5c9444add3c53f2316d",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.37373521327972414,
+         0.15694875717163087,
+         0.6356678962707519,
+         0.8585675557454427
+        ],
+        "conf": 0.5757,
+        "observed_box": [
+         0.3734375,
+         0.1625,
+         0.6296875,
+         0.8604166666666666
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 4e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 57.1,
+      "processing_ms": 232.516,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "exact_clone_c/001.png",
+      "sha256": "0316f86ee67b01125298bcf122b6b3b13d98f2a59665a9eea1d37bf7c2e702e5",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.37513279914855957,
+         0.15103858311971027,
+         0.6402801036834717,
+         0.8489643096923828
+        ],
+        "conf": 0.3678,
+        "observed_box": [
+         0.371875,
+         0.15833333333333333,
+         0.6312500000000001,
+         0.85625
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 6e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 54.5,
+      "processing_ms": 330.162,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "exact_clone_c/002.png",
+      "sha256": "346630db39591f1af5c745e69680a42e705783a13617bb2d639d34660f4fee69",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3674931526184082,
+         0.13787015279134116,
+         0.638579273223877,
+         0.8625804901123046
+        ],
+        "conf": 0.3778,
+        "observed_box": [
+         0.36875,
+         0.15625,
+         0.6328125,
+         0.8520833333333333
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.0,
+         "reason": "no_local_novel_color"
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 60.3,
+      "processing_ms": 367.462,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "exact_clone_c/003.png",
+      "sha256": "fd8b506a182e72f9036e7a5f43274adcf5fea310659109d870b958bb3a7dc72f",
+      "timestamp": 1.2,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3684391975402832,
+         0.13079338073730468,
+         0.63626708984375,
+         0.8607756296793619
+        ],
+        "conf": 0.4658,
+        "observed_box": [
+         0.36875,
+         0.15208333333333332,
+         0.6328125,
+         0.8458333333333333
+        ],
+        "count": 4,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 4,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 2e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 55.1,
+      "processing_ms": 458.642,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "exact_clone_c/004.png",
+      "sha256": "6c8c4307d726583319666286f5d67665d740c80dce17b7250ddf068b867e5164",
+      "timestamp": 1.6,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "bottle",
+        "box": [
+         0.3648789405822754,
+         0.13474617004394532,
+         0.6379497528076172,
+         0.8482069651285807
+        ],
+        "conf": 0.3378,
+        "observed_box": [
+         0.365625,
+         0.14791666666666667,
+         0.6343749999999999,
+         0.84375
+        ],
+        "count": 5,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 5,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": true,
+        "ready": true,
+        "direction": "none",
+        "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 2e-05,
+         "reason": "small_or_global_shift",
+         "hue_bin": 31
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": true,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 54.4,
+      "processing_ms": 431.701,
+      "duplicate_proposals": [
+       {
+        "cls": "vase",
+        "box": [
+         0.3664907693862915,
+         0.12751197814941406,
+         0.6386046409606934,
+         0.8355070114135742
+        ],
+        "representative": [
+         0.3648789405822754,
+         0.13474617004394532,
+         0.6379497528076172,
+         0.8482069651285807
+        ]
+       }
+      ]
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 5,
+      "cls": "bottle",
+      "box": [
+       0.3648789405822754,
+       0.13474617004394532,
+       0.6379497528076172,
+       0.8482069651285807
+      ],
+      "observed_box": [
+       0.365625,
+       0.14791666666666667,
+       0.6343749999999999,
+       0.84375
+      ],
+      "visual_status": "approved",
+      "status": "approved",
+      "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다."
+     }
+    ],
+    "selected_track": 1,
+    "fallback": false,
+    "route": "candidate",
+    "appearance_veto_tracks": []
+   }
+  }
+ }
+}

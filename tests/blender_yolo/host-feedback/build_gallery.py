@@ -69,7 +69,7 @@ def add(group, obj, label, state, condition, frames, *, refs=(), note='', regist
                 label=labels.get(label,label),
                 state=states[state],condition=conditions.get(condition,condition),frames=frames,
                 refs=list(refs),note=note,register=register,source=source)
-    assert frames
+    assert frames or state=='not_run'
     cases.append(case)
     return case
 
@@ -261,8 +261,9 @@ for folder,bank,plan,title,old_path in retests:
                 c['previousCase']=previous[i]['id']
                 c['previousState']=previous[i]['state']
 
-def add_paired_replay(path, detections, preliminary=False):
+def add_paired_replay(path, detections, preliminary=False, holdout=False):
     replay = read(path)
+    followup = holdout in ('recapture','recapture-v3','recapture-v4','recapture-v5')
     manifest_path = AUDIT / replay['manifest']
     assert digest(manifest_path) == replay['manifest_sha256']
     manifest = read(manifest_path)
@@ -275,7 +276,7 @@ def add_paired_replay(path, detections, preliminary=False):
         if trace:
             assert [entry['path'] for entry in trace] == [item['path'] for item in inputs]
         else:
-            assert result['status'] in ('not_registered', 'unexecuted')
+            assert result['status'] in ('not_registered', 'unexecuted','not_run')
         frames = []
         for i, item in enumerate(inputs):
             entry = trace[i] if trace else {}
@@ -286,13 +287,19 @@ def add_paired_replay(path, detections, preliminary=False):
                 f['proposals'] = detections[key]['dets']
                 f['selectedTrack'] = entry.get('chosen_track')
                 f['tracks'] = [{'id':t['track'], 'box':t['box'], 'cls':t['cls']} for t in entry.get('tracks',[])]
+                if holdout:
+                    for tr,t in zip(f['tracks'],entry.get('tracks',[]),strict=True):
+                        tr.update({k:t[k] for k in ('observed_box','consistent','ready','count','appearance') if k in t})
+                    if 'duplicate_proposals' in entry:
+                        f['duplicates'] = entry['duplicate_proposals']
             frames.append(f)
         return frames
 
     registration = replay['registration']
     host_frames = evidence(target['registration'], registration)
-    if path.name.startswith('replay-side'):
-        host = next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==obj)
+    if path.name.startswith('replay-side') or holdout:
+        host = next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==obj
+                    and [f['p'] for f in c['frames']] == [f['p'] for f in host_frames])
         assert [f['p'] for f in host_frames] == [f['p'] for f in host['frames']]
     else:
         host = add('예비 실행 · 공통 등록' if preliminary else '후보 탐색 비교 · 공통 등록',
@@ -308,11 +315,23 @@ def add_paired_replay(path, detections, preliminary=False):
                   else '중앙 물건 단독' if qid.endswith('_solo')
                   else '중앙 물건과 주변 물건 2개' if qid.endswith('_surround')
                   else pair.get('layout', spec.get('condition', qid)))
+        if holdout:
+            layout = {'registered_a':'등록한 캔','same_brand_marked_b':'같은 제품의 표식이 있는 다른 캔',
+                      'exact_clone_c':'외형이 동일한 복제 캔'}.get(qid,layout)
+            if followup:
+                layout = '안내에 따라 같은 장면에서 위치를 바꿔 재촬영' if spec['frames'] else '추가 촬영 안내 미발생'
         label = pair.get('scene_label', 'clone_stress' if qid.endswith('_target_at_side') else pair['label'])
         light = pair.get('lighting') or spec.get('lighting') or (qid if qid in ('light_fog','dusk') else
                 'night_lit' if 'night' in qid else 'day' if obj!='hydrant' or 'day' in qid else None)
         cohort = []
+        siblings = [c for c in cases if holdout and
+                    Path(c['source']).parent==path.parent.relative_to(AUDIT) and c.get('query')==qid]
+        older = next((c for c in siblings if c.get('method')=='baseline'),None)
         for mode, title in [('baseline','기존 중앙 조준'), ('yolo','YOLOv5 후보 탐색')]:
+            if older and mode=='baseline':
+                assert older['state']==states[pair[mode]['status']]
+                assert [f['p'] for f in older['frames']]==[f['sha256'] for f in pair[mode]['trace']]
+                continue
             result = pair[mode]
             inputs = evidence(spec['frames'], result, include_boxes=mode=='yolo')
             reason = result.get('reason','')
@@ -321,19 +340,47 @@ def add_paired_replay(path, detections, preliminary=False):
             if preliminary:
                 title = '예비 실행 · ' + title
                 reason = '전경 마스크 검증을 수정하기 전의 예비 실행입니다. 최종 비교 집계에서 제외했습니다. ' + reason
+            if holdout:
+                if followup:
+                    arm = {'recapture':'YOLOv5 개선','recapture-v3':'표식 비교 보완','recapture-v4':'조명 조건 보완','recapture-v5':'공통 색상 밝기 비교'}[holdout]
+                    title = '안내 후 재촬영 · ' + ('중앙 조준' if mode=='baseline' else arm)
+                else:
+                    cohort_name = '표식과 각도를 바꾼 캔' if folder.name=='marked-holdout' else '새 캔 비교'
+                    arm = {'marked':'YOLOv5 개선 1차','marked-v2':'YOLOv5 개선 2차',
+                           'appearance':'표식 비교 보완','applicable':'조명 조건 보완','shared':'공통 색상 밝기 비교'}[holdout]
+                    title = cohort_name+' · '+('중앙 조준' if mode=='baseline' else arm)
+                if label in ('different_instance','clone_stress') and result['status']=='approved':
+                    reason = '오승인. 등록한 캔과 다른 개체를 자동 승인했습니다. ' + reason
             c = add(title, obj, label, result['status'], layout, inputs, refs=host_frames[:1],
                     note=reason, source=source, parent=host['id'], lighting=light)
             c.update(layout=conditions.get(layout,layout), query=qid, method=mode)
             if 'fallback' in result:
                 c['usedFallback'] = result['fallback']
+            if holdout:
+                c.update(route=result.get('route'),bankHash=registration.get('artifact_sha256'))
+                if label=='clone_stress':
+                    c['label']='외형이 같은 다른 개체'
+                if followup:
+                    first=next(row for row in cases if row['source']=='yolo-pilot/improved-v1/replay-side-CokeCan.json' and row['query']==pair['source_query'])
+                    c.update(firstCapture=first['id'],trigger=pair['trigger'])
+                    if pair['trigger']:
+                        t=pair['trigger']
+                        assert first['frames'][t['index']]['p']==t['sha256']
+                    if not inputs:
+                        c['cover']=first['frames'][0]['p']
+                if older:
+                    ref=next(v for v in reversed(siblings) if v.get('method')=='yolo')
+                    c.update(previousCase=ref['id'],previousState=ref['state'],baselineCase=older['id'])
             if obj in daily_names: credit_daily(c, obj)
             cohort.append(c)
-        first, second = cohort
-        first['methodPair'], second['methodPair'] = second['id'], first['id']
+        if len(cohort)==2:
+            first, second = cohort
+            first['methodPair'], second['methodPair'] = second['id'], first['id']
 
 pilot = AUDIT / 'yolo-pilot'
 labels['clone_stress'] = '옆에 같은 모델 복제본'
 states['unexecuted'] = '미실행'
+states['not_run'] = '후속 촬영 미실행'
 pilot_files = [pilot/f'replay-{model}.json' for model in ('CokeCan','iMacPro','barrel')]
 if all(path.is_file() for path in pilot_files):
     detector_run = read(pilot/'detections-v2.json')
@@ -377,6 +424,117 @@ if all(path.is_file() for path in pilot_files):
         add_paired_replay(pilot/'replay-extra-hydrant.json',read(pilot/'extra-detections.json')['frames'])
     for path in sorted((pilot/'preflight-stale-prior').glob('replay-*.json')):
         add_paired_replay(path,detections,preliminary=True)
+
+def append_candidate_trial(path, previous_path, result_key, title, intermediate=None):
+    run, previous = read(path), read(previous_path)
+    manifest_path = AUDIT / run['manifest']
+    assert run['manifest'] == previous['manifest'] and digest(manifest_path) == run['manifest_sha256']
+    assert run['detections_sha256'] == previous['detections_sha256']
+    assert digest(previous_path) == (run.get('predecessor_sha256') or run['query_source'])
+    bank = previous['registration']
+    if 'registration' in run:
+        assert bank == run['registration']
+    else:
+        assert bank['artifact_sha256'] == run['bank_sha256']
+    previous_source = previous_path.relative_to(AUDIT).as_posix()
+    previous_cases = {c['query']:c for c in cases if c['source']==previous_source and c.get('method')=='yolo'}
+    target = read(manifest_path)['targets'][0]
+    queries = {q['id']:q['frames'] for q in target['queries']}
+    assert set(queries) == set(run['queries']) == set(previous_cases)
+    for qid, pair in run['queries'].items():
+        result = pair[result_key]
+        before = previous_cases[qid]
+        host = cases[before['hostId']-1]
+        assert [f['p'] for f in host['frames']] == [f['sha256'] for f in target['registration']]
+        inputs = queries[qid]
+        traces = result['trace']
+        if traces:
+            assert [t['path'] for t in traces] == [f['path'] for f in inputs]
+        else:
+            assert result['status'] in ('unexecuted','not_registered')
+        frames = []
+        for i,(item,old) in enumerate(zip(inputs,before['frames'],strict=True)):
+            key = photo(manifest_path.parent,item)
+            assert key == old['p']
+            t = traces[i] if traces else {}
+            assert t.get('sha256',key) == key
+            f = frame(key,t)
+            f['proposals'] = old['proposals']
+            f['selectedTrack'] = t.get('chosen_track')
+            if 'duplicate_proposals' in t:
+                f['duplicates'] = t['duplicate_proposals']
+            f['tracks'] = [{'id':tr['track'], **{k:tr[k] for k in ('cls','box','observed_box','consistent','ready','count','appearance') if k in tr}} for tr in t.get('tracks',[])]
+            frames.append(f)
+        reason = result['reason']
+        if not traces:
+            reason = '인증 미실행. 아래 프레임은 예정된 시험 입력입니다. ' + reason
+        new = {k:v for k,v in before.items() if k not in ('methodPair','usedFallback')}
+        new.update(id=len(cases)+1, group=title, source=path.relative_to(AUDIT).as_posix(),
+                   method=result_key, frames=frames, state=states[result['status']], note=reason,
+                   previousCase=before['id'], previousState=before['state'], baselineCase=before['methodPair'],
+                   bankHash=bank.get('artifact_sha256'), route=result.get('route'), usedFallback=result.get('fallback',False))
+        if intermediate:
+            mid = next(c for c in cases if c['source']==intermediate.relative_to(AUDIT).as_posix() and c['query']==qid)
+            new['intermediateCase'] = mid['id']
+        cases.append(new)
+
+series = ('CokeCan','iMacPro','barrel','side-CokeCan','side-iMacPro','HeldOutCan','extra-hydrant')
+improved = pilot / 'improved-v1'
+if all((improved/f'replay-{s}.json').is_file() for s in series):
+    for s in series:
+        name = f'replay-{s}.json'
+        append_candidate_trial(improved/name, pilot/name, 'yolo', 'YOLOv5 후보 탐색 개선 1차')
+    for s in ('CokeCan','side-CokeCan'):
+        probe = pilot / 'v2-probe' / f'center-{s}.json'
+        if probe.is_file():
+            append_candidate_trial(probe,pilot/f'replay-{s}.json','after','후보 중심 이동 비교 실험')
+    blind = pilot / 'v2-probe' / 'marked'
+    if (blind/'replay.json').is_file():
+        add_paired_replay(blind/'replay.json', read(blind/'detections.json')['frames'], holdout='marked')
+    final_trial = pilot / 'improved-v2'
+    if all((final_trial/f'replay-{s}.json').is_file() for s in series):
+        for s in series:
+            name = f'replay-{s}.json'
+            append_candidate_trial(final_trial/name,pilot/name,'yolo','YOLOv5 후보 탐색 개선 2차',improved/name)
+    if (blind/'replay-distinct.json').is_file():
+        add_paired_replay(blind/'replay-distinct.json',read(blind/'detections.json')['frames'],holdout='marked-v2')
+    recapture=pilot/'recapture'
+    if (recapture/'replay.json').is_file():
+        add_paired_replay(recapture/'replay.json',read(recapture/'detections.json')['frames'],holdout='recapture')
+    for stage in (blind, pilot/'v2-probe'/'marked-holdout'):
+        evaluated = [('replay-appearance.json','appearance')] if stage==blind else [
+            ('replay.json','marked'),('replay-distinct.json','marked-v2'),('replay-appearance.json','appearance')]
+        for filename, arm in evaluated:
+            if (stage/filename).is_file():
+                add_paired_replay(stage/filename,read(stage/'detections.json')['frames'],holdout=arm)
+    appearance = pilot / 'improved-v3'
+    if all((appearance/f'replay-{s}.json').is_file() for s in series):
+        for s in series:
+            name = f'replay-{s}.json'
+            assert read(appearance/name)['parent_v2_sha256']==digest(final_trial/name)
+            append_candidate_trial(appearance/name,pilot/name,'yolo','외관 차이 검사',final_trial/name)
+    if (recapture/'replay-appearance.json').is_file():
+        add_paired_replay(recapture/'replay-appearance.json',read(recapture/'detections.json')['frames'],holdout='recapture-v3')
+    applicable = pilot / 'improved-v4'
+    if all((applicable/f'replay-{s}.json').is_file() for s in series):
+        for s in series:
+            name = f'replay-{s}.json'
+            assert read(applicable/name)['parent_v3_sha256']==digest(appearance/name)
+            append_candidate_trial(applicable/name,pilot/name,'yolo','조명 조건을 반영한 외관 검사',appearance/name)
+        for stage in (blind, pilot/'v2-probe'/'marked-holdout', recapture):
+            if (stage/'replay-applicable.json').is_file():
+                arm = 'recapture-v4' if stage==recapture else 'applicable'
+                add_paired_replay(stage/'replay-applicable.json',read(stage/'detections.json')['frames'],holdout=arm)
+    shared = pilot / 'improved-v5'
+    if all((shared/f'replay-{s}.json').is_file() for s in series):
+        for s in series:
+            name = f'replay-{s}.json'
+            assert read(shared/name)['parent_v4_sha256']==digest(applicable/name)
+            append_candidate_trial(shared/name,pilot/name,'yolo','공통 색상의 밝기를 비교하는 외관 검사',applicable/name)
+        for stage in (blind, pilot/'v2-probe'/'marked-holdout', recapture):
+            if (stage/'replay-shared.json').is_file():
+                arm = 'recapture-v5' if stage==recapture else 'shared'
+                add_paired_replay(stage/'replay-shared.json',read(stage/'detections.json')['frames'],holdout=arm)
 
 for c in cases:
     for f in c['frames']+c['refs']:

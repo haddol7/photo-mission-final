@@ -1,0 +1,214 @@
+{
+ "side_day": {
+  "status": "approved",
+  "frames": [
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.10625000000000001,
+      0.16458333333333333,
+      0.6499999999999999,
+      0.88125
+     ],
+     "mask_to_target_iou": 0.4687,
+     "proposal_to_target_iou": 0.6721,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.09531250000000002,
+      0.1625,
+      0.6359375,
+      0.9041666666666667
+     ],
+     "mask_to_target_iou": 0.4779,
+     "proposal_to_target_iou": 0.6952,
+     "consistent": true,
+     "ready": true
+    },
+    {
+     "track": 2,
+     "mask": [
+      0.36874999999999997,
+      0.16041666666666665,
+      0.63125,
+      0.86875
+     ],
+     "mask_to_target_iou": 0.0597,
+     "proposal_to_target_iou": 0.0609,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 3,
+     "mask": [
+      0.375,
+      0.15833333333333335,
+      0.8609375,
+      0.8625
+     ],
+     "mask_to_target_iou": 0.0558,
+     "proposal_to_target_iou": 0.0756,
+     "consistent": true,
+     "ready": false
+    },
+    {
+     "track": 1,
+     "mask": [
+      0.08437499999999998,
+      0.15625,
+      0.6359374999999999,
+      0.925
+     ],
+     "mask_to_target_iou": 0.5151,
+     "proposal_to_target_iou": 0.7003,
+     "consistent": true,
+     "ready": true
+    }
+   ],
+   [
+    {
+     "track": 3,
+     "mask": [
+      0.07500000000000001,
+      0.15,
+      0.8484375,
+      0.9500000000000001
+     ],
+     "mask_to_target_iou": 0.4234,
+     "proposal_to_target_iou": 0.0844,
+     "consistent": false,
+     "ready": false
+    },
+    {
+     "track": 1,
+     "mask": [
+      0.07500000000000001,
+      0.15,
+      0.6390625000000001,
+      0.9479166666666667
+     ],
+     "mask_to_target_iou": 0.5564,
+     "proposal_to_target_iou": 0.7479,
+     "consistent": true,
+     "ready": true
+    },
+    {
+     "track": 4,
+     "mask": [
+      0.004687500000000011,
+      0.15208333333333332,
+      0.6390625000000001,
+      0.9500000000000001
+     ],
+     "mask_to_target_iou": 0.6636,
+     "proposal_to_target_iou": 0.7453,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.0703125,
+      0.15,
+      0.640625,
+      0.9729166666666667
+     ],
+     "mask_to_target_iou": 0.6202,
+     "proposal_to_target_iou": 0.7765,
+     "consistent": true,
+     "ready": true
+    }
+   ]
+  ]
+ },
+ "side_night": {
+  "status": "rejected",
+  "frames": [
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.353125,
+      0.1625,
+      0.8890625,
+      0.8708333333333333
+     ],
+     "mask_to_target_iou": 0.4821,
+     "proposal_to_target_iou": 0.6801,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.6140625,
+      0.15833333333333333,
+      0.8781249999999999,
+      0.8354166666666667
+     ],
+     "mask_to_target_iou": 0.6177,
+     "proposal_to_target_iou": 0.6266,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.6187499999999999,
+      0.17916666666666667,
+      0.8671874999999999,
+      0.8
+     ],
+     "mask_to_target_iou": 0.5396,
+     "proposal_to_target_iou": 0.5944,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.353125,
+      0.14166666666666666,
+      0.853125,
+      0.8583333333333334
+     ],
+     "mask_to_target_iou": 0.5013,
+     "proposal_to_target_iou": 0.5346,
+     "consistent": true,
+     "ready": false
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "mask": [
+      0.3546875,
+      0.13125,
+      0.8374999999999999,
+      0.85625
+     ],
+     "mask_to_target_iou": 0.5012,
+     "proposal_to_target_iou": 0.5429,
+     "consistent": true,
+     "ready": false
+    }
+   ]
+  ]
+ }
+}

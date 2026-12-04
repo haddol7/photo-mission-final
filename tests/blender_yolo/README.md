@@ -9,6 +9,10 @@
 ```sh
 python3 tests/blender_yolo/yolo-pilot/score.py
 python3 tests/blender_yolo/yolo-pilot/localization.py
+python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v2
+python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v3
+python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v4
+python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v5
 ```
 
 ## 영상 추론을 다시 실행하려면
@@ -18,3 +22,7 @@ python3 tests/blender_yolo/yolo-pilot/localization.py
 1. `clutter/`와 `busy-background/`의 원래 장면을 준비한다. 새 좌우 배치 장면은 Blender에서 `yolo-pilot/render_side.py`로 생성했다. 기존 장면 렌더 유틸리티는 저장소의 `tests/render_outdoor_scene.py`에 있다.
 2. YOLOv5가 설치된 별도 WSL 환경에서 `run_boxes.py --out <새 JSON> <입력 목록> ...`로 후보를 얻는다. 투영 경계와 정답 라벨은 사후 채점용이다.
 3. 기말 Edge 가상환경에서 `replay.py CokeCan iMacPro barrel`로 등록 자료와 기존 장면 결과를 만든다. `replay_holdout.py`, `replay_side.py`, `extra_hydrant.py`가 진열대, 좌우 배치, 소화전 조건을 각각 처리한다. 실행 시 필요한 후보 파일 이름은 각 스크립트에 고정돼 있다. 마지막에 `score.py`로 합산한다.
+
+`improved-v1`부터 `improved-v5`까지 같은 일곱 입력 목록을 사용했다. v1과 v2를 재생하려면 별도 실험 디렉터리에서 `improved-v1/improved_candidates.py`를 `improved_candidates.py`로 복사한다. `recapture/render_followup.py`와 `recapture/replay_followup.py`도 이때의 소스 해시를 확인한다. v3 이후에는 상위 `improved_candidates.py`를 사용한다. `run_improved.py`의 각 버전 실행 옵션은 차례로 기본 모드, `--deduplicate`, `--appearance`, `--applicable`, `--shared`이다. 실행 시간은 장비 부하에 따라 달라진다.
+
+`recapture/manifest.json`은 첫 촬영에서 실제로 표시된 안내와 가상 카메라의 후속 촬영을 연결한다. `recapture/replay.json`, `replay-appearance.json`, `replay-applicable.json`, `replay-shared.json`에는 v1, v3, v4, v5의 재촬영 결과가 있다. `v2-probe/marked`와 `marked-holdout`은 표식이 있는 별도 물체로 같은 외관 검사 규칙을 평가한 자료다. `replay*.json`의 `trace`는 프레임별 판정, `final_tracks`는 마지막에 남은 후보, `selected_track`은 승인한 후보를 나타낸다.

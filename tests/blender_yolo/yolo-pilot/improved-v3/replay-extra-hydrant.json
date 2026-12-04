@@ -1,0 +1,1833 @@
+{
+ "model": "hydrant",
+ "manifest": "yolo-pilot/extra/hydrant.json",
+ "manifest_sha256": "fb965dbe09cc53e9052d4d1f0b2943f46ca7e01dbb485dd5e053378973bfe143",
+ "registration": {
+  "status": "registered",
+  "reason": "9개 시점의 기준 특징을 등록했습니다.",
+  "metrics": {
+   "algorithm": "rootsift-native-multiview-v4",
+   "views": 9,
+   "reference_spatial": false,
+   "background_excluded": true,
+   "minimum_segmentation_confidence": 0.9627074003219604
+  },
+  "trace": [
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+    "timestamp": 0.0,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 2544.977,
+    "views": 0,
+    "accepted": false,
+    "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/001.png",
+    "timestamp": 0.4,
+    "direction": "right",
+    "reason": "물체 관측 2/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 82.056,
+    "views": 2,
+    "accepted": true,
+    "sha256": "919abd1e3b4288ac31de8f954065404fcf005768f22a3d1295bee6b6c89f7f45"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/002.png",
+    "timestamp": 0.8,
+    "direction": "right",
+    "reason": "물체 관측 2/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 45.163,
+    "views": 2,
+    "accepted": false,
+    "sha256": "a3138f7b1487e6e63e1ac99ef6b24120b47c65bf9fe20829984a1373ba8cd8e0"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/003.png",
+    "timestamp": 1.2000000000000002,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 87.022,
+    "views": 3,
+    "accepted": true,
+    "sha256": "1ffb8a459232054ad1a947fdcae82bdbe3c9d6ce9b9bda8d3b63340a68e9d31a"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/004.png",
+    "timestamp": 1.6,
+    "direction": "up",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 68.614,
+    "views": 3,
+    "accepted": false,
+    "sha256": "4c4f7021230904383af7ed6978876f9a514f1eb7a7db840721ff2367cd47222f"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/005.png",
+    "timestamp": 2.0,
+    "direction": "right",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 1113.391,
+    "views": 3,
+    "accepted": false,
+    "sha256": "e85fb51e930cab2635b05fcb981e86064711cb35ddfbb1e3b330b28fd5d755d9"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/006.png",
+    "timestamp": 2.4000000000000004,
+    "direction": "right",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 420.595,
+    "views": 3,
+    "accepted": false,
+    "sha256": "a8c58887039a80fdde8c6e784ea30a1b03f819ccb88bc8599651305ef17be6b0"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/007.png",
+    "timestamp": 2.8000000000000003,
+    "direction": "down",
+    "reason": "물체 관측 3/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+    "ready": false,
+    "processing_ms": 396.679,
+    "views": 3,
+    "accepted": false,
+    "sha256": "65e7b144861ed9d77079266f831ab099cb481f9974adcaa1b92090dd97e96c43"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/008.png",
+    "timestamp": 3.2,
+    "direction": "left",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 477.271,
+    "views": 4,
+    "accepted": true,
+    "sha256": "b4e04e48923d12b662200b0c8c8fec9558a412a43066a9baad9cd1846dbc2bc9"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/009.png",
+    "timestamp": 3.6,
+    "direction": "left",
+    "reason": "물체 관측 4/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 66.861,
+    "views": 4,
+    "accepted": false,
+    "sha256": "20821001f58197f46492514617f66f5434b5090bfdd8bd33749e6fca8468a2dd"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/010.png",
+    "timestamp": 4.0,
+    "direction": "none",
+    "reason": "물체 관측 5/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 99.409,
+    "views": 5,
+    "accepted": true,
+    "sha256": "2d6185e3f65627d0ce6656df1c753e9fcb80420fbdafff3c479ec4d1d8bd707c"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/011.png",
+    "timestamp": 4.4,
+    "direction": "none",
+    "reason": "물체 관측 6/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 124.116,
+    "views": 6,
+    "accepted": true,
+    "sha256": "a9179ee2463fd86e94151d5221491d545b2e741af57283e6f28ab38ac3800c8a"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/012.png",
+    "timestamp": 4.800000000000001,
+    "direction": "none",
+    "reason": "물체 관측 7/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 137.315,
+    "views": 7,
+    "accepted": true,
+    "sha256": "c24f2626913a7fd0679994863463ee3a0394b29a4ae25880b83c4af369426f08"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/013.png",
+    "timestamp": 5.2,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 170.539,
+    "views": 8,
+    "accepted": true,
+    "sha256": "8c0fd4a6345d5b58b7f6ed658be6e2ddbe57df5b6ab4b5e234872d0f3afb517b"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/014.png",
+    "timestamp": 5.6000000000000005,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 97.957,
+    "views": 8,
+    "accepted": false,
+    "sha256": "bc552119c7b52ad2885547210471b064fed3a677ae4357fd046b0bfb95dc5e7e"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/015.png",
+    "timestamp": 6.0,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 63.635,
+    "views": 8,
+    "accepted": false,
+    "sha256": "9e3ab863bd9d5b3b54840b9817ff30962b335ce0442b2d2c4182d1c2ee99eebc"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/016.png",
+    "timestamp": 6.4,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+    "ready": true,
+    "processing_ms": 87.338,
+    "views": 8,
+    "accepted": false,
+    "sha256": "30491156b3de5463ccac4a958c9cd082602771b12c48e955b23d29704e55d54f"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/017.png",
+    "timestamp": 6.800000000000001,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 102.414,
+    "views": 8,
+    "accepted": false,
+    "sha256": "1b750bf23a731907799481233d447e82209ee1ae6554307dfe0046c9166af694"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/018.png",
+    "timestamp": 7.2,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 86.814,
+    "views": 8,
+    "accepted": false,
+    "sha256": "2ec738b680e8e10fdab0f2a4f08819ad60400a2b3e21b001cf210622a9450a08"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/019.png",
+    "timestamp": 7.6000000000000005,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 80.058,
+    "views": 8,
+    "accepted": false,
+    "sha256": "d6ceb0dde3c35d3bc2bccadf4cf00bab481bf8e22c5f6c21934350551bee1bcd"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/020.png",
+    "timestamp": 8.0,
+    "direction": "none",
+    "reason": "물체 관측 8/5개 확보. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+    "ready": true,
+    "processing_ms": 88.181,
+    "views": 8,
+    "accepted": false,
+    "sha256": "ff215b03ff3edf468273b4615308446239d7bbf3a7958f7052275e40d6d06569"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/021.png",
+    "timestamp": 8.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+    "ready": true,
+    "processing_ms": 181.294,
+    "views": 9,
+    "accepted": true,
+    "sha256": "a435fc061611165f4545ad30477285c657ac38730d5c06e066cb65d2b7249a9f"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/022.png",
+    "timestamp": 8.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "d3f89e07c9ebc934ad1cc12d157703c1c7cc77b66786d6357faff51045862724"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/023.png",
+    "timestamp": 9.200000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "99b114fe7a04d132e7825723b039876844d12d7dcae56a1635d67c6fb739eb72"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/024.png",
+    "timestamp": 9.600000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "a1f4a6c5787e745aff1d6d2d99d2ef633ce076c3b254a5b6649898564d077639"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/025.png",
+    "timestamp": 10.0,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.014,
+    "views": 9,
+    "accepted": false,
+    "sha256": "15b0b8386c996e7883ee374eaf3d7f4956c23c97cf87ddba5294dae8ff8fd298"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/026.png",
+    "timestamp": 10.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.013,
+    "views": 9,
+    "accepted": false,
+    "sha256": "968f022ae993fe441b107cd96a7dd0355b9ac05d40a5d08f6819e355da676f61"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/027.png",
+    "timestamp": 10.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.012,
+    "views": 9,
+    "accepted": false,
+    "sha256": "ba6ee412b5a734c0b1e5eb6c090d8104f42de2daf48b2dc070d50608c6d432db"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/028.png",
+    "timestamp": 11.200000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.02,
+    "views": 9,
+    "accepted": false,
+    "sha256": "51a74a9039c25309049a55424f428a30ae76ea94bd7ee2fa4040673754bcc0a0"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/029.png",
+    "timestamp": 11.600000000000001,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.016,
+    "views": 9,
+    "accepted": false,
+    "sha256": "3df9226799854b97dbf831b519b9fea285390e15f4cff43754cadfb0cb661fa4"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/030.png",
+    "timestamp": 12.0,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.052,
+    "views": 9,
+    "accepted": false,
+    "sha256": "8e2ea095437e09a3d0bdb2db394f8eba77098c15894cf6ecd0b70deea258bab1"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/031.png",
+    "timestamp": 12.4,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.013,
+    "views": 9,
+    "accepted": false,
+    "sha256": "c7ad756eb1d267a148b281f0f81e76c2db137e4c1861336362866654918deef9"
+   },
+   {
+    "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/032.png",
+    "timestamp": 12.8,
+    "direction": "none",
+    "reason": "물체 관측 9/5개 확보. 등록 자료를 충분히 확보했습니다.",
+    "ready": true,
+    "processing_ms": 0.037,
+    "views": 9,
+    "accepted": false,
+    "sha256": "f841cf73b330831c133d3f22ab234d1dfc4769e6d21994f527323fa9800123e7"
+   }
+  ],
+  "attempted_frames": 33,
+  "actual_views": 9,
+  "reference_spatial": false,
+  "artifact_bytes": 566891,
+  "artifact_sha256": "0910c34ad2e69d3377ca773128deee9ddf5a140e3d2b77971032b1b7331eaeb8",
+  "codec_roundtrip": true
+ },
+ "detections_sha256": "ec0195fd691a1f1b10188ce90dac460677eda6b39b477eb42d3cbbb831d3559b",
+ "seed": 5671,
+ "predecessor_sha256": "09bc414fd2737339f66da5ecc39dd6c4dbabfc0886b66e084b10a400fa17878b",
+ "algorithm_sha256": "91d79a06ab101d6a5a0cc38ef3a62e5d5d6bbb33ee983aa0b342826c359f83ec",
+ "engine_hashes": {
+  "capture.py": "88e0ac43b7a4a61afe46b5e891a3974ef7a7985f4e900e59f7b7f5f99c8b7b20",
+  "matching.py": "b9d2768ad04dbb50f805fec147c6d91d0c7fe348462a95e76bd5454d4eefea1f",
+  "foreground.py": "8207c7f6c545b00c985611546d67ba7035fb8709fb415d31fc77fcf57acf4051",
+  "object_matching.py": "96465150be2545ea0447b40cf90e43995fd4f50fc0b937f6433f399b300b284f",
+  "registration_quality.py": "2d679264a0c15cca93e29571423aab1d7d3b494e9ae8ab281f480cf5fd50b7e8",
+  "parallax.py": "6a61b9d3133821b539ecc7c68e9d492e1a40fbc5df55e653f0edcd5e921d75c4",
+  "reference_images.py": "bc994be4275caed6a7417e71839a7edc9a342a2527dd46bddebf83cabde44408",
+  "learned_matching.py": "0fe62eb5bb6c73db10650507a36f4b9c3106d56930def974da866b40504d5a6a",
+  "photometric.py": "f2d15837e3e6f05a0871cd3dcc0fe7e38bfc41f86fcc4f42bc172455737216ff",
+  "learned_identity.py": "286fb19297ab60b1c6ece103db2e1eb6c0137f647f97e1dfa957acf9de6be5ff",
+  "object_capture.py": "7a01237920238205b2f16edf65bff9aad88ae061b633e1178284db59a893de09",
+  "fusion_capture.py": "c1afced123ceb73322dc4d5bbe084b0e71113d4034b96924ed15376a1fa77c51"
+ },
+ "queries": {
+  "near_day": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 94.338,
+      "sha256": "9cedfbf5595be6fb7da75b2061f47b14bf29eff29980163ce70d1f420972b570"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 105.181,
+      "sha256": "53447212fb982e467356b3edbd4d00a78ae4fc240ae8560791d8c952792730ae"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 106.179,
+      "sha256": "9e070a2af59f6249ff57330716aa3b1391f3afe3cf0864c7ba364b5b83a5d6d4"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 114.931,
+      "sha256": "e28b21dd11c0bab2c1306018a3748d0ebd2b294ffb318a623dae22013167edf4"
+     }
+    ],
+    "observed_box": [
+     0.3765625,
+     0.3,
+     0.5,
+     0.7229166666666667
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/000.png",
+      "sha256": "9cedfbf5595be6fb7da75b2061f47b14bf29eff29980163ce70d1f420972b570",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.2,
+      "processing_ms": 167.83,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/001.png",
+      "sha256": "53447212fb982e467356b3edbd4d00a78ae4fc240ae8560791d8c952792730ae",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.5,
+      "processing_ms": 177.172,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/002.png",
+      "sha256": "9e070a2af59f6249ff57330716aa3b1391f3afe3cf0864c7ba364b5b83a5d6d4",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 49.3,
+      "processing_ms": 178.252,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/near_day/003.png",
+      "sha256": "e28b21dd11c0bab2c1306018a3748d0ebd2b294ffb318a623dae22013167edf4",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 55.3,
+      "processing_ms": 192.624,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "far_day": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 96.649,
+      "sha256": "ceac71a9daa7a739531d64555a053b53423c6e81c35da6305adbfa302580c1ab"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 97.56,
+      "sha256": "0b3cb8914a268b3b3c975d788bf7db47f71a35bd7ed3f6cca321aa10597553bf"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 104.521,
+      "sha256": "3082cd60c696ea3cd545b64139521bf3b8763fe3046090666845d6519f9753de"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 121.487,
+      "sha256": "d3fc666ef506c629a91d33107626d105386ae08373010ebe389b0fdcac44fa1d"
+     }
+    ],
+    "observed_box": [
+     0.3734375,
+     0.29791666666666666,
+     0.5140625,
+     0.7166666666666667
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/000.png",
+      "sha256": "ceac71a9daa7a739531d64555a053b53423c6e81c35da6305adbfa302580c1ab",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 56.1,
+      "processing_ms": 193.959,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/001.png",
+      "sha256": "0b3cb8914a268b3b3c975d788bf7db47f71a35bd7ed3f6cca321aa10597553bf",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 55.5,
+      "processing_ms": 194.501,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/002.png",
+      "sha256": "3082cd60c696ea3cd545b64139521bf3b8763fe3046090666845d6519f9753de",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 62.0,
+      "processing_ms": 209.422,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/far_day/003.png",
+      "sha256": "d3fc666ef506c629a91d33107626d105386ae08373010ebe389b0fdcac44fa1d",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 53.8,
+      "processing_ms": 216.557,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "distance_day": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 82.507,
+      "sha256": "ff1676ac5419c570f3ff96403f45d1972743415b335d7ce8ad3bddc1d28f1a35"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 95.714,
+      "sha256": "c44b762fe09d1f833a4717ab978c8013a6bc25ae4086f289892762a817f7006f"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 92.633,
+      "sha256": "9012a583739c1dd163c6645837623c7443e5fff71ad0e753403f2d6cb78c0e25"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 102.432,
+      "sha256": "30caacad983d440aa43248a471faba12fbb7c023b5a94e12a70b66ae9d20f90b"
+     }
+    ],
+    "observed_box": [
+     0.39375,
+     0.35625,
+     0.4875,
+     0.675
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/000.png",
+      "sha256": "ff1676ac5419c570f3ff96403f45d1972743415b335d7ce8ad3bddc1d28f1a35",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.9,
+      "processing_ms": 171.689,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/001.png",
+      "sha256": "c44b762fe09d1f833a4717ab978c8013a6bc25ae4086f289892762a817f7006f",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.8,
+      "processing_ms": 174.972,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/002.png",
+      "sha256": "9012a583739c1dd163c6645837623c7443e5fff71ad0e753403f2d6cb78c0e25",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 47.8,
+      "processing_ms": 183.035,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/distance_day/003.png",
+      "sha256": "30caacad983d440aa43248a471faba12fbb7c023b5a94e12a70b66ae9d20f90b",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.2,
+      "processing_ms": 195.353,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "dusk": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 77.434,
+      "sha256": "176f27ccdc2965323b3966e6a7b8fc6c17bf89aa407dc01a705a8b31f8151f35"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 74.88,
+      "sha256": "06223feb6f056af3e4bfd2694aff2c66cefccd270835f82b8fe2a34c231dcfd8"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 85.119,
+      "sha256": "a184d8cc2ddf4b65891a7c797cb053d50069597d37a028840325c240f192ab26"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 91.609,
+      "sha256": "79f174377c903c63c8d9339ed2cc6c458c78f8541d7ce8ccdf9282c9f5db3178"
+     }
+    ],
+    "observed_box": [
+     0.378125,
+     0.3,
+     0.503125,
+     0.7208333333333333
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/000.png",
+      "sha256": "176f27ccdc2965323b3966e6a7b8fc6c17bf89aa407dc01a705a8b31f8151f35",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.7,
+      "processing_ms": 150.168,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/001.png",
+      "sha256": "06223feb6f056af3e4bfd2694aff2c66cefccd270835f82b8fe2a34c231dcfd8",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 55.9,
+      "processing_ms": 161.049,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/002.png",
+      "sha256": "a184d8cc2ddf4b65891a7c797cb053d50069597d37a028840325c240f192ab26",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 53.5,
+      "processing_ms": 165.488,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/dusk/003.png",
+      "sha256": "79f174377c903c63c8d9339ed2cc6c458c78f8541d7ce8ccdf9282c9f5db3178",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 53.7,
+      "processing_ms": 180.29,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "night_lit": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 81.461,
+      "sha256": "7e698dcfc0726d9b0e02eb608ed5bceca293bdb58d5bca61a90877966818ea8f"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/001.png",
+      "timestamp": 0.4,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 75.907,
+      "sha256": "40e45083bb02fb695c295dff80e5195e006085258090598d576e3f5df4fdab1f"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 85.028,
+      "sha256": "b36406fa3d14977dd876d656442e6b7fe8e1d954b0ebc183d6830581532216e1"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 99.542,
+      "sha256": "a13d193ea4a4e05d9a49ae5b8b8108d1224f5a27eb2611d769b7f982c29b1f80"
+     }
+    ],
+    "observed_box": [
+     0.378125,
+     0.3,
+     0.503125,
+     0.725
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/000.png",
+      "sha256": "7e698dcfc0726d9b0e02eb608ed5bceca293bdb58d5bca61a90877966818ea8f",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 52.4,
+      "processing_ms": 165.286,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/001.png",
+      "sha256": "40e45083bb02fb695c295dff80e5195e006085258090598d576e3f5df4fdab1f",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.6,
+      "processing_ms": 151.898,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/002.png",
+      "sha256": "b36406fa3d14977dd876d656442e6b7fe8e1d954b0ebc183d6830581532216e1",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.9,
+      "processing_ms": 158.196,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/night_lit/003.png",
+      "sha256": "a13d193ea4a4e05d9a49ae5b8b8108d1224f5a27eb2611d769b7f982c29b1f80",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.8,
+      "processing_ms": 173.455,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "light_fog": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "approved",
+    "reason": "배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 71.641,
+      "sha256": "194840b8d3c250236d10017a8f9214d6584b5785876ab7d4369de9d32fdac694"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 107.125,
+      "sha256": "5d0fdda4dd821e0a678f8407dda5997fadff5b4e776e7f65368f7808eff79fc4"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/002.png",
+      "timestamp": 0.8,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 86.834,
+      "sha256": "107bd84b8970730cdbad1210643bc36d4d50cf90856e0ac8369af691cb62834a"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "none",
+      "reason": "대상과 여러 시점의 기하를 확인했습니다.",
+      "ready": true,
+      "processing_ms": 99.304,
+      "sha256": "bb4c416c811fb45a6ec05e3541907e2175e2ede992771c020f13bbca862f90b9"
+     }
+    ],
+    "observed_box": [
+     0.378125,
+     0.3020833333333333,
+     0.503125,
+     0.7229166666666667
+    ]
+   },
+   "yolo": {
+    "status": "approved",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/000.png",
+      "sha256": "194840b8d3c250236d10017a8f9214d6584b5785876ab7d4369de9d32fdac694",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 50.4,
+      "processing_ms": 153.598,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/001.png",
+      "sha256": "5d0fdda4dd821e0a678f8407dda5997fadff5b4e776e7f65368f7808eff79fc4",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.6,
+      "processing_ms": 199.316,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/002.png",
+      "sha256": "107bd84b8970730cdbad1210643bc36d4d50cf90856e0ac8369af691cb62834a",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.3,
+      "processing_ms": 173.388,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/light_fog/003.png",
+      "sha256": "bb4c416c811fb45a6ec05e3541907e2175e2ede992771c020f13bbca862f90b9",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": true,
+      "direction": "none",
+      "reason": "중앙 대체: 대상과 여러 시점의 기하를 확인했습니다.",
+      "detector_ms": 50.1,
+      "processing_ms": 181.187,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "target_absent": {
+   "label": "target_absent",
+   "baseline": {
+    "status": "retry",
+    "reason": "대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/000.png",
+      "timestamp": 0.0,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "ready": false,
+      "processing_ms": 53.227,
+      "sha256": "63a658b96b94434ad4888f9153535e508649c8e677443c473cff4bf8f6d23033"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/001.png",
+      "timestamp": 0.4,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "ready": false,
+      "processing_ms": 50.676,
+      "sha256": "b108e9bade57f33f6abdc5cf01f1ee92d2f4057fcb83aae3737f12e60e60cf3a"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/002.png",
+      "timestamp": 0.8,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "ready": false,
+      "processing_ms": 56.002,
+      "sha256": "321587b6ab0181776dc816e907ecffc0e30b7a8896541f912f67e859aeef7c79"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "hold",
+      "reason": "물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "ready": false,
+      "processing_ms": 59.591,
+      "sha256": "06a8dad60341fa97aa8efc4cfa80a18196574285a264ace086a9d9b688aafaa2"
+     }
+    ],
+    "observed_box": [
+     0.34375,
+     0.44375,
+     0.740625,
+     0.8479166666666667
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/000.png",
+      "sha256": "63a658b96b94434ad4888f9153535e508649c8e677443c473cff4bf8f6d23033",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "hold",
+      "reason": "중앙 대체: 물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "detector_ms": 45.5,
+      "processing_ms": 133.258,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/001.png",
+      "sha256": "b108e9bade57f33f6abdc5cf01f1ee92d2f4057fcb83aae3737f12e60e60cf3a",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "hold",
+      "reason": "중앙 대체: 물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "detector_ms": 48.3,
+      "processing_ms": 134.238,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/002.png",
+      "sha256": "321587b6ab0181776dc816e907ecffc0e30b7a8896541f912f67e859aeef7c79",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "hold",
+      "reason": "중앙 대체: 물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "detector_ms": 45.6,
+      "processing_ms": 137.439,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/target_absent/003.png",
+      "sha256": "06a8dad60341fa97aa8efc4cfa80a18196574285a264ace086a9d9b688aafaa2",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "hold",
+      "reason": "중앙 대체: 물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.",
+      "detector_ms": 49.0,
+      "processing_ms": 147.395,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "different_instance": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 2608.773,
+      "sha256": "6a6c2b3d611d1a98323dd22995d29396c41f04822fe12f505e62c76e1e521ab5"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 718.915,
+      "sha256": "b7ecb315aa6af0f3e397161abb48769268c4e74a1cdeaa981a32b45a85ca0c89"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/002.png",
+      "timestamp": 0.8,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 726.671,
+      "sha256": "f32346684b83a306741dd3a0fc69758d280403b2ed42508e7d3663ea73b11922"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "ready": false,
+      "processing_ms": 676.232,
+      "sha256": "2c6edc335eb43db43fdcc38cb343b401cac8ccfc418afb594a4ea4a202ed6cea"
+     }
+    ],
+    "observed_box": [
+     0.296875,
+     0.17083333333333334,
+     0.55,
+     0.7104166666666667
+    ]
+   },
+   "yolo": {
+    "status": "rejected",
+    "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/000.png",
+      "sha256": "6a6c2b3d611d1a98323dd22995d29396c41f04822fe12f505e62c76e1e521ab5",
+      "timestamp": 0.0,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.36222827434539795,
+         0.17054166793823242,
+         0.6191031455993652,
+         0.7058570861816407
+        ],
+        "conf": 0.7145,
+        "observed_box": [
+         0.365625,
+         0.16666666666666666,
+         0.6109374999999999,
+         0.7041666666666666
+        ],
+        "count": 1,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 1,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.59213,
+         "reason": "small_or_global_shift",
+         "hue_bin": 21
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "detector_ms": 45.9,
+      "processing_ms": 970.378,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/001.png",
+      "sha256": "b7ecb315aa6af0f3e397161abb48769268c4e74a1cdeaa981a32b45a85ca0c89",
+      "timestamp": 0.4,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.3127107620239258,
+         0.16956326166788738,
+         0.5694759368896485,
+         0.7091667175292968
+        ],
+        "conf": 0.749,
+        "observed_box": [
+         0.3140625,
+         0.17083333333333334,
+         0.5640625,
+         0.7083333333333333
+        ],
+        "count": 2,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 2,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "up",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.59724,
+         "reason": "small_or_global_shift",
+         "hue_bin": 21
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "up",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 위로 조금 이동해 주세요.",
+      "detector_ms": 46.2,
+      "processing_ms": 718.96,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/002.png",
+      "sha256": "f32346684b83a306741dd3a0fc69758d280403b2ed42508e7d3663ea73b11922",
+      "timestamp": 0.8,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.3328507900238037,
+         0.16798890431722005,
+         0.5908434391021729,
+         0.7190270105997721
+        ],
+        "conf": 0.6746,
+        "observed_box": [
+         0.3359375,
+         0.16875,
+         0.584375,
+         0.7041666666666666
+        ],
+        "count": 3,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 3,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.60248,
+         "reason": "small_or_global_shift",
+         "hue_bin": 21
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "detector_ms": 47.2,
+      "processing_ms": 780.22,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/different_instance/003.png",
+      "sha256": "2c6edc335eb43db43fdcc38cb343b401cac8ccfc418afb594a4ea4a202ed6cea",
+      "timestamp": 1.2000000000000002,
+      "tracks": [
+       {
+        "track": 1,
+        "cls": "cup",
+        "box": [
+         0.2917124032974243,
+         0.16635344823201498,
+         0.5550990104675293,
+         0.7182113647460937
+        ],
+        "conf": 0.6172,
+        "observed_box": [
+         0.296875,
+         0.17083333333333334,
+         0.55,
+         0.7104166666666667
+        ],
+        "count": 4,
+        "consistent": true,
+        "aimed": true,
+        "aimed_count": 4,
+        "shift_px": [
+         0,
+         0
+        ],
+        "visual_ready": false,
+        "ready": false,
+        "direction": "right",
+        "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+        "appearance": {
+         "available": true,
+         "conflict": false,
+         "fraction": 0.61277,
+         "reason": "small_or_global_shift",
+         "hue_bin": 21
+        }
+       }
+      ],
+      "chosen_track": 1,
+      "ready": false,
+      "direction": "right",
+      "reason": "등록 무늬를 찾고 있습니다. 대상을 가운데 두고 오른쪽으로 조금 이동해 주세요.",
+      "detector_ms": 51.3,
+      "processing_ms": 825.244,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [
+     {
+      "track": 1,
+      "count": 4,
+      "cls": "cup",
+      "box": [
+       0.2917124032974243,
+       0.16635344823201498,
+       0.5550990104675293,
+       0.7182113647460937
+      ],
+      "observed_box": [
+       0.296875,
+       0.17083333333333334,
+       0.55,
+       0.7104166666666667
+      ],
+      "visual_status": "rejected",
+      "status": "rejected",
+      "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다."
+     }
+    ],
+    "selected_track": null,
+    "fallback": false,
+    "route": "candidate",
+    "appearance_veto_tracks": []
+   }
+  },
+  "print_replay": {
+   "label": "print_replay",
+   "baseline": {
+    "status": "review",
+    "reason": "대상은 일치하지만 실물과 평면 재촬영을 구분할 시점 증거가 부족합니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 73.335,
+      "sha256": "e54f46c5326d84724833c2818d3027b63fd4e8e95d9f4ba4714328cc4f5d3d1e"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 87.054,
+      "sha256": "624c1925a633f85c6711aa8f6702a5bf96dd11da834b6da61474f5819d82871d"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/002.png",
+      "timestamp": 0.8,
+      "direction": "left",
+      "reason": "깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 97.43,
+      "sha256": "c238a5ef1c83b144737aa12f75cb00c5178d98ded78613a30e9a8f85db4131de"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "left",
+      "reason": "깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 120.513,
+      "sha256": "12a7dfb73454b42fb3929a437867916aa9652ccb6916f7d3a30fad120c7672dd"
+     }
+    ],
+    "observed_box": [
+     0.396875,
+     0.3020833333333333,
+     0.5296875,
+     0.725
+    ]
+   },
+   "yolo": {
+    "status": "review",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 대상은 일치하지만 실물과 평면 재촬영을 구분할 시점 증거가 부족합니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/000.png",
+      "sha256": "e54f46c5326d84724833c2818d3027b63fd4e8e95d9f4ba4714328cc4f5d3d1e",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 49.9,
+      "processing_ms": 161.931,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/001.png",
+      "sha256": "624c1925a633f85c6711aa8f6702a5bf96dd11da834b6da61474f5819d82871d",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 49.9,
+      "processing_ms": 175.548,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/002.png",
+      "sha256": "c238a5ef1c83b144737aa12f75cb00c5178d98ded78613a30e9a8f85db4131de",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "left",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 45.6,
+      "processing_ms": 183.296,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/print_replay/003.png",
+      "sha256": "12a7dfb73454b42fb3929a437867916aa9652ccb6916f7d3a30fad120c7672dd",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "left",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 53.5,
+      "processing_ms": 213.476,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "screen_replay": {
+   "label": "screen_replay",
+   "baseline": {
+    "status": "review",
+    "reason": "대상은 일치하지만 실물과 평면 재촬영을 구분할 시점 증거가 부족합니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 83.449,
+      "sha256": "9c9b404598c0aaf97c04f383deb8510f39d551335523bee1833bb582e2523047"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/001.png",
+      "timestamp": 0.4,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 100.241,
+      "sha256": "dac33f7a7744888fcd47e0b41b8c78757c1a278ba705c1f23fb1425337bf5955"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/002.png",
+      "timestamp": 0.8,
+      "direction": "left",
+      "reason": "깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 115.762,
+      "sha256": "f913b3fe623cc53bb01fd4e12daa2bab9211f285beaa85af7d52e131c7cf9838"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/003.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "left",
+      "reason": "깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 125.447,
+      "sha256": "25ff8e6a7eb4b7e1aeccda8547139bc3ee490b802213c6a38ddc8d1bc923e987"
+     }
+    ],
+    "observed_box": [
+     0.396875,
+     0.30416666666666664,
+     0.5296875,
+     0.725
+    ]
+   },
+   "yolo": {
+    "status": "review",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 대상은 일치하지만 실물과 평면 재촬영을 구분할 시점 증거가 부족합니다.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/000.png",
+      "sha256": "9c9b404598c0aaf97c04f383deb8510f39d551335523bee1833bb582e2523047",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.6,
+      "processing_ms": 161.406,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/001.png",
+      "sha256": "dac33f7a7744888fcd47e0b41b8c78757c1a278ba705c1f23fb1425337bf5955",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 45.5,
+      "processing_ms": 173.511,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/002.png",
+      "sha256": "f913b3fe623cc53bb01fd4e12daa2bab9211f285beaa85af7d52e131c7cf9838",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "left",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 51.4,
+      "processing_ms": 192.053,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/screen_replay/003.png",
+      "sha256": "25ff8e6a7eb4b7e1aeccda8547139bc3ee490b802213c6a38ddc8d1bc923e987",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "left",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 왼쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 49.2,
+      "processing_ms": 202.727,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  },
+  "exact_rgb_repeat": {
+   "label": "replay",
+   "baseline": {
+    "status": "retry",
+    "reason": "물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "timestamp": 0.0,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 90.434,
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "timestamp": 0.4,
+      "direction": "right",
+      "reason": "깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 81.232,
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "timestamp": 0.8,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 80.0,
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988"
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "timestamp": 1.2000000000000002,
+      "direction": "up",
+      "reason": "깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "ready": false,
+      "processing_ms": 80.325,
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988"
+     }
+    ],
+    "observed_box": [
+     0.459375,
+     0.29583333333333334,
+     0.5859375,
+     0.7166666666666667
+    ]
+   },
+   "yolo": {
+    "status": "retry",
+    "reason": "후보가 없어 기존 중앙 인증기를 적용했습니다. 물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요.",
+    "trace": [
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+      "timestamp": 0.0,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 101.0,
+      "processing_ms": 231.484,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+      "timestamp": 0.4,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "right",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 오른쪽으로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 101.0,
+      "processing_ms": 219.203,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+      "timestamp": 0.8,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 101.0,
+      "processing_ms": 219.912,
+      "duplicate_proposals": []
+     },
+     {
+      "path": "../../v5-lamp-protocol/fixture-lamp-append28-midday/rgb/hydrant/registration/000.png",
+      "sha256": "475fc43fe6ec6831c5f8a49c0cfe87e743e8e0f2d8fdab62f20d5cf8e593c988",
+      "timestamp": 1.2000000000000002,
+      "tracks": [],
+      "chosen_track": null,
+      "ready": false,
+      "direction": "up",
+      "reason": "중앙 대체: 깊이 차이가 더 필요합니다. 위로 이동해 모서리와 다른 면을 함께 담아 주세요.",
+      "detector_ms": 101.0,
+      "processing_ms": 223.296,
+      "duplicate_proposals": []
+     }
+    ],
+    "final_tracks": [],
+    "selected_track": null,
+    "fallback": true,
+    "route": "central_fallback",
+    "appearance_veto_tracks": []
+   }
+  }
+ },
+ "proposal_filter_sha256": "1e99af2fa60a056f7c10e2e9ec154a4811b5382bfdbfa2128cd02872d7a08866",
+ "appearance_sha256": "b0efd1ef096130a6e48f6d9f2f11cad4e5e6631de3e632b512be892f64dab045",
+ "parent_v2_sha256": "b9fb4d1c3c6246a41daf2f5b3c4b0ede646e618dfc5502297bb172008726cfbb"
+}

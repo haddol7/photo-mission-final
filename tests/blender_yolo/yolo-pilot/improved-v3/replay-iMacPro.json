@@ -1,0 +1,335 @@
+{
+ "model": "iMacPro",
+ "manifest": "clutter/iMacPro/solo.json",
+ "manifest_sha256": "16fc7ea811770abc4fb4df95959e26950f7c56aa8454d646d61ab38633319310",
+ "registration": {
+  "status": "retry",
+  "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+  "metrics": {
+   "capture_profile": "framed-detail-v5",
+   "algorithm": "rootsift-framed-detail-native-v5"
+  },
+  "trace": [
+   {
+    "path": "single/rgb/iMacPro/registration/000.png",
+    "timestamp": 0.0,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 39.181,
+    "views": 0,
+    "accepted": false,
+    "sha256": "f82191083c2678383de557e32e579530708e56c3fdcb9744697f45225e8be215"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/001.png",
+    "timestamp": 0.4,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 61.418,
+    "views": 0,
+    "accepted": false,
+    "sha256": "e8dc32b75f4bae4639d46999dfc4bfc8cea2858b3d88c8671c71a81351595269"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/002.png",
+    "timestamp": 0.8,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 46.756,
+    "views": 0,
+    "accepted": false,
+    "sha256": "909c98a49b6d324df040db55ffc30c7e94bf49e8434c3826054420332f7463aa"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/003.png",
+    "timestamp": 1.2,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 51.317,
+    "views": 0,
+    "accepted": false,
+    "sha256": "290e3b5823ec4e7ade7b6b4660808932a810ffc0bbb3cc27f0da8e28f7f9ea91"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/004.png",
+    "timestamp": 1.6,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 55.736,
+    "views": 0,
+    "accepted": false,
+    "sha256": "c216ab93a65e24e4f86aa82f990d1bba503901c2581b6250b6d1e22dc3569a57"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/005.png",
+    "timestamp": 2.0,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 54.794,
+    "views": 0,
+    "accepted": false,
+    "sha256": "385a354ae6bde4041ce2c44e3cf35e7b7245dbe1bcc21b5a53c38280fc4ce56c"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/006.png",
+    "timestamp": 2.4,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 54.941,
+    "views": 0,
+    "accepted": false,
+    "sha256": "957c42a15bae3cc6d683c584baf6e969a409bd2dcd8665ee3367c968accc523f"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/007.png",
+    "timestamp": 2.8,
+    "direction": "right",
+    "reason": "옆으로 이동해 모서리와 넓은 면을 함께 담아 주세요.",
+    "ready": false,
+    "processing_ms": 53.357,
+    "views": 0,
+    "accepted": false,
+    "sha256": "840f1d4a072bdcf2bf7df0ba2119a159a429d1d276fba084056460544a72a254"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/008.png",
+    "timestamp": 3.2,
+    "direction": "hold",
+    "reason": "물체 관측 0/5개 확보. 흔들리지 않게 잠시 멈춰 주세요.",
+    "ready": false,
+    "processing_ms": 50.648,
+    "views": 0,
+    "accepted": false,
+    "sha256": "e1479abf1673e3decf23f586a5308c5d8f8ac64acd66c3e43b93e5f33a712ac3"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/009.png",
+    "timestamp": 3.6,
+    "direction": "right",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 62.391,
+    "views": 1,
+    "accepted": true,
+    "sha256": "012354d7f870adbff08b5da03c3c6e10654c7f00df4030b1b5eeb4cb3c26da82"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/010.png",
+    "timestamp": 4.0,
+    "direction": "right",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 27.088,
+    "views": 1,
+    "accepted": false,
+    "sha256": "7d406e754dea9bd4c246eb1ca40d523dbe3cd4ef8f720c7e6df0fd9f307d0e27"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/011.png",
+    "timestamp": 4.4,
+    "direction": "up",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 8.143,
+    "views": 1,
+    "accepted": false,
+    "sha256": "4752dde1dd2f580af9b60e995b68af9117ee7d9aa28b351cb4430545f436f93e"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/012.png",
+    "timestamp": 4.8,
+    "direction": "up",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+    "ready": false,
+    "processing_ms": 9.955,
+    "views": 1,
+    "accepted": false,
+    "sha256": "dbbd208347ef2df4e88fdd11ee5de1bafbffe824a2299a86110d45100f3fe368"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/013.png",
+    "timestamp": 5.2,
+    "direction": "left",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 12.388,
+    "views": 1,
+    "accepted": false,
+    "sha256": "7717c9f9a0dbfeac31994ef6fb9eddac54fcea3261f502583ddfb5c290ca4ec2"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/014.png",
+    "timestamp": 5.6,
+    "direction": "left",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 15.486,
+    "views": 1,
+    "accepted": false,
+    "sha256": "5e706ed6a7e89ca4d3827ac004a0dcaa00a9f72376ee22903f64ccac4db78831"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/015.png",
+    "timestamp": 6.0,
+    "direction": "down",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+    "ready": false,
+    "processing_ms": 8.543,
+    "views": 1,
+    "accepted": false,
+    "sha256": "3b26b4001261d0d82c3ba891e0a163cb30e32166895a870a880ab20e532d3984"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/016.png",
+    "timestamp": 6.4,
+    "direction": "down",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+    "ready": false,
+    "processing_ms": 9.21,
+    "views": 1,
+    "accepted": false,
+    "sha256": "2067c7e278f121676db1ba085daec2b3bf0eff5573e2b054a063d7c7fe1f703f"
+   },
+   {
+    "path": "single/rgb/iMacPro/registration/017.png",
+    "timestamp": 6.8,
+    "direction": "right",
+    "reason": "물체 관측 1/5개 확보. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "ready": false,
+    "processing_ms": 8.154,
+    "views": 1,
+    "accepted": false,
+    "sha256": "60ad714cfd02284e81c5c5d9f39965256f6c585a2da565974f4c11d4bd586024"
+   }
+  ],
+  "attempted_frames": 18
+ },
+ "detections_sha256": "3ecfdce9a597a35cf8828286dcc3a2e7271df078c38acd573852df4f94fcb1f8",
+ "seed": 5671,
+ "predecessor_sha256": "e8abdd85d919eef68eef9b034d36e44b1715533513a6a2371151fd64c70aa8c0",
+ "algorithm_sha256": "91d79a06ab101d6a5a0cc38ef3a62e5d5d6bbb33ee983aa0b342826c359f83ec",
+ "engine_hashes": {
+  "capture.py": "88e0ac43b7a4a61afe46b5e891a3974ef7a7985f4e900e59f7b7f5f99c8b7b20",
+  "matching.py": "b9d2768ad04dbb50f805fec147c6d91d0c7fe348462a95e76bd5454d4eefea1f",
+  "foreground.py": "8207c7f6c545b00c985611546d67ba7035fb8709fb415d31fc77fcf57acf4051",
+  "object_matching.py": "96465150be2545ea0447b40cf90e43995fd4f50fc0b937f6433f399b300b284f",
+  "registration_quality.py": "2d679264a0c15cca93e29571423aab1d7d3b494e9ae8ab281f480cf5fd50b7e8",
+  "parallax.py": "6a61b9d3133821b539ecc7c68e9d492e1a40fbc5df55e653f0edcd5e921d75c4",
+  "reference_images.py": "bc994be4275caed6a7417e71839a7edc9a342a2527dd46bddebf83cabde44408",
+  "learned_matching.py": "0fe62eb5bb6c73db10650507a36f4b9c3106d56930def974da866b40504d5a6a",
+  "photometric.py": "f2d15837e3e6f05a0871cd3dcc0fe7e38bfc41f86fcc4f42bc172455737216ff",
+  "learned_identity.py": "286fb19297ab60b1c6ece103db2e1eb6c0137f647f97e1dfa957acf9de6be5ff",
+  "object_capture.py": "7a01237920238205b2f16edf65bff9aad88ae061b633e1178284db59a893de09",
+  "fusion_capture.py": "c1afced123ceb73322dc4d5bbe084b0e71113d4034b96924ed15376a1fa77c51"
+ },
+ "queries": {
+  "day_front_solo": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "day_front_surround": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "night_front_solo": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "night_front_surround": {
+   "label": "same_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "different_solo": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "different_surround": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": true
+  },
+  "different_target_at_side": {
+   "label": "different_instance",
+   "baseline": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "yolo": {
+    "status": "not_registered",
+    "reason": "서로 다른 물체 관측 1/5개를 확보했습니다. 추가 촬영이 필요합니다.",
+    "trace": []
+   },
+   "strict_identity_scored": false
+  }
+ },
+ "proposal_filter_sha256": "1e99af2fa60a056f7c10e2e9ec154a4811b5382bfdbfa2128cd02872d7a08866",
+ "appearance_sha256": "b0efd1ef096130a6e48f6d9f2f11cad4e5e6631de3e632b512be892f64dab045",
+ "parent_v2_sha256": "c8b6eee7cf5aaee6afe6b68416f14ef7b0f53d83710c6735f3ce807e13c64d04"
+}

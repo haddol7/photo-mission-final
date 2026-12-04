@@ -97,6 +97,41 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await until("byId('title').textContent.includes('#"+paired.methodPair+"') && byId('boxes').childElementCount===0");
     console.log('PASS: proposed boxes, guidance and paired baseline on case',paired.id);
   }
+  const conflict=cases.find(c=>c.query==='same_brand_marked_b'&&c.note.includes('오승인'));
+  const refined=cases.find(c=>c.intermediateCase&&c.frames.some(f=>f.duplicates?.length));
+  if(refined&&conflict){
+    await ev('location.hash='+JSON.stringify('case-'+refined.id));
+    await until("byId('title').textContent.endsWith('#"+refined.id+"')");
+    const selected=refined.frames.findIndex(f=>f.duplicates?.length);
+    await ev("byId('strip').children["+selected+"].click()");
+    assert(await ev("byId('boxinfo').textContent.includes('중복 후보 제외')"));
+    assert(await ev("byId('note').querySelector('a[href=\"#case-"+refined.intermediateCase+"\"]')!==null"));
+    await ev('location.hash='+JSON.stringify('case-'+conflict.id));
+    await until("byId('title').textContent.endsWith('#"+conflict.id+"') && byId('note').textContent.includes('오승인')");
+  }
+  const recapture=cases.find(c=>c.trigger&&c.method==='yolo');
+  const absent=cases.find(c=>c.firstCapture&&!c.frames.length&&c.method==='yolo');
+  if(recapture&&absent){
+    await ev('location.hash='+JSON.stringify('case-'+absent.id));
+    await until("byId('title').textContent.endsWith('#"+absent.id+"') && byId('full').parentElement.hidden");
+    await ev('location.hash='+JSON.stringify('case-'+recapture.id));
+    await until("byId('title').textContent.endsWith('#"+recapture.id+"') && !byId('full').parentElement.hidden");
+    await ev("Array.from(byId('note').querySelectorAll('a')).find(a=>a.textContent.includes('최초 안내 프레임')).click()");
+    await until("byId('hero').src.endsWith("+JSON.stringify(recapture.trigger.sha256+'.png')+")&&byId('guide').textContent.includes("+JSON.stringify(recapture.trigger.reason)+")");
+    console.log('PASS: followed exact recapture trigger frame and displayed empty unexecuted capture');
+  }
+  const finalMark = cases.find(c=>c.source==='yolo-pilot/v2-probe/marked-holdout/replay-shared.json'&&c.query==='same_brand_marked_b');
+  if(finalMark){
+    await ev('location.hash='+JSON.stringify('case-'+finalMark.id));
+    await until("byId('title').textContent.endsWith('#"+finalMark.id+"') && byId('note').textContent.includes('다시 촬영')");
+    const ix=finalMark.frames.findIndex(f=>f.tracks?.some(t=>t.appearance?.conflict));
+    assert(ix>=0);
+    await ev("byId('strip').children["+ix+"].click()");
+    assert(await ev("byId('boxinfo').textContent.includes('외관 차이 감지')"));
+    await ev("byId('note').querySelector('a[href=\"#case-"+finalMark.previousCase+"\"]').click()");
+    await until("byId('title').textContent.endsWith('#"+finalMark.previousCase+"')");
+    console.log('PASS: final held-out marker conflict and previous comparison on case',finalMark.id);
+  }
   assert(await ev("document.documentElement.scrollWidth<=window.innerWidth"));
   console.log('PASS:',url,cases.length,'cases,',keys.length,'objects, both roles, night and angle filters, paired navigation, images and mobile width.');
   await call('Browser.close').catch(()=>{});
