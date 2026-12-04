@@ -189,6 +189,29 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     }
     console.log('PASS: observed mask link, truth box toggle, detector box alignment and all three methods on case',multi.id);
   }
+  const search=cases.filter(c=>c.otherApproach && c.method==='yolo');
+  if(search.length){
+    await ev("location.hash='search-utility'");
+    await until("byId('multitable').open&&!byId('searchruns').hidden&&byId('searchruns').querySelectorAll('tbody tr').length==="+search.length);
+    assert(await ev("byId('searchruns').textContent.includes('후보 상자는 표시하지 않습니다')"));
+    assert(await ev("byId('searchruns').querySelectorAll('a[href^=\"original/\"]').length==="+search.length));
+    assert(await ev("document.documentElement.scrollWidth<=window.innerWidth"));
+    for(const sample of search){
+      await ev('location.hash='+JSON.stringify('case-'+sample.id));
+      await until("byId('title').textContent.endsWith('#"+sample.id+"') && byId('hero').complete && byId('hero').src.endsWith("+JSON.stringify(sample.frames[0].p+'.png')+")");
+      const distance=sample.frames[0].framing.center_distance_px.toFixed(1)+'픽셀';
+      assert(await ev("byId('truthinfo').textContent.includes("+JSON.stringify(distance)+")"));
+      await ev("byId('note').querySelector('a[href=\"#case-"+sample.otherApproach+"\"]').click()");
+      await until("byId('title').textContent.endsWith('#"+sample.otherApproach+"')");
+      console.log('PASS:',url+'#case-'+sample.id,sample.query,sample.state,'median px',sample.searchMeasurement.median_center_error_px);
+    }
+    const noCapture=cases.find(c=>c.searchSkipped);
+    await ev('location.hash='+JSON.stringify('case-'+noCapture.id));
+    await until("byId('title').textContent.endsWith('#"+noCapture.id+"') && byId('full').parentElement.hidden");
+    await ev("byId('note').querySelector('a[href=\"#case-"+noCapture.sourceCase+"\"]').click()");
+    await until("byId('title').textContent.endsWith('#"+noCapture.sourceCase+"') && !byId('full').parentElement.hidden");
+    console.log('PASS: search-utility no-capture cases show only actual preceding capture');
+  }
   assert(await ev("document.documentElement.scrollWidth<=window.innerWidth"));
   console.log('PASS:',url,cases.length,'cases,',keys.length,'objects, both roles, night and angle filters, paired navigation, images and mobile width.');
   await call('Browser.close').catch(()=>{});

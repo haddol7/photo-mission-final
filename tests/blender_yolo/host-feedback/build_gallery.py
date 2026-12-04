@@ -536,20 +536,7 @@ if all((improved/f'replay-{s}.json').is_file() for s in series):
                 arm = 'recapture-v5' if stage==recapture else 'shared'
                 add_paired_replay(stage/'replay-shared.json',read(stage/'detections.json')['frames'],holdout=arm)
 
-def add_multi_adoption(folder):
-    replay, manifest, detection, score = [read(folder/name) for name in ('replay.json','manifest.json','detections.json','score.json')]
-    prefix_file=folder/'first-finish.json'
-    pixel_file=folder/'pixel-audit.json'
-    prefixes=read(prefix_file) if prefix_file.exists() else None
-    pixels=read(pixel_file) if pixel_file.exists() else None
-    assert digest(folder/'manifest.json')==replay['manifest_sha256'] and digest(folder/'detections.json')==replay['detections_sha256']
-    target=manifest['targets'][0]
-    assert score['manifest_sha256']==replay['manifest_sha256'] and score['replay_sha256']==digest(folder/'replay.json')
-    reg=replay['registration']
-    host=next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==target['id']
-              and [f['p'] for f in c['frames']]==[f['sha256'] for f in target['registration']])
-    assert reg['artifact_sha256']==replay['bank_sha256']
-    assert [f['sha256'] for f in reg['trace']]==[f['p'] for f in host['frames']]
+def observation_archiver(folder):
     output_masks=OUT/'masks'
     output_masks.mkdir(exist_ok=True)
     verified_masks={}
@@ -570,6 +557,23 @@ def add_multi_adoption(folder):
                 assert original.size==verified_masks[key]==tuple(t['observed_mask_size'])
             data['mask']=key
         return data
+    return track_evidence
+
+def add_multi_adoption(folder):
+    replay, manifest, detection, score = [read(folder/name) for name in ('replay.json','manifest.json','detections.json','score.json')]
+    prefix_file=folder/'first-finish.json'
+    pixel_file=folder/'pixel-audit.json'
+    prefixes=read(prefix_file) if prefix_file.exists() else None
+    pixels=read(pixel_file) if pixel_file.exists() else None
+    assert digest(folder/'manifest.json')==replay['manifest_sha256'] and digest(folder/'detections.json')==replay['detections_sha256']
+    target=manifest['targets'][0]
+    assert score['manifest_sha256']==replay['manifest_sha256'] and score['replay_sha256']==digest(folder/'replay.json')
+    reg=replay['registration']
+    host=next(c for c in cases if c['group']=='후보 탐색 비교 · 공통 등록' and c['objectKey']==target['id']
+              and [f['p'] for f in c['frames']]==[f['sha256'] for f in target['registration']])
+    assert reg['artifact_sha256']==replay['bank_sha256']
+    assert [f['sha256'] for f in reg['trace']]==[f['p'] for f in host['frames']]
+    track_evidence=observation_archiver(folder)
     modes={'baseline':'기존 중앙 조준','central_guard':'외관 검사 포함 중앙 조준','yolo':'YOLOv5 후보 탐색'}
     layouts={'can_with_two_bottles':'등록 캔과 병 두 개','can_with_three_bottles':'등록 캔과 병 세 개',
              'mixed_categories':'병과 모니터가 함께 있는 장면','partial_occlusion':'물체가 일부 가려진 장면',
@@ -703,6 +707,98 @@ if all((multi/name).is_file() for name in ('replay.json','manifest.json','detect
                       source=provenance,parent=h['id'],lighting=scene['lighting'])
                 c.update(query=qid,layout='분리한 흰 병',plannedOnly=True)
                 credit_daily(c,'CokeBottle')
+
+def add_search_utility(folder):
+    names=('manifest','detections','replay','framing','judgments','pose-qa')
+    manifest,det,replay,framing,judgments,pose=[read(folder/(name+'.json')) for name in names]
+    assert digest(folder/'manifest.json')==replay['manifest_sha256']==framing['manifest_sha256']==judgments['manifest_sha256']==pose['manifest_sha256']
+    assert digest(folder/'detections.json')==replay['detections_sha256']
+    assert digest(folder/'replay.json')==judgments['replay_sha256']
+    original={c['query']:c for c in cases if c.get('armPeers') and c['method']=='yolo'}
+    assert set(original)==set(manifest['selection'])
+    target=manifest['targets'][0]
+    track_evidence=observation_archiver(folder)
+    modes={'baseline':'기존 중앙 조준','central_guard':'외관 검사 포함 중앙 조준','yolo':'YOLOv5 후보 탐색'}
+    actions={'candidate':'선택 후보로 접근','center':'화면 중앙으로 접근'}
+    grouped={}
+    for q in target['queries']:
+        qid=q['id']
+        source=q['source_query']
+        origin=original[source]
+        host=cases[origin['hostId']-1]
+        trigger=q['trigger']
+        assert trigger==manifest['selection'][source]['trigger']
+        assert origin['frames'][trigger['index']]['p']==trigger['sha256']
+        measurement=framing['queries'][qid]
+        saved=next(r for r in manifest['restoration'] if r['source_query']==source)['restored_frame_path']
+        restored=photo(folder,{'path':saved,'sha256':digest(folder/saved)})
+        setup=pose['sources'][source]
+        sample=replay['queries'][qid]
+        for mode,title in modes.items():
+            run=sample[mode]
+            fs=[]
+            for item,t,geometry in zip(q['frames'],run['trace'],measurement['frames'],strict=True):
+                key=photo(folder,item)
+                assert key==t['sha256']
+                f=frame(key,t)
+                f.update(timestamp=t['timestamp'],framing=geometry)
+                if mode=='yolo':
+                    f.update(proposals=det['frames'][key]['dets'],selectedTrack=t.get('chosen_track'),
+                             tracks=[{'id':tr['track'],**track_evidence(tr,key)} for tr in t['tracks']],
+                             duplicates=t.get('duplicate_proposals',[]))
+                observation=track_evidence(t,key)
+                if observation.get('mask') or observation.get('observed_box'):f['observation']=observation
+                fs.append(f)
+            results=judgments['queries'][qid][mode]
+            final=results['final']
+            assert final['verification_status']==run['status'] and final['rgb_sha256']==fs[-1]['p']
+            early=sample['first_finish'][mode]
+            early_view={'tested':early['tested']}
+            if early['tested']:
+                j=early['frame_index']
+                r=early['first_finish']
+                actual=results['first']
+                assert early['rgb_sha256']==fs[j]['p']==actual['rgb_sha256']
+                assert [f['sha256'] for f in r['trace']]==[f['p'] for f in fs[:j+1]]
+                mask=track_evidence(r,fs[j]['p']).get('mask')
+                if r['status']=='approved':assert mask==Path(actual['foreground_mask']).stem==r['approved_mask_sha256']
+                early_view.update(frame=j,timestamp=early['timestamp'],status=states[r['status']],
+                                  instance=actual['actual_id'],pixelStatus=actual['status'],mask=mask)
+            reason=('물리적 개체 오승인. ' if final['status']=='wrong_object' else '')+run['reason']
+            action=q['action']
+            c=add('재조준 비교 · '+title,target['id'],q['label'],run['status'],actions[action],fs,
+                  refs=host['frames'][:1],parent=host['id'],note=reason,lighting=q['lighting'],
+                  source=(folder/'replay.json').relative_to(AUDIT).as_posix())
+            c.update(query=qid,method=mode,action=action,layout=origin['layout'],sourceCase=origin['id'],searchTrigger=trigger,
+                     searchSource=source,searchMeasurement={k:v for k,v in measurement.items() if k!='frames'},
+                     restoredFrame=restored,travelMeters=setup['arms'][action]['sum_m'],layoutAgreement=setup['index_identical_fraction'],
+                     searchFinal={'status':final['status'],'instance':final['actual_id']},earlyFinish=early_view,
+                     usedFallback=run.get('fallback',False),bankHash=replay['bank_sha256'],route=run.get('route'))
+            observed=results.get('last_observed_foreground')
+            if observed:
+                assert observed['frame_sha256']==fs[-1]['p'] and Path(observed['foreground_mask']).stem==fs[-1]['observation']['mask']
+                c['searchObserved']={'instance':observed['actual_id'],'targetIou':observed['objects'][observed['target_id']]['iou']}
+            credit_daily(c,target['id'])
+            grouped.setdefault(source,[]).append(c)
+    for source,group in grouped.items():
+        for c in group:
+            c['otherApproach']=next(x['id'] for x in group if x['method']==c['method'] and x['action']!=c['action'])
+            c['sameApproach']=[x['id'] for x in group if x['action']==c['action'] and x['method']!=c['method']]
+    for source,entry in manifest['selection'].items():
+        if entry['status']=='triggered':
+            assert source in grouped
+            continue
+        assert entry['status']=='not_run' and source not in grouped
+        origin=original[source]
+        c=add('재조준 비교 · 후속 촬영 미실행',target['id'],origin['label'],'not_run',origin['condition'],[],
+              refs=origin['refs'],parent=origin['hostId'],note='최초 촬영에서 특정 후보를 화면 가운데에 두라는 안내가 나오지 않아 두 후속 촬영을 실행하지 않았습니다.',
+              source=(folder/'manifest.json').relative_to(AUDIT).as_posix())
+        c.update(sourceCase=origin['id'],searchSource=source,searchSkipped=True,cover=origin['frames'][0]['p'],lighting=origin['lighting'],layout=origin['layout'])
+        credit_daily(c,target['id'])
+
+search=multi/'search-utility'
+if all((search/(name+'.json')).is_file() for name in ('manifest','detections','replay','framing','judgments')):
+    add_search_utility(search)
 
 for c in cases:
     for f in c['frames']+c['refs']:

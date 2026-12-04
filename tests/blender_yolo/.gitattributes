@@ -10,3 +10,5 @@ yolo-pilot/v2-probe/appearance_shared.py -text whitespace=trailing-space,space-b
 yolo-pilot/multi-adoption/preflight-composite/input-check.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # The detector writes a trailing space in its original startup message.
 yolo-pilot/multi-adoption/inference.log -text -whitespace
+# Retain the frozen Blender scene script as identified in the follow-up manifest.
+yolo-pilot/multi-adoption/search-utility/frozen_scene.py text eol=lf whitespace=-blank-at-eof,blank-at-eol,space-before-tab

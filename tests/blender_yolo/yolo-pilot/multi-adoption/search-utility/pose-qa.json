@@ -1,0 +1,182 @@
+{
+ "manifest_sha256": "dedadc57d9aea3fd409f3dcc73f71f6b2d8febd777a377fc4046521a1314d26d",
+ "source_manifest_sha256": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "conditions": "Same length/magnitude 3D movements in ray-aligned coordinate frames, not identical world-space trajectories. Same lens, times, Blender scene and starting camera for both.",
+ "source_count": 16,
+ "trigger_count": 2,
+ "rendered_new_rgb": 20,
+ "sources": {
+  "two_left_day": {
+   "source_frame": "verified-rgb/two_left_day/002.png",
+   "source_pixels": 307200,
+   "index_identical_fraction": 1.0,
+   "render_mean_absolute_rgb_delta": 0.3358843315972222,
+   "rgb_pixels_channel_delta_at_least_16": 78,
+   "max_step_delta_m": 1.1942278269061468e-06,
+   "arms": {
+    "candidate": {
+     "step_lengths_m": [
+      0.09999993715067974,
+      0.07245649858680764,
+      0.11280537322242241,
+      0.16401179119008527,
+      0.11412656379152086
+     ],
+     "sum_m": 0.5634001639415159,
+     "distance_from_start_m": [
+      0.09999993715067974,
+      0.1387441215917992,
+      0.14739402413425698,
+      0.2010594661587212,
+      0.18027763119968582
+     ],
+     "view_turn_from_source_deg": [
+      14.94488,
+      18.19889,
+      12.77772,
+      20.88587,
+      15.45528
+     ],
+     "lens_mm": [
+      28.0,
+      28.0,
+      28.0,
+      28.0,
+      28.0
+     ],
+     "times_s": [
+      1.2,
+      1.6,
+      2.0,
+      2.4,
+      2.8
+     ]
+    },
+    "center": {
+     "step_lengths_m": [
+      0.09999972590587412,
+      0.07245769281463454,
+      0.11280592910609798,
+      0.16401215084852797,
+      0.11412682447877931
+     ],
+     "sum_m": 0.5634023231539139,
+     "distance_from_start_m": [
+      0.09999972590587412,
+      0.1387451758048895,
+      0.1473941195137714,
+      0.20105989881783956,
+      0.18027771677678234
+     ],
+     "view_turn_from_source_deg": [
+      0.0,
+      3.37763,
+      2.27572,
+      6.09636,
+      0.51155
+     ],
+     "lens_mm": [
+      28.0,
+      28.0,
+      28.0,
+      28.0,
+      28.0
+     ],
+     "times_s": [
+      1.2,
+      1.6,
+      2.0,
+      2.4,
+      2.8
+     ]
+    }
+   }
+  },
+  "three_swap_day": {
+   "source_frame": "verified-rgb/three_swap_day/004.png",
+   "source_pixels": 307200,
+   "index_identical_fraction": 1.0,
+   "render_mean_absolute_rgb_delta": 0.3663161892361111,
+   "rgb_pixels_channel_delta_at_least_16": 222,
+   "max_step_delta_m": 1.8605869569199296e-06,
+   "arms": {
+    "candidate": {
+     "step_lengths_m": [
+      0.09999995969719243,
+      0.07245650708783932,
+      0.11280480896420186,
+      0.16401143038706242,
+      0.1141256140852706
+     ],
+     "sum_m": 0.5633983202215666,
+     "distance_from_start_m": [
+      0.09999995969719243,
+      0.13874391080321385,
+      0.1473939591997585,
+      0.2010592195414332,
+      0.18027762603221265
+     ],
+     "view_turn_from_source_deg": [
+      6.45785,
+      3.22648,
+      8.61273,
+      1.14534,
+      5.95342
+     ],
+     "lens_mm": [
+      28.0,
+      28.0,
+      28.0,
+      28.0,
+      28.0
+     ],
+     "times_s": [
+      2.0,
+      2.4,
+      2.8,
+      3.2,
+      3.6
+     ]
+    },
+    "center": {
+     "step_lengths_m": [
+      0.09999979269483564,
+      0.0724564191136992,
+      0.11280440726367919,
+      0.16401196740451526,
+      0.11412747467222752
+     ],
+     "sum_m": 0.5634000611489568,
+     "distance_from_start_m": [
+      0.09999979269483564,
+      0.1387441741754587,
+      0.1473939696743394,
+      0.20105925356486282,
+      0.18027752217533993
+     ],
+     "view_turn_from_source_deg": [
+      2e-05,
+      3.37758,
+      2.27568,
+      6.09638,
+      0.51154
+     ],
+     "lens_mm": [
+      28.0,
+      28.0,
+      28.0,
+      28.0,
+      28.0
+     ],
+     "times_s": [
+      2.0,
+      2.4,
+      2.8,
+      3.2,
+      3.6
+     ]
+    }
+   }
+  }
+ }
+}

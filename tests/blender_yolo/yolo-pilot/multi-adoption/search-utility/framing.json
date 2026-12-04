@@ -1,0 +1,224 @@
+{
+ "manifest_sha256": "dedadc57d9aea3fd409f3dcc73f71f6b2d8febd777a377fc4046521a1314d26d",
+ "protocol_sha256": "de3fe0d6a580744c0df36e20c60adc3535c2a3182552ed3b749127e2adec32f0",
+ "width": 640,
+ "height": 480,
+ "queries": {
+  "two_left_day__candidate": {
+   "target_id": "target",
+   "frames": [
+    {
+     "visible_pixels": 20399,
+     "image_percent": 6.64,
+     "center_px": [
+      323.5,
+      241.0
+     ],
+     "center_distance_px": 3.64
+    },
+    {
+     "visible_pixels": 20864,
+     "image_percent": 6.792,
+     "center_px": [
+      335.0,
+      238.5
+     ],
+     "center_distance_px": 15.075
+    },
+    {
+     "visible_pixels": 21280,
+     "image_percent": 6.927,
+     "center_px": [
+      316.5,
+      238.5
+     ],
+     "center_distance_px": 3.808
+    },
+    {
+     "visible_pixels": 21736,
+     "image_percent": 7.076,
+     "center_px": [
+      345.0,
+      237.0
+     ],
+     "center_distance_px": 25.179
+    },
+    {
+     "visible_pixels": 22290,
+     "image_percent": 7.256,
+     "center_px": [
+      325.5,
+      241.0
+     ],
+     "center_distance_px": 5.59
+    }
+   ],
+   "visible_frames": 5,
+   "first_center_error_px": 3.64,
+   "median_center_error_px": 5.59,
+   "median_image_percent": 6.927
+  },
+  "two_left_day__center": {
+   "target_id": "target",
+   "frames": [
+    {
+     "visible_pixels": 22712,
+     "image_percent": 7.393,
+     "center_px": [
+      180.5,
+      250.5
+     ],
+     "center_distance_px": 139.895
+    },
+    {
+     "visible_pixels": 22326,
+     "image_percent": 7.268,
+     "center_px": [
+      191.5,
+      244.0
+     ],
+     "center_distance_px": 128.562
+    },
+    {
+     "visible_pixels": 24401,
+     "image_percent": 7.943,
+     "center_px": [
+      169.0,
+      252.5
+     ],
+     "center_distance_px": 151.517
+    },
+    {
+     "visible_pixels": 22628,
+     "image_percent": 7.366,
+     "center_px": [
+      198.5,
+      239.0
+     ],
+     "center_distance_px": 121.504
+    },
+    {
+     "visible_pixels": 24777,
+     "image_percent": 8.065,
+     "center_px": [
+      176.5,
+      251.5
+     ],
+     "center_distance_px": 143.96
+    }
+   ],
+   "visible_frames": 5,
+   "first_center_error_px": 139.895,
+   "median_center_error_px": 139.9,
+   "median_image_percent": 7.393
+  },
+  "three_swap_day__candidate": {
+   "target_id": "target",
+   "frames": [
+    {
+     "visible_pixels": 18258,
+     "image_percent": 5.943,
+     "center_px": [
+      318.0,
+      241.5
+     ],
+     "center_distance_px": 2.5
+    },
+    {
+     "visible_pixels": 18599,
+     "image_percent": 6.054,
+     "center_px": [
+      330.0,
+      236.5
+     ],
+     "center_distance_px": 10.595
+    },
+    {
+     "visible_pixels": 19026,
+     "image_percent": 6.193,
+     "center_px": [
+      310.0,
+      239.0
+     ],
+     "center_distance_px": 10.05
+    },
+    {
+     "visible_pixels": 19331,
+     "image_percent": 6.293,
+     "center_px": [
+      340.0,
+      233.0
+     ],
+     "center_distance_px": 21.19
+    },
+    {
+     "visible_pixels": 19830,
+     "image_percent": 6.455,
+     "center_px": [
+      320.5,
+      240.5
+     ],
+     "center_distance_px": 0.707
+    }
+   ],
+   "visible_frames": 5,
+   "first_center_error_px": 2.5,
+   "median_center_error_px": 10.05,
+   "median_image_percent": 6.193
+  },
+  "three_swap_day__center": {
+   "target_id": "target",
+   "frames": [
+    {
+     "visible_pixels": 18637,
+     "image_percent": 6.067,
+     "center_px": [
+      379.0,
+      231.0
+     ],
+     "center_distance_px": 59.682
+    },
+    {
+     "visible_pixels": 19287,
+     "image_percent": 6.278,
+     "center_px": [
+      391.0,
+      228.5
+     ],
+     "center_distance_px": 71.925
+    },
+    {
+     "visible_pixels": 19214,
+     "image_percent": 6.255,
+     "center_px": [
+      371.5,
+      228.0
+     ],
+     "center_distance_px": 52.88
+    },
+    {
+     "visible_pixels": 20379,
+     "image_percent": 6.634,
+     "center_px": [
+      403.0,
+      227.0
+     ],
+     "center_distance_px": 84.012
+    },
+    {
+     "visible_pixels": 20320,
+     "image_percent": 6.615,
+     "center_px": [
+      383.5,
+      231.5
+     ],
+     "center_distance_px": 64.066
+    }
+   ],
+   "visible_frames": 5,
+   "first_center_error_px": 59.682,
+   "median_center_error_px": 64.07,
+   "median_image_percent": 6.278
+  }
+ }
+}

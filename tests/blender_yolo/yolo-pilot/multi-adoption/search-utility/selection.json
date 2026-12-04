@@ -1,0 +1,46 @@
+{
+ "two_center_day": null,
+ "two_left_day": {
+  "index": 2,
+  "timestamp": 0.8,
+  "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+  "box": [
+   0.19998431205749512,
+   0.2962347984313965,
+   0.3858322620391846,
+   0.7425790150960286
+  ],
+  "track": 2,
+  "cls": "bottle",
+  "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+  "source_path": "verified-rgb/two_left_day/002.png"
+ },
+ "two_right_day": null,
+ "two_center_night": null,
+ "three_swap_night": null,
+ "three_swap_day": {
+  "index": 4,
+  "timestamp": 1.6,
+  "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+  "box": [
+   0.5087464809417724,
+   0.27672624588012695,
+   0.665022325515747,
+   0.6854137420654297
+  ],
+  "track": 2,
+  "cls": "vase",
+  "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+  "source_path": "verified-rgb/three_swap_day/004.png"
+ },
+ "mixed_center_day": null,
+ "mixed_right_night": null,
+ "occluded_left_day": null,
+ "occluded_right_night": null,
+ "crowd_five_day": null,
+ "absent_two_day": null,
+ "absent_three_night": null,
+ "absent_mixed_day": null,
+ "clone_center_day": null,
+ "clone_right_night": null
+}

@@ -68,7 +68,36 @@ function home(){const area=byId('objects');area.replaceChildren();
   for(const [key,name] of objects){const group=cases.filter(c=>c.objectKey===key), hosts=group.filter(c=>c.role==='host');
     const representative=hosts.find(c=>c.state==='등록 성공')||hosts[0]||group[0];
     area.append(card(address({object:key,role:'host'}),representative.frames[0].p,name,
-      ['방장 등록 '+hosts.length+'건 · 유저 인증 '+(group.length-hosts.length)+'건']))}}
+      ['방장 등록 '+hosts.length+'건 · 유저 인증 '+(group.length-hosts.length)+'건']))}
+  searchTable();
+}
+function searchTable(){
+  const section=byId('searchruns');section.replaceChildren();
+  const samples=cases.filter(c=>c.otherApproach), rows=samples.filter(c=>c.method==='yolo');
+  section.hidden=!rows.length;if(section.hidden)return;
+  section.append(node('h2','후보 좌표에 맞춰 카메라를 옮긴 결과'),
+    node('p','같은 시점에서 같은 거리만큼 접근했습니다. 실제 앱은 화살표와 안내 문구를 보여주며 후보 상자는 표시하지 않습니다. 이 실험의 가상 카메라는 인식기가 고른 상자의 좌표를 받았습니다.'));
+  const table=node('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+  for(const label of ['원래 장면 / 촬영 동작','중앙까지 거리¹','중앙 인증','외관 포함 중앙','후보 인증'])head.append(node('th',label));
+  table.createCaption().textContent='¹등록 캔의 중심과 화면 중앙 사이 거리의 중앙값입니다. 판정 링크를 누르면 해당 촬영을 확인할 수 있습니다.';
+  for(const c of rows){
+    const group=samples.filter(x=>x.query===c.query),tr=body.insertRow(),name=node('th');
+    name.append(link(c.layout,address({case:c.sourceCase,frame:c.searchTrigger.index+1})),node('br'),node('span',c.condition),node('br'),link('첫 촬영 원본',path(c.frames[0].p,true)));tr.append(name);
+    const dist=c.searchMeasurement.median_center_error_px;tr.insertCell().textContent=dist==null?'화면 밖':dist.toFixed(2)+' px';
+    for(const k of ['baseline','central_guard','yolo']){
+      const r=group.find(x=>x.method===k),td=tr.insertCell();
+      td.append(link(r.searchFinal.status==='wrong_object'?'오승인':r.state,'#case-'+r.id));
+      if(k==='baseline'&&r.searchObserved)td.append(node('br'),link('관찰 영역 · '+(instanceNames[r.searchObserved.instance]||r.searchObserved.instance),address({case:r.id,frame:r.frames.length})));
+      if(r.earlyFinish.tested)td.append(node('br'),link('첫 신호 '+r.earlyFinish.status,address({case:r.id,frame:r.earlyFinish.frame+1})));
+    }
+  }
+  section.append(table);
+  const skipped=cases.filter(c=>c.searchSkipped),archive=node('details');
+  archive.append(node('summary','재조준 신호가 없었던 '+skipped.length+'장면'));
+  const list=node('ul');
+  for(const c of skipped){const row=node('li');row.append(link(c.searchSource+' · '+c.state,'#case-'+c.id));list.append(row);}
+  archive.append(list);section.append(archive,node('h2','최초 촬영 16장면'));
+}
 
 const facets=[
   ['layout','장면 배치',c=>c.layout||'기본 시험'],
@@ -112,10 +141,25 @@ function listing(p){
 }
 function frameEvaluation(f){
   const truth=f.sceneEvaluation,details=byId('truthdetails');
-  details.hidden=!truth;if(!truth)return;
+  details.hidden=!truth&&!f.framing;if(details.hidden)return;
   const info=byId('truthinfo'),masks=byId('masklinks'),boxes=byId('boxes');
   info.replaceChildren();masks.replaceChildren();
-  const show=byId('truthpoints'),raw=truth.matches,passed=truth.policy_matches;
+  function mask(name,key){if(key){const a=link(name,'masks/'+key+'.png');a.target='_blank';a.rel='noopener';masks.append(a);}}
+  mask('중앙 관찰 마스크',f.observation?.mask);
+  for(const t of f.tracks||[])mask('추적 '+t.id+' 관찰 마스크',t.mask);
+  const show=byId('truthpoints');
+  if(f.framing){
+    const g=f.framing;
+    info.append(node('p',g.center_distance_px==null?'목표 물체가 화면에 보이지 않습니다.':
+      '화면 중심에서 등록 캔까지 '+g.center_distance_px.toFixed(1)+'픽셀 / 캔이 차지한 면적 '+g.image_percent.toFixed(1)+'%'));
+    if(show.checked&&g.center_px){
+      for(const [name,x,y] of [['화면 중앙',50,50],['캔 중심',100*g.center_px[0]/640,100*g.center_px[1]/480]]){
+        const marker=node('span',name);marker.className='centermark';marker.style.left=x+'%';marker.style.top=y+'%';boxes.append(marker);
+      }
+    }
+    return;
+  }
+  const raw=truth.matches,passed=truth.policy_matches;
   const identified=!!f.proposals;
   if(identified)info.append(node('p','위치를 맞힌 실제 물체 '+raw.length+' / '+truth.objects.filter(x=>x.eligible).length+
     '개 · 인증 후보 선별 후 '+passed.length+'개'));
@@ -153,9 +197,6 @@ function frameEvaluation(f){
     Object.assign(s.style,{left:100*l+'%',top:100*t+'%',width:100*(r-l)+'%',height:100*(b-t)+'%'});
     boxes.append(s);
   }
-  function mask(name,key){if(key){const a=link(name,'masks/'+key+'.png');a.target='_blank';a.rel='noopener';masks.append(a);}}
-  mask('중앙 관찰 마스크',f.observation?.mask);
-  for(const t of f.tracks||[])mask('추적 '+t.id+' 관찰 마스크',t.mask);
   if(masks.childElementCount)info.append(node('small','흰 점선은 인증기가 관찰한 전경입니다. 자홍 점선은 Blender의 정답 위치입니다.'));
 }
 function showFrame(i){
@@ -192,7 +233,7 @@ function showFrame(i){
   byId('guide').textContent=[directions[f.guide]||f.guide,f.why].filter(Boolean).join(' · ')||'실행 안내 미기록';
   byId('metrics').textContent=[f.timestamp!=null?'영상 '+f.timestamp+'초':'',angle(f.camera),delta(f.camera,active.refs[0]?.camera),
     f.views!=null?'수집한 시점 '+f.views+'개':'',f.inliers!=null?'기하 검증 대응점 '+f.inliers+'개':'',
-    f.ready?'완료 준비됨':f.sceneEvaluation?'완료 준비 전':''].filter(Boolean).join(' / ');
+    f.ready?'완료 준비됨':(f.sceneEvaluation||f.framing)?'완료 준비 전':''].filter(Boolean).join(' / ');
   Array.from(byId('strip').children).forEach((b,j)=>b.classList.toggle('on',i===j));
 }
 function detail(c,p){
@@ -224,6 +265,27 @@ function detail(c,p){
     byId('source').append(node('br'),node('span','실물 대조 '+c.scoreSource));
     byId('source').append(node('p','이 장면의 인증 대상은 방장이 등록한 음료 캔입니다. 병 여러 개의 위치와 분류도 따로 채점했습니다.'));
     for(const h of cases.filter(x=>x.hostRecheck||x.cleanBottleHost))byId('source').append(link((h.cleanBottleHost?'분리한 흰 병':h.obj)+' 등록 재시험','#case-'+h.id),node('br'));
+  }
+  if(c.sourceCase){
+    const trigger=c.searchTrigger;
+    byId('note').append(node('br'),link(trigger?'최초 후보 선택과 안내 '+trigger.timestamp+'초':'선행 촬영 결과 보기',trigger?address({case:c.sourceCase,frame:trigger.index+1}):'#case-'+c.sourceCase));
+    if(c.otherApproach){
+      const measure=c.searchMeasurement,other=cases.find(x=>x.id===c.otherApproach),e=c.earlyFinish;
+      byId('meta').textContent+=' / '+c.condition;
+      byId('note').append(node('p','5프레임 중앙 거리 '+measure.median_center_error_px+'픽셀 / 화면 점유율 중앙값 '+measure.median_image_percent+'%'));
+      if(c.searchFinal.instance)byId('note').append(node('p','촬영 끝에서 승인한 물체 · '+(instanceNames[c.searchFinal.instance]||c.searchFinal.instance)));
+      if(c.searchObserved)byId('note').append(node('p','마지막 관찰 영역은 '+(instanceNames[c.searchObserved.instance]||c.searchObserved.instance)+'에 해당합니다. 등록 캔의 가시 영역과 픽셀 IoU는 '+c.searchObserved.targetIou.toFixed(3)+'입니다.'));
+      if(e.tested)byId('note').append(link('첫 준비 신호에서 실제 종료 · '+(e.pixelStatus==='wrong_object'?'오승인':e.status),address({case:c.id,frame:e.frame+1})),node('br'));
+      else byId('note').append(node('p','첫 준비 신호가 없어 즉시 종료 시험은 미실행입니다.'));
+      byId('note').append(link('같은 인증기로 '+other.condition+' 보기 ('+other.state+')','#case-'+other.id));
+      for(const id of c.sameApproach){const peer=cases.find(x=>x.id===id);byId('note').append(node('br'),link(peer.group+' ('+peer.state+')','#case-'+id));}
+      byId('source').append(node('p','후보 상자와 위치 표식은 Blender 검증용입니다. 실제 앱에는 후보 상자가 표시되지 않습니다.'));
+      byId('source').append(link('가상 카메라를 움직이기 직전의 복원 사진',path(c.restoredFrame,true)),node('br'),
+        node('span','출발 장면 물체 ID 픽셀 일치 '+(c.layoutAgreement*100).toFixed(1)+'% / 이동 거리 '+c.travelMeters.toFixed(3)+'m'));
+    }
+  }
+  for(const follow of cases.filter(x=>x.sourceCase===c.id&&(x.method==='yolo'||x.searchSkipped))){
+    byId('note').append(node('br'),link(follow.searchSkipped?'두 후속 촬영 미실행':follow.condition+' 후 인증 ('+follow.state+')','#case-'+follow.id));
   }
   if(c.hostRecheck && c.state!=='등록 성공'){
     byId('note').append(node('p','방장 등록 '+c.frames.length+'프레임 촬영. 이 병을 목표로 하는 참가자 인증은 등록 미완료로 실행되지 않았습니다.'));
@@ -284,7 +346,7 @@ function route(){
   const p=Object.fromEntries(new URLSearchParams(hash));const c=cases.find(x=>x.id===Number(legacy?legacy[1]:p.case));
   if(p.role!=='user')p.role='host';const list=objects.has(p.object)&&!c;
   byId('home').hidden=!!c||list;byId('list').hidden=!list;byId('detail').hidden=!c;
-  if(c)detail(c,p);else if(list)listing(p);else{home();if(hash==='multi')byId('multitable').open=true;}
+  if(c)detail(c,p);else if(list)listing(p);else{home();if(hash==='multi'||hash==='search-utility')byId('multitable').open=true;}
   window.scrollTo(0,0);
 }
 byId('left').onclick=()=>showFrame(frameIndex-1);byId('right').onclick=()=>showFrame(frameIndex+1);

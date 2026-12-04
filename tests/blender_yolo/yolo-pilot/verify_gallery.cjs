@@ -18,6 +18,7 @@ async function main() {
   assert.equal(digest(JSON.stringify(cases.slice(0,954))), 'e4df316fd5edbe29a6a0ce016d07645a5ad717aa70cd7af52843ac7c3883c631');
   assert.equal(digest(JSON.stringify(cases.slice(0,1014))), 'cf0fcdf6a23219911bf80cf26c32b4c7a6c0def2f6d6016914d5b6ce4e7fad00');
   assert.equal(digest(JSON.stringify(cases.slice(0,1070))), '1242bfd66bd6e41465cb5cb30d0410577506d4df2a75361077858cd74172833c');
+  assert.equal(digest(JSON.stringify(cases.slice(0,1127))), '2795b895dc6df5140d6369ccc6a05ddecd719dc3bf56020427639c541a87eb36');
   const recent = cases.slice(572);
   assert(recent.length);
   const sources = new Map();
@@ -31,6 +32,18 @@ async function main() {
   const first=multi.length&&fs.existsSync(path.join(fixture,'first-finish.json'))?get('first-finish.json'):null;
   const pix=first?get('pixel-audit.json'):null;
   let earlyTests=0;
+  const searchCases=cases.filter(c=>c.otherApproach),skipped=cases.filter(c=>c.searchSkipped);
+  const searchImages=new Set(),searchMasks=new Set();let searchGuides=0,searchFirstFinishes=0;
+  const getSearch=name=>get('search-utility/'+name+'.json');
+  const layout=searchCases.length?getSearch('framing'):null,searchDet=searchCases.length?getSearch('detections'):null;
+  const decisions=searchCases.length?getSearch('judgments'):null;
+  if(process.argv.includes('--utility')){
+    const manifest=getSearch('manifest');
+    assert.equal(searchCases.length,3*manifest.targets[0].queries.length);
+    assert.equal(skipped.length,Object.values(manifest.selection).filter(s=>s.status==='not_run').length);
+    for(const q of manifest.targets[0].queries)
+      assert.deepEqual(searchCases.filter(c=>c.query===q.id).map(c=>c.method).sort(),['baseline','central_guard','yolo']);
+  }
   if(process.argv.includes('--multi')){
     const scenes=get('manifest.json').targets[0].queries;
     assert.equal(multi.length,3*scenes.length);
@@ -56,6 +69,44 @@ async function main() {
     if(c.id>776)for (const f of [...c.frames,...c.refs]) updatedImages.add(f.p);
     if (!sources.has(c.source)) sources.set(c.source, JSON.parse(fs.readFileSync(path.resolve(__dirname,'..',c.source),'utf8')));
     const run=sources.get(c.source);
+    if(c.searchSkipped){
+      assert.equal(run.selection[c.searchSource].status,'not_run');
+      assert.equal(c.frames.length,0);
+      assert.equal(c.cover,cases[c.sourceCase-1].frames[0].p);
+      continue;
+    }
+    if(c.otherApproach){
+      images.add(c.restoredFrame);
+      const source=cases[c.sourceCase-1],other=cases[c.otherApproach-1];
+      assert.equal(other.sourceCase,c.sourceCase);assert.equal(other.method,c.method);assert.notEqual(other.action,c.action);
+      assert.equal(source.frames[c.searchTrigger.index].p,c.searchTrigger.sha256);
+      assert.equal(source.frames[c.searchTrigger.index].why,c.searchTrigger.reason);
+      assert.deepEqual(c.frames.map(f=>f.framing),layout.queries[c.query].frames);
+      const arm=run.queries[c.query][c.method],e=run.queries[c.query].first_finish[c.method];
+      assert.equal(c.searchFinal.status,decisions.queries[c.query][c.method].final.status);
+      const observed=decisions.queries[c.query][c.method].last_observed_foreground;
+      if(observed){assert.equal(c.searchObserved.instance,observed.actual_id);assert.equal(c.searchObserved.targetIou,observed.objects[observed.target_id].iou);}
+      assert.equal(c.earlyFinish.tested,e.tested);
+      if(e.tested){
+        assert.equal(c.frames[e.frame_index].p,e.rgb_sha256);
+        assert.equal(c.earlyFinish.pixelStatus,decisions.queries[c.query][c.method].first.status);
+        if(c.earlyFinish.mask){assert.equal(c.earlyFinish.mask,e.first_finish.observed_mask_sha256);masks.set(c.earlyFinish.mask,e.first_finish.observed_mask_size);searchMasks.add(c.earlyFinish.mask);}
+        searchFirstFinishes++;
+      }
+      assert.equal(c.frames.length,arm.trace.length);
+      for(const [i,t] of arm.trace.entries()){
+        const f=c.frames[i];
+        assert.equal(f.p,t.sha256);assert.equal(f.timestamp,t.timestamp);assert.equal(f.guide,t.direction);assert.equal(f.why,t.reason);assert.equal(f.ready,t.ready);
+        searchImages.add(f.p);searchGuides++;
+        if(c.method==='yolo'){
+          assert.deepEqual(f.proposals,searchDet.frames[f.p].dets);
+          assert.deepEqual(f.tracks.map(x=>x.mask),t.tracks.map(x=>x.observed_mask_sha256||undefined));
+        }
+        assert.equal(f.observation?.mask,t.observed_mask_sha256||undefined);
+        for(const tr of [t,...t.tracks||[]])if(tr.observed_mask_sha256){masks.set(tr.observed_mask_sha256,tr.observed_mask_size);searchMasks.add(tr.observed_mask_sha256);}
+      }
+      continue;
+    }
     if(c.preflightInput){
       assert.equal(c.frames.length,1);
       assert.equal(c.frames[0].p,run.frame.sha256);
@@ -186,9 +237,12 @@ async function main() {
   }));
   const groups = {};
   for(const c of recent) groups[c.group]=(groups[c.group]||0)+1;
+  const multiMasks=new Set(multi.flatMap(c=>[c.earlyFinish?.mask,...c.frames.flatMap(f=>[f.observation?.mask,...(f.tracks||[]).map(t=>t.mask)])]).filter(Boolean));
   console.log(JSON.stringify({checkedAt:new Date().toISOString(),url,firstId:recent[0].id,lastId:recent.at(-1).id,
     preserved:776, added:updates.length, updatedGuides, updatedDistinctImages:updatedImages.size,unexecuted,
     pairedCasePages:paired, guideFrames:guides, originalDigests:originals, thumbnails, groups,
-    multiComparison:{preserved:1070,cases:multi.length,hosts:hosts.length,rawImages:multiImages.size,guideFrames:multiGuides,verifiedMasks:masks.size,earlyTests}},null,2));
+    multiComparison:{preserved:1070,cases:multi.length,hosts:hosts.length,rawImages:multiImages.size,guideFrames:multiGuides,verifiedMasks:multiMasks.size,earlyTests},
+    searchUtility:{preserved:1127,cases:searchCases.length,noCapture:skipped.length,rawImages:searchImages.size,guideFrames:searchGuides,
+      verifiedMasks:searchMasks.size,firstFinish:searchFirstFinishes},verifiedMasks:masks.size},null,2));
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

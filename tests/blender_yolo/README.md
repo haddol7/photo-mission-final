@@ -36,3 +36,5 @@ python3 tests/blender_yolo/yolo-pilot/compare_candidates.py --through improved-v
 `python3 tests/blender_yolo/yolo-pilot/multi-adoption/score.py`로 관측 기록과 가시 영역에서 채점 결과를 다시 계산할 수 있다. `replay.json`의 `timing_summary`는 입력별로 분할과 특징점 캐시를 먼저 채운 WSL 재생 시간이다. 카메라를 조작하는 실제 사용자의 소요 시간은 별도 현장 측정이 필요하다.
 
 `first-finish.json`은 완료 안내가 처음 켜진 프레임에서 실제 인증기를 종료한 결과다. `verified-rgb/`에 들어 있는 `*-index.npz`는 Blender에서 보이는 픽셀마다 물체 번호를 기록한 압축 배열이다. OpenCV와 NumPy가 있는 Python에서 `python3 tests/blender_yolo/yolo-pilot/multi-adoption/pixel_audit.py`를 실행하면 이 배열과 전경 PNG를 겹쳐 같은 물체를 승인했는지 다시 채점한다. `masks/`에는 인증기가 본 픽셀, `*-index.npz`에는 채점에 쓰는 정답이 있다. 실행 로그의 개인 로컬 경로를 치환한 경우 `manifest.json`에 원본 및 보관본 해시를 구분해 기록했다.
+
+`yolo-pilot/multi-adoption/search-utility/`에는 안내받은 후보 쪽으로 이동한 촬영과 기존 화면 중앙 쪽으로 이동한 촬영이 짝지어 있다. 이 디렉터리에서 `python3 framing.py`를 실행하면 가시 픽셀을 이용해 실제 표적이 화면 중앙에서 떨어진 거리를 다시 계산한다. `python3 judge_search.py`는 저장된 재생 기록과 픽셀 마스크로 두 촬영의 인증 결과를 대조한다. Blender 원본 장면과 RGB는 로컬 갤러리 작업 공간에 보관했다.

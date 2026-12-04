@@ -12,11 +12,12 @@ body{font-family:"Malgun Gothic",sans-serif;background:#f4f6f4}main{padding:clam
 #pilot-links{display:grid;gap:.2em}#pilot-links .trail{margin-bottom:0}
 #boxes{overflow:hidden}.observation{position:absolute;border:2px dashed white;filter:drop-shadow(0 0 1px #111)}#source{overflow-wrap:anywhere}
 .approved-region{position:absolute;border:4px double #91ff5d}
+.centermark{position:absolute;border-left:3px solid #d986ef;border-top:3px solid #d986ef;background:#35253ee6;color:white;padding:1px 3px;white-space:nowrap;font:11px/1.2 sans-serif}.centermark:last-child{transform:translate(-100%, -100%);border:0;border-bottom:3px solid #52e6c5;border-right:3px solid #52e6c5}
 #multitable{margin:12px 0}#multitable summary{cursor:pointer;font-weight:700}#multitable table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.92rem}#multitable th,#multitable td{padding:5px;border-bottom:1px solid #bfcac2;text-align:left}#multitable caption{text-align:left;color:#405653}@media(max-width:620px){#multitable table{font-size:.79rem}#multitable th,#multitable td{padding:3px}}
 .truthbox{position:absolute;border:2px dashed #f099ff;line-height:1.2;text-align:right}.truthbox span{display:inline-block;position:absolute;bottom:0;right:0;background:#44174d;color:#fff;font-size:12px;padding:2px 3px;white-space:nowrap}#truthdetails ul{padding-inline-start:1.4em}#masklinks{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0}
 </style>
 <main><h1>사진 미션 테스트</h1><p>내부 3D 시뮬레이션 · 시험 @@COUNT@@건 · 원본 @@ORIGINALS@@장</p>
-<section id="home"><nav id="pilot-links" aria-label="YOLOv5 비교 재검증" hidden></nav><details id="multitable" hidden><summary>다중 물체 장면별 세 방식 비교</summary><div id="multiruns"></div></details><h2>물건 선택</h2><div id="objects"></div></section>
+<section id="home"><nav id="pilot-links" aria-label="YOLOv5 비교 재검증" hidden></nav><details id="multitable" hidden><summary>다중 물체 장면별 세 방식 비교</summary><div id="searchruns" hidden></div><div id="multiruns"></div></details><h2>물건 선택</h2><div id="objects"></div></section>
 <section id="list" hidden><div class="trail"><a href="#">모든 물건</a><h2 id="objectTitle"></h2></div><nav class="roles" id="roles" aria-label="촬영 역할"></nav><p id="rolesummary"></p>
 <div class="filters" id="filters"></div><div class="pager"><button id="miss">같은 물체 미승인</button><button id="reset">조건 해제</button></div>
 <div class="pager"><b id="total"></b><button id="prev">이전 목록</button><span id="page"></span><button id="next">다음 목록</button></div><div id="cards"></div></section>

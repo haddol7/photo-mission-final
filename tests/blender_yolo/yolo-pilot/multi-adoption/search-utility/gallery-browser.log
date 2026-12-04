@@ -1,0 +1,16 @@
+PASS: proposed boxes, guidance and paired baseline on case 575
+PASS: followed exact recapture trigger frame and displayed empty unexecuted capture
+PASS: final held-out marker conflict and previous comparison on case 1065
+PASS: http://127.0.0.1:8567/#case=1106&frame=1 absent_two_day 거절
+PASS: http://127.0.0.1:8567/#case=1115&frame=5 clone_center_day 거절
+PASS: http://127.0.0.1:8567/#case=1113&frame=5 clone_center_day 자동 승인
+PASS: http://127.0.0.1:8567/#case=1076&frame=3 two_left_day 재촬영
+PASS: http://127.0.0.1:8567/#case=1115&frame=3 clone_center_day 거절
+PASS: http://127.0.0.1:8567/#case=1103&frame=4 crowd_five_day 재촬영
+PASS: observed mask link, truth box toggle, detector box alignment and all three methods on case 1073
+PASS: http://127.0.0.1:8567/#case-1130 two_left_day__candidate 재촬영 median px 5.59
+PASS: http://127.0.0.1:8567/#case-1133 two_left_day__center 재촬영 median px 139.9
+PASS: http://127.0.0.1:8567/#case-1136 three_swap_day__candidate 재촬영 median px 10.05
+PASS: http://127.0.0.1:8567/#case-1139 three_swap_day__center 재촬영 median px 64.07
+PASS: search-utility no-capture cases show only actual preceding capture
+PASS: http://127.0.0.1:8567/ 1153 cases, 18 objects, both roles, night and angle filters, paired navigation, images and mobile width.

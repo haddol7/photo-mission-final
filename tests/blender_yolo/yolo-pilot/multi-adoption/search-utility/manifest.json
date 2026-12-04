@@ -1,0 +1,4340 @@
+{
+ "render_complete": true,
+ "configuration_sha256": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+ "source_manifest_sha256": "af4d912c7f6b5d5e6d54568e20b77b2b6db548671dceeeb0f3a9d65785ea96c8",
+ "source_replay_sha256": "cba230937af83824e12a51a6286fbf4a42fb9b74c932a16bfa29c214aaabfa21",
+ "source_detections_sha256": "38be0b62c5fe136a3da1341ce04095a2ffbe4d6490711e800eb12c48ffb2b679",
+ "original_renderer_sha256": "1d7a1f750c5c403dc3ae58739c9fa7469b88a4b4ba88f88c4c5cf7ad7f62e45d",
+ "refrozen_scene_sha256": "f4ba7300cd13c686d51c7eb85e6cdff21ec077746813c005c4f2a3044e9df1b8",
+ "operator_code_sha256": "8f6b3ac84e23433dcbd760e9c15710c26c392f0890f1799fbe2ef5a68ea78464",
+ "registration_roi": [
+  0.2,
+  0.2,
+  0.6,
+  0.6
+ ],
+ "selection": {
+  "two_center_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "two_left_day": {
+   "status": "triggered",
+   "trigger": {
+    "index": 2,
+    "timestamp": 0.8,
+    "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+    "box": [
+     0.19998431205749512,
+     0.2962347984313965,
+     0.3858322620391846,
+     0.7425790150960286
+    ],
+    "track": 2,
+    "cls": "bottle",
+    "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+    "source_path": "verified-rgb/two_left_day/002.png"
+   }
+  },
+  "two_right_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "two_center_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "three_swap_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "three_swap_day": {
+   "status": "triggered",
+   "trigger": {
+    "index": 4,
+    "timestamp": 1.6,
+    "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+    "box": [
+     0.5087464809417724,
+     0.27672624588012695,
+     0.665022325515747,
+     0.6854137420654297
+    ],
+    "track": 2,
+    "cls": "vase",
+    "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+    "source_path": "verified-rgb/three_swap_day/004.png"
+   }
+  },
+  "mixed_center_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "mixed_right_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "occluded_left_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "occluded_right_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "crowd_five_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "absent_two_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "absent_three_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "absent_mixed_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "clone_center_day": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  },
+  "clone_right_night": {
+   "status": "not_run",
+   "reason": "no_explicit_recenter_in_trace"
+  }
+ },
+ "restoration": [
+  {
+   "source_query": "two_left_day",
+   "source_pixel_id_agreement": 1.0,
+   "source_index_sha256": "fb10f9ced9738339bcc1e2c090c8a6cc1410a26113578ea4588d20ecb74436b8",
+   "restored_frame_path": "restore/two_left_day/trigger.png"
+  },
+  {
+   "source_query": "three_swap_day",
+   "source_pixel_id_agreement": 1.0,
+   "source_index_sha256": "312e8ac30f0a331333e1d0b783ac25fbf6dfa59c15a87dcf3d5f5dd0411913c9",
+   "restored_frame_path": "restore/three_swap_day/trigger.png"
+  }
+ ],
+ "visibility_method": "Cycles object-index pixels from the same render for exact visible box and area. Fraction of isolated in-image surface is estimated using a six-pixel ray grid against the evaluated mesh; transparent surfaces follow Blender pass conventions. Static background is unannotated. Fully occluded objects keep IDs and no visible box.",
+ "operator": {
+  "virtual_focus_range_m": 1.3,
+  "walk_right_forward_up_m": [
+   [
+    0,
+    0.1,
+    0
+   ],
+   [
+    0.065,
+    0.12,
+    0.025
+   ],
+   [
+    -0.045,
+    0.14,
+    0.01
+   ],
+   [
+    0.115,
+    0.16,
+    0.04
+   ],
+   [
+    0.01,
+    0.18,
+    0
+   ]
+  ],
+  "wait_between_samples_s": 0.4,
+  "condition": "equal physical forward/side/rise magnitudes in each ray-aligned orthonormal basis"
+ },
+ "targets": [
+  {
+   "id": "CokeCan",
+   "registration": [
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/000.png",
+     "sha256": "efb1beb86258747e37a84836b81a167c2e79fc4aa765e47ed3e8b0988fa3575c",
+     "seconds": 1.663,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9993908,
+       0.0096196,
+       -0.0335477,
+       9.9614201
+      ],
+      [
+       -0.0348997,
+       -0.2754692,
+       0.9606762,
+       -7.8952227
+      ],
+      [
+       -0.0,
+       0.9612617,
+       0.2756372,
+       2.2034097
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 0.0,
+     "camera_pose": {
+      "location": [
+       9.9614201,
+       -7.8952227,
+       2.2034097
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9993908,
+        0.0096196,
+        -0.0335477,
+        9.9614201
+       ],
+       [
+        -0.0348997,
+        -0.2754692,
+        0.9606762,
+        -7.8952227
+       ],
+       [
+        -0.0,
+        0.9612617,
+        0.2756372,
+        2.2034097
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.31774646043777466,
+       0.6724165678024292
+      ],
+      "y_top": [
+       0.12898647785186768,
+       0.9091895818710327
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.9614201,
+       -7.8952227,
+       1.5064256
+      ],
+      "clearance_m": 0.696984052658081
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/001.png",
+     "sha256": "4148dfa21d4e5cf90b00686fa9103f27c13af480f1675721f3ad9a045832ab55",
+     "seconds": 1.088,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9975641,
+       -0.0203947,
+       0.0667082,
+       10.0767145
+      ],
+      [
+       0.0697562,
+       -0.2916594,
+       0.9539753,
+       -7.9029284
+      ],
+      [
+       1e-07,
+       0.9563048,
+       0.2923715,
+       2.2226541
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 0.4,
+     "camera_pose": {
+      "location": [
+       10.0767145,
+       -7.9029284,
+       2.2226541
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9975641,
+        -0.0203947,
+        0.0667082,
+        10.0767145
+       ],
+       [
+        0.0697562,
+        -0.2916594,
+        0.9539753,
+        -7.9029284
+       ],
+       [
+        1e-07,
+        0.9563048,
+        0.2923715,
+        2.2226541
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3319671154022217,
+       0.6878182291984558
+      ],
+      "y_top": [
+       0.13279682397842407,
+       0.912140280008316
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.0767155,
+       -7.9029284,
+       1.5064256
+      ],
+      "clearance_m": 0.7162284851074219
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/002.png",
+     "sha256": "68f3fe81736bd11ddeeac6eeccf44a6d6288a52782805b6b37f2566414c7a22f",
+     "seconds": 1.089,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9848077,
+       -0.0565344,
+       0.1641879,
+       10.1888161
+      ],
+      [
+       0.1736485,
+       -0.3206221,
+       0.931154,
+       -7.929173
+      ],
+      [
+       0.0,
+       0.9455186,
+       0.3255683,
+       2.2608302
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 0.8,
+     "camera_pose": {
+      "location": [
+       10.1888161,
+       -7.929173,
+       2.2608302
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9848077,
+        -0.0565344,
+        0.1641879,
+        10.1888161
+       ],
+       [
+        0.1736485,
+        -0.3206221,
+        0.931154,
+        -7.929173
+       ],
+       [
+        0.0,
+        0.9455186,
+        0.3255683,
+        2.2608302
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3484894335269928,
+       0.7014942169189453
+      ],
+      "y_top": [
+       0.1421130895614624,
+       0.9215524941682816
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.1888161,
+       -7.929173,
+       1.5064256
+      ],
+      "clearance_m": 0.7544045448303223
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/003.png",
+     "sha256": "195b48a3eb10878f5b537f4581e6e03205f2ffa078d87eec678ec4abdb39570c",
+     "seconds": 1.032,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9612617,
+       -0.0987796,
+       0.2573296,
+       10.295929
+      ],
+      [
+       0.2756374,
+       -0.3444853,
+       0.8974152,
+       -7.9679728
+      ],
+      [
+       -1e-07,
+       0.9335805,
+       0.3583679,
+       2.2985499
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 1.2,
+     "camera_pose": {
+      "location": [
+       10.295929,
+       -7.9679728,
+       2.2985499
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9612617,
+        -0.0987796,
+        0.2573296,
+        10.295929
+       ],
+       [
+        0.2756374,
+        -0.3444853,
+        0.8974152,
+        -7.9679728
+       ],
+       [
+        -1e-07,
+        0.9335805,
+        0.3583679,
+        2.2985499
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3350347876548767,
+       0.7122937440872192
+      ],
+      "y_top": [
+       0.13507825136184692,
+       0.9295900762081146
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.295929,
+       -7.9679728,
+       1.5064256
+      ],
+      "clearance_m": 0.7921242713928223
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/004.png",
+     "sha256": "b9d63871934a0564f93a0c4fe67e842d6c048217d0938858e9084f589f8299ee",
+     "seconds": 1.027,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9271839,
+       -0.1463704,
+       0.3448271,
+       10.3965511
+      ],
+      [
+       0.3746065,
+       -0.3622796,
+       0.8534773,
+       -8.0185013
+      ],
+      [
+       0.0,
+       0.9205049,
+       0.3907311,
+       2.3357675
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 1.6,
+     "camera_pose": {
+      "location": [
+       10.3965511,
+       -8.0185013,
+       2.3357675
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9271839,
+        -0.1463704,
+        0.3448271,
+        10.3965511
+       ],
+       [
+        0.3746065,
+        -0.3622796,
+        0.8534773,
+        -8.0185013
+       ],
+       [
+        0.0,
+        0.9205049,
+        0.3907311,
+        2.3357675
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.32026568055152893,
+       0.7202344536781311
+      ],
+      "y_top": [
+       0.12735313177108765,
+       0.9358234629034996
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.3965511,
+       -8.0185013,
+       1.5064256
+      ],
+      "clearance_m": 0.8293418884277344
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/005.png",
+     "sha256": "7b15ed2fd9a8643a3732b3c3063371226695d043763ee23f5e46ac2444febeda",
+     "seconds": 1.139,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8829475,
+       -0.1909513,
+       0.4288839,
+       10.4932165
+      ],
+      [
+       0.4694718,
+       -0.3591269,
+       0.8066127,
+       -8.0723953
+      ],
+      [
+       -0.0,
+       0.9135455,
+       0.4067364,
+       2.3541739
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 2.0,
+     "camera_pose": {
+      "location": [
+       10.4932165,
+       -8.0723953,
+       2.3541739
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8829475,
+        -0.1909513,
+        0.4288839,
+        10.4932165
+       ],
+       [
+        0.4694718,
+        -0.3591269,
+        0.8066127,
+        -8.0723953
+       ],
+       [
+        -0.0,
+        0.9135455,
+        0.4067364,
+        2.3541739
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30760934948921204,
+       0.7240839004516602
+      ],
+      "y_top": [
+       0.12311947345733643,
+       0.9416589066386223
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.4932175,
+       -8.0723953,
+       1.5064256
+      ],
+      "clearance_m": 0.8477482795715332
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/006.png",
+     "sha256": "e5f3890153789052ad2c03e5c335382bc09c1443f92f2a9bedacac119ba0b037",
+     "seconds": 1.056,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9063079,
+       -0.2113089,
+       0.3659978,
+       10.4208975
+      ],
+      [
+       0.4226179,
+       -0.4531541,
+       0.7848856,
+       -8.0973816
+      ],
+      [
+       1e-07,
+       0.8660254,
+       0.5000001,
+       2.4614267
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 2.4,
+     "camera_pose": {
+      "location": [
+       10.4208975,
+       -8.0973816,
+       2.4614267
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9063079,
+        -0.2113089,
+        0.3659978,
+        10.4208975
+       ],
+       [
+        0.4226179,
+        -0.4531541,
+        0.7848856,
+        -8.0973816
+       ],
+       [
+        1e-07,
+        0.8660254,
+        0.5000001,
+        2.4614267
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3061504065990448,
+       0.730869472026825
+      ],
+      "y_top": [
+       0.10261476039886475,
+       0.9256119728088379
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.4208984,
+       -8.0973816,
+       1.5064256
+      ],
+      "clearance_m": 0.9550011157989502
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/007.png",
+     "sha256": "1a5e33453bf1f5fe43d0c45d2eae1e4821e4b50072591b2dc5e9ab69ed7122dc",
+     "seconds": 1.074,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       -0.1637543,
+       0.2620614,
+       10.3013706
+      ],
+      [
+       0.3090173,
+       -0.5039831,
+       0.8065416,
+       -8.0724773
+      ],
+      [
+       -1e-07,
+       0.8480481,
+       0.5299193,
+       2.4958339
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 2.8,
+     "camera_pose": {
+      "location": [
+       10.3013706,
+       -8.0724773,
+       2.4958339
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9510564,
+        -0.1637543,
+        0.2620614,
+        10.3013706
+       ],
+       [
+        0.3090173,
+        -0.5039831,
+        0.8065416,
+        -8.0724773
+       ],
+       [
+        -1e-07,
+        0.8480481,
+        0.5299193,
+        2.4958339
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.31868815422058105,
+       0.7279923558235168
+      ],
+      "y_top": [
+       0.09862726926803589,
+       0.9099808186292648
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.3013706,
+       -8.0724773,
+       1.5064256
+      ],
+      "clearance_m": 0.9894082546234131
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/008.png",
+     "sha256": "69cf21e09d6dcbc234570a37b9cabe634388b223a0d57aa764f0ed016e57187c",
+     "seconds": 1.099,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       -0.0982739,
+       0.1635552,
+       10.1880884
+      ],
+      [
+       0.190809,
+       -0.5055754,
+       0.8414187,
+       -8.0323687
+      ],
+      [
+       -0.0,
+       0.8571673,
+       0.5150381,
+       2.4787204
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 3.2,
+     "camera_pose": {
+      "location": [
+       10.1880884,
+       -8.0323687,
+       2.4787204
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9816272,
+        -0.0982739,
+        0.1635552,
+        10.1880884
+       ],
+       [
+        0.190809,
+        -0.5055754,
+        0.8414187,
+        -8.0323687
+       ],
+       [
+        -0.0,
+        0.8571673,
+        0.5150381,
+        2.4787204
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3363831639289856,
+       0.7172078490257263
+      ],
+      "y_top": [
+       0.10441052913665771,
+       0.8993481621146202
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.1880894,
+       -8.0323687,
+       1.5064256
+      ],
+      "clearance_m": 0.972294807434082
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/009.png",
+     "sha256": "5568af091747ced38037886f64fd42e0b627571005a3e67e68a9bc712cb25d4b",
+     "seconds": 1.056,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       -0.0327487,
+       0.0615915,
+       10.0708303
+      ],
+      [
+       0.0697567,
+       -0.4683281,
+       0.8807967,
+       -7.9870834
+      ],
+      [
+       1e-07,
+       0.8829475,
+       0.4694717,
+       2.4263191
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 3.6,
+     "camera_pose": {
+      "location": [
+       10.0708303,
+       -7.9870834,
+       2.4263191
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.997564,
+        -0.0327487,
+        0.0615915,
+        10.0708303
+       ],
+       [
+        0.0697567,
+        -0.4683281,
+        0.8807967,
+        -7.9870834
+       ],
+       [
+        1e-07,
+        0.8829475,
+        0.4694717,
+        2.4263191
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.3211022913455963,
+       0.7000670433044434
+      ],
+      "y_top": [
+       0.11549705266952515,
+       0.8915184587240219
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       10.0708313,
+       -7.9870834,
+       1.5064256
+      ],
+      "clearance_m": 0.9198935031890869
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/010.png",
+     "sha256": "907397096bd8d701a2520427e50463f3da5459e4a66ae1ea1f63f2078c5a1289",
+     "seconds": 1.108,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.997564,
+       0.0294806,
+       -0.0632212,
+       9.9272957
+      ],
+      [
+       -0.0697569,
+       -0.4215887,
+       0.9041001,
+       -7.9602852
+      ],
+      [
+       1e-07,
+       0.9063078,
+       0.4226182,
+       2.3724377
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 4.0,
+     "camera_pose": {
+      "location": [
+       9.9272957,
+       -7.9602852,
+       2.3724377
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.997564,
+        0.0294806,
+        -0.0632212,
+        9.9272957
+       ],
+       [
+        -0.0697569,
+        -0.4215887,
+        0.9041001,
+        -7.9602852
+       ],
+       [
+        1e-07,
+        0.9063078,
+        0.4226182,
+        2.3724377
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.30315282940864563,
+       0.6760728359222412
+      ],
+      "y_top": [
+       0.1238052248954773,
+       0.8983532562851906
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.9272957,
+       -7.9602852,
+       1.5064256
+      ],
+      "clearance_m": 0.8660120964050293
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/011.png",
+     "sha256": "870a552c9ab208f3ff9ba891f674a40a9f74163a627dfc3e7815e001eb060cd6",
+     "seconds": 1.159,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9816272,
+       0.0714784,
+       -0.176915,
+       9.7965479
+      ],
+      [
+       -0.190809,
+       -0.3677239,
+       0.9101489,
+       -7.9533291
+      ],
+      [
+       1e-07,
+       0.9271839,
+       0.3746065,
+       2.3172243
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 4.4,
+     "camera_pose": {
+      "location": [
+       9.7965479,
+       -7.9533291,
+       2.3172243
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9816272,
+        0.0714784,
+        -0.176915,
+        9.7965479
+       ],
+       [
+        -0.190809,
+        -0.3677239,
+        0.9101489,
+        -7.9533291
+       ],
+       [
+        1e-07,
+        0.9271839,
+        0.3746065,
+        2.3172243
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2932676374912262,
+       0.6546001434326172
+      ],
+      "y_top": [
+       0.13198435306549072,
+       0.9188701212406158
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.7965488,
+       -7.9533291,
+       1.5064256
+      ],
+      "clearance_m": 0.8107986450195312
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/012.png",
+     "sha256": "f269f9927e932a7f4e8a4b8230a58d15205747a2c3dc337668273347964deeba",
+     "seconds": 1.187,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9510564,
+       0.1056903,
+       -0.2903814,
+       9.6660614
+      ],
+      [
+       -0.3090175,
+       -0.3252804,
+       0.8937007,
+       -7.9722443
+      ],
+      [
+       1e-07,
+       0.9396926,
+       0.3420202,
+       2.2797499
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 4.8,
+     "camera_pose": {
+      "location": [
+       9.6660614,
+       -7.9722443,
+       2.2797499
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9510564,
+        0.1056903,
+        -0.2903814,
+        9.6660614
+       ],
+       [
+        -0.3090175,
+        -0.3252804,
+        0.8937007,
+        -7.9722443
+       ],
+       [
+        1e-07,
+        0.9396926,
+        0.3420202,
+        2.2797499
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.28686127066612244,
+       0.6682612895965576
+      ],
+      "y_top": [
+       0.13865596055984497,
+       0.9343055784702301
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.6660614,
+       -7.9722443,
+       1.5064256
+      ],
+      "clearance_m": 0.7733242511749268
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/013.png",
+     "sha256": "eec557d192e4e0e5c3262f810dfcd5ec8ede13a5db05c801d99c08513e03294a",
+     "seconds": 1.221,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9063078,
+       0.1305963,
+       -0.4019339,
+       9.537776
+      ],
+      [
+       -0.4226183,
+       -0.2800646,
+       0.8619499,
+       -8.0087576
+      ],
+      [
+       0.0,
+       0.9510565,
+       0.3090171,
+       2.2417963
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 5.2,
+     "camera_pose": {
+      "location": [
+       9.537776,
+       -8.0087576,
+       2.2417963
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9063078,
+        0.1305963,
+        -0.4019339,
+        9.537776
+       ],
+       [
+        -0.4226183,
+        -0.2800646,
+        0.8619499,
+        -8.0087576
+       ],
+       [
+        0.0,
+        0.9510565,
+        0.3090171,
+        2.2417963
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2846633791923523,
+       0.6801040768623352
+      ],
+      "y_top": [
+       0.1357746124267578,
+       0.946398489177227
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.5377769,
+       -8.0087576,
+       1.5064256
+      ],
+      "clearance_m": 0.7353706359863281
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/014.png",
+     "sha256": "6702aa7411add955620747e5ffe2e7607f6d8acae0f224e6e6bd6d63566a292a",
+     "seconds": 1.163,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8480479,
+       0.1460655,
+       -0.5093914,
+       9.4141998
+      ],
+      [
+       -0.5299196,
+       -0.2337535,
+       0.815196,
+       -8.0625248
+      ],
+      [
+       -0.0,
+       0.9612617,
+       0.2756372,
+       2.2034097
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 5.6,
+     "camera_pose": {
+      "location": [
+       9.4141998,
+       -8.0625248,
+       2.2034097
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8480479,
+        0.1460655,
+        -0.5093914,
+        9.4141998
+       ],
+       [
+        -0.5299196,
+        -0.2337535,
+        0.815196,
+        -8.0625248
+       ],
+       [
+        -0.0,
+        0.9612617,
+        0.2756372,
+        2.2034097
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.28622856736183167,
+       0.6899062991142273
+      ],
+      "y_top": [
+       0.12296938896179199,
+       0.9548863396048546
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.4141998,
+       -8.0625248,
+       1.5064256
+      ],
+      "clearance_m": 0.696984052658081
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/015.png",
+     "sha256": "7cc62899fa2b8fbae7b4267088531b80211b5e7d991a17f36296271fcab61148",
+     "seconds": 1.125,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.8987942,
+       0.1783014,
+       -0.4004718,
+       9.5394573
+      ],
+      [
+       -0.4383709,
+       -0.3655723,
+       0.8210894,
+       -8.055747
+      ],
+      [
+       -0.0,
+       0.9135455,
+       0.4067364,
+       2.3541739
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 6.0,
+     "camera_pose": {
+      "location": [
+       9.5394573,
+       -8.055747,
+       2.3541739
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.8987942,
+        0.1783014,
+        -0.4004718,
+        9.5394573
+       ],
+       [
+        -0.4383709,
+        -0.3655723,
+        0.8210894,
+        -8.055747
+       ],
+       [
+        -0.0,
+        0.9135455,
+        0.4067364,
+        2.3541739
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2764577269554138,
+       0.6886922121047974
+      ],
+      "y_top": [
+       0.12330347299575806,
+       0.9393741376698017
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.5394573,
+       -8.055747,
+       1.5064256
+      ],
+      "clearance_m": 0.8477482795715332
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/016.png",
+     "sha256": "656529914b1257030c1d3a171294324c6a75f1fc452b4139097810752c698034",
+     "seconds": 1.118,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.9396927,
+       0.1710101,
+       -0.296198,
+       9.6593723
+      ],
+      [
+       -0.34202,
+       -0.4698464,
+       0.8137977,
+       -8.0641327
+      ],
+      [
+       0.0,
+       0.8660254,
+       0.5000001,
+       2.4614267
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 6.4,
+     "camera_pose": {
+      "location": [
+       9.6593723,
+       -8.0641327,
+       2.4614267
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.9396927,
+        0.1710101,
+        -0.296198,
+        9.6593723
+       ],
+       [
+        -0.34202,
+        -0.4698464,
+        0.8137977,
+        -8.0641327
+       ],
+       [
+        0.0,
+        0.8660254,
+        0.5000001,
+        2.4614267
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2724669277667999,
+       0.6834412217140198
+      ],
+      "y_top": [
+       0.10396480560302734,
+       0.9183638989925385
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.6593723,
+       -8.0641327,
+       1.5064256
+      ],
+      "clearance_m": 0.9550011157989502
+     }
+    },
+    {
+     "path": "../../../clutter/CokeCan/single/rgb/CokeCan/registration/017.png",
+     "sha256": "df1b1cd860e44cc1d522c09228b62052200d82d5cfafb3a199ffeacba3a713dc",
+     "seconds": 1.06,
+     "camera": "AuditCaptureCamera",
+     "camera_matrix_world": [
+      [
+       -0.97437,
+       0.1225173,
+       -0.1886601,
+       9.783041
+      ],
+      [
+       -0.2249513,
+       -0.5306799,
+       0.8171755,
+       -8.0602484
+      ],
+      [
+       1e-07,
+       0.8386706,
+       0.544639,
+       2.5127616
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "configuration_hash": "5b0db2249f2864389fa6a6ef8c7450108745f737795c124974b1aca1f3da2df2",
+     "timestamp": 6.8,
+     "camera_pose": {
+      "location": [
+       9.783041,
+       -8.0602484,
+       2.5127616
+      ],
+      "focus": [
+       10.0,
+       -9.0,
+       1.8864267
+      ],
+      "lens_mm": 28.0,
+      "matrix_world": [
+       [
+        -0.97437,
+        0.1225173,
+        -0.1886601,
+        9.783041
+       ],
+       [
+        -0.2249513,
+        -0.5306799,
+        0.8171755,
+        -8.0602484
+       ],
+       [
+        1e-07,
+        0.8386706,
+        0.544639,
+        2.5127616
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "target_bbox_gt": {
+      "in_front": true,
+      "x": [
+       0.2773616313934326,
+       0.6706779599189758
+      ],
+      "y_top": [
+       0.09809768199920654,
+       0.8980366140604019
+      ]
+     },
+     "camera_ground_gt": {
+      "hit": true,
+      "ground_object": "Cube.033",
+      "ground_point": [
+       9.783041,
+       -8.0602484,
+       1.5064256
+      ],
+      "clearance_m": 1.006335973739624
+     }
+    }
+   ],
+   "queries": [
+    {
+     "id": "two_left_day__candidate",
+     "source_query": "two_left_day",
+     "action": "candidate",
+     "trigger": {
+      "index": 2,
+      "timestamp": 0.8,
+      "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+      "box": [
+       0.19998431205749512,
+       0.2962347984313965,
+       0.3858322620391846,
+       0.7425790150960286
+      ],
+      "track": 2,
+      "cls": "bottle",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "source_path": "verified-rgb/two_left_day/002.png"
+     },
+     "source_layout_verified": true,
+     "condition": "matched_followup",
+     "scene_kind": "can_with_two_bottles",
+     "lighting": "day",
+     "label": "same_instance",
+     "target_id": "target",
+     "target_instance_id": "target",
+     "aim_uv": [
+      0.2929082870483398,
+      0.5194069067637126
+     ],
+     "frames": [
+      {
+       "path": "captures/two_left_day__candidate/000.png",
+       "sha256": "f981833b3fa03e8ce0ea2a949a739852368157e5a574371a82dda563b1bf0b5d",
+       "seconds": 1.563,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9972434,
+         0.0292464,
+         -0.0681925,
+         10.3920736
+        ],
+        [
+         -0.0741995,
+         -0.393071,
+         0.9165095,
+         -7.2791662
+        ],
+        [
+         1e-07,
+         0.9190429,
+         0.3941575,
+         2.6335526
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 1.2,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4234375,
+          0.2791666666666667,
+          0.5875,
+          0.725
+         ],
+         "visible_pixels": 20399,
+         "visible_image_fraction": 0.066403,
+         "visible_sample_count": 572,
+         "isolated_sample_count": 572,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.6484375,
+          0.12916666666666668,
+          0.790625,
+          0.7208333333333333
+         ],
+         "visible_pixels": 17968,
+         "visible_image_fraction": 0.0584896,
+         "visible_sample_count": 504,
+         "isolated_sample_count": 504,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.81875,
+          0.13333333333333333,
+          1.0,
+          0.7645833333333333
+         ],
+         "visible_pixels": 25049,
+         "visible_image_fraction": 0.0815397,
+         "visible_sample_count": 713,
+         "isolated_sample_count": 713,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.392073631286621,
+         -7.279166221618652,
+         2.6335525512695312
+        ],
+        "focus": [
+         10.473904609680176,
+         -8.37897777557373,
+         2.1605634689331055
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__candidate/000-index.npz",
+       "index_sha256": "8e4a7ce7d890ae6217f95b432c1a7d7fae5bb50e05c2d964ef3d28c6fa330cdb"
+      },
+      {
+       "path": "captures/two_left_day__candidate/001.png",
+       "sha256": "8fd0aff660bfa47cb5b51a14bb5ecbf95ec42e0e2c870ce88d0771caf96910ef",
+       "seconds": 1.493,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9906727,
+         0.0554953,
+         -0.1244505,
+         10.3267975
+        ],
+        [
+         -0.1362631,
+         -0.4034667,
+         0.9047911,
+         -7.3094659
+        ],
+        [
+         0.0,
+         0.9133099,
+         0.4072654,
+         2.641973
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 1.6,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.440625,
+          0.2708333333333333,
+          0.60625,
+          0.7229166666666667
+         ],
+         "visible_pixels": 20864,
+         "visible_image_fraction": 0.0679167,
+         "visible_sample_count": 580,
+         "isolated_sample_count": 580,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.665625,
+          0.12083333333333333,
+          0.8171875,
+          0.7270833333333333
+         ],
+         "visible_pixels": 19115,
+         "visible_image_fraction": 0.0622233,
+         "visible_sample_count": 530,
+         "isolated_sample_count": 530,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.84375,
+          0.13125,
+          1.0,
+          0.7875
+         ],
+         "visible_pixels": 19863,
+         "visible_image_fraction": 0.0646582,
+         "visible_sample_count": 574,
+         "isolated_sample_count": 574,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.326797485351562,
+         -7.3094658851623535,
+         2.6419730186462402
+        ],
+        "focus": [
+         10.473904609680176,
+         -8.37897777557373,
+         2.1605634689331055
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__candidate/001-index.npz",
+       "index_sha256": "2a9279ca38c74224dcf7e6d9aa66c7760f06ed20d0f5a5326905474a66091f96"
+      },
+      {
+       "path": "captures/two_left_day__candidate/002.png",
+       "sha256": "ac19e0211e756b0a3617017131aab5cd3489e9db941a44328f1951772d3e53a4",
+       "seconds": 1.482,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9994512,
+         0.0134369,
+         -0.0302799,
+         10.4387522
+        ],
+        [
+         -0.0331274,
+         -0.4053899,
+         0.9135434,
+         -7.3184309
+        ],
+        [
+         -0.0,
+         0.9140451,
+         0.4056125,
+         2.6314456
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.0,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4109375,
+          0.26875,
+          0.578125,
+          0.725
+         ],
+         "visible_pixels": 21280,
+         "visible_image_fraction": 0.0692708,
+         "visible_sample_count": 592,
+         "isolated_sample_count": 592,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.6390625,
+          0.1125,
+          0.7828125,
+          0.7125
+         ],
+         "visible_pixels": 18345,
+         "visible_image_fraction": 0.0597168,
+         "visible_sample_count": 518,
+         "isolated_sample_count": 518,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.8078125,
+          0.11666666666666667,
+          1.0,
+          0.75
+         ],
+         "visible_pixels": 26828,
+         "visible_image_fraction": 0.0873307,
+         "visible_sample_count": 765,
+         "isolated_sample_count": 765,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.438752174377441,
+         -7.3184309005737305,
+         2.6314456462860107
+        ],
+        "focus": [
+         10.473904609680176,
+         -8.37897777557373,
+         2.1605634689331055
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__candidate/002-index.npz",
+       "index_sha256": "decd25d0cf1b4d5ff0cbd6eba804b5dcd7b36854fd618d7d1b206237575c330c"
+      },
+      {
+       "path": "captures/two_left_day__candidate/003.png",
+       "sha256": "fb4ac4a5aea36d6ee0d62ae6ce66c2032895ffa59d0dca0f7b730fadafd4a1e5",
+       "seconds": 1.514,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9823384,
+         0.0774116,
+         -0.1703487,
+         10.2786026
+        ],
+        [
+         -0.1871129,
+         -0.4064092,
+         0.8943267,
+         -7.3536468
+        ],
+        [
+         0.0,
+         0.9104059,
+         0.4137161,
+         2.6348827
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.4,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4546875,
+          0.2625,
+          0.6234375,
+          0.725
+         ],
+         "visible_pixels": 21736,
+         "visible_image_fraction": 0.0707552,
+         "visible_sample_count": 611,
+         "isolated_sample_count": 611,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.6828125,
+          0.11041666666666666,
+          0.846875,
+          0.7395833333333334
+         ],
+         "visible_pixels": 20702,
+         "visible_image_fraction": 0.0673893,
+         "visible_sample_count": 577,
+         "isolated_sample_count": 577,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.86875,
+          0.25625,
+          1.0,
+          0.8125
+         ],
+         "visible_pixels": 14849,
+         "visible_image_fraction": 0.0483366,
+         "visible_sample_count": 430,
+         "isolated_sample_count": 430,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.278602600097656,
+         -7.353646755218506,
+         2.634882688522339
+        ],
+        "focus": [
+         10.473904609680176,
+         -8.37897777557373,
+         2.1605634689331055
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__candidate/003-index.npz",
+       "index_sha256": "0eb06d88a84b495fe1c6aec39745299c363320737d3a5322e239e7b6a8f616d4"
+      },
+      {
+       "path": "captures/two_left_day__candidate/004.png",
+       "sha256": "ea72f8ffaba2587d24eda51980fe2334747d87ca595b63d0bd9d616ee56f9a0d",
+       "seconds": 1.455,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9964808,
+         0.0329623,
+         -0.0770683,
+         10.3875847
+        ],
+        [
+         -0.0838214,
+         -0.3918602,
+         0.9161984,
+         -7.3527946
+        ],
+        [
+         0.0,
+         0.9194341,
+         0.3932441,
+         2.6010146
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.8,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4234375,
+          0.26875,
+          0.59375,
+          0.7354166666666667
+         ],
+         "visible_pixels": 22290,
+         "visible_image_fraction": 0.0725586,
+         "visible_sample_count": 624,
+         "isolated_sample_count": 624,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.65625,
+          0.11041666666666666,
+          0.8078125,
+          0.73125
+         ],
+         "visible_pixels": 19878,
+         "visible_image_fraction": 0.064707,
+         "visible_sample_count": 554,
+         "isolated_sample_count": 554,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.834375,
+          0.11666666666666667,
+          1.0,
+          0.78125
+         ],
+         "visible_pixels": 22094,
+         "visible_image_fraction": 0.0719206,
+         "visible_sample_count": 634,
+         "isolated_sample_count": 634,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.387584686279297,
+         -7.352794647216797,
+         2.6010146141052246
+        ],
+        "focus": [
+         10.473904609680176,
+         -8.37897777557373,
+         2.1605634689331055
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__candidate/004-index.npz",
+       "index_sha256": "7283246f5ca4db8331642267ebb0d23b6c45348d3e40bdcae0288d164dcb5607"
+      }
+     ]
+    },
+    {
+     "id": "two_left_day__center",
+     "source_query": "two_left_day",
+     "action": "center",
+     "trigger": {
+      "index": 2,
+      "timestamp": 0.8,
+      "sha256": "9be3e75d3e75ff70cc81c367af50ddd283cd2c39d3b39b88a00af2ecf1301d33",
+      "box": [
+       0.19998431205749512,
+       0.2962347984313965,
+       0.3858322620391846,
+       0.7425790150960286
+      ],
+      "track": 2,
+      "cls": "bottle",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "source_path": "verified-rgb/two_left_day/002.png"
+     },
+     "source_layout_verified": true,
+     "condition": "matched_followup",
+     "scene_kind": "can_with_two_bottles",
+     "lighting": "day",
+     "label": "same_instance",
+     "target_id": "target",
+     "target_instance_id": "target",
+     "aim_uv": [
+      0.5,
+      0.5
+     ],
+     "frames": [
+      {
+       "path": "captures/two_left_day__center/000.png",
+       "sha256": "203274455b129ad497a73ed7f661d5ccfae858b070021dc28d4aa94198376e64",
+       "seconds": 1.503,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9781477,
+         -0.0812375,
+         0.1913834,
+         10.3661165
+        ],
+        [
+         0.2079114,
+         -0.3821925,
+         0.9003898,
+         -7.277554
+        ],
+        [
+         -1e-07,
+         0.920505,
+         0.3907309,
+         2.6338954
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 1.2,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.1859375,
+          0.28958333333333336,
+          0.378125,
+          0.7541666666666667
+         ],
+         "visible_pixels": 22712,
+         "visible_image_fraction": 0.0739323,
+         "visible_sample_count": 630,
+         "isolated_sample_count": 630,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.4375,
+          0.13125,
+          0.5578125,
+          0.7
+         ],
+         "visible_pixels": 16052,
+         "visible_image_fraction": 0.0522526,
+         "visible_sample_count": 442,
+         "isolated_sample_count": 442,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.6015625,
+          0.12916666666666668,
+          0.7859375,
+          0.6979166666666666
+         ],
+         "visible_pixels": 24736,
+         "visible_image_fraction": 0.0805208,
+         "visible_sample_count": 689,
+         "isolated_sample_count": 689,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.366116523742676,
+         -7.277554035186768,
+         2.6338953971862793
+        ],
+        "focus": [
+         10.136456489562988,
+         -8.35802173614502,
+         2.165018320083618
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__center/000-index.npz",
+       "index_sha256": "5b55f388824a912e1bad8b921b1596c00e9daea0e5e77097bbf1f9ff61dd661f"
+      },
+      {
+       "path": "captures/two_left_day__center/001.png",
+       "sha256": "6d1bcde331c5266df19809c4a92b764b84b007bd3e125ba22c754f1f0dff5b90",
+       "seconds": 1.455,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9889012,
+         -0.0608446,
+         0.1355449,
+         10.2966776
+        ],
+        [
+         0.1485748,
+         -0.4049757,
+         0.9021752,
+         -7.2916031
+        ],
+        [
+         -1e-07,
+         0.9123008,
+         0.4095209,
+         2.6490934
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 1.6,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.2046875,
+          0.27708333333333335,
+          0.39375,
+          0.7395833333333334
+         ],
+         "visible_pixels": 22326,
+         "visible_image_fraction": 0.0726758,
+         "visible_sample_count": 622,
+         "isolated_sample_count": 622,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.4546875,
+          0.11666666666666667,
+          0.5765625,
+          0.69375
+         ],
+         "visible_pixels": 16386,
+         "visible_image_fraction": 0.0533398,
+         "visible_sample_count": 451,
+         "isolated_sample_count": 451,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.6203125,
+          0.11666666666666667,
+          0.815625,
+          0.7
+         ],
+         "visible_pixels": 26201,
+         "visible_image_fraction": 0.0852897,
+         "visible_sample_count": 729,
+         "isolated_sample_count": 729,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.296677589416504,
+         -7.291603088378906,
+         2.6490933895111084
+        ],
+        "focus": [
+         10.136456489562988,
+         -8.35802173614502,
+         2.165018320083618
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__center/001-index.npz",
+       "index_sha256": "9d72883d016f11ba4e71e1088785d970561f47770556c81d39a64246013d8c3d"
+      },
+      {
+       "path": "captures/two_left_day__center/002.png",
+       "sha256": "d3565f8826a6be025af8fbee3827de6089d97ea742dc8417824fc2084c68d7ad",
+       "seconds": 1.507,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9684874,
+         -0.0992146,
+         0.2284484,
+         10.4016657
+        ],
+        [
+         0.2490626,
+         -0.3857989,
+         0.8883283,
+         -7.3267479
+        ],
+        [
+         0.0,
+         0.9172326,
+         0.398352,
+         2.6274712
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.0,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.1625,
+          0.28541666666666665,
+          0.365625,
+          0.7666666666666667
+         ],
+         "visible_pixels": 24401,
+         "visible_image_fraction": 0.0794303,
+         "visible_sample_count": 680,
+         "isolated_sample_count": 680,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.4234375,
+          0.11875,
+          0.546875,
+          0.7020833333333333
+         ],
+         "visible_pixels": 16757,
+         "visible_image_fraction": 0.0545475,
+         "visible_sample_count": 473,
+         "isolated_sample_count": 473,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.590625,
+          0.11666666666666667,
+          0.7765625,
+          0.6916666666666667
+         ],
+         "visible_pixels": 25250,
+         "visible_image_fraction": 0.082194,
+         "visible_sample_count": 701,
+         "isolated_sample_count": 701,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.401665687561035,
+         -7.326747894287109,
+         2.6274712085723877
+        ],
+        "focus": [
+         10.136456489562988,
+         -8.35802173614502,
+         2.165018320083618
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__center/002-index.npz",
+       "index_sha256": "7bc5e8c40cdd248292ec95cc48bda82db8fe3b7b72373d4c9b3652b7c3a4b375"
+      },
+      {
+       "path": "captures/two_left_day__center/003.png",
+       "sha256": "3c07a9c872bb3df1140e7402a2e54713c1d485200eb3dfae25566321277a5914",
+       "seconds": 1.486,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9951381,
+         -0.0414283,
+         0.0893523,
+         10.2388973
+        ],
+        [
+         0.0984892,
+         -0.4185921,
+         0.9028181,
+         -7.3229561
+        ],
+        [
+         -1e-07,
+         0.9072289,
+         0.4206372,
+         2.6472716
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.4,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.215625,
+          0.26458333333333334,
+          0.4046875,
+          0.73125
+         ],
+         "visible_pixels": 22628,
+         "visible_image_fraction": 0.0736589,
+         "visible_sample_count": 632,
+         "isolated_sample_count": 632,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.4671875,
+          0.10416666666666667,
+          0.5921875,
+          0.69375
+         ],
+         "visible_pixels": 17113,
+         "visible_image_fraction": 0.0557064,
+         "visible_sample_count": 476,
+         "isolated_sample_count": 476,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.6375,
+          0.10416666666666667,
+          0.84375,
+          0.70625
+         ],
+         "visible_pixels": 28232,
+         "visible_image_fraction": 0.091901,
+         "visible_sample_count": 783,
+         "isolated_sample_count": 783,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.238897323608398,
+         -7.322956085205078,
+         2.6472716331481934
+        ],
+        "focus": [
+         10.136456489562988,
+         -8.35802173614502,
+         2.165018320083618
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__center/003-index.npz",
+       "index_sha256": "4328af2f2dc5cef6c3404e6179f116ee9312ae56f8cda4d5482fe4b59ea56821"
+      },
+      {
+       "path": "captures/two_left_day__center/004.png",
+       "sha256": "fb1ea8506d26106852a04fbb9a2f66c25600dc6585805a13fe2dbd46200601b0",
+       "seconds": 1.471,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9801182,
+         -0.0775235,
+         0.1826427,
+         10.3410244
+        ],
+        [
+         0.1984144,
+         -0.3829473,
+         0.9022101,
+         -7.3475065
+        ],
+        [
+         0.0,
+         0.9205115,
+         0.3907154,
+         2.6026368
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.8,
+       "instances": [
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.175,
+          0.28125,
+          0.3765625,
+          0.7666666666666667
+         ],
+         "visible_pixels": 24777,
+         "visible_image_fraction": 0.0806543,
+         "visible_sample_count": 690,
+         "isolated_sample_count": 690,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.4375,
+          0.1125,
+          0.5640625,
+          0.7104166666666667
+         ],
+         "visible_pixels": 17530,
+         "visible_image_fraction": 0.0570638,
+         "visible_sample_count": 485,
+         "isolated_sample_count": 485,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.609375,
+          0.1125,
+          0.803125,
+          0.70625
+         ],
+         "visible_pixels": 27159,
+         "visible_image_fraction": 0.0884082,
+         "visible_sample_count": 749,
+         "isolated_sample_count": 749,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.341024398803711,
+         -7.347506523132324,
+         2.6026368141174316
+        ],
+        "focus": [
+         10.136456489562988,
+         -8.35802173614502,
+         2.165018320083618
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/two_left_day__center/004-index.npz",
+       "index_sha256": "9fb482f526610f1e63b13f87b505236600f701064f2980aea1cfb183dfae6358"
+      }
+     ]
+    },
+    {
+     "id": "three_swap_day__candidate",
+     "source_query": "three_swap_day",
+     "action": "candidate",
+     "trigger": {
+      "index": 4,
+      "timestamp": 1.6,
+      "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+      "box": [
+       0.5087464809417724,
+       0.27672624588012695,
+       0.665022325515747,
+       0.6854137420654297
+      ],
+      "track": 2,
+      "cls": "vase",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "source_path": "verified-rgb/three_swap_day/004.png"
+     },
+     "source_layout_verified": true,
+     "condition": "matched_followup",
+     "scene_kind": "can_with_three_bottles",
+     "lighting": "day",
+     "label": "same_instance",
+     "target_id": "target",
+     "target_instance_id": "target",
+     "aim_uv": [
+      0.5868844032287597,
+      0.48106999397277833
+     ],
+     "frames": [
+      {
+       "path": "captures/three_swap_day__candidate/000.png",
+       "sha256": "5167d51381962a3da83fc722e1d90f3bb76a31d79a8a70e700686138366684ad",
+       "seconds": 1.454,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.8739344,
+         -0.2114039,
+         0.437661,
+         10.6281271
+        ],
+        [
+         0.4860439,
+         -0.3801161,
+         0.786939,
+         -7.4157004
+        ],
+        [
+         0.0,
+         0.9004555,
+         0.4349481,
+         2.7568147
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.0,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0,
+          0.23958333333333334,
+          0.1859375,
+          0.8333333333333334
+         ],
+         "visible_pixels": 20391,
+         "visible_image_fraction": 0.066377,
+         "visible_sample_count": 571,
+         "isolated_sample_count": 571,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.2078125,
+          0.1625,
+          0.409375,
+          0.7729166666666667
+         ],
+         "visible_pixels": 28513,
+         "visible_image_fraction": 0.0928158,
+         "visible_sample_count": 792,
+         "isolated_sample_count": 792,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.41875,
+          0.28958333333333336,
+          0.575,
+          0.7166666666666667
+         ],
+         "visible_pixels": 18258,
+         "visible_image_fraction": 0.0594336,
+         "visible_sample_count": 508,
+         "isolated_sample_count": 508,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.5734375,
+          0.13125,
+          0.684375,
+          0.6229166666666667
+         ],
+         "visible_pixels": 12110,
+         "visible_image_fraction": 0.0394206,
+         "visible_sample_count": 337,
+         "isolated_sample_count": 337,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.628127098083496,
+         -7.415700435638428,
+         2.75681471824646
+        ],
+        "focus": [
+         10.102933883666992,
+         -8.360027313232422,
+         2.2348766326904297
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__candidate/000-index.npz",
+       "index_sha256": "d9cb1f0286d81e791df448ac8d8e3408c7311a0d224a915098313ce341d17cf8"
+      },
+      {
+       "path": "captures/three_swap_day__candidate/001.png",
+       "sha256": "dff29ad0672495469d93d78249b15ffe1c00756ae883fecaf65070d436f8d3b9",
+       "seconds": 1.46,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.901678,
+         -0.197169,
+         0.3848392,
+         10.5578346
+        ],
+        [
+         0.4324082,
+         -0.4111459,
+         0.802485,
+         -7.411447
+        ],
+        [
+         -1e-07,
+         0.8899907,
+         0.4559787,
+         2.7738681
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.4,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0015625,
+          0.22291666666666668,
+          0.2015625,
+          0.8041666666666667
+         ],
+         "visible_pixels": 19633,
+         "visible_image_fraction": 0.0639095,
+         "visible_sample_count": 542,
+         "isolated_sample_count": 542,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.2234375,
+          0.14791666666666667,
+          0.4234375,
+          0.75625
+         ],
+         "visible_pixels": 28143,
+         "visible_image_fraction": 0.0916113,
+         "visible_sample_count": 779,
+         "isolated_sample_count": 779,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4359375,
+          0.27708333333333335,
+          0.5953125,
+          0.7083333333333334
+         ],
+         "visible_pixels": 18599,
+         "visible_image_fraction": 0.0605436,
+         "visible_sample_count": 512,
+         "isolated_sample_count": 512,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.59375,
+          0.11666666666666667,
+          0.709375,
+          0.61875
+         ],
+         "visible_pixels": 12655,
+         "visible_image_fraction": 0.0411947,
+         "visible_sample_count": 353,
+         "isolated_sample_count": 353,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.55783462524414,
+         -7.411447048187256,
+         2.7738680839538574
+        ],
+        "focus": [
+         10.102933883666992,
+         -8.360027313232422,
+         2.2348766326904297
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__candidate/001-index.npz",
+       "index_sha256": "5d56ed97b67e0937c13b85afdce9a460579938a3454981af5e7803d3006e600e"
+      },
+      {
+       "path": "captures/three_swap_day__candidate/002.png",
+       "sha256": "79f27bcb3dc31860a515130e52a120fbcad1801ca20907068e18ef9f2c4cd3f1",
+       "seconds": 1.529,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.8518887,
+         -0.2306454,
+         0.4702004,
+         10.648797
+        ],
+        [
+         0.5237229,
+         -0.3751684,
+         0.7648287,
+         -7.4721255
+        ],
+        [
+         1e-07,
+         0.8978036,
+         0.440396,
+         2.7461393
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.8,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0,
+          0.2375,
+          0.1671875,
+          0.85625
+         ],
+         "visible_pixels": 19092,
+         "visible_image_fraction": 0.0621484,
+         "visible_sample_count": 529,
+         "isolated_sample_count": 529,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.184375,
+          0.15416666666666667,
+          0.396875,
+          0.7833333333333333
+         ],
+         "visible_pixels": 30567,
+         "visible_image_fraction": 0.099502,
+         "visible_sample_count": 851,
+         "isolated_sample_count": 851,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4046875,
+          0.28125,
+          0.5640625,
+          0.7145833333333333
+         ],
+         "visible_pixels": 19026,
+         "visible_image_fraction": 0.0619336,
+         "visible_sample_count": 532,
+         "isolated_sample_count": 532,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.5609375,
+          0.11875,
+          0.6703125,
+          0.61875
+         ],
+         "visible_pixels": 12386,
+         "visible_image_fraction": 0.040319,
+         "visible_sample_count": 340,
+         "isolated_sample_count": 340,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.648797035217285,
+         -7.47212553024292,
+         2.7461392879486084
+        ],
+        "focus": [
+         10.102933883666992,
+         -8.360027313232422,
+         2.2348766326904297
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__candidate/002-index.npz",
+       "index_sha256": "4ce91b5b8d0fecbd4b8b2d2d88b333981648ba02fc1d5cbc53ec1b1795994b5c"
+      },
+      {
+       "path": "captures/three_swap_day__candidate/003.png",
+       "sha256": "fbd858f4f27d865ad8bd2ada7bd879eb52d1ee97dfbd189a8ca37489de82aeb1",
+       "seconds": 1.529,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9225531,
+         -0.1809387,
+         0.340818,
+         10.4936762
+        ],
+        [
+         0.3858701,
+         -0.4325953,
+         0.8148408,
+         -7.4258256
+        ],
+        [
+         0.0,
+         0.8832454,
+         0.468911,
+         2.7724757
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 3.2,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0125,
+          0.20416666666666666,
+          0.2125,
+          0.7854166666666667
+         ],
+         "visible_pixels": 19448,
+         "visible_image_fraction": 0.0633073,
+         "visible_sample_count": 540,
+         "isolated_sample_count": 540,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.2359375,
+          0.13125,
+          0.434375,
+          0.7458333333333333
+         ],
+         "visible_pixels": 28627,
+         "visible_image_fraction": 0.0931868,
+         "visible_sample_count": 798,
+         "isolated_sample_count": 798,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.45,
+          0.26666666666666666,
+          0.6125,
+          0.7041666666666667
+         ],
+         "visible_pixels": 19331,
+         "visible_image_fraction": 0.0629264,
+         "visible_sample_count": 542,
+         "isolated_sample_count": 542,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.6125,
+          0.10208333333333333,
+          0.734375,
+          0.61875
+         ],
+         "visible_pixels": 13465,
+         "visible_image_fraction": 0.0438314,
+         "visible_sample_count": 382,
+         "isolated_sample_count": 382,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.49367618560791,
+         -7.425825595855713,
+         2.7724757194519043
+        ],
+        "focus": [
+         10.102933883666992,
+         -8.360027313232422,
+         2.2348766326904297
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__candidate/003-index.npz",
+       "index_sha256": "dcf2f04a99102203dd238ebaaf70eb196ee227d56b41bd8102ed9a8d773461c7"
+      },
+      {
+       "path": "captures/three_swap_day__candidate/004.png",
+       "sha256": "52c887c18c4887e26a5a2e6362f2660e87f5631efdec56680901abe88cbd9627",
+       "seconds": 1.463,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.8787047,
+         -0.207836,
+         0.4297467,
+         10.5842695
+        ],
+        [
+         0.4773657,
+         -0.3825715,
+         0.7910506,
+         -7.4740152
+        ],
+        [
+         1e-07,
+         0.9002463,
+         0.4353811,
+         2.722523
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 3.6,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0,
+          0.22291666666666668,
+          0.175,
+          0.8458333333333333
+         ],
+         "visible_pixels": 20327,
+         "visible_image_fraction": 0.0661686,
+         "visible_sample_count": 562,
+         "isolated_sample_count": 562,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.196875,
+          0.14583333333333334,
+          0.4078125,
+          0.7833333333333333
+         ],
+         "visible_pixels": 31156,
+         "visible_image_fraction": 0.1014193,
+         "visible_sample_count": 864,
+         "isolated_sample_count": 864,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.41875,
+          0.2791666666666667,
+          0.5828125,
+          0.7229166666666667
+         ],
+         "visible_pixels": 19830,
+         "visible_image_fraction": 0.0645508,
+         "visible_sample_count": 549,
+         "isolated_sample_count": 549,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.5796875,
+          0.11666666666666667,
+          0.6953125,
+          0.6291666666666667
+         ],
+         "visible_pixels": 13137,
+         "visible_image_fraction": 0.0427637,
+         "visible_sample_count": 366,
+         "isolated_sample_count": 366,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.584269523620605,
+         -7.474015235900879,
+         2.7225229740142822
+        ],
+        "focus": [
+         10.102933883666992,
+         -8.360027313232422,
+         2.2348766326904297
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__candidate/004-index.npz",
+       "index_sha256": "ce3f27a47b96c73c858daf617e906d1d22cd0493206ed15b211cf6ac671da9aa"
+      }
+     ]
+    },
+    {
+     "id": "three_swap_day__center",
+     "source_query": "three_swap_day",
+     "action": "center",
+     "trigger": {
+      "index": 4,
+      "timestamp": 1.6,
+      "sha256": "672713eda34fc101706868827cc32ec6a5d8f47851aa40d59f6b20535b188670",
+      "box": [
+       0.5087464809417724,
+       0.27672624588012695,
+       0.665022325515747,
+       0.6854137420654297
+      ],
+      "track": 2,
+      "cls": "vase",
+      "reason": "등록 모습과 닮은 후보입니다. 해당 물체를 가운데에 두고 고유한 무늬를 가까이 촬영해 주세요.",
+      "source_path": "verified-rgb/three_swap_day/004.png"
+     },
+     "source_layout_verified": true,
+     "condition": "matched_followup",
+     "scene_kind": "can_with_three_bottles",
+     "lighting": "day",
+     "label": "same_instance",
+     "target_id": "target",
+     "target_instance_id": "target",
+     "aim_uv": [
+      0.5,
+      0.5
+     ],
+     "frames": [
+      {
+       "path": "captures/three_swap_day__center/000.png",
+       "sha256": "f27adca796df12bb5702d51e1d22f1ca7801343bf0efca6399bd734a855765e5",
+       "seconds": 1.423,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9271841,
+         -0.1700675,
+         0.3337764,
+         10.6385155
+        ],
+        [
+         0.374606,
+         -0.4209327,
+         0.8261271,
+         -7.4196191
+        ],
+        [
+         0.0,
+         0.8910066,
+         0.4539904,
+         2.7549107
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.0,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.1109375,
+          0.20208333333333334,
+          0.278125,
+          0.76875
+         ],
+         "visible_pixels": 17588,
+         "visible_image_fraction": 0.0572526,
+         "visible_sample_count": 490,
+         "isolated_sample_count": 490,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.3125,
+          0.13333333333333333,
+          0.4921875,
+          0.7333333333333333
+         ],
+         "visible_pixels": 26820,
+         "visible_image_fraction": 0.0873047,
+         "visible_sample_count": 740,
+         "isolated_sample_count": 740,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.5109375,
+          0.26666666666666666,
+          0.6734375,
+          0.6958333333333333
+         ],
+         "visible_pixels": 18637,
+         "visible_image_fraction": 0.0606673,
+         "visible_sample_count": 518,
+         "isolated_sample_count": 518,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.6625,
+          0.10833333333333334,
+          0.7890625,
+          0.6145833333333334
+         ],
+         "visible_pixels": 13182,
+         "visible_image_fraction": 0.0429102,
+         "visible_sample_count": 365,
+         "isolated_sample_count": 365,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.63851547241211,
+         -7.419619083404541,
+         2.754910707473755
+        ],
+        "focus": [
+         10.237983703613281,
+         -8.410971641540527,
+         2.2101223468780518
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__center/000-index.npz",
+       "index_sha256": "8a0c2b46d50202c424dd4f3da92312ef5d55bf2a21716e9454d00a52169790a1"
+      },
+      {
+       "path": "captures/three_swap_day__center/001.png",
+       "sha256": "804b2f9e05c69ce4e5fca143d4842ab42d098a91e7ada207c1e7ac8969cd672d",
+       "seconds": 1.504,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9487448,
+         -0.149187,
+         0.2786154,
+         10.5673218
+        ],
+        [
+         0.3160432,
+         -0.4478512,
+         0.8363886,
+         -7.4223161
+        ],
+        [
+         -1e-07,
+         0.8815739,
+         0.472046,
+         2.768106
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.4,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.1296875,
+          0.18541666666666667,
+          0.29375,
+          0.7458333333333333
+         ],
+         "visible_pixels": 17074,
+         "visible_image_fraction": 0.0555794,
+         "visible_sample_count": 471,
+         "isolated_sample_count": 471,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.328125,
+          0.12083333333333333,
+          0.509375,
+          0.7208333333333333
+         ],
+         "visible_pixels": 26943,
+         "visible_image_fraction": 0.0877051,
+         "visible_sample_count": 738,
+         "isolated_sample_count": 738,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.5265625,
+          0.25833333333333336,
+          0.6953125,
+          0.69375
+         ],
+         "visible_pixels": 19287,
+         "visible_image_fraction": 0.0627832,
+         "visible_sample_count": 535,
+         "isolated_sample_count": 535,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.684375,
+          0.09583333333333334,
+          0.825,
+          0.6166666666666667
+         ],
+         "visible_pixels": 14061,
+         "visible_image_fraction": 0.0457715,
+         "visible_sample_count": 387,
+         "isolated_sample_count": 387,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.56732177734375,
+         -7.422316074371338,
+         2.768105983734131
+        ],
+        "focus": [
+         10.237983703613281,
+         -8.410971641540527,
+         2.2101223468780518
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__center/001-index.npz",
+       "index_sha256": "cd963bed487c240630286433771e9776149f7e6a70c94c75261faa58dd5a6f8f"
+      },
+      {
+       "path": "captures/three_swap_day__center/002.png",
+       "sha256": "6a2501ddaf237b7aada7055b16ba524fa6a000736ec6a73d8f801796d2572a00",
+       "seconds": 1.464,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9099327,
+         -0.1913301,
+         0.367988,
+         10.6651869
+        ],
+        [
+         0.4147558,
+         -0.4197587,
+         0.8073291,
+         -7.473731
+        ],
+        [
+         -1e-07,
+         0.8872404,
+         0.4613075,
+         2.7456613
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 2.8,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.08125,
+          0.19583333333333333,
+          0.2625,
+          0.7833333333333333
+         ],
+         "visible_pixels": 19164,
+         "visible_image_fraction": 0.0623828,
+         "visible_sample_count": 529,
+         "isolated_sample_count": 529,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.29375,
+          0.12291666666666666,
+          0.4828125,
+          0.7375
+         ],
+         "visible_pixels": 28411,
+         "visible_image_fraction": 0.0924837,
+         "visible_sample_count": 787,
+         "isolated_sample_count": 787,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.4984375,
+          0.25625,
+          0.6625,
+          0.69375
+         ],
+         "visible_pixels": 19214,
+         "visible_image_fraction": 0.0625456,
+         "visible_sample_count": 538,
+         "isolated_sample_count": 538,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.65,
+          0.09375,
+          0.775,
+          0.60625
+         ],
+         "visible_pixels": 13345,
+         "visible_image_fraction": 0.0434408,
+         "visible_sample_count": 367,
+         "isolated_sample_count": 368,
+         "visibility_fraction": 0.99728
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.665186882019043,
+         -7.47373104095459,
+         2.7456612586975098
+        ],
+        "focus": [
+         10.237983703613281,
+         -8.410971641540527,
+         2.2101223468780518
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__center/002-index.npz",
+       "index_sha256": "27f4ef2b83f0c7817a39a769be663b126e614c15abc3df6c8fc10d0e8f5f0fad"
+      },
+      {
+       "path": "captures/three_swap_day__center/003.png",
+       "sha256": "2c6360ac492c4bab5bbf26906b3eb4a9330dd4350eeb2d1cc577ede12a03af84",
+       "seconds": 1.443,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9639838,
+         -0.1283285,
+         0.2329527,
+         10.5050602
+        ],
+        [
+         0.2659608,
+         -0.4651311,
+         0.8443447,
+         -7.442944
+        ],
+        [
+         0.0,
+         0.8758909,
+         0.4825092,
+         2.7633114
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 3.2,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.140625,
+          0.16875,
+          0.303125,
+          0.7333333333333333
+         ],
+         "visible_pixels": 17120,
+         "visible_image_fraction": 0.0557292,
+         "visible_sample_count": 472,
+         "isolated_sample_count": 472,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.340625,
+          0.10625,
+          0.5234375,
+          0.7166666666666667
+         ],
+         "visible_pixels": 27743,
+         "visible_image_fraction": 0.0903092,
+         "visible_sample_count": 772,
+         "isolated_sample_count": 772,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.5421875,
+          0.25,
+          0.7171875,
+          0.6958333333333333
+         ],
+         "visible_pixels": 20379,
+         "visible_image_fraction": 0.0663379,
+         "visible_sample_count": 562,
+         "isolated_sample_count": 562,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.70625,
+          0.08541666666666667,
+          0.859375,
+          0.6229166666666667
+         ],
+         "visible_pixels": 15229,
+         "visible_image_fraction": 0.0495736,
+         "visible_sample_count": 428,
+         "isolated_sample_count": 428,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.505060195922852,
+         -7.442944049835205,
+         2.7633113861083984
+        ],
+        "focus": [
+         10.237983703613281,
+         -8.410971641540527,
+         2.2101223468780518
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__center/003-index.npz",
+       "index_sha256": "114eca66e5be439f1039a3d87f50724f41e4471b69f3d545c9aff5ef29fa09be"
+      },
+      {
+       "path": "captures/three_swap_day__center/004.png",
+       "sha256": "06aacdcc6276fd8ff589160ab1fb1111575298457f64272cd77f0f73e3100993",
+       "seconds": 1.567,
+       "camera": "MultiObjectCamera",
+       "camera_matrix_world": [
+        [
+         -0.9308909,
+         -0.1658349,
+         0.3254856,
+         10.6025419
+        ],
+        [
+         0.3652972,
+         -0.4225986,
+         0.8294386,
+         -7.4819636
+        ],
+        [
+         -1e-07,
+         0.8910158,
+         0.4539723,
+         2.7185915
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ]
+       ],
+       "configuration_hash": "fa491aa12e297ae055e18d7ccf00539894835f9906f1302e423282a73d6c063d",
+       "timestamp": 3.6,
+       "instances": [
+        {
+         "id": "glass2",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 5,
+         "visible_box": [
+          0.0921875,
+          0.18333333333333332,
+          0.271875,
+          0.7770833333333333
+         ],
+         "visible_pixels": 19340,
+         "visible_image_fraction": 0.0629557,
+         "visible_sample_count": 543,
+         "isolated_sample_count": 543,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "metal",
+         "mesh": "Public_WaterBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 4,
+         "visible_box": [
+          0.30625,
+          0.11458333333333333,
+          0.4953125,
+          0.7416666666666667
+         ],
+         "visible_pixels": 29305,
+         "visible_image_fraction": 0.0953939,
+         "visible_sample_count": 813,
+         "isolated_sample_count": 813,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "target",
+         "mesh": "Public_CokeCan",
+         "coco": null,
+         "coco_class": null,
+         "coco_proxy": null,
+         "pass_index": 1,
+         "visible_box": [
+          0.5140625,
+          0.25625,
+          0.684375,
+          0.7083333333333334
+         ],
+         "visible_pixels": 20320,
+         "visible_image_fraction": 0.0661458,
+         "visible_sample_count": 561,
+         "isolated_sample_count": 561,
+         "visibility_fraction": 1.0
+        },
+        {
+         "id": "glass",
+         "mesh": "Public_CokeBottle",
+         "coco": "bottle",
+         "coco_class": "bottle",
+         "coco_proxy": null,
+         "pass_index": 3,
+         "visible_box": [
+          0.671875,
+          0.09166666666666666,
+          0.8078125,
+          0.6208333333333333
+         ],
+         "visible_pixels": 14402,
+         "visible_image_fraction": 0.0468815,
+         "visible_sample_count": 401,
+         "isolated_sample_count": 401,
+         "visibility_fraction": 1.0
+        }
+       ],
+       "camera_pose": {
+        "location": [
+         10.60254192352295,
+         -7.481963634490967,
+         2.7185914516448975
+        ],
+        "focus": [
+         10.237983703613281,
+         -8.410971641540527,
+         2.2101223468780518
+        ],
+        "lens_mm": 28.0
+       },
+       "index_mask_path": "captures/three_swap_day__center/004-index.npz",
+       "index_sha256": "dd25b046bc8c828ca2358c4f996620ebec85969029c1c0f5ad66c6cf55d4e495"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
