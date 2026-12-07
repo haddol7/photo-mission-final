@@ -282,6 +282,7 @@ class Guide:
     ready: bool = False
     captured_views: int = 0
     required_views: int = 0
+    object_region: tuple | None = None
 
 
 @dataclass
@@ -419,6 +420,7 @@ class ClassicalRegistration:
         self.first_mask = None
         self.first_rgb = None
         self.segment_confidences = []
+        self.observed_region = None
         self.registration_quality_issue = None
         self.masks = []
         self.reference_images = []
@@ -426,7 +428,11 @@ class ClassicalRegistration:
     def guide(self, reason=None, ready=False, direction=None):
         count = len(self.views)
         text = reason or MESSAGES[self.direction]
-        ready = ready or self.ready_target is not None
+        if self.ready_target is not None and not ready:
+            # A usable target stays available while optional extra frames are
+            # evaluated. A rejected extra frame must not ask the host to retry.
+            ready = True
+            text = "등록할 수 있습니다. 등록 완료를 눌러 주세요."
         progress = (f"촬영 각도 {count}/{self.REQUIRED_VIEWS}"
                     if count < self.REQUIRED_VIEWS else f"촬영한 각도 {count}개")
         return Guide("none" if ready else direction or self.direction,
@@ -505,6 +511,8 @@ class ClassicalRegistration:
     def add_view(self, frame, geometry, reference_index, timestamp):
         if len(self.views) >= MAX_REFERENCE_VIEWS:
             return False
+        if self.already_observed(frame.image, self.segmentation.mask):
+            return False
         transform = geometry.matrix @ self.transforms[reference_index]
         signature = self.viewpoint_signature(transform)
         if signature is None:
@@ -529,6 +537,24 @@ class ClassicalRegistration:
             self.vertical_views += axis == "vertical" and is_new_direction
             signs.add(sign)
         return True
+
+    def already_observed(self, image, mask):
+        """Do not count a repeated view when two matchers estimate different warps."""
+        for reference in self.reference_images:
+            if tuple(reference.original_shape) != image.shape[:2]:
+                continue
+            x0, y0, x1, y1 = map(int, reference.crop_box)
+            shared = (reference.mask > 0) & (mask[y0:y1, x0:x1] > 0)
+            if np.count_nonzero(shared) < .85 * np.count_nonzero(reference.mask):
+                continue
+            # Compare the same sensor pixels inside the object. Ignore changes
+            # in background, exposure offset and small video-compression noise.
+            first = cv2.cvtColor(reference.rgb, cv2.COLOR_RGB2GRAY)[shared]
+            current = cv2.cvtColor(image[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY)[shared]
+            delta = current.astype(np.int16) - first
+            if np.percentile(np.abs(delta - np.median(delta)), 90) <= 4:
+                return True
+        return False
 
     def matches_initial_target(self, frame):
         reference = self.views[0]
@@ -577,7 +603,7 @@ class ClassicalRegistration:
         if _fusion_capture is None or not self.views or self.ready_target is not None:
             return None
         seg = self.current_segmentation
-        if seg is None or seg.bbox is None:
+        if seg is None or seg.bbox is None or self.already_observed(image, seg.mask):
             return None
         if timestamp - self.first_timestamp < 2 or timestamp - self.last_accepted_at < .6:
             return None
@@ -627,11 +653,14 @@ class ClassicalRegistration:
         return self.guide()
 
     def observe(self, image, timestamp):
+        self.observed_region = None
         if len(self.views) >= MAX_REFERENCE_VIEWS and not self.requires_close_detail:
             if self.ready_target is not None:
                 return self.guide("등록할 준비가 됐습니다. 촬영을 마쳐 주세요.", True)
             return self.guide("비슷한 면만 보입니다. 물체를 다시 선택하고 다른 면도 찍어 주세요.", direction="hold")
         segmentation = self.segment(image, self.region, prior=self.segmentation)
+        if segmentation.bbox is not None and segmentation.confidence >= .5:
+            self.observed_region = segmentation.bbox
         if segmentation.bbox is None or segmentation.confidence <= 0:
             direction = "closer" if self.requires_close_detail else "hold"
             return self.guide("물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.", direction=direction)
@@ -786,11 +815,14 @@ class DetailRegistration(ClassicalRegistration):
         return guidance
 
     def observe_side(self, image, timestamp):
+        self.observed_region = None
         history = self.side_history
         self.side_history = []
         if len(self.views) >= MAX_REFERENCE_VIEWS:
             return self.guide("등록 자료를 충분히 확보했습니다. 완료해 주세요.", True)
         segmentation = self.segment(image, self.region, prior=self.segmentation)
+        if segmentation.bbox is not None and segmentation.confidence >= .5:
+            self.observed_region = segmentation.bbox
         if (segmentation.bbox is None or segmentation.confidence <= 0
                 or not self.close_detail_visible(image, segmentation)):
             return self.guide(MESSAGES["closer"], direction="closer")
@@ -1044,14 +1076,24 @@ class Registration:
         self._capture.current_segmentation = None
         self._capture.registration_quality_issue = None
         result=self._capture.observe(image,timestamp)
-        if self._profile_locked and type(self._capture) is ClassicalRegistration and not result.ready:
-            result = self._capture.recover_registration(image, timestamp) or result
+        if self._profile_locked and not result.ready and self._capture.views:
+            lane = self._capture
+            # Auto framing may select the box-prompted whole body or detail.
+            # These lanes also need to recover compressed, rotated views against
+            # the immutable first image. Explicit close-up has its own depth gate.
+            if type(lane) is ClassicalRegistration or (
+                    type(lane) is DetailRegistration and self._framing == 'auto'
+                    and timestamp - lane.last_accepted_at >= 3):
+                result = lane.recover_registration(image, timestamp) or result
         if self._profile_locked:return result
         boxed=segment_detail(image,self._capture.region,prior=None)
         initial=self._capture.first_mask
-        if (tuple(self.region)==DEFAULT_REGION and initial is not None and boxed.valid
-                and boxed.bbox[3] >= .55*self.region[3]
-                and cv2.countNonZero(initial)>0):
+        # A clipped framing prompt can return no valid box even when its center
+        # has a sharp label. Probe the surrounding body before fixing that label
+        # as the sole immutable anchor. Keep the containment and quality gates.
+        if (tuple(self.region)==DEFAULT_REGION and initial is not None
+                and ((boxed.valid and boxed.bbox[3] >= .55*self.region[3])
+                     or (not boxed.valid and cv2.boundingRect(initial)[3] >= .55*self.region[3]*image.shape[0]))):
             body=segment_with_context(image,self.region)
             if (body.valid and body.confidence>=.70 and extends_past_framing(body.bbox,self.region)
                     and .90*cv2.countNonZero(initial)<=cv2.countNonZero(cv2.bitwise_and(initial,body.mask))

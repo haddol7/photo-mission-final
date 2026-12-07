@@ -28,9 +28,12 @@ class CaptureTimeoutTests(unittest.IsolatedAsyncioTestCase):
             return await self.conn.capture_result()
 
     async def test_expired_guide_keeps_last_analysis_separate_from_last_sent(self):
-        self.conn.guide(Guide("hold", "첫 각도", False, 1, 5), 3, 0.)
-        guide = Guide("up", "위쪽 면을 찍어 주세요.", False, 3, 5)
+        observed = (.1, .2, .3, .5)
+        self.conn.guide(Guide("hold", "첫 각도", False, 1, 5, observed), 3, 0.)
+        guide = Guide("up", "위쪽 면을 찍어 주세요.", False, 3, 5, (.3, .4, .2, .3))
         result = await self.run_one_frame_then_expire(AsyncMock(return_value=guide), 2.5)
+        self.conn.send.assert_called_once()
+        self.assertEqual(self.conn.send.call_args.args[0]["object_region"], observed)
         self.assertEqual(result.status, "retry")
         self.assertIn("3개 (목표 5개)", result.reason)
         metrics = json.loads(json.dumps(result.metrics))

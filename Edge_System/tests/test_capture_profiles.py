@@ -142,6 +142,22 @@ class AutomaticProfileStateTests(unittest.TestCase):
         self.assertEqual(len(self.classic.observations),1)
         self.segment.assert_called_once_with(self.image,self.classic.region,prior=None)
 
+    def test_missing_reticle_mask_allows_containing_body_but_not_neighbor(self):
+        label = np.zeros_like(self.small)
+        label[24:65,40:60] = 255
+        body = np.zeros_like(label)
+        body[12:85,35:65] = 255
+        self.classic._mask = label
+        self.segment.return_value = Segmentation(np.zeros_like(label), None, 0, 'empty')
+        for shift, expected in ((0, self.detail), (27, self.classic)):
+            with self.subTest(shift=shift), patch.object(capture, 'segment_with_context',
+                    return_value=boxed(np.roll(body, shift, axis=1), .78, (.35+shift/100,.12,.30,.73))):
+                self.classic.set_region(capture.DEFAULT_REGION)
+                self.detail.set_region(capture.DEFAULT_REGION)
+                state = capture.Registration()
+                state.observe(self.image, 0)
+                self.assertIs(state._capture, expected)
+
     def test_first_frame_classic_selection_cannot_later_switch_to_detail(self):
         self.segment.return_value=boxed(self.small)
         state=capture.Registration();state.observe(self.image,0)

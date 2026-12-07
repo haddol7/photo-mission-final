@@ -1,10 +1,12 @@
 """Receive a WebRTC camera stream and send mission guidance over SCTP."""
 
 import asyncio
+from copy import deepcopy
 import json
 import logging
 import os
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+from time import monotonic
 from uuid import UUID
 import cv2
 import numpy as np
@@ -96,6 +98,8 @@ class CaptureConnection:
         self.seq = 0
         self.last_guide = None
         self.last_guidance = 0
+        self.ready_decisions = {}
+        self.submitted_decision = None
         self.finished = asyncio.Event()
         self.lost = asyncio.Event()
         self.remote_ended = asyncio.Event()
@@ -132,6 +136,14 @@ class CaptureConnection:
                 if self.search_mode == "search":
                     self.candidate_message(reason="물체를 선택하거나 중앙 촬영으로 전환해 주세요.")
                 else:
+                    if self.purpose == "verify" and ("guide_seq" in data or "source_frame_id" in data):
+                        seq, frame = data.get("guide_seq"), data.get("source_frame_id")
+                        decision = self.ready_decisions.get(seq) if type(seq) is int else None
+                        now = asyncio.get_running_loop().time()
+                        if decision and type(frame) is int and decision[0] == frame and now < decision[1]:
+                            self.submitted_decision = decision[2]
+                        else:
+                            self.submitted_decision = self.expired_decision()
                     self.finished.set()
             elif kind == "search" and type(data.get("enabled")) is bool:
                 if data["enabled"]:
@@ -162,6 +174,7 @@ class CaptureConnection:
         self.recommender = None
         self.snapshots = SearchSnapshots()
         self.last_guide = None
+        self.ready_decisions.clear()
         self.registration_pace = RegistrationPace()
         self.progress = CaptureProgress()
 
@@ -249,9 +262,9 @@ class CaptureConnection:
         self.channel.send(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
         return True
 
-    def guide(self, guide, frame_id, now):
+    def guide(self, guide, frame_id, now, ttl_ms=2000):
         scale = self.registration_pace.scale(guide, now) if self.purpose == 'register' else 1.
-        if (guide, scale) == self.last_guide and now - self.last_guidance < 1.0:
+        if not guide.ready and (guide, scale) == self.last_guide and now - self.last_guidance < 1.0:
             return
         reason = guide.reason
         if self.purpose == 'register' and guide.direction in ('right','left','up','down') and not guide.ready and scale >= 1.:
@@ -268,13 +281,64 @@ class CaptureConnection:
             "ready": guide.ready,
             "captured_views": guide.captured_views,
             "required_views": guide.required_views,
-            "ttl_ms": 2000,
+            "object_region": guide.object_region,
+            "ttl_ms": ttl_ms,
         }):
             self.last_guide = (guide, scale)
             self.last_guidance = now
             self.progress.last_sent_guide = {
                 **asdict(guide), "reason": reason, "source_frame_id": frame_id or None,
             }
+            return self.seq
+
+    @staticmethod
+    def expired_decision():
+        return Outcome("retry", "촬영 장면이 바뀌었거나 판정 시간이 지났습니다. 물체를 다시 촬영해 주세요.")
+
+    def prepare_verification(self, frame):
+        try:
+            outcome = self.capture.finish()
+            if outcome.status != 'approved':
+                return outcome
+            ok, photo = cv2.imencode('.jpg', frame.to_ndarray(format='bgr24'),
+                                     [cv2.IMWRITE_JPEG_QUALITY, 86])
+            if ok and photo is not None and photo.size:
+                return replace(outcome, image=photo.tobytes(), metrics=deepcopy(outcome.metrics))
+        except (cv2.error, ValueError, OSError, RuntimeError):
+            log.warning("session=%s could not prepare verification evidence", self.session_id)
+        return Outcome("retry", "확인한 장면을 저장하지 못했습니다. 물체를 화면에 두고 잠시 멈춰 주세요.")
+
+    def verification_guide(self, result, video, now):
+        frame_id, arrived, frame = video
+        expires = arrived + MAX_FRAME_AGE
+        if result.ready and now < expires:
+            started = monotonic()
+            outcome = self.prepare_verification(frame)
+            now += monotonic() - started
+            if outcome.status != 'approved':
+                result = Guide("hold", outcome.reason)
+            elif now < expires:
+                # Make the exact decision and photo available before advertising
+                # them. A failed send cannot create a usable submission token.
+                seq = self.seq + 1
+                outcome.metrics.update(guide_seq=seq, source_frame_id=frame_id)
+                self.ready_decisions = {key: value for key, value in self.ready_decisions.items() if now < value[1]}
+                self.ready_decisions[seq] = (frame_id, expires, outcome)
+                sent = self.guide(result, frame_id, now, max(1, int((expires - now) * 1000)))
+                if sent != seq:
+                    self.ready_decisions.pop(seq, None)
+                return
+        if not result.ready:
+            # Supersede a prior positive even when the newer analysis was
+            # slow, or a submit arrived while that frame was being analyzed.
+            self.ready_decisions.clear()
+            if self.submitted_decision is not None:
+                self.submitted_decision = self.expired_decision()
+        if now >= expires:
+            self.ready_decisions.clear()
+            self.guide(Guide("hold", "새 장면을 기다리고 있습니다. 물체를 화면에 유지해 주세요."), 0, now)
+            return
+        self.guide(result, frame_id, now, max(1, int((expires - now) * 1000)))
 
     async def watch_session(self):
         while True:
@@ -318,7 +382,11 @@ class CaptureConnection:
 
     def analyze(self, video):
         _, timestamp, frame = video
-        return self.capture.observe(frame.to_ndarray(format="bgr24"), timestamp)
+        capture = self.capture
+        guide = capture.observe(frame.to_ndarray(format="bgr24"), timestamp)
+        if self.purpose == "register":
+            return replace(guide, object_region=capture.observed_region)
+        return guide
 
     def timeout_outcome(self):
         progress = self.progress
@@ -382,7 +450,9 @@ class CaptureConnection:
                     }
                     if age > MAX_FRAME_AGE:
                         self.progress.stale_analysis_guides += 1
-                    else:
+                    if self.purpose == "verify":
+                        self.verification_guide(result, video, display_at)
+                    elif age <= MAX_FRAME_AGE:
                         self.guide(result, previous_frame, display_at)
                 next_sample = now + 0.22
             elif self.latest_frame is None and now - start > 3:
@@ -391,6 +461,8 @@ class CaptureConnection:
         if self.remote_ended.is_set():
             return None
         if self.finished.is_set() and self.latest_frame is not None:
+            if self.submitted_decision is not None:
+                return self.submitted_decision
             video = self.latest_frame
             if self.next_region is not None:
                 self.reset_capture(self.next_region)
