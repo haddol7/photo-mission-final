@@ -13,7 +13,7 @@ from PIL import Image
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient, APITestCase
 
-from .models import Attempt, CaptureSession, Completion, Mission, TargetVersion
+from .models import Attempt, CaptureSession, Completion, Membership, Mission, Room, TargetVersion
 from .services import check_location
 
 
@@ -161,6 +161,56 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(outcome.json()["status"], "registered", outcome.content)
         return outcome.json()["id"]
 
+    def test_join_from_shared_message_and_reopen_existing_room(self):
+        code = self.room["invite_code"].upper()
+        url = PREFIX + "rooms/join/"
+        for invite in (f'{self.room["name"]} 초대 코드 {code}', f'{self.room["name"]} 사진 미션 초대 코드 {code}', code):
+            response = self.outsider_client.post(url, {"invite_code": invite}, format="json")
+            self.assertEqual(response.status_code, 200, response.content)
+            self.assertEqual(response.json()["id"], self.room["id"])
+            self.assertEqual(response.json()["role"], "participant")
+            self.assertEqual(response.json()["invite_code"], "")
+        self.assertEqual(Membership.objects.filter(user=self.outsider, room_id=self.room["id"]).count(), 1)
+
+    def test_invalid_personal_and_closed_invites_give_actionable_feedback(self):
+        url = PREFIX + "rooms/join/"
+        invalid = self.outsider_client.post(url, {"invite_code": "잘못 복사한 코드"}, format="json")
+        self.assertEqual(invalid.status_code, 400)
+        self.assertIn("10자리", invalid.json()["invite_code"][0])
+        personal = Room.objects.create(owner=self.host, kind=Room.Kind.PERSONAL, name="개인 방")
+        Room.objects.filter(pk=self.room["id"]).update(closed=True)
+        for code in (personal.invite_code, self.room["invite_code"]):
+            response = self.outsider_client.post(url, {"invite_code": code}, format="json")
+            self.assertEqual(response.status_code, 404)
+            self.assertIn("초대 코드", response.json()["detail"])
+        self.assertFalse(Membership.objects.filter(user=self.outsider).exists())
+
+    def test_host_can_review_older_submissions_outside_recent_history(self):
+        mission = self.mission()
+        self.register_target(mission)
+        session = self.session(self.member_client, mission, "verify")
+        self.answer(session)
+        waiting = self.result(session, "review", "다른 각도에서 확인 필요").json()
+        captures = CaptureSession.objects.bulk_create([
+            CaptureSession(mission_id=mission, user=self.participant, purpose="verify",
+                           state="completed", expires_at=timezone.now()) for _ in range(100)
+        ])
+        Attempt.objects.bulk_create([Attempt(session=item, verdict=Attempt.Verdict.RETRY) for item in captures])
+        history = PREFIX + f"missions/{mission}/attempts/"
+        queue = history + "?pending_review=1"
+        recent = self.client.get(history).json()
+        self.assertEqual(len(recent), 100)
+        self.assertNotIn(waiting["id"], [item["id"] for item in recent])
+        self.assertEqual([item["id"] for item in self.client.get(queue).json()], [waiting["id"]])
+        self.assertEqual(self.member_client.get(queue).status_code, 403)
+        self.assertEqual(self.outsider_client.get(queue).status_code, 404)
+        route = PREFIX + f'attempts/{waiting["id"]}/review/'
+        decision = self.client.post(route, {"approved": False, "reason": "라벨이 달라요."}, format="json").json()
+        self.assertEqual(decision["status"], "rejected")
+        self.assertEqual(decision["reason"], "라벨이 달라요.")
+        self.assertEqual(decision["object_result"]["reason"], waiting["reason"])
+        self.assertEqual(self.client.get(queue).json(), [])
+
     def test_account_key_authentication_and_revocation(self):
         client = APIClient()
         response = client.post(PREFIX + "auth/register/", {
@@ -237,6 +287,8 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(self.member_client.post(route, {"approved": True}, format="json").status_code, 403)
         reviewed = self.client.post(route, {"approved": True}, format="json").json()
         self.assertEqual(reviewed["status"], "approved")
+        self.assertEqual(reviewed["reason"], "방장이 인증을 승인했습니다.")
+        self.assertEqual(reviewed["object_result"]["reason"], pending["reason"])
         self.assertEqual(reviewed["object_result"]["status"], "review")
         self.assertEqual(self.client.post(route, {"approved": False}, format="json").status_code, 409)
         self.assertEqual(Completion.objects.count(), 1)
@@ -427,3 +479,28 @@ class MissionFlowTests(APITestCase):
         member.force_login(self.outsider)
         self.assertEqual(member.get(base+"progress/").status_code, 404)
         self.assertEqual(member.get(records).status_code, 404)
+
+    def test_web_host_reviews_from_queue_and_returns_to_remaining_requests(self):
+        mission = self.mission()
+        registered = self.register_target(mission)
+        session = self.session(self.member_client, mission, "verify")
+        self.answer(session)
+        pending = self.result(session, "review").json()["id"]
+        room_url = f"/rooms/{self.room['id']}/"
+        queue = f"{room_url}{mission}/records/?pending_review=1"
+        detail = reverse("record-detail", args=[pending]) + "?pending_review=1"
+        browser = APIClient()
+        browser.force_login(self.host)
+        self.assertContains(browser.get(room_url), f'href="{queue}"')
+        page = browser.get(queue)
+        self.assertContains(page, f'href="{detail}"')
+        self.assertNotContains(page, reverse("record-detail", args=[registered]))
+        for _ in range(2):
+            result = browser.post(detail, {"decision": "approve", "reason": ""})
+            self.assertRedirects(result, queue)
+        self.assertEqual(browser.post(detail, {"decision": "reject", "reason": ""}).status_code, 409)
+        self.assertEqual(Completion.objects.filter(mission_id=mission, user=self.participant).count(), 1)
+        self.assertNotContains(browser.get(queue), detail)
+        self.assertContains(browser.get(reverse("record-detail", args=[pending])), "방장이 인증을 승인했습니다.")
+        browser.force_login(self.participant)
+        self.assertEqual(browser.get(queue).status_code, 403)

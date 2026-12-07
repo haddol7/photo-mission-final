@@ -1,19 +1,24 @@
 {% extends 'missions/base.html' %}
-{% block title %}촬영 기록 · 사진 미션{% endblock %}
+{% block title %}내 미션방 · 사진 미션{% endblock %}
 {% block content %}
 {% load static %}
 <h1>내 미션방</h1>
+<div class="room-actions">
+    <details name="room-action"><summary>방 만들기</summary><form method="post" action="/api/v1/rooms/" data-action="create-room">{% csrf_token %}
+        <label>방 이름<input name="name" maxlength="100" required placeholder="예: 주말 산책 모임"></label>
+        <label>방 종류<select name="kind">{% for value,label in kinds %}<option value="{{ value }}"{% if value == 'game' %} selected{% endif %}>{{ label }}{% if value == 'personal' %} (혼자 참여){% else %} (팀원 초대 가능){% endif %}</option>{% endfor %}</select></label>
+        <button>방 만들기</button><output role="status"></output>
+    </form></details>
+    <details name="room-action"><summary>초대 코드로 참여</summary><form method="post" action="/api/v1/rooms/join/" data-action="join">{% csrf_token %}
+        <label>초대 코드<input name="invite_code" maxlength="180" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-help"></label>
+        <small id="code-help">받은 코드나 초대 메시지를 그대로 붙여 넣으세요.</small>
+        <button>참여하기</button><output role="status"></output>
+    </form></details>
+</div>
 <div class="room-grid">
 {% for room in rooms %}
-    <a class="panel room-link" href="{% url 'mission-room' room.pk %}"><span class="eyeline">{{ room.get_kind_display }} / {% if room.owner_id == user.pk %}방장{% else %}팀원{% endif %}</span><h2>{{ room.name }}</h2><span>미션 보기 ›</span></a>
-{% empty %}<p>참여 중인 방이 없습니다. 방을 만들거나 초대 코드로 참여하세요.</p>{% endfor %}
-</div>
-<div class="options">
-    <details><summary>방 만들기</summary><form method="post" action="/api/v1/rooms/" data-action="create-room">{% csrf_token %}
-    <label>방 이름<input name="name" maxlength="100" required></label><label>종류<select name="kind">{% for value,label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
-    <button>방 만들기</button><output role="status"></output></form></details>
-    <details><summary>초대 코드로 참여</summary><form method="post" action="/api/v1/rooms/join/" data-action="join">{% csrf_token %}
-    <label>초대 코드<input name="invite_code" maxlength="10" minlength="10" required></label><button>참여하기</button><output role="status"></output></form></details>
+    <a class="panel room-link" href="{% url 'mission-room' room.pk %}"><span class="eyeline">{{ room.get_kind_display }} / {% if room.owner_id == user.pk %}방장{% else %}팀원{% endif %}{% if room.closed %} / 종료{% endif %}</span><h2>{{ room.name }}</h2><span>미션 보기 ›</span></a>
+{% empty %}<p class="empty-state">아직 참여한 방이 없습니다.</p>{% endfor %}
 </div>
 <script defer src="{% static 'missions/portal.js' %}"></script>
 <h2 id="records" class="section-title">촬영 기록</h2>
@@ -40,6 +45,6 @@
         </nav>
     {% endif %}
 {% else %}
-    <section class="empty-state">아직 촬영 기록이 없습니다. 미션방에서 목표물을 등록하거나 인증해 보세요.</section>
+    <p class="empty-state">물체를 등록하거나 미션을 인증하면 촬영 기록이 여기에 남습니다.</p>
 {% endif %}
 {% endblock %}

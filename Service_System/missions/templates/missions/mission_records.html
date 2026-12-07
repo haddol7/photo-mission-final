@@ -2,11 +2,12 @@
 {% block title %}{{ mission.title }} 촬영 기록 · 사진 미션{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'mission-room' room.pk %}">‹ {{ room.name }}</a>
-<p class="eyeline">{{ mission.title }}</p><h1>미션 촬영 기록</h1>
-<div class="room-grid">{% for record in page %}<a class="panel room-link" href="{% url 'record-detail' record.pk %}">
+<p class="eyeline">{{ mission.title }}</p><h1>{% if pending %}방장 확인 대기{% else %}미션 촬영 기록{% endif %}</h1>
+{% if pending %}<p><a href="{% url 'mission-records' room.pk mission.pk %}">미션 촬영 기록 전체 보기</a></p>{% endif %}
+<div class="room-grid">{% for record in page %}<a class="panel room-link" href="{% url 'record-detail' record.pk %}{% if pending %}?pending_review=1{% endif %}">
 <span>{{ record.created_at|date:'m.d H:i' }} · {{ record.session.user.username }}</span>
 <h2>{% if record.session.purpose == 'register' %}목표물 등록{% else %}팀원 인증{% endif %}</h2>
 <span>{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span></a>
-{% empty %}<p>이 미션에 저장된 촬영 기록이 없습니다.</p>{% endfor %}</div>
-{% if page.has_other_pages %}<nav class="pagination" aria-label="기록 페이지">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">이전</a>{% endif %}{{ page.number }} / {{ page.paginator.num_pages }}{% if page.has_next %}<a href="?page={{ page.next_page_number }}">다음</a>{% endif %}</nav>{% endif %}
+{% empty %}<p class="empty-state">{% if pending %}확인을 기다리는 촬영이 없습니다.{% else %}이 미션에 저장된 촬영 기록이 없습니다.{% endif %}</p>{% endfor %}</div>
+{% if page.has_other_pages %}<nav class="pagination" aria-label="기록 페이지">{% if page.has_previous %}<a href="?{% if pending %}pending_review=1&amp;{% endif %}page={{ page.previous_page_number }}">이전</a>{% endif %}{{ page.number }} / {{ page.paginator.num_pages }}{% if page.has_next %}<a href="?{% if pending %}pending_review=1&amp;{% endif %}page={{ page.next_page_number }}">다음</a>{% endif %}</nav>{% endif %}
 {% endblock %}

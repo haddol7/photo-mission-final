@@ -1,4 +1,5 @@
 import json
+import re
 from math import isfinite
 
 from django.contrib.auth import get_user_model, password_validation
@@ -31,7 +32,14 @@ class RoomInput(serializers.Serializer):
 
 
 class JoinInput(serializers.Serializer):
-    invite_code = serializers.RegexField(r"^[0-9a-fA-F]{10}$")
+    invite_code = serializers.CharField(max_length=180)
+
+    def validate_invite_code(self, value):
+        # Both clients share the room name followed by the invitation code.
+        code = value.rsplit("초대 코드", 1)[-1].strip()
+        if not re.fullmatch(r"[0-9a-fA-F]{10}", code):
+            raise serializers.ValidationError("10자리 초대 코드나 방장이 보낸 초대 문구를 붙여 넣으세요.")
+        return code.lower()
 
 
 class LocationInput(serializers.Serializer):

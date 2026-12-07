@@ -9,20 +9,21 @@
 {% else %}
 <section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}">
 {% csrf_token %}
-<div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><div id="picture" hidden><span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div><b id="guide" aria-hidden="true"></b></div></div>
+<div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><span class="camera-standby" id="camera-cover">카메라 꺼짐</span><div id="picture" hidden><span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div><b id="guide" aria-hidden="true"></b></div></div>
 <div class="panel camera-controls">
 <h2>{% if registering %}기준 물체 촬영{% else %}등록 물체 인증{% endif %}</h2>
 {% if registering %}<label>촬영 범위<select id="framing"><option value="auto">물체 전체</option><option value="detail">특징적인 부분 가까이</option></select></label>{% elif mission.photo_id %}<img class="reference" src="{% url 'image-file' mission.photo_id %}" alt="등록한 기준 물체">{% endif %}
-<p id="status" role="status">카메라를 켜고 물체를 중앙에 맞춰 주세요. 촬영 중에는 분석 PC가 연결되어 있어야 합니다.</p>
+<p id="status" role="status">{% if registering %}기준으로 쓸 물체를 비추세요. 여러 개 보이면 촬영 중에 하나를 고를 수 있습니다.{% else %}등록된 물체를 비춘 뒤 화면에 나오는 화살표를 따라 촬영하세요.{% endif %}</p>
+<fieldset id="aim" hidden><legend>촬영할 물체</legend><div class="actions"><button type="button" id="center" class="secondary" aria-pressed="true">중앙 조준</button><button type="button" id="search" class="secondary" aria-pressed="false">후보 찾기</button><button type="button" id="draw" class="secondary" aria-pressed="false">직접 영역 지정</button></div><p id="aim-status" role="status"></p><div class="actions" id="choices" aria-label="검출된 물체 목록"></div></fieldset>
+<button id="start" disabled>카메라 켜고 시작</button><button id="finish" hidden disabled>{% if registering %}등록 완료{% else %}판정 요청{% endif %}</button>
+<button id="cancel" class="secondary" hidden>촬영 취소</button>
+{% if registering and room.kind != 'personal' %}<a id="invite-next" class="action-link" href="{% url 'mission-room' room.pk %}#invite" hidden>팀원 초대하기</a>{% endif %}
+<a id="results" href="{% url 'mission-records' room.pk mission.pk %}" hidden>촬영 기록 보기</a>
 <details id="relay"><summary>영상 중계 서버 설정</summary><fieldset id="relay-fields"><legend>외부 네트워크 연결</legend>
 <label>TURN 주소<input id="turn-url" autocomplete="off" placeholder="turns:relay.example.org:5349"></label>
 <label>중계 사용자 이름<input id="turn-user" autocomplete="off"></label>
 <label>중계 비밀번호<input id="turn-password" type="password" autocomplete="off"></label>
-<small>직접 연결이 어려울 때 사용합니다. 비워 두면 기본 연결을 사용합니다.</small></fieldset></details>
-<fieldset id="aim" hidden><legend>촬영할 물체</legend><div class="actions"><button type="button" id="center" class="secondary" aria-pressed="true">중앙 조준</button><button type="button" id="search" class="secondary" aria-pressed="false">후보 찾기</button><button type="button" id="draw" class="secondary" aria-pressed="false">직접 영역 지정</button></div><p id="aim-status" role="status"></p><div class="actions" id="choices" aria-label="검출된 물체 목록"></div></fieldset>
-<button id="start" disabled>카메라 켜고 시작</button><button id="finish" hidden disabled>{% if registering %}등록 완료{% else %}판정 요청{% endif %}</button>
-<button id="cancel" class="secondary" hidden>촬영 취소</button>
-<a id="results" href="/#records" hidden>촬영 기록 보기</a>
+<small>분석 PC에 직접 연결할 수 없을 때 입력하세요.</small></fieldset></details>
 </div></div></section>
 <script defer src="{% static 'missions/portal.js' %}"></script>
 <script defer src="{% static 'missions/camera-aim.js' %}"></script>

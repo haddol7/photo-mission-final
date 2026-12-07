@@ -52,13 +52,33 @@ button.secondary { background: #e3ebe5; color: #223731; }
 :focus-visible { outline: 3px solid #155d92; outline-offset: 3px; }
 
 .room-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 14px; }
-.panel,.options details { padding: 20px; background: white; border: 1px solid var(--border); border-radius: 14px; }
+.panel,.room-actions details { padding: 20px; background: white; border: 1px solid var(--border); border-radius: 14px; min-width: 0; }
 .room-link { display: grid; gap: 10px; color: inherit; text-decoration: none; }
 .room-link:hover { border-color: var(--green); }
 .room-link > span:last-child,.back { color: var(--green); font-weight: 600; }
 .eyeline { color: var(--muted); font-size: .88rem; margin: 0 0 6px; }
-.room-heading,.options { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
-.options { justify-content: flex-start; margin-block: 14px; }
+.room-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; margin-bottom: 16px; }
+.room-heading h1 { margin: 0; overflow-wrap: anywhere; }
+.room-actions { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: flex-start; }
+.room-actions details { padding: 0; }
+.room-actions summary { padding: 12px 16px; }
+.room-actions details[open] { flex: 1 1 300px; max-width: 560px; }
+.room-actions form[data-action] { margin: 0; padding: 4px 16px 16px; }
+.organize-room { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.organize-room > :only-child { grid-column: 1 / -1; }
+.mission-editor > summary { font-size: 1.08rem; }
+.mission-editor[open] > summary { color: inherit; }
+.mission-editor small,.room-actions small,.hint,.invitation p { color: var(--muted); }
+form[data-action] output:empty,.invitation output:empty { display: none; }
+.invitation p { margin: 8px 0 14px; }
+.invitation .actions { align-items: center; }
+.invitation code { font: 650 1.2rem ui-monospace, monospace; letter-spacing: .035em; user-select: all; }
+.invitation output:not(:empty) { display: block; margin-top: 10px; }
+.mission-card { display: grid; gap: 12px; justify-items: start; align-content: start; overflow-wrap: anywhere; }
+.mission-card h3 { font-size: 1.16rem; margin: 0; }
+.mission-card p,.room-grid .empty-state { margin: 0; }
+.mission-card .record-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.camera-controls #status { margin: 0; line-height: 1.5; }
 .section-title { font-size: 1.42rem; margin: 30px 0 14px; }
 #mission-map { width: min(540px,calc(100% - 28px)); max-height: 90dvh; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
 #mission-map::backdrop { background: #10241d99; }
@@ -80,6 +100,7 @@ input[type=checkbox] { appearance: auto; width: auto; }
 .camera-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(220px,1fr); gap: 16px; }
 .preview { background: #13211e; aspect-ratio: 4/3; position: relative; border-radius: 14px; overflow: hidden; }
 .preview video { width: 100%; height: 100%; object-fit: contain; }
+.camera-standby { position: absolute; inset: 0; display: grid; place-items: center; color: #ccd7d2; font-size: .95rem; pointer-events: none; }
 .reticle { position: absolute; inset: 20%; border: 2px dashed #fff9; pointer-events: none; }
 #guide { position: absolute; inset: 20% 0 auto; text-align: center; font-size: 4rem; color: white; text-shadow: 0 1px 5px #13211e; pointer-events: none; }
 #picture { position: absolute; transform: translate(-50%, -50%); left: 50%; top: 50%; }
@@ -102,6 +123,7 @@ button:disabled { opacity: .5; cursor: default; }
 @media(max-width:720px) { .camera-layout { grid-template-columns: 1fr; } }
 
 @media (max-width: 720px) {
+    .organize-room { grid-template-columns: minmax(0,1fr); }
     .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .card-copy { padding: 10px; }
     .facts { gap: 8px 12px; }

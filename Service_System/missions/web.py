@@ -1,8 +1,10 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
@@ -59,8 +61,14 @@ def mission_records(request, room_id, mission_id):
     room = get_object_or_404(member_rooms(request.user), pk=room_id)
     mission = get_object_or_404(mission_cards(room, request.user), pk=mission_id)
     records = visible_attempts(request.user).filter(session__mission_id=mission.pk).order_by("-created_at", "-pk")
+    pending = request.GET.get("pending_review") == "1"
+    if pending:
+        if room.owner_id != request.user.pk:
+            raise PermissionDenied
+        records = records.filter(verdict=Attempt.Verdict.REVIEW, reviewed_at__isnull=True).order_by("created_at", "pk")
     return render(request, "missions/mission_records.html", {
-        "room": room, "mission": mission, "page": Paginator(records, 20).get_page(request.GET.get("page")),
+        "room": room, "mission": mission, "pending": pending,
+        "page": Paginator(records, 20).get_page(request.GET.get("page")),
     })
 
 
@@ -83,23 +91,30 @@ def camera_page(request, room_id, mission_id, purpose):
 @require_http_methods(["GET", "POST"])
 def record_detail(request, attempt_id):
     record = get_object_or_404(visible_attempts(request.user), pk=attempt_id)
-    can_review = (
+    reviewable_by_user = (
         record.session.mission.room.owner_id == request.user.pk
         and record.verdict == Attempt.Verdict.REVIEW
-        and record.reviewed_at is None
     )
+    can_review = reviewable_by_user and record.reviewed_at is None
+    from_pending = request.GET.get("pending_review") == "1" and record.session.mission.room.owner_id == request.user.pk
+    list_url = reverse("mission-records", args=[record.session.mission.room_id, record.session.mission_id])
+    if from_pending:
+        list_url += "?pending_review=1"
+    context = {"record": record, "can_review": can_review, "return_url": list_url, "from_pending": from_pending}
     if request.method == "POST":
         action = request.POST.get("decision")
         reason = request.POST.get("reason", "").strip()
-        if not can_review or action not in {"approve", "reject"} or len(reason) > 500:
+        if not reviewable_by_user or action not in {"approve", "reject"} or len(reason) > 500:
             return render(request, "missions/detail.html", {
-                "record": record, "can_review": can_review, "error": "확인 상태와 입력을 점검해 주세요.",
+                **context, "error": "확인 상태와 입력을 점검해 주세요.",
             }, status=400)
         try:
             review_attempt(request.user, record.pk, action == "approve", reason)
         except APIException as exc:
             return render(request, "missions/detail.html", {
-                "record": record, "can_review": can_review, "error": exc.detail,
+                **context, "error": exc.detail,
             }, status=exc.status_code)
+        if from_pending:
+            return redirect(list_url)
         return redirect("record-detail", attempt_id=record.pk)
-    return render(request, "missions/detail.html", {"record": record, "can_review": can_review})
+    return render(request, "missions/detail.html", context)

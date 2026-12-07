@@ -133,6 +133,14 @@ class Attempt(models.Model):
         return self.review_verdict or self.verdict
 
     @property
+    def effective_reason(self):
+        if self.review_verdict == self.Verdict.APPROVED:
+            return self.review_reason or "방장이 인증을 승인했습니다."
+        if self.review_verdict == self.Verdict.REJECTED:
+            return self.review_reason or "방장이 인증을 거절했습니다."
+        return self.reason
+
+    @property
     def object_result_label(self):
         return {
             self.Verdict.APPROVED: "물체 및 실물 근거 확인",

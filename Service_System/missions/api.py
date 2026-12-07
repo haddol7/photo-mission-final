@@ -76,7 +76,7 @@ def attempt_data(request, attempt, *, include_conditions=True):
     has_image = bool(attempt.image) if length is None else length > 0
     response = {
         "id": attempt.pk, "status": attempt.effective_verdict,
-        "reason": (attempt.review_reason or attempt.reason) if attempt.reviewed_at else attempt.reason,
+        "reason": attempt.effective_reason,
         "username": attempt.session.user.get_username(), "mission_name": attempt.session.mission.title,
         "image_url": image_url(request, attempt.pk) if has_image else None,
         "created_at": attempt.created_at.isoformat(), "purpose": attempt.session.purpose,
@@ -177,10 +177,13 @@ class JoinRoom(APIView):
 
     def post(self, request):
         data = inputs.cleaned(inputs.JoinInput, request.data)
-        room = get_object_or_404(
-            Room.objects.exclude(kind=Room.Kind.PERSONAL), invite_code=data["invite_code"].lower(), closed=False,
-        )
-        Membership.objects.get_or_create(room=room, user=request.user)
+        with transaction.atomic():
+            room = Room.objects.exclude(kind=Room.Kind.PERSONAL).filter(
+                invite_code=data["invite_code"], closed=False,
+            ).first()
+            if room is None:
+                raise NotFound("참여할 수 있는 방을 찾지 못했습니다. 방장에게 초대 코드를 확인해 주세요.")
+            Membership.objects.get_or_create(room=room, user=request.user)
         return Response(room_data(room, request.user))
 
 
@@ -223,10 +226,18 @@ class RoomProgress(APIView):
 
 class MissionAttempts(APIView):
     def get(self, request, mission_id):
-        if not Mission.objects.filter(room__memberships__user=request.user, pk=mission_id).exists():
-            raise NotFound()
-        attempts = visible_attempts(request.user).filter(session__mission_id=mission_id).order_by("-created_at")[:100]
-        return Response([attempt_data(request, attempt) for attempt in attempts])
+        mission = get_object_or_404(
+            Mission.objects.select_related("room"), room__memberships__user=request.user, pk=mission_id,
+        )
+        attempts = visible_attempts(request.user).filter(session__mission=mission)
+        if request.query_params.get("pending_review") == "1":
+            require_host(request.user, mission.room)
+            attempts = attempts.filter(
+                verdict=Attempt.Verdict.REVIEW, reviewed_at__isnull=True,
+            ).order_by("created_at", "pk")
+        else:
+            attempts = attempts.order_by("-created_at", "-pk")
+        return Response([attempt_data(request, attempt) for attempt in attempts[:100]])
 
 
 class Review(APIView):

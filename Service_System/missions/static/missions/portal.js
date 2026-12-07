@@ -1,13 +1,18 @@
 "use strict";
-async function missionAPI(route, data) {
-    const options = {headers: {Accept: "application/json"}};
+async function missionAPI(route, data, {keepalive = false} = {}) {
+    const options = {headers: {Accept: "application/json"}, keepalive};
     if (data !== undefined) {
         options.method = "POST";
         options.headers["Content-Type"] = "application/json";
         options.headers["X-CSRFToken"] = document.querySelector("[name=csrfmiddlewaretoken]").value;
         options.body = JSON.stringify(data);
     }
-    const response = await fetch("/api/v1/" + route, options);
+    let response;
+    try {
+        response = await fetch("/api/v1/" + route, options);
+    } catch {
+        throw new Error("서버에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.");
+    }
     const result = await response.json().catch(() => null);
     if (!response.ok) {
         const detail = result && Object.values(result).flat().join(" ");
@@ -34,7 +39,7 @@ for (const form of document.querySelectorAll("form[data-action]")) {
         const submit=form.querySelector("button");
         gps.onchange = () => {
             for (const name of ["radius_m", "allow_browser_location"]) form.elements[name].parentElement.hidden = !gps.checked;
-            submit.textContent=gps.checked?"지도에서 위치 확인":"미션 만들기";
+            submit.textContent=gps.checked?"지도에서 위치 확인":"미션 만들고 물체 촬영";
         };
         gps.onchange();submit.disabled=false;
     }
@@ -66,8 +71,14 @@ for (const form of document.querySelectorAll("form[data-action]")) {
                     if(fix.location_age_ms>30000)throw new Error("측정한 지 30초가 지났습니다. 기준 위치를 다시 확인하세요.");
                     Object.assign(data, fix, {radius_m: radius, allow_browser_location: form.elements.allow_browser_location.checked});
                 }
-                await missionAPI("rooms/" + form.dataset.room + "/missions/", data);
-                location.reload();
+                const mission = await missionAPI("rooms/" + form.dataset.room + "/missions/", data);
+                const roomPath = "/rooms/" + form.dataset.room + "/";
+                if (mission.gps_enabled && !mission.allow_browser_location) {
+                    history.replaceState(null, "", roomPath + "#mission-" + mission.id);
+                    location.reload();
+                } else {
+                    location.assign(roomPath + mission.id + "/register/");
+                }
             } else {
                 const join = form.dataset.action === "join";
                 const room = await missionAPI(join ? "rooms/join/" : "rooms/", join
@@ -83,6 +94,7 @@ for (const form of document.querySelectorAll("form[data-action]")) {
 }
 
 const share = document.querySelector("#share-room");
+if (share && !navigator.share && navigator.clipboard) share.textContent = "초대 코드 복사";
 if(share)share.onclick=async()=>{
     const output=document.querySelector("#share-status"), code=share.dataset.code;
     try {
