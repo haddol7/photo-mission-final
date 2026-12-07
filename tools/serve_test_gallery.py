@@ -1,4 +1,5 @@
 """Serve the current photo-mission gallery on this PC."""
+from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,9 +18,12 @@ class GalleryHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--port", type=int, choices=(8567, 18567), default=8567)
+    port = parser.parse_args().port
     if not (GALLERY / "index.html").is_file():
         raise SystemExit(f"Gallery index missing in {GALLERY}")
     with ThreadingHTTPServer(
-        ("127.0.0.1", 8567), partial(GalleryHandler, directory=str(GALLERY))
+        ("127.0.0.1", port), partial(GalleryHandler, directory=str(GALLERY))
     ) as server:
         server.serve_forever()
