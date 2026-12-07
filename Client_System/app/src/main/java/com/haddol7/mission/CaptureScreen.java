@@ -30,6 +30,7 @@ final class CaptureScreen implements AutoCloseable {
     private final long startedAt = SystemClock.elapsedRealtime();
     private final TextView status;
     private final Button finish;
+    private final Button records;
     private final CapturePreview preview;
     private final CaptureTargets targets;
     private final LiveCamera camera;
@@ -39,6 +40,8 @@ final class CaptureScreen implements AutoCloseable {
     private boolean answering;
     private boolean connected;
     private boolean settling;
+    private boolean resultReceived;
+    private android.app.AlertDialog leaveDialog;
     private boolean ready;
     private boolean stored;
     private final Runnable expireGuide = this::clearGuide;
@@ -47,7 +50,7 @@ final class CaptureScreen implements AutoCloseable {
     private final Runnable storeTimeout = this::unconfirmed;
 
     CaptureScreen(MainActivity activity, MissionApi api, Executor network, JSONObject mission, boolean registering, boolean closeup,
-                  Location location, Consumer<JSONObject> complete, Runnable back) {
+                  Location location, Consumer<JSONObject> complete, Runnable back, Runnable openRecords) {
         this.activity = activity;
         this.api = api;
         this.network = network;
@@ -87,6 +90,9 @@ final class CaptureScreen implements AutoCloseable {
         finish = activity.button(registering ? "등록 완료" : "인증 요청", true, this::finishCapture);
         finish.setEnabled(false);
         layout.addView(finish);
+        records = activity.button("촬영 기록 보기", false, openRecords);
+        records.setVisibility(android.view.View.GONE);
+        layout.addView(records);
     }
 
     void start(String iceUrl, String iceUsername, String iceCredential) {
@@ -127,7 +133,7 @@ final class CaptureScreen implements AutoCloseable {
         @Override public void message(JSONObject message) { main.post(() -> receive(message)); }
         @Override public void failed(String message) { main.post(() -> {
             if (closed) return;
-            if (settling) status.setText("촬영을 보냈어요. 서버에서 결과를 확인하고 있어요.");
+            if (settling) status.setText("영상 연결이 끊겼어요. 서버에서 저장 결과를 확인하고 있어요.");
             else CaptureScreen.this.failed(message);
         }); }
     };
@@ -211,8 +217,11 @@ final class CaptureScreen implements AutoCloseable {
         String sourceSession = message.optString("session_id");
         if (session.isEmpty() || !session.equals(sourceSession)) return;
         if ("result".equals(type)) {
-            awaitStore();
-            status.setText("서버 저장 결과를 확인하고 있습니다.");
+            awaitResult();
+            resultReceived = true;
+            dismissLeaveDialog();
+            records.setVisibility(android.view.View.VISIBLE);
+            status.setText("분석 결과가 도착했어요. 서버에서 저장 여부를 확인하고 있어요.");
             return;
         }
         if ("candidates".equals(type)) {
@@ -282,19 +291,20 @@ final class CaptureScreen implements AutoCloseable {
             status.setText("Edge 연결을 확인해 주세요.");
             return;
         }
-        awaitStore();
-        status.setText("분석 결과를 저장하고 있습니다.");
+        awaitResult();
     }
 
-    private void awaitStore() {
+    void awaitResult() {
         if (settling) return;
         settling = true;
         targets.lock();
+        main.removeCallbacks(connectTimeout);
         main.removeCallbacks(captureTimeout);
         main.postDelayed(storeTimeout, TIMEOUT_MS);
         main.removeCallbacks(expireGuide);
         finish.setEnabled(false);
         preview.overlay.direction("");
+        status.setText("판정을 요청했어요. 결과가 나올 때까지 이 화면에서 기다려 주세요.");
     }
 
     private void failed(String reason) {
@@ -306,6 +316,29 @@ final class CaptureScreen implements AutoCloseable {
 
     boolean awaitingResult() { return settling && !stored; }
 
+    String interruptedNotice() {
+        if (!settling) return "촬영을 중단했어요. 미션에서 다시 촬영할 수 있어요.";
+        return resultReceived ? "분석 결과가 도착했어요. 저장된 결과는 촬영 기록에서 확인하세요."
+                : "결과를 받기 전에 촬영 화면을 벗어났어요. 촬영 기록을 확인하고, 기록이 없으면 다시 촬영하세요.";
+    }
+
+    void requestLeave(Runnable leave) {
+        if (closed) return;
+        if (!awaitingResult() || resultReceived) { leave.run(); return; }
+        if (leaveDialog != null && leaveDialog.isShowing()) return;
+        leaveDialog = new android.app.AlertDialog.Builder(activity)
+                .setTitle("결과를 기다리고 있어요")
+                .setMessage("지금 나가면 영상 연결이 끊겨 다시 촬영해야 할 수 있어요.")
+                .setNegativeButton("나가기", (dialog, which) -> leave.run())
+                .setPositiveButton("계속 기다리기", null).create();
+        leaveDialog.setOnDismissListener(dialog -> { if (leaveDialog == dialog) leaveDialog = null; });
+        leaveDialog.show();
+    }
+
+    private void dismissLeaveDialog() {
+        if (leaveDialog != null) leaveDialog.dismiss();
+    }
+
     private void unconfirmed() {
         if (closed) return;
         complete.accept(MainActivity.object("status", "unconfirmed", "reason",
@@ -315,6 +348,7 @@ final class CaptureScreen implements AutoCloseable {
     @Override public void close() {
         if (closed) return;
         closed = true;
+        dismissLeaveDialog();
         targets.lock();
         main.removeCallbacksAndMessages(null);
         camera.close();

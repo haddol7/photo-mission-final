@@ -56,7 +56,7 @@ public final class MainActivity extends Activity {
     private Runnable locationPermissionDeniedAction;
     private CurrentLocation locationTask;
     private CaptureScreen capture;
-    private Runnable captureBack;
+    private Consumer<String> captureBack;
     private int pageVersion;
     private boolean busy;
 
@@ -291,10 +291,15 @@ public final class MainActivity extends Activity {
     }
 
     private void room(JSONObject room) {
+        room(room, "");
+    }
+
+    private void room(JSONObject room, String notice) {
         back = this::rooms;
         LinearLayout root = page();
         top(root, room.optString("name"), "목록", this::rooms);
         LinearLayout body = body(root);
+        if (!notice.isEmpty()) small(body, notice);
         small(body, kind(room.optString("kind")) + " / " + (host(room) ? "방장" : "팀원"));
         if (host(room) && !room.optBoolean("closed")) body.addView(button("미션 만들기", true, () -> createMission(room)));
         if (canInvite(room)) {
@@ -695,20 +700,22 @@ public final class MainActivity extends Activity {
 
     private void startCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, Location location) {
         if (capture != null) return;
-        captureBack = () -> room(room);
+        captureBack = notice -> room(room, notice);
         back = () -> {
-            boolean submitted = capture != null && capture.awaitingResult();
-            exitCapture();
-            if (submitted) {
-                room(room);
-                notifyUser("촬영을 보냈어요. 잠시 뒤 미션 목록에서 결과를 확인하세요.");
-            } else mission(room, mission);
+            CaptureScreen current = capture;
+            if (current == null) return;
+            current.requestLeave(() -> {
+                if (current != capture) return;
+                exitCapture();
+                if (current.awaitingResult()) room(room, current.interruptedNotice());
+                else mission(room, mission);
+            });
         };
         capture = new CaptureScreen(this, api, network, mission, registering, closeup, location,
                 outcome -> {
                     exitCapture();
                     result(room, mission, registering, closeup, outcome);
-                }, back);
+                }, back, () -> { exitCapture(); images(); });
         String usbKey = iceUrl.isEmpty() ? login.usbRelayKey(api.endpoint()) : "";
         if (usbKey.isEmpty()) {
             capture.start(iceUrl, iceUsername, iceCredential);
@@ -773,13 +780,11 @@ public final class MainActivity extends Activity {
             locationTask = null;
         }
         if (capture != null) {
-            boolean submitted = capture.awaitingResult();
-            Runnable next = captureBack;
+            String notice = capture.interruptedNotice();
+            Consumer<String> next = captureBack;
             exitCapture();
             if (!isFinishing() && next != null) {
-                next.run();
-                notifyUser(submitted ? "촬영을 보냈어요. 잠시 뒤 미션 목록에서 결과를 확인하세요."
-                        : "화면을 벗어나 촬영을 중단했어요. 미션에서 다시 촬영할 수 있어요.");
+                next.accept(notice);
             }
         }
     }
@@ -1011,7 +1016,7 @@ public final class MainActivity extends Activity {
             case "review": return "방장 확인 대기";
             case "retry": return "추가 확인 필요";
             case "failed": return "촬영을 처리하지 못했습니다";
-            case "unconfirmed": return "저장 결과 확인 중";
+            case "unconfirmed": return "저장 결과 미확인";
             case "canceled": case "cancelled": return "촬영 취소";
             case "expired": return "촬영 시간 만료";
             default: return "확인 중";

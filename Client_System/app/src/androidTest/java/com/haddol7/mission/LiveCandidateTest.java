@@ -24,6 +24,8 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
@@ -137,13 +139,15 @@ public class LiveCandidateTest {
                 device.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
                 click("뒤로");
                 await(Pattern.compile("도서관 앞 표지판"), 8);
+                JSONObject mission = api.list("rooms/" + room.getLong("id") + "/missions/").getJSONObject(0);
+                assertEquals("draft", mission.getString("status"));
+                verifyCaptureClose(activity, api, mission);
+                device.runOnMainSync(activity::onBackPressed);
+                click(roomName);
                 click("팀원 초대");
                 await(Pattern.compile("(?s).*" + room.getString("invite_code") + ".*"), 8);
                 snapshot("host-invite");
                 click("코드 복사");
-                JSONObject mission = api.list("rooms/" + room.getLong("id") + "/missions/").getJSONObject(0);
-                assertEquals("draft", mission.getString("status"));
-                verifyCaptureClose(activity, api, mission);
             } else {
                 String ownerToken = accounts.post("auth/register/", MainActivity.object("username", "owner_" + suffix,
                         "password", UUID.randomUUID().toString())).getString("token");
@@ -169,30 +173,56 @@ public class LiveCandidateTest {
         }
     }
 
-    // The two real server sessions differ only by receipt of a result message on the capture.
+    // Exercise a local submission, its Edge acknowledgement and the server's independent record.
     private void verifyCaptureClose(MainActivity activity, MissionApi api, JSONObject mission) throws Exception {
         ExecutorService queue = Executors.newSingleThreadExecutor();
         try {
-            for (boolean receivedResult : new boolean[]{false, true}) {
+            for (int stage = 0; stage < 3; stage++) {
+                boolean submitted = stage > 0;
+                boolean receivedResult = stage == 2;
                 JSONObject offer = MainActivity.object("type", "offer", "sdp", "v=0\r\ns=local fixture\r\n");
                 String id = api.post("missions/" + mission.getLong("id") + "/sessions/",
                         MainActivity.object("purpose", "register", "offer", offer)).getString("id");
                 String route = "sessions/" + id + "/";
                 String initial = api.get(route).getString("status");
+                AtomicReference<CaptureScreen> screen = new AtomicReference<>();
+                AtomicBoolean left = new AtomicBoolean();
                 device.runOnMainSync(() -> {
                     CaptureScreen capture = new CaptureScreen(activity, api, queue, mission, true, false,
-                            null, result -> fail("No server result has been stored"), () -> {});
+                            null, result -> fail("No server result has been stored"), () -> {}, () -> {});
+                    screen.set(capture);
                     capture.sessionOpened(id);
-                    capture.receive(MainActivity.object("type", "result", "session_id",
-                            receivedResult ? id : UUID.randomUUID().toString()));
-                    assertEquals(receivedResult, capture.awaitingResult());
-                    capture.close();
+                    if (submitted) capture.awaitResult();
+                    capture.receive(MainActivity.object("type", "result", "session_id", UUID.randomUUID().toString()));
+                    assertEquals(submitted, capture.awaitingResult());
+                    capture.requestLeave(() -> left.set(true));
                 });
+                if (submitted) {
+                    await(Pattern.compile("계속 기다리기"), 5);
+                    assertFalse(left.get());
+                    if (receivedResult) {
+                        device.runOnMainSync(() -> screen.get().receive(MainActivity.object("type", "result", "session_id", id)));
+                        await(Pattern.compile("촬영 기록 보기"), 5);
+                        assertNull(find(ui.getRootInActiveWindow(), Pattern.compile("계속 기다리기")));
+                        device.runOnMainSync(() -> screen.get().requestLeave(() -> left.set(true)));
+                    } else {
+                        snapshot("host-wait-for-result");
+                        clickButton("계속 기다리기");
+                        await(Pattern.compile("닫기"), 5);
+                        assertFalse(left.get());
+                        device.runOnMainSync(() -> screen.get().requestLeave(() -> left.set(true)));
+                        clickButton("나가기");
+                        ui.waitForIdle(250, 3000);
+                        assertTrue(screen.get().interruptedNotice().contains("결과를 받기 전에"));
+                    }
+                }
+                assertTrue(left.get());
+                device.runOnMainSync(() -> screen.get().close());
                 queue.submit(() -> {}).get(5, TimeUnit.SECONDS);
                 JSONObject state = api.get(route);
-                assertEquals(receivedResult ? initial : "failed", state.getString("status"));
-                if (!receivedResult) assertTrue(state.getString("reason").contains("취소"));
-                if (receivedResult) api.post(route + "cancel/", new JSONObject());
+                assertEquals(submitted ? initial : "failed", state.getString("status"));
+                if (!submitted) assertTrue(state.getString("reason").contains("취소"));
+                if (submitted) api.post(route + "cancel/", new JSONObject());
             }
         } finally {
             queue.shutdown();
