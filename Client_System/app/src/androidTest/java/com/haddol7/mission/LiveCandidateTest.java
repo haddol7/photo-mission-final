@@ -154,6 +154,69 @@ public class LiveCandidateTest {
         }
     }
 
+    /** A fresh local mission, real Edge and a moving emulator-camera input are supplied by the caller. */
+    @Test public void completePublishedLocalScenarioWithCameraInput() throws Exception {
+        Bundle args = InstrumentationRegistry.getArguments();
+        String roomId = args.getString("localScenarioRoom", "");
+        assumeTrue("Requires a prepared localhost scenario", !roomId.isEmpty());
+        Context context = device.getTargetContext();
+        LoginStore account = new LoginStore(context);
+        assertEquals(LoginStore.USB_ENDPOINT, account.endpoint());
+        assertFalse("Log in using the native UI before running the camera scenario", account.token().isEmpty());
+        MissionApi api = new MissionApi(account.endpoint(), account.token());
+        JSONObject room = null;
+        org.json.JSONArray rooms = api.list("rooms/");
+        for (int i = 0; i < rooms.length(); i++) {
+            JSONObject item = rooms.getJSONObject(i);
+            if (roomId.equals(item.getString("id"))
+                    || ("owned".equals(roomId) && "host".equals(item.getString("role")) && rooms.length() == 1)) room = item;
+        }
+        assertNotNull(room);
+        JSONObject mission = api.list("rooms/"+room.getString("id")+"/missions/").getJSONObject(0);
+        boolean host = "host".equals(room.getString("role"));
+        ui.grantRuntimePermission(context.getPackageName(), Manifest.permission.CAMERA);
+        MainActivity activity = (MainActivity) device.startActivitySync(new Intent(context, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            click(room.getString("name"));
+            click(mission.getString("name"));
+            if (host) {
+                click("목표 촬영하기");
+                click("물체 전체");
+            } else click("미션 촬영하기");
+            awaitWidget(node -> "후보 찾기".contentEquals(node.getText() == null ? "" : node.getText()), "Native camera controls");
+            Pattern readyText = Pattern.compile(host ? "확보한 각도 5개 / 목표 5개" : "등록한 물체의 여러 면을 확인했습니다.");
+            Pattern submit = Pattern.compile(host ? "등록 완료" : "인증 요청");
+            Pattern result = Pattern.compile("목표 등록 완료|인증 완료|추가 확인 필요|인증 조건 불일치|촬영을 처리하지 못했습니다");
+            boolean submitted = false, observed = false;
+            long start = SystemClock.elapsedRealtime();
+            while (SystemClock.elapsedRealtime()-start<172_000L) {
+                AccessibilityNodeInfo screen = ui.getRootInActiveWindow();
+                AccessibilityNodeInfo button = find(screen, submit);
+                if (!submitted && button != null && find(screen, readyText) != null) {
+                    click(button);
+                    submitted = true;
+                    snapshot("scenario-submitted");
+                } else if (!observed && find(screen, Pattern.compile(host ? "확보한 각도 [1-4]개 / 목표 5개" : "현재 장면으로 판정 요청")) != null) {
+                    observed = true;
+                    snapshot("scenario-observation");
+                }
+                AccessibilityNodeInfo verdict = find(screen, result);
+                if (verdict != null) {
+                    snapshot("scenario-verdict");
+                    assertEquals(host ? "목표 등록 완료" : "인증 완료", verdict.getText().toString());
+                    assertTrue("Result must follow the on-screen capture action", submitted);
+                    return;
+                }
+                SystemClock.sleep(80L);
+            }
+            snapshot("scenario-timeout");
+            fail("No stored result arrived before the camera scenario timeout");
+        } finally {
+            device.runOnMainSync(activity::finish);
+        }
+    }
+
     @Test public void createOrJoinRoomThroughItsNativeScreens() throws Exception {
         Bundle args = InstrumentationRegistry.getArguments();
         assumeTrue("Requires a disposable local server", "yes".equals(args.getString("localRoomLab")));

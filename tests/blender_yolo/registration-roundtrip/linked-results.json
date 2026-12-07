@@ -1,0 +1,158 @@
+{
+  "environment": "로컬 WSL Django 및 엣지와 Windows 웹 브라우저, Blender 가상 카메라",
+  "input": "방장 등록 영상과 팀원 인증 영상은 각각 다른 렌더 시점을 사용했습니다.",
+  "browser_results": {
+    "host": {
+      "mode": "host",
+      "mission": "1",
+      "session": "892be3ab-4325-4961-b937-cdd26f392eb6",
+      "sha256": "5c49d013a21689dcb886912bec8e95988448116704a10dbccf3e9c0cefddeb7c",
+      "clicked": true,
+      "elapsed": 61,
+      "status": "registered",
+      "record_url": "/records/1/",
+      "reason": "5개 각도에서 찍은 물체를 등록했습니다.",
+      "views": 5
+    },
+    "same": {
+      "mode": "same",
+      "mission": "1",
+      "session": "25c975e2-a40e-4a87-bb2b-5c396126d35b",
+      "sha256": "0eab2640a804920413ea1c3152d32720c99646c61635103dd52fb26a1501fcde",
+      "clicked": true,
+      "elapsed": 11,
+      "status": "approved",
+      "record_url": "/records/2/",
+      "reason": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+      "views": 0
+    },
+    "other": {
+      "mode": "other",
+      "mission": "1",
+      "session": "03605ce2-214a-4c32-ad90-61ab7c74ccb4",
+      "sha256": "14a08a9de79cd9faf35c33ded588def9025cccf6e197955aad302fc9bc615ac6",
+      "clicked": true,
+      "elapsed": 39,
+      "status": "rejected",
+      "record_url": "/records/3/",
+      "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+      "views": 0
+    }
+  },
+  "server_records": {
+    "mission": 1,
+    "target_id": 1,
+    "version": 1,
+    "stored_bytes": 684899,
+    "stored_sha256": "0e801e61648a329231af921a4ae79dda9f00244533023663157123034d44b8f2",
+    "attempts": [
+      {
+        "role": "host",
+        "attempt": 1,
+        "mission_id": 1,
+        "target_id": 1,
+        "username": "host5671",
+        "verdict": "registered",
+        "object_verdict": "",
+        "reason": "5개 각도에서 찍은 물체를 등록했습니다.",
+        "image_bytes": 28506
+      },
+      {
+        "role": "same",
+        "attempt": 2,
+        "mission_id": 1,
+        "target_id": 1,
+        "username": "member5671",
+        "verdict": "approved",
+        "object_verdict": "approved",
+        "reason": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+        "image_bytes": 55539
+      },
+      {
+        "role": "other",
+        "attempt": 3,
+        "mission_id": 1,
+        "target_id": 1,
+        "username": "member5671",
+        "verdict": "rejected",
+        "object_verdict": "rejected",
+        "reason": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+        "image_bytes": 55254
+      }
+    ],
+    "completions": [
+      {
+        "attempt_id": 2,
+        "username": "member5671"
+      }
+    ]
+  },
+  "persisted_reference_photo": {
+    "width": 640,
+    "height": 480,
+    "label": "저장된 기준 사진"
+  },
+  "submitted_frame_check": {
+    "session": "25c975e2-a40e-4a87-bb2b-5c396126d35b",
+    "mission": "1",
+    "attempt": 2,
+    "status": "approved",
+    "submitted": {
+      "time": 1796628304774,
+      "type": "finish",
+      "guide_seq": 33,
+      "source_frame_id": 22
+    },
+    "db_guide_seq": 33,
+    "db_frame": 22,
+    "stored_jpeg_sha256": "a2482db29bc25a736fe24427e13eb27870558abe22abf32f643956c0f2308fdc",
+    "image_bytes": 55539,
+    "source_png_archived": false
+  },
+  "gps_web_check": [
+    "host register GPS on: access denied, 0 camera calls, retry visible",
+    "host register GPS off: 0 location calls, 1 camera call",
+    "member verify GPS on: access denied, 0 camera calls, retry visible",
+    "member verify GPS off: 0 location calls, 1 camera call"
+  ],
+  "native_android_15": {
+    "room": {
+      "id": 2,
+      "name": "AndroidRoom5671"
+    },
+    "mission": {
+      "id": 2,
+      "title": "AndroidCan5671"
+    },
+    "attempts": [
+      {
+        "attempt": 5,
+        "username": "nativehost5671356824",
+        "purpose": "register",
+        "verdict": "registered",
+        "reason": "6개 각도에서 찍은 물체를 등록했습니다.",
+        "target_id": 2
+      },
+      {
+        "attempt": 6,
+        "username": "native5671513370",
+        "purpose": "verify",
+        "verdict": "approved",
+        "reason": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+        "target_id": 2
+      }
+    ],
+    "target": {
+      "id": 2,
+      "version": 1,
+      "stored_bytes": 1289738,
+      "sha256": "37e7158f66b351c7f433b93f98105ff32f401c833808644c65c8105e1179984e"
+    },
+    "completions": [
+      {
+        "attempt_id": 6,
+        "username": "native5671513370"
+      }
+    ]
+  }
+}

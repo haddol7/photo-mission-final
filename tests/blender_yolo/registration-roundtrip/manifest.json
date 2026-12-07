@@ -1,0 +1,1087 @@
+{
+ "cases": [
+  {
+   "name": "수정 전 캔 영상 재현",
+   "role": "host",
+   "state": "retry",
+   "note": "18개 시점의 원본을 가상 카메라로 전송했습니다. 서버 등록 기록을 조회해 시간 만료를 확인했습니다.",
+   "frames": [
+    {
+     "path": "b2371d40d5e78ff1b6313b69942c764534586fc9f290b87c2a55906f8fd6e655.png",
+     "sha256": "b2371d40d5e78ff1b6313b69942c764534586fc9f290b87c2a55906f8fd6e655",
+     "description": "촬영 중 실제 각도 안내",
+     "guidance": {}
+    },
+    {
+     "path": "0dba8db65ace35896c0b19a55f68efad57710448d0cfd430b552e81278476846.png",
+     "sha256": "0dba8db65ace35896c0b19a55f68efad57710448d0cfd430b552e81278476846",
+     "description": "시간 만료 결과. 마지막 분석과 전송된 안내는 1/5.",
+     "guidance": {
+      "views": 1,
+      "reason": "촬영 각도 1/5. 처음 찍은 면의 무늬나 모서리가 다시 보이게 물체를 화면에 맞춰 주세요.",
+      "direction": "hold"
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "엣지 수신 영상에서 잡힌 영양표",
+   "role": "host",
+   "state": "retry",
+   "note": "수신 프레임을 별도로 기록한 시도입니다. 캔 중앙 무늬에 좁게 잡힌 영역으로 시작했고 최종 집계는 2/5였습니다.",
+   "frames": [
+    {
+     "path": "4e946317562fc46f7e5e16b1d9bdd2757d74a830a463d7ba19eba1411015ee0f.png",
+     "sha256": "4e946317562fc46f7e5e16b1d9bdd2757d74a830a463d7ba19eba1411015ee0f",
+     "description": "엣지가 분리한 영역이 캔 뒷면의 영양표를 감쌌습니다.",
+     "guidance": {}
+    },
+    {
+     "path": "33d64a06c4d0afebc598aff861d4fbc4e77e56c67d21b4cf379cbb4ebe89d89d.png",
+     "sha256": "33d64a06c4d0afebc598aff861d4fbc4e77e56c67d21b4cf379cbb4ebe89d89d",
+     "description": "서버가 기록한 실제 재촬영 결과",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "방장 위치 권한 거부",
+   "role": "host",
+   "state": "client_observation",
+   "note": "위치 조건이 있는 미션에서 권한을 거부한 상태와 기기 위치 기능이 꺼진 상태를 각각 실행했습니다.",
+   "frames": [
+    {
+     "path": "05557ad2de5a979cc280f6675f3ae268ac1604ff9253c419fcd8dde14a28ceb7.png",
+     "sha256": "05557ad2de5a979cc280f6675f3ae268ac1604ff9253c419fcd8dde14a28ceb7",
+     "description": "Android의 위치 권한 거부 후 안내",
+     "guidance": {}
+    },
+    {
+     "path": "664960dfae27a29f3f8d6f958e0edcf66192363efd7b921ff69f1a6dae6dbc76.png",
+     "sha256": "664960dfae27a29f3f8d6f958e0edcf66192363efd7b921ff69f1a6dae6dbc76",
+     "description": "기기 위치 기능이 꺼졌을 때의 복구 안내",
+     "guidance": {}
+    },
+    {
+     "path": "d8910a47aa8ee2f0a228c528b9897c4bb6e196417d990a5d019e79673fcda77d.png",
+     "sha256": "d8910a47aa8ee2f0a228c528b9897c4bb6e196417d990a5d019e79673fcda77d",
+     "description": "웹에서 같은 역할로 위치 권한을 거부한 화면",
+     "guidance": {}
+    }
+   ],
+   "object": "미션방",
+   "environment": "Android 15 에뮬레이터와 PC 웹",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "팀원 위치 권한 거부",
+   "role": "user",
+   "state": "client_observation",
+   "note": "위치 조건이 있는 미션에서 권한을 거부한 상태와 기기 위치 기능이 꺼진 상태를 각각 실행했습니다.",
+   "frames": [
+    {
+     "path": "fbe68ae4391c910a86bba8c461fd529c61b080192397d70ba96749bab0418671.png",
+     "sha256": "fbe68ae4391c910a86bba8c461fd529c61b080192397d70ba96749bab0418671",
+     "description": "Android의 위치 권한 거부 후 안내",
+     "guidance": {}
+    },
+    {
+     "path": "58879235ff9e0b0106413d76e7562f243c91649551238d1ce27d600375de29d6.png",
+     "sha256": "58879235ff9e0b0106413d76e7562f243c91649551238d1ce27d600375de29d6",
+     "description": "기기 위치 기능이 꺼졌을 때의 복구 안내",
+     "guidance": {}
+    },
+    {
+     "path": "7e3dc0b96f2aba8336379f68976df45370be15323571a1e5ac67e78d7dcf967f.png",
+     "sha256": "7e3dc0b96f2aba8336379f68976df45370be15323571a1e5ac67e78d7dcf967f",
+     "description": "웹에서 같은 역할로 위치 권한을 거부한 화면",
+     "guidance": {}
+    }
+   ],
+   "object": "미션방",
+   "environment": "Android 15 에뮬레이터와 PC 웹",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "새 방장 등록 (물체 영역 수정)",
+   "role": "host",
+   "state": "registered",
+   "note": "새 방의 미션 1번. 요청 결과 5개 각도에서 찍은 물체를 등록했습니다. 영상 연결 직후부터 서버 상태 확인까지 약 22초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "276ffc68ced8f384ff442b9bf4bdf4c21db8a7a852b2e7fe426956493cc27f61.png",
+     "sha256": "276ffc68ced8f384ff442b9bf4bdf4c21db8a7a852b2e7fe426956493cc27f61",
+     "description": "엣지가 보고 있는 물체 영역과 실제 수집 각도",
+     "guidance": {
+      "direction": "up",
+      "reason": "촬영 각도 1/5. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+      "views": 1
+     }
+    },
+    {
+     "path": "f818aec633b58210dfc7977d7150b52cc4b4d32147ad60a494a18a54c6fb3907.png",
+     "sha256": "f818aec633b58210dfc7977d7150b52cc4b4d32147ad60a494a18a54c6fb3907",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17.png",
+     "sha256": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17",
+     "description": "서버가 등록 완료를 반환한 뒤 다시 내려받은 실제 기준 사진",
+     "guidance": {}
+    },
+    {
+     "path": "863b4aa2ba8e6e1d72b6b0f6d9087460b07b13c93e9b88909dfdc3e0876c18d6.png",
+     "sha256": "863b4aa2ba8e6e1d72b6b0f6d9087460b07b13c93e9b88909dfdc3e0876c18d6",
+     "description": "등록 직후 방 초대 화면",
+     "guidance": {}
+    },
+    {
+     "path": "1a566d825acd2bfcfa2cf3a78b33f08cf540770aa8ea8d6e05fd88e239b3f5f3.png",
+     "sha256": "1a566d825acd2bfcfa2cf3a78b33f08cf540770aa8ea8d6e05fd88e239b3f5f3",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "같은 캔 독립 촬영 (물체 영역 수정)",
+   "role": "user",
+   "state": "retry",
+   "note": "새 방의 미션 1번. 요청 결과 물체를 화면에 두고 옆으로 움직여 다른 면도 찍어 주세요. 영상 연결 직후부터 서버 상태 확인까지 약 22초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb.png",
+     "sha256": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "96ab79602bb6d47b495aa931746e32dd01c8ec576362e0c29640ee863e515d97.png",
+     "sha256": "96ab79602bb6d47b495aa931746e32dd01c8ec576362e0c29640ee863e515d97",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "5efcd3e055a869b8b67a63244df8b061314e7cba01d616187cdd18333bd8e8ff.png",
+     "sha256": "5efcd3e055a869b8b67a63244df8b061314e7cba01d616187cdd18333bd8e8ff",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "다른 물체 촬영 (물체 영역 수정)",
+   "role": "user",
+   "state": "rejected",
+   "note": "새 방의 미션 1번. 요청 결과 여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다. 영상 연결 직후부터 서버 상태 확인까지 약 39초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb.png",
+     "sha256": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "bcaf6db75384704474aa4077d1856f2a08b3935299d307f431dba67753c19f0f.png",
+     "sha256": "bcaf6db75384704474aa4077d1856f2a08b3935299d307f431dba67753c19f0f",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "2e2995834f09f34862c5404b3b0e30761cd10414404e13cfaabe8745181752da.png",
+     "sha256": "2e2995834f09f34862c5404b3b0e30761cd10414404e13cfaabe8745181752da",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "수신 프레임 재분석, 시작 구간 1",
+   "role": "host",
+   "state": "registered",
+   "note": "동일한 실시간 수신 영상을 서로 다른 시점부터 오프라인 분석했습니다.",
+   "frames": [
+    {
+     "path": "a21a0ff01bcae1d75454be91db8cbf91e5babd840795cc99a734ffaa7f8f5d38.png",
+     "sha256": "a21a0ff01bcae1d75454be91db8cbf91e5babd840795cc99a734ffaa7f8f5d38",
+     "description": "촬영 각도 1/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 1,
+      "ready": false
+     }
+    },
+    {
+     "path": "a323e81aee5034689666337fa16b47d11010c88bd7220e4e29e7d80fb1ab0ef0.png",
+     "sha256": "a323e81aee5034689666337fa16b47d11010c88bd7220e4e29e7d80fb1ab0ef0",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "9864b1583eb345e46f0bcae6fea67032b4edcaee31207e136e1937289e191054.png",
+     "sha256": "9864b1583eb345e46f0bcae6fea67032b4edcaee31207e136e1937289e191054",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "ac1076ea5911defd0ee50a2dc51ecb16c94e857ab5afa41eb6981aa3fd19852e.png",
+     "sha256": "ac1076ea5911defd0ee50a2dc51ecb16c94e857ab5afa41eb6981aa3fd19852e",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "4771c092ae2747d8c2b48db5ca4aaf72dacdd15851494ad8507f7512f80fa926.png",
+     "sha256": "4771c092ae2747d8c2b48db5ca4aaf72dacdd15851494ad8507f7512f80fa926",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "8a16753d0c789d83df6c5e3e5d7479a5c64c58f1cc28b1fcae7a439253049813.png",
+     "sha256": "8a16753d0c789d83df6c5e3e5d7479a5c64c58f1cc28b1fcae7a439253049813",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "5540cafa71da7568426381af352dfe424fb377f06ca88f953dad3d312f9ec6a1.png",
+     "sha256": "5540cafa71da7568426381af352dfe424fb377f06ca88f953dad3d312f9ec6a1",
+     "description": "촬영 각도 3/5. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+     "guidance": {
+      "views": 3,
+      "ready": false
+     }
+    },
+    {
+     "path": "e31feca09813dd91e8aa94d4713ce45dcee845fa2856ddaa698ef1841c6bb900.png",
+     "sha256": "e31feca09813dd91e8aa94d4713ce45dcee845fa2856ddaa698ef1841c6bb900",
+     "description": "촬영 각도 4/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "2674eacdff5c7c3deefa215ff4113387a57ad59ad549ad6cb65d7e9f0f0c6586.png",
+     "sha256": "2674eacdff5c7c3deefa215ff4113387a57ad59ad549ad6cb65d7e9f0f0c6586",
+     "description": "촬영 각도 4/5. 대상을 화면에 유지하며 안내 방향으로 위치를 더 옮겨 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "c4596a7d85721c36cb0f5dc81fedf3c44b2b9bf4c1eac40bc7caf8cc391c7245.png",
+     "sha256": "c4596a7d85721c36cb0f5dc81fedf3c44b2b9bf4c1eac40bc7caf8cc391c7245",
+     "description": "촬영 각도 4/5. 처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "66ae8b6a4f12fae1d447f2410ba155bac86f89be8033953975ef02dedc8e651b.png",
+     "sha256": "66ae8b6a4f12fae1d447f2410ba155bac86f89be8033953975ef02dedc8e651b",
+     "description": "촬영한 각도 5개. 등록할 준비가 됐습니다. 촬영을 마쳐 주세요.",
+     "guidance": {
+      "views": 5,
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 보관된 수신 원본",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "수신 프레임 재분석, 시작 구간 9",
+   "role": "host",
+   "state": "registered",
+   "note": "동일한 실시간 수신 영상을 서로 다른 시점부터 오프라인 분석했습니다.",
+   "frames": [
+    {
+     "path": "2674eacdff5c7c3deefa215ff4113387a57ad59ad549ad6cb65d7e9f0f0c6586.png",
+     "sha256": "2674eacdff5c7c3deefa215ff4113387a57ad59ad549ad6cb65d7e9f0f0c6586",
+     "description": "촬영 각도 1/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 1,
+      "ready": false
+     }
+    },
+    {
+     "path": "c4596a7d85721c36cb0f5dc81fedf3c44b2b9bf4c1eac40bc7caf8cc391c7245.png",
+     "sha256": "c4596a7d85721c36cb0f5dc81fedf3c44b2b9bf4c1eac40bc7caf8cc391c7245",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "66ae8b6a4f12fae1d447f2410ba155bac86f89be8033953975ef02dedc8e651b.png",
+     "sha256": "66ae8b6a4f12fae1d447f2410ba155bac86f89be8033953975ef02dedc8e651b",
+     "description": "촬영 각도 2/5. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+     "guidance": {
+      "views": 2,
+      "ready": false
+     }
+    },
+    {
+     "path": "d8fd834c6020af48f8a71c14a74ad70b22c7fcd244f5a55e0b3c33b7b63a733d.png",
+     "sha256": "d8fd834c6020af48f8a71c14a74ad70b22c7fcd244f5a55e0b3c33b7b63a733d",
+     "description": "촬영 각도 3/5. 물체를 화면에 두고 카메라를 조금 올려 주세요.",
+     "guidance": {
+      "views": 3,
+      "ready": false
+     }
+    },
+    {
+     "path": "17b1b5462466feeb659e4b0213965530da99f29eefa402ea3101b09cab1bde22.png",
+     "sha256": "17b1b5462466feeb659e4b0213965530da99f29eefa402ea3101b09cab1bde22",
+     "description": "촬영 각도 3/5. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 3,
+      "ready": false
+     }
+    },
+    {
+     "path": "d80f79a5489b69d81ccf4f88fd4bb5ec39d21f5c390cd57c8c8c28129fe0d5bb.png",
+     "sha256": "d80f79a5489b69d81ccf4f88fd4bb5ec39d21f5c390cd57c8c8c28129fe0d5bb",
+     "description": "촬영 각도 4/5. 물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "9eefc3a83c445d198ad0009bb2924cc99e73731932085cd938062621a0f49056.png",
+     "sha256": "9eefc3a83c445d198ad0009bb2924cc99e73731932085cd938062621a0f49056",
+     "description": "촬영 각도 4/5. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "96d23e6d3a27be93e1acd9b1f17fc93ab623e9934454526982c37ce8d619b6af.png",
+     "sha256": "96d23e6d3a27be93e1acd9b1f17fc93ab623e9934454526982c37ce8d619b6af",
+     "description": "촬영 각도 4/5. 물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+     "guidance": {
+      "views": 4,
+      "ready": false
+     }
+    },
+    {
+     "path": "4c5658e60cd98bf6f6bb6d0aae5c55037ed9b2fa39407eccb73a7978f3ac4345.png",
+     "sha256": "4c5658e60cd98bf6f6bb6d0aae5c55037ed9b2fa39407eccb73a7978f3ac4345",
+     "description": "촬영한 각도 5개. 등록할 수 있습니다. 다른 면을 더 촬영하거나 완료해 주세요.",
+     "guidance": {
+      "views": 5,
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 보관된 수신 원본",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "낮, 같은 캔",
+   "role": "user",
+   "state": "approved",
+   "note": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+   "frames": [
+    {
+     "path": "89c690caf78566a075208e5d3168fb87b4c5fdb2ccfed80986c070effe8f0520.png",
+     "sha256": "89c690caf78566a075208e5d3168fb87b4c5fdb2ccfed80986c070effe8f0520",
+     "description": "오른쪽으로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "a3280fe421a3371c42b282909fdc7745fbedefd792f8046670ba2f6f19d34727.png",
+     "sha256": "a3280fe421a3371c42b282909fdc7745fbedefd792f8046670ba2f6f19d34727",
+     "description": "위로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "f6768942a81e50767fcb90fe5d6ac7d6f46234bd91da942a3956d452a14192c0.png",
+     "sha256": "f6768942a81e50767fcb90fe5d6ac7d6f46234bd91da942a3956d452a14192c0",
+     "description": "등록한 물체의 여러 면을 확인했습니다.",
+     "guidance": {
+      "direction": "none",
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "낮, 여러 물체 사이 같은 캔",
+   "role": "user",
+   "state": "approved",
+   "note": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+   "frames": [
+    {
+     "path": "f718cf8139db29b6a9bf66da2ad68e1f15c40cfa994319f7be13a9d93ce7e9ff.png",
+     "sha256": "f718cf8139db29b6a9bf66da2ad68e1f15c40cfa994319f7be13a9d93ce7e9ff",
+     "description": "오른쪽으로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "49fae0d22182f9d202bb06fc9d9d56c259e7f64bcd7bff997bbae24297c06405.png",
+     "sha256": "49fae0d22182f9d202bb06fc9d9d56c259e7f64bcd7bff997bbae24297c06405",
+     "description": "등록한 물체의 여러 면을 확인했습니다.",
+     "guidance": {
+      "direction": "none",
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "야간 조명, 같은 캔",
+   "role": "user",
+   "state": "approved",
+   "note": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+   "frames": [
+    {
+     "path": "8dd4a68fff894f7061d71d52337727c23359e17a5ad49f4a77853102b02251b0.png",
+     "sha256": "8dd4a68fff894f7061d71d52337727c23359e17a5ad49f4a77853102b02251b0",
+     "description": "오른쪽으로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "b89068433c13af9b3e61cc23d99f8db50f91407bee8f7445dcf9e793217b384b.png",
+     "sha256": "b89068433c13af9b3e61cc23d99f8db50f91407bee8f7445dcf9e793217b384b",
+     "description": "위로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "ac7ada655d70456c6cd604966dace946bf276aa0dbd4b4857ba4828751805b08.png",
+     "sha256": "ac7ada655d70456c6cd604966dace946bf276aa0dbd4b4857ba4828751805b08",
+     "description": "오른쪽으로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "ecc6cd0e2fc487099150af3395a1ebb33208f1ffa410147a080196232bb56129.png",
+     "sha256": "ecc6cd0e2fc487099150af3395a1ebb33208f1ffa410147a080196232bb56129",
+     "description": "등록한 물체의 여러 면을 확인했습니다.",
+     "guidance": {
+      "direction": "none",
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "야간 조명, 여러 물체 사이 같은 캔",
+   "role": "user",
+   "state": "approved",
+   "note": "물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.",
+   "frames": [
+    {
+     "path": "6fd3da325ba6ab682e77b8566b6a32fe5134f3ea0dd49ec0c3fb7689a81f5774.png",
+     "sha256": "6fd3da325ba6ab682e77b8566b6a32fe5134f3ea0dd49ec0c3fb7689a81f5774",
+     "description": "오른쪽으로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "d124f4bbca9d88a95789a05e4f269175e1d9177f78efa184af3d85e91fb3014b.png",
+     "sha256": "d124f4bbca9d88a95789a05e4f269175e1d9177f78efa184af3d85e91fb3014b",
+     "description": "위로 움직여 모서리와 옆면을 함께 담아 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "a0a2ef832148cb5b615fd913453f2cdbacaf89524f12154081c1a9f702cce658.png",
+     "sha256": "a0a2ef832148cb5b615fd913453f2cdbacaf89524f12154081c1a9f702cce658",
+     "description": "등록한 물체의 여러 면을 확인했습니다.",
+     "guidance": {
+      "direction": "none",
+      "ready": true
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "다른 물체",
+   "role": "user",
+   "state": "rejected",
+   "note": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+   "frames": [
+    {
+     "path": "586f64bc0ce45ec004974165b0dfcefeac9b996fabdfe8d2ecae32f79d28210f.png",
+     "sha256": "586f64bc0ce45ec004974165b0dfcefeac9b996fabdfe8d2ecae32f79d28210f",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "a39ad3bbb0ae6a0c81289449682dc06be56793d7ea0c1bfcd62079847715947c.png",
+     "sha256": "a39ad3bbb0ae6a0c81289449682dc06be56793d7ea0c1bfcd62079847715947c",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 위로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "c9741c46d7adfb3c4bdacfb06ac3f32865887171f30be05f50fbd5d2713736bd.png",
+     "sha256": "c9741c46d7adfb3c4bdacfb06ac3f32865887171f30be05f50fbd5d2713736bd",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "773b4d12dbd33bd4c4cd23f318f6c5f3dd7ab7d219b4aec887c8b53e4ea573a5.png",
+     "sha256": "773b4d12dbd33bd4c4cd23f318f6c5f3dd7ab7d219b4aec887c8b53e4ea573a5",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "2257493648a99aa6e09fd60ee41d081d94cf7e90b33d8e1a19076b40f3be5471.png",
+     "sha256": "2257493648a99aa6e09fd60ee41d081d94cf7e90b33d8e1a19076b40f3be5471",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "주변 물체가 있는 다른 물체",
+   "role": "user",
+   "state": "rejected",
+   "note": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+   "frames": [
+    {
+     "path": "2d8516efbb9df73e40668e3f5314d67cd3b6ebcdb371c5b11085e246d8f415b9.png",
+     "sha256": "2d8516efbb9df73e40668e3f5314d67cd3b6ebcdb371c5b11085e246d8f415b9",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "d67250c0d02dcd168db1b965db7be747eb6c7d1a97378e130b9b7a948039be3d.png",
+     "sha256": "d67250c0d02dcd168db1b965db7be747eb6c7d1a97378e130b9b7a948039be3d",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 위로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "dde8545769b051f99eeb307ebb6d98026df967f83fb214819a3e129675a261f5.png",
+     "sha256": "dde8545769b051f99eeb307ebb6d98026df967f83fb214819a3e129675a261f5",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "484e745da1215228255c83aa936aa0857d5eae5fc498282dd2c50deb1c1b0277.png",
+     "sha256": "484e745da1215228255c83aa936aa0857d5eae5fc498282dd2c50deb1c1b0277",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "4fb6e8aa85edbb0350c41c4a528f916ac33aa639d8ccaebea1a512800fcae422.png",
+     "sha256": "4fb6e8aa85edbb0350c41c4a528f916ac33aa639d8ccaebea1a512800fcae422",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "가운데는 다른 물체, 옆에 등록 캔",
+   "role": "user",
+   "state": "rejected",
+   "note": "여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.",
+   "frames": [
+    {
+     "path": "e6ae0b55f79d408a06a673fe40a21818097a94b045743c45a3107835b2a76813.png",
+     "sha256": "e6ae0b55f79d408a06a673fe40a21818097a94b045743c45a3107835b2a76813",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "94dcfdae2b197e9da1b5bae43bacb08f1eb5248a0ed30f7f45c306485f29f9cc.png",
+     "sha256": "94dcfdae2b197e9da1b5bae43bacb08f1eb5248a0ed30f7f45c306485f29f9cc",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 위로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "up",
+      "ready": false
+     }
+    },
+    {
+     "path": "4e3a3f9e85f8c08e28cf51a9063dc8151cbb8f324ad9b94cc0ef86201a0ccd5a.png",
+     "sha256": "4e3a3f9e85f8c08e28cf51a9063dc8151cbb8f324ad9b94cc0ef86201a0ccd5a",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "0c5dd914291635fa34134f83086f222e9c640ca33cd033671add44e08d0b1e60.png",
+     "sha256": "0c5dd914291635fa34134f83086f222e9c640ca33cd033671add44e08d0b1e60",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    },
+    {
+     "path": "87ef7deae594a1a2789ceccceb1aa3fe1223ea12d7f7a9390c77471b8bc11e1b.png",
+     "sha256": "87ef7deae594a1a2789ceccceb1aa3fe1223ea12d7f7a9390c77471b8bc11e1b",
+     "description": "등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 오른쪽으로 조금 움직여 주세요.",
+     "guidance": {
+      "direction": "right",
+      "ready": false
+     }
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지, 별도로 렌더한 팀원 시점",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "새 방장 등록 (판정 연결 수정)",
+   "role": "host",
+   "state": "registered",
+   "note": "새 방의 미션 1번. 요청 결과 5개 각도에서 찍은 물체를 등록했습니다. 영상 연결 직후부터 서버 상태 확인까지 약 28초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "1967d89df62db74071fb8193036ee691a786650c1a9d74cdbbc9ba8988ac7f1f.png",
+     "sha256": "1967d89df62db74071fb8193036ee691a786650c1a9d74cdbbc9ba8988ac7f1f",
+     "description": "엣지가 보고 있는 물체 영역과 실제 수집 각도",
+     "guidance": {
+      "direction": "down",
+      "reason": "촬영 각도 2/5. 물체를 화면에 두고 카메라를 조금 내려 주세요.",
+      "views": 2
+     }
+    },
+    {
+     "path": "52bf8ccc30a887f08760dd90c41a7889dae9c0577ef649d866ec1c29fb6b5171.png",
+     "sha256": "52bf8ccc30a887f08760dd90c41a7889dae9c0577ef649d866ec1c29fb6b5171",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17.png",
+     "sha256": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17",
+     "description": "서버가 등록 완료를 반환한 뒤 다시 내려받은 실제 기준 사진",
+     "guidance": {}
+    },
+    {
+     "path": "1dbc60b369eee06e78797338b79040122228c3a559c1426f5636a3839011d37a.png",
+     "sha256": "1dbc60b369eee06e78797338b79040122228c3a559c1426f5636a3839011d37a",
+     "description": "등록 직후 방 초대 화면",
+     "guidance": {}
+    },
+    {
+     "path": "bd0ad220820715990b56aa8a9c1b94ffac1553eacb21072b11d01ae75733e1ff.png",
+     "sha256": "bd0ad220820715990b56aa8a9c1b94ffac1553eacb21072b11d01ae75733e1ff",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "같은 캔 독립 촬영 (판정 연결 수정)",
+   "role": "user",
+   "state": "approved",
+   "note": "새 방의 미션 1번. 요청 결과 물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다. 영상 연결 직후부터 서버 상태 확인까지 약 11초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb.png",
+     "sha256": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "1fe7452b2d39afbb15c0c845ca90b17fa1ef34ad736cd40d402e727d85841cb0.png",
+     "sha256": "1fe7452b2d39afbb15c0c845ca90b17fa1ef34ad736cd40d402e727d85841cb0",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "c9ea7a3c73885c49b5806378e776be14e8c3cba609f39a0756a7425740869248.png",
+     "sha256": "c9ea7a3c73885c49b5806378e776be14e8c3cba609f39a0756a7425740869248",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "다른 물체 촬영 (판정 연결 수정)",
+   "role": "user",
+   "state": "rejected",
+   "note": "새 방의 미션 1번. 요청 결과 여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다. 영상 연결 직후부터 서버 상태 확인까지 약 44초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "2891db2a707e78b44a1866c66a72b7bfbaf3259200ecfa962856322a295383eb.png",
+     "sha256": "2891db2a707e78b44a1866c66a72b7bfbaf3259200ecfa962856322a295383eb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "49686b1ed24decd19f0c0ac2dde269f4aec4e8d5aaef16db9b0eaf532fc0caab.png",
+     "sha256": "49686b1ed24decd19f0c0ac2dde269f4aec4e8d5aaef16db9b0eaf532fc0caab",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "3b6f60466b672f185d72217f2e526181ff8654e7472fb7e489e93804b5b5a328.png",
+     "sha256": "3b6f60466b672f185d72217f2e526181ff8654e7472fb7e489e93804b5b5a328",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 신규 팀원의 초대 참여",
+   "role": "user",
+   "state": "client_observation",
+   "note": "Android 에뮬레이터의 팀원 앱에서 새 계정을 만들고 초대 코드를 입력했습니다. 방장이 로컬 웹에서 실제 등록한 캔의 사진을 확인했습니다.",
+   "frames": [
+    {
+     "path": "531d8693159afb2f1e5a5046806cc1e114772f6fcc2e6cb7996822d5f9c52d61.png",
+     "sha256": "531d8693159afb2f1e5a5046806cc1e114772f6fcc2e6cb7996822d5f9c52d61",
+     "description": "초대받은 미션을 열어 서버가 저장한 기준 사진과 방장의 등록 기록을 확인했습니다.",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Windows Android 15 에뮬레이터, 로컬 Django",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 시험 카메라의 최초 구도",
+   "role": "user",
+   "state": "client_observation",
+   "note": "가로 Blender 영상을 세로 에뮬레이터에 처음 투입했을 때 캔이 화면 옆으로 잘렸습니다. 엣지 수신을 확인하고 촬영을 중단했습니다.",
+   "frames": [
+    {
+     "path": "dd78586eb416022b5623da6e38ba266c935695361850e95ad65e730959138eca.png",
+     "sha256": "dd78586eb416022b5623da6e38ba266c935695361850e95ad65e730959138eca",
+     "description": "가상 카메라의 시야가 달라 캔이 가장자리에 잡힌 실제 화면입니다.",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Android 15 에뮬레이터 가상 카메라, WSL 엣지",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "새 방장 등록 (최종 재검증)",
+   "role": "host",
+   "state": "registered",
+   "note": "새 방의 미션 1번. 요청 결과 5개 각도에서 찍은 물체를 등록했습니다. 영상 연결 직후부터 서버 상태 확인까지 약 61초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "4b67d90a91f4443bb57b854c75791fe7fd9bebb931e80de8804fe48815d9f207.png",
+     "sha256": "4b67d90a91f4443bb57b854c75791fe7fd9bebb931e80de8804fe48815d9f207",
+     "description": "엣지가 보고 있는 물체 영역과 실제 수집 각도",
+     "guidance": {
+      "direction": "hold",
+      "reason": "촬영 각도 1/5. 처음 찍은 면의 무늬나 모서리가 다시 보이게 물체를 화면에 맞춰 주세요.",
+      "views": 1
+     }
+    },
+    {
+     "path": "6b40e4688e63fc4e02ec63b66c7c581d947439f75136da1c34feb03b6a7f40b8.png",
+     "sha256": "6b40e4688e63fc4e02ec63b66c7c581d947439f75136da1c34feb03b6a7f40b8",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17.png",
+     "sha256": "922ca6cc778d47e7429960d379d34625effaeb06b6ae54303b7e6a39a03a2c17",
+     "description": "서버가 등록 완료를 반환한 뒤 다시 내려받은 실제 기준 사진",
+     "guidance": {}
+    },
+    {
+     "path": "b2dbf9c6002ce0c25e952603a218ab580e70c9693511c24989952f221340116f.png",
+     "sha256": "b2dbf9c6002ce0c25e952603a218ab580e70c9693511c24989952f221340116f",
+     "description": "등록 직후 방 초대 화면",
+     "guidance": {}
+    },
+    {
+     "path": "595b94f8c5c6fef0978b058d4bf033d225d2060042f624513f795d5f43283aa2.png",
+     "sha256": "595b94f8c5c6fef0978b058d4bf033d225d2060042f624513f795d5f43283aa2",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "같은 캔 독립 촬영 (최종 재검증)",
+   "role": "user",
+   "state": "approved",
+   "note": "새 방의 미션 1번. 요청 결과 물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다. 영상 연결 직후부터 서버 상태 확인까지 약 11초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb.png",
+     "sha256": "05efc4f4898acad7f04c1e124dbe7b9ccd21ea9b697a2274341e374aa02dfddb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "9b1c3037b3a1613e55c8f5549ef8ba7b482d6c24b651c6dd29b6e39413edda68.png",
+     "sha256": "9b1c3037b3a1613e55c8f5549ef8ba7b482d6c24b651c6dd29b6e39413edda68",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "2391249f78e4ab6941d83d4f8d41d22f9f88a52e9fdfe16216c3398bae6a47ba.png",
+     "sha256": "2391249f78e4ab6941d83d4f8d41d22f9f88a52e9fdfe16216c3398bae6a47ba",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "다른 물체 촬영 (최종 재검증)",
+   "role": "user",
+   "state": "rejected",
+   "note": "새 방의 미션 1번. 요청 결과 여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다. 영상 연결 직후부터 서버 상태 확인까지 약 39초. 방장과 팀원 영상은 서로 다른 렌더 프레임입니다.",
+   "frames": [
+    {
+     "path": "2891db2a707e78b44a1866c66a72b7bfbaf3259200ecfa962856322a295383eb.png",
+     "sha256": "2891db2a707e78b44a1866c66a72b7bfbaf3259200ecfa962856322a295383eb",
+     "description": "방장이 새로 등록한 사진과 팀원이 참여한 미션",
+     "guidance": {}
+    },
+    {
+     "path": "49686b1ed24decd19f0c0ac2dde269f4aec4e8d5aaef16db9b0eaf532fc0caab.png",
+     "sha256": "49686b1ed24decd19f0c0ac2dde269f4aec4e8d5aaef16db9b0eaf532fc0caab",
+     "description": "서버에 요청하기 직전 촬영 화면",
+     "guidance": {}
+    },
+    {
+     "path": "e844cc6f5fa78a6634a2f7b9f16a68394d665055ea04039f06730074956bbba7.png",
+     "sha256": "e844cc6f5fa78a6634a2f7b9f16a68394d665055ea04039f06730074956bbba7",
+     "description": "서버에 저장된 이번 시도의 판정 상세",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "WSL 엣지와 Django, PC 웹 가상 카메라",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 세로 입력 인증 시간 만료",
+   "role": "user",
+   "state": "retry",
+   "note": "세로 시험 영상을 넣은 팀원 앱에서 제한 시간 안에 판정에 필요한 시점을 모으지 못했습니다.",
+   "frames": [
+    {
+     "path": "f33b7e39e17e83cdd622f9fe0bdb345b9995abfd8c962f467473284b2fccc50d.png",
+     "sha256": "f33b7e39e17e83cdd622f9fe0bdb345b9995abfd8c962f467473284b2fccc50d",
+     "description": "인증을 진행하던 중의 카메라 화면",
+     "guidance": {}
+    },
+    {
+     "path": "218389dae9a141cf2fb4b9bf4a3a6c3a48a3a51b7a933cddeeab8b7c628d9f18.png",
+     "sha256": "218389dae9a141cf2fb4b9bf4a3a6c3a48a3a51b7a933cddeeab8b7c628d9f18",
+     "description": "시간 만료 후 추가 촬영이 필요하다고 표시된 결과",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Android 15 에뮬레이터 가상 카메라, WSL 엣지",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 방장 앱의 새 물체 등록",
+   "role": "host",
+   "state": "registered",
+   "note": "새 방과 미션을 Android 앱에서 만들고 캔이 화면 안에 들어오게 가상 카메라를 맞췄습니다. 앱에서 등록을 눌러 서버가 6개 각도를 저장하고 기준 사진을 반환하는 것을 확인했습니다.",
+   "frames": [
+    {
+     "path": "6152f6541eb1b15abf56feeed4d8a6ef1daacd533e792d9dcfdb191b1ee53c34.png",
+     "sha256": "6152f6541eb1b15abf56feeed4d8a6ef1daacd533e792d9dcfdb191b1ee53c34",
+     "description": "새로 만든 미션의 촬영 시작 화면",
+     "guidance": {}
+    },
+    {
+     "path": "e820f48caa1401eb32b5c42ab62a03e8d6f7405ef152acf7a4c8653ab1b891d1.png",
+     "sha256": "e820f48caa1401eb32b5c42ab62a03e8d6f7405ef152acf7a4c8653ab1b891d1",
+     "description": "촬영 중 서버가 전달한 각도 수",
+     "guidance": {}
+    },
+    {
+     "path": "8136e5e8d0005740818d5d8885b8931b21267ff22c84bb6ef2146d98a66259be.png",
+     "sha256": "8136e5e8d0005740818d5d8885b8931b21267ff22c84bb6ef2146d98a66259be",
+     "description": "물체 등록을 요청한 화면",
+     "guidance": {}
+    },
+    {
+     "path": "53f4e8823b41982ef560bf7b6521c24070bbc058d8bf91f621cecb89bf2a6cfd.png",
+     "sha256": "53f4e8823b41982ef560bf7b6521c24070bbc058d8bf91f621cecb89bf2a6cfd",
+     "description": "서버에 등록된 6개 각도와 기준 사진",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Android 15 에뮬레이터 가상 카메라, WSL 엣지와 Django",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 팀원 앱에서 웹 방장의 등록 결과 조회",
+   "role": "user",
+   "state": "client_observation",
+   "note": "별도 시험에서 웹 방장이 만든 ‘5671 책상 위 캔’ 미션에 Android 팀원이 참여했습니다. 서버에 저장된 기준 사진과 방장 기록이 보이는지 확인했습니다.",
+   "frames": [
+    {
+     "path": "1f6d8c8664a13d23707f3489ea808d803bfb595dd75cd53473eb58468eb10248.png",
+     "sha256": "1f6d8c8664a13d23707f3489ea808d803bfb595dd75cd53473eb58468eb10248",
+     "description": "초대 코드로 참여한 뒤 표시된 방장의 목표 사진",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Android 15 에뮬레이터, 로컬 Django",
+   "group": "새 물체 등록과 인증 연결 검증"
+  },
+  {
+   "name": "Android 팀원 앱의 새 물체 인증",
+   "role": "user",
+   "state": "approved",
+   "note": "팀원이 앱에서 AndroidCan5671 미션에 참여해 방장이 저장한 사진을 보고 별도 시점으로 촬영했습니다. 서버의 등록 5번과 승인 6번이 같은 목표 물체 2번을 가리키고 완료 기록 한 건이 생겼습니다.",
+   "frames": [
+    {
+     "path": "b9152e5985bf91f5c621ae72ee16631e3dd07f8d38f16f8c22a500b5ebd35118.png",
+     "sha256": "b9152e5985bf91f5c621ae72ee16631e3dd07f8d38f16f8c22a500b5ebd35118",
+     "description": "별도 팀원 계정으로 초대받은 미션의 목표 사진 조회",
+     "guidance": {}
+    },
+    {
+     "path": "2bfcf6bbc8441cc7e3ca73a67197ccf24383818ee6a745f4f6c2033aefc69e42.png",
+     "sha256": "2bfcf6bbc8441cc7e3ca73a67197ccf24383818ee6a745f4f6c2033aefc69e42",
+     "description": "팀원 앱의 촬영 중 안내",
+     "guidance": {}
+    },
+    {
+     "path": "bb964d291fbca4add2f4ea961d017eb003393e7c55dbd64976f4702cfb5afdf1.png",
+     "sha256": "bb964d291fbca4add2f4ea961d017eb003393e7c55dbd64976f4702cfb5afdf1",
+     "description": "팀원 앱에서 인증을 요청한 실제 화면",
+     "guidance": {}
+    },
+    {
+     "path": "0e639adcb85c7215d319c886810df0721ea353e9641297923e66785c8ff26a2f.png",
+     "sha256": "0e639adcb85c7215d319c886810df0721ea353e9641297923e66785c8ff26a2f",
+     "description": "서버가 등록한 같은 물체로 판정하고 기록한 인증 결과",
+     "guidance": {}
+    }
+   ],
+   "object": "CokeCan",
+   "environment": "Android 15 에뮬레이터 가상 카메라, WSL 엣지와 Django",
+   "group": "새 물체 등록과 인증 연결 검증"
+  }
+ ]
+}
