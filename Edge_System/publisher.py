@@ -11,13 +11,15 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import UUID
 
-from capture import Outcome
+from capture import MAX_ARTIFACT_SIZE, Outcome
 from server import ApiError
 
 
 log = logging.getLogger(__name__)
 MAX_QUEUED_AGE = 900
-MAX_RECORD_SIZE = 3_000_000
+# The service accepts a 2 MB JPEG alongside the target. The outbox stores both
+# as base64 plus the result envelope (8 KB of metrics and a 500-character reason).
+MAX_RECORD_SIZE = 4 * ((2_000_000 + 2) // 3 + (MAX_ARTIFACT_SIZE + 2) // 3) + 16_384
 
 
 class Publisher:
@@ -95,7 +97,13 @@ class Publisher:
                     base64.b64decode(record["target"], validate=True) or None,
                     record.get("metrics", {}),
                 )
-            except (OSError, ValueError, TypeError, KeyError, binascii.Error) as error:
+            except FileNotFoundError:
+                self.retries.pop(path.stem, None)
+                continue
+            except OSError as error:
+                log.warning("Could not read queued capture %s (%s)", path.name, type(error).__name__)
+                continue
+            except (ValueError, TypeError, KeyError, binascii.Error) as error:
                 log.warning("Ignoring unreadable outbox entry %s (%s)", path.name, type(error).__name__)
                 self.retries.pop(path.stem, None)
                 path.unlink(missing_ok=True)

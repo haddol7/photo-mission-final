@@ -222,7 +222,7 @@ class CaptureConnection:
                     gray = frame.reformat(width=64, height=48, format="gray").to_ndarray()
                     high = np.percentile(gray[12:36, 16:48], 90)
                     reason = ("화면 중앙이 어둡습니다. 물체에 빛이 닿도록 해 주세요." if high < 45
-                              else "영상이 도착했습니다. 물체를 중앙에 두고 첫 안내를 기다려 주세요.")
+                              else "카메라가 연결됐습니다. 물체가 보이도록 잠시 멈춰 주세요.")
                     self.framing_sent = self.send(dict(type="framing", session_id=self.session_id,
                                                        source_frame_id=self.frame_count, reason=reason))
                 if self.frame_count == 1:
@@ -241,9 +241,8 @@ class CaptureConnection:
         if (guide, scale) == self.last_guide and now - self.last_guidance < 1.0:
             return
         reason = guide.reason
-        if self.purpose == 'register' and guide.direction in ('right','left','up','down') and not guide.ready:
-            reason += (" 한 번에 짧은 거리만 움직여 주세요." if scale < 1.
-                       else " 같은 면이 반복됩니다. 이번에는 이동 폭을 조금 늘려 주세요.")
+        if self.purpose == 'register' and guide.direction in ('right','left','up','down') and not guide.ready and scale >= 1.:
+            reason += " 이번에는 조금 더 멀리 움직여 주세요."
         self.seq += 1
         if self.send({
             "type": "guide",

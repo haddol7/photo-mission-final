@@ -59,7 +59,7 @@ class ViewpointGuidance:
                     self.weak_start = timestamp
                 elif timestamp - self.weak_start >= .35:
                     direction = 'right' if timestamp - self.weak_start < 1.2 else 'up'
-                    return Guide(direction, f'무늬가 보이는 면을 찾도록 대상을 가운데 두고 {self.directions[direction]} 조금 이동해 주세요.')
+                    return Guide(direction, f'물체의 무늬가 보이도록 {self.directions[direction]} 조금 움직여 주세요.')
             else:
                 self.weak_start = None
             return guide
@@ -111,8 +111,8 @@ class ViewpointGuidance:
         self.last_plane_fraction = plane_fraction
         direction = self.directions[self.action]
         if not matched:
-            return Guide(self.action, f'등록 무늬를 찾고 있습니다. 대상을 가운데 두고 {direction} 조금 이동해 주세요.')
-        return Guide(self.action, f'깊이 차이가 더 필요합니다. {direction} 이동해 모서리와 다른 면을 함께 담아 주세요.')
+            return Guide(self.action, f'등록한 무늬를 찾는 중입니다. 물체를 화면에 두고 {direction} 조금 움직여 주세요.')
+        return Guide(self.action, f'{direction} 움직여 모서리와 옆면을 함께 담아 주세요.')
 
 
 class FusionVerification:

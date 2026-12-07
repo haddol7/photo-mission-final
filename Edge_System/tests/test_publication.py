@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from capture import Outcome
+from capture import MAX_ARTIFACT_SIZE, Outcome
 from publisher import Publisher
 from server import ApiError, MissionAPI
 
@@ -28,6 +28,33 @@ class ClosedCaptureService:
 
 
 class PublisherTests(unittest.IsolatedAsyncioTestCase):
+    async def test_large_registration_can_be_restored_after_a_temporary_outage(self):
+        api = IntermittentService()
+        session_id = str(uuid4())
+        evidence = Outcome("registered", "등록", image=b"i" * 2_000_000, target=b"t" * MAX_ARTIFACT_SIZE)
+        with tempfile.TemporaryDirectory() as location:
+            with self.assertRaises(ApiError):
+                await Publisher(api, location).publish(session_id, evidence)
+            await Publisher(api, location).retry_one({})
+            self.assertEqual(len(api.calls), 2)
+            restored_id, restored = api.calls[-1]
+            self.assertEqual(restored_id, session_id)
+            self.assertTrue(restored.image == evidence.image and restored.target == evidence.target)
+            self.assertEqual(list(Path(location).iterdir()), [])
+
+    async def test_temporary_file_access_error_keeps_unsent_result(self):
+        api = IntermittentService()
+        session_id = str(uuid4())
+        with tempfile.TemporaryDirectory() as location:
+            with self.assertRaises(ApiError):
+                await Publisher(api, location).publish(session_id, Outcome("registered", "등록"))
+            publisher = Publisher(api, location)
+            with patch.object(Path, "read_text", side_effect=PermissionError):
+                await publisher.retry_one({})
+            self.assertTrue((Path(location) / f"{session_id}.json").exists())
+            await publisher.retry_one({})
+            self.assertEqual(len(api.calls), 2)
+
     async def test_retry_persists_same_id_result_through_worker_restart(self):
         api = IntermittentService()
         session_id = str(uuid4())

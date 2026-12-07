@@ -233,20 +233,20 @@ class ObjectVerification:
         self.frames.append((frame,signature))
         self.frames = self.frames[-9:]
         return Guide('none' if self.ready else self.direction,
-                     '대상과 여러 시점의 기하를 확인했습니다.' if self.ready else '물체를 유지하며 조금 옆으로 이동해 주세요.',self.ready)
+                     '등록한 물체의 여러 면을 확인했습니다.' if self.ready else '물체를 화면에 두고 옆으로 조금 움직여 주세요.',self.ready)
 
     def finish(self):
         Outcome = self.Outcome
         if self.ready:
-            status,reason = 'approved','배경을 제외한 대상 특징과 비평면 시점 변화를 확인했습니다.'
+            status,reason = 'approved','물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.'
         elif self.currently_matched and len(self.frames)>=2 and self.distinct:
-            status,reason = 'review','대상은 일치하지만 실물과 평면 재촬영을 구분할 시점 증거가 부족합니다.'
+            status,reason = 'review','물체의 무늬는 일치합니다. 이 영상만으로 실물인지 확인하기 어려워 방장의 확인이 필요합니다.'
         elif self.currently_matched:
-            status,reason = 'retry','물체를 유지하며 서로 다른 시점을 추가로 촬영해 주세요.'
+            status,reason = 'retry','물체를 화면에 두고 옆으로 움직여 다른 면도 찍어 주세요.'
         elif self.misses>=3:
             status,reason = 'rejected','여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.'
         else:
-            status,reason = 'retry','대상의 선명한 서로 다른 시점을 추가로 촬영해 주세요.'
+            status,reason = 'retry','물체의 무늬가 선명하게 보이도록 두세 각도에서 다시 찍어 주세요.'
         evidence = self.best[1] if self.best and self.currently_matched else self.latest
         return Outcome(status,reason,evidence,metrics={
             'algorithm':'rootsift-object-multiview-v3','background_excluded':True,

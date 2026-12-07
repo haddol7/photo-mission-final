@@ -427,7 +427,8 @@ class ClassicalRegistration:
         count = len(self.views)
         text = reason or MESSAGES[self.direction]
         ready = ready or self.ready_target is not None
-        progress = f"물체 관측 {count}/{self.REQUIRED_VIEWS}개 확보"
+        progress = (f"촬영 각도 {count}/{self.REQUIRED_VIEWS}"
+                    if count < self.REQUIRED_VIEWS else f"촬영한 각도 {count}개")
         return Guide("none" if ready else direction or self.direction,
                      f"{progress}. {text}", ready,
                      count, self.REQUIRED_VIEWS)
@@ -621,15 +622,15 @@ class ClassicalRegistration:
                 for i, one in enumerate(self.views) for other in self.views[i + 1:])
             self.ready_target = Target(self.views.copy(), has_depth, self.colors.copy(), 4,
                                        self.masks.copy(), self.reference_images.copy())
-            return self.guide("여러 시점에서 같은 표면을 확인했습니다. 등록할 수 있습니다.", True)
+            return self.guide("등록할 준비가 됐습니다. 촬영을 마쳐 주세요.", True)
         self.direction = self.next_direction()
         return self.guide()
 
     def observe(self, image, timestamp):
         if len(self.views) >= MAX_REFERENCE_VIEWS and not self.requires_close_detail:
             if self.ready_target is not None:
-                return self.guide("등록 자료를 충분히 확보했습니다.", True)
-            return self.guide("관측 변화가 부족합니다. 대상을 다시 선택하고 촬영 방향을 더 바꿔 주세요.", direction="hold")
+                return self.guide("등록할 준비가 됐습니다. 촬영을 마쳐 주세요.", True)
+            return self.guide("비슷한 면만 보입니다. 물체를 다시 선택하고 다른 면도 찍어 주세요.", direction="hold")
         segmentation = self.segment(image, self.region, prior=self.segmentation)
         if segmentation.bbox is None or segmentation.confidence <= 0:
             direction = "closer" if self.requires_close_detail else "hold"
@@ -699,9 +700,9 @@ class ClassicalRegistration:
 
     def finish(self):
         if self.ready_target is None:
-            return Outcome("retry", f"서로 다른 물체 관측 {len(self.views)}/{self.REQUIRED_VIEWS}개를 확보했습니다. 추가 촬영이 필요합니다.")
+            return Outcome("retry", f"촬영한 각도 {len(self.views)}개. 같은 물체의 다른 면도 보이게 다시 찍어 주세요.")
         return Outcome(
-            "registered", f"{len(self.ready_target.views)}개 시점의 기준 특징을 등록했습니다.", self.image, self.ready_target.encode(),
+            "registered", f"{len(self.ready_target.views)}개 각도에서 찍은 물체를 등록했습니다.", self.image, self.ready_target.encode(),
             {
                 "algorithm": "rootsift-native-multiview-v4",
                 "views": len(self.ready_target.views),
