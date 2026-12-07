@@ -21,6 +21,10 @@ import org.junit.Test;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 /** Optional end-to-end test against a disposable WSL database, real Edge and an emulator camera fixture. */
@@ -29,11 +33,17 @@ public class LiveCandidateTest {
     private final UiAutomation ui = device.getUiAutomation();
 
     private AccessibilityNodeInfo find(AccessibilityNodeInfo node, Pattern text) {
+        return find(node, item -> {
+            CharSequence label = item.getText() == null ? item.getContentDescription() : item.getText();
+            return label != null && text.matcher(label).matches() && item.isEnabled();
+        });
+    }
+
+    private AccessibilityNodeInfo find(AccessibilityNodeInfo node, Predicate<AccessibilityNodeInfo> matches) {
         if (node == null) return null;
-        CharSequence label = node.getText() == null ? node.getContentDescription() : node.getText();
-        if (label != null && text.matcher(label).matches() && node.isEnabled()) return node;
+        if (matches.test(node)) return node;
         for (int i = 0; i < node.getChildCount(); i++) {
-            AccessibilityNodeInfo child = find(node.getChild(i), text);
+            AccessibilityNodeInfo child = find(node.getChild(i), matches);
             if (child != null) return child;
         }
         return null;
@@ -49,6 +59,16 @@ public class LiveCandidateTest {
         throw new AssertionError("Missing live UI: " + text);
     }
 
+    private AccessibilityNodeInfo awaitWidget(Predicate<AccessibilityNodeInfo> matches, String description) {
+        long end = SystemClock.elapsedRealtime() + 8000L;
+        do {
+            AccessibilityNodeInfo widget = find(ui.getRootInActiveWindow(), matches);
+            if (widget != null) return widget;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < end);
+        throw new AssertionError(description);
+    }
+
     private void click(AccessibilityNodeInfo node) {
         while (node != null && !node.isClickable()) node = node.getParent();
         assertNotNull(node);
@@ -56,13 +76,166 @@ public class LiveCandidateTest {
     }
     private void click(String label) { click(await(Pattern.compile(Pattern.quote(label)), 30)); }
 
+    private void fillFirstField(String text) {
+        AccessibilityNodeInfo input = awaitWidget(AccessibilityNodeInfo::isEditable, "Editable field");
+        Bundle value = new Bundle();
+        value.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
+        assertTrue(input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, value));
+    }
+
+    private void clickButton(String label) {
+        AccessibilityNodeInfo button = awaitWidget(node -> node.isClickable() && node.isEnabled()
+                && label.contentEquals(node.getText() == null ? "" : node.getText()), label);
+        click(button);
+    }
+
     private void snapshot(String label) throws Exception {
+        ui.waitForIdle(250, 3000);
         Bitmap bitmap = ui.takeScreenshot();
         assertNotNull(bitmap);
         File path = new File(device.getTargetContext().getExternalFilesDir(null), label + ".png");
         try (FileOutputStream file = new FileOutputStream(path)) {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, file));
         } finally { bitmap.recycle(); }
+    }
+
+    @Test public void createOrJoinRoomThroughItsNativeScreens() throws Exception {
+        Bundle args = InstrumentationRegistry.getArguments();
+        assumeTrue("Requires a disposable local server", "yes".equals(args.getString("localRoomLab")));
+        Context context = device.getTargetContext();
+        boolean isHost = context.getPackageName().endsWith(".host");
+        String endpoint = LoginStore.USB_ENDPOINT;
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        String username = "room_lab_" + suffix;
+        MissionApi accounts = new MissionApi(endpoint, "");
+        String token = accounts.post("auth/register/", MainActivity.object("username", username,
+                "password", UUID.randomUUID().toString())).getString("token");
+        MissionApi api = new MissionApi(endpoint, token);
+        LoginStore login = new LoginStore(context);
+        String priorEndpoint = login.endpoint(), priorUser = login.username(), priorToken = login.token();
+        login.save(endpoint, username, token);
+        MainActivity activity = (MainActivity) device.startActivitySync(new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        String roomName = "캠퍼스 물건 찾기";
+        try {
+            await(Pattern.compile("내 미션방"), 15);
+            if (isHost) {
+                click("방 만들기");
+                clickButton("만들기");
+                fillFirstField(roomName);
+                clickButton("만들기");
+                await(Pattern.compile("팀원 초대"), 8);
+                JSONObject room = api.list("rooms/").getJSONObject(0);
+                assertEquals("game", room.getString("kind"));
+                assertEquals(roomName, room.getString("name"));
+                click("미션 만들기");
+                fillFirstField("도서관 앞 표지판");
+                clickButton("미션 만들기");
+                await(Pattern.compile("목표 촬영하기"), 8);
+                snapshot("host-target");
+                click("목표 촬영하기");
+                await(Pattern.compile("물체 전체"), 8);
+                device.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+                click("뒤로");
+                await(Pattern.compile("도서관 앞 표지판"), 8);
+                click("팀원 초대");
+                await(Pattern.compile("(?s).*" + room.getString("invite_code") + ".*"), 8);
+                snapshot("host-invite");
+                click("코드 복사");
+                JSONObject mission = api.list("rooms/" + room.getLong("id") + "/missions/").getJSONObject(0);
+                assertEquals("draft", mission.getString("status"));
+                verifyCaptureClose(activity, api, mission);
+            } else {
+                String ownerToken = accounts.post("auth/register/", MainActivity.object("username", "owner_" + suffix,
+                        "password", UUID.randomUUID().toString())).getString("token");
+                MissionApi owner = new MissionApi(endpoint, ownerToken);
+                JSONObject room = owner.post("rooms/", MainActivity.object("name", roomName, "kind", "game"));
+                owner.post("rooms/" + room.getLong("id") + "/missions/", MainActivity.object("name", "미공개 목표", "gps_enabled", false));
+                click("초대 코드로 참여");
+                fillFirstField("0000000000");
+                clickButton("참여하기");
+                awaitWidget(node -> node.isEditable() && node.getError() != null, "Rejected invite stays editable with an error");
+                fillFirstField(roomName + " 초대 코드 " + room.getString("invite_code"));
+                clickButton("참여하기");
+                await(Pattern.compile("새로고침"), 8);
+                snapshot("member-wait");
+                click("새로고침");
+                await(Pattern.compile("새로고침"), 8);
+                assertNull(find(ui.getRootInActiveWindow(), Pattern.compile("미공개 목표|팀원 초대|미션 만들기")));
+                assertEquals("participant", api.list("rooms/").getJSONObject(0).getString("role"));
+            }
+        } finally {
+            device.runOnMainSync(activity::finish);
+            login.save(priorEndpoint, priorUser, priorToken);
+        }
+    }
+
+    // The two real server sessions differ only by receipt of a result message on the capture.
+    private void verifyCaptureClose(MainActivity activity, MissionApi api, JSONObject mission) throws Exception {
+        ExecutorService queue = Executors.newSingleThreadExecutor();
+        try {
+            for (boolean receivedResult : new boolean[]{false, true}) {
+                JSONObject offer = MainActivity.object("type", "offer", "sdp", "v=0\r\ns=local fixture\r\n");
+                String id = api.post("missions/" + mission.getLong("id") + "/sessions/",
+                        MainActivity.object("purpose", "register", "offer", offer)).getString("id");
+                String route = "sessions/" + id + "/";
+                String initial = api.get(route).getString("status");
+                device.runOnMainSync(() -> {
+                    CaptureScreen capture = new CaptureScreen(activity, api, queue, mission, true, false,
+                            null, result -> fail("No server result has been stored"), () -> {});
+                    capture.sessionOpened(id);
+                    capture.receive(MainActivity.object("type", "result", "session_id",
+                            receivedResult ? id : UUID.randomUUID().toString()));
+                    assertEquals(receivedResult, capture.awaitingResult());
+                    capture.close();
+                });
+                queue.submit(() -> {}).get(5, TimeUnit.SECONDS);
+                JSONObject state = api.get(route);
+                assertEquals(receivedResult ? initial : "failed", state.getString("status"));
+                if (!receivedResult) assertTrue(state.getString("reason").contains("취소"));
+                if (receivedResult) api.post(route + "cancel/", new JSONObject());
+            }
+        } finally {
+            queue.shutdown();
+        }
+    }
+
+    @Test public void openPublishedMissionFromAnotherClient() throws Exception {
+        Bundle args = InstrumentationRegistry.getArguments();
+        String invite = args.getString("localPublishedInvite", "");
+        Context context = device.getTargetContext();
+        assumeTrue("Requires a registered target in a disposable local room", !invite.isEmpty()
+                && context.getPackageName().endsWith(".member"));
+        String endpoint = LoginStore.USB_ENDPOINT;
+        String username = "viewer_" + UUID.randomUUID().toString().substring(0, 8);
+        String token = new MissionApi(endpoint, "").post("auth/register/", MainActivity.object(
+                "username", username, "password", UUID.randomUUID().toString())).getString("token");
+        MissionApi api = new MissionApi(endpoint, token);
+        LoginStore login = new LoginStore(context);
+        String priorEndpoint = login.endpoint(), priorUser = login.username(), priorToken = login.token();
+        login.save(endpoint, username, token);
+        ui.grantRuntimePermission(context.getPackageName(), Manifest.permission.CAMERA);
+        MainActivity activity = (MainActivity) device.startActivitySync(new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            click("초대 코드로 참여");
+            fillFirstField(invite);
+            clickButton("참여하기");
+            await(Pattern.compile("참여 현황"), 10);
+            JSONObject room = api.list("rooms/").getJSONObject(0);
+            JSONObject mission = api.list("rooms/" + room.getLong("id") + "/missions/").getJSONObject(0);
+            assertEquals("active", mission.getString("status"));
+            assertNotNull(api.image(mission.getString("reference_image_url")));
+            click(mission.getString("name"));
+            await(Pattern.compile("방장이 등록한 목표 사진"), 10);
+            snapshot("member-active");
+            click("미션 촬영하기");
+            await(Pattern.compile("목표 사진 보기"), 10);
+            snapshot("member-camera");
+            click("닫기");
+            await(Pattern.compile("미션 촬영하기"), 10);
+        } finally {
+            device.runOnMainSync(activity::finish);
+            login.save(priorEndpoint, priorUser, priorToken);
+        }
     }
 
     @Test public void selectRealEdgeCandidateAndReturnToCenter() throws Exception {

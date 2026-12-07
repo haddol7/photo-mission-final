@@ -44,7 +44,7 @@ final class CaptureScreen implements AutoCloseable {
     private final Runnable expireGuide = this::clearGuide;
     private final Runnable connectTimeout = () -> failed("영상 분석 장치에 연결하지 못했습니다. 연결 설정을 확인해 주세요.");
     private final Runnable captureTimeout = () -> failed("촬영 시간이 지났습니다. 같은 미션에서 다시 촬영해 주세요.");
-    private final Runnable storeTimeout = () -> failed("저장 확인이 지연됩니다. 미션의 인증 내역을 먼저 확인해 주세요.");
+    private final Runnable storeTimeout = this::unconfirmed;
 
     CaptureScreen(MainActivity activity, MissionApi api, Executor network, JSONObject mission, boolean registering, boolean closeup,
                   Location location, Consumer<JSONObject> complete, Runnable back) {
@@ -103,7 +103,7 @@ final class CaptureScreen implements AutoCloseable {
 
         @Override public void connected() {
             main.post(() -> {
-                if (closed) return;
+                if (closed || settling) return;
                 connected = true;
                 main.removeCallbacks(connectTimeout);
                 main.removeCallbacks(captureTimeout);
@@ -113,7 +113,8 @@ final class CaptureScreen implements AutoCloseable {
                         ? (closeup ? "볼트나 접합부처럼 구별되는 부분을 가까이에서 담아 주세요."
                                    : "목표 물체의 전체 모습을 사각형 안에 맞춰 주세요.")
                         : "등록 사진과 같은 부분을 사각형 안에 맞춰 주세요.");
-                finish.setEnabled(ready);
+                finish.setEnabled(targets.capturing() && (ready || !registering));
+                if (!registering && !ready) finish.setText("현재 장면으로 판정 요청");
             });
         }
 
@@ -124,7 +125,11 @@ final class CaptureScreen implements AutoCloseable {
         }
 
         @Override public void message(JSONObject message) { main.post(() -> receive(message)); }
-        @Override public void failed(String message) { main.post(() -> CaptureScreen.this.failed(message)); }
+        @Override public void failed(String message) { main.post(() -> {
+            if (closed) return;
+            if (settling) status.setText("촬영을 보냈어요. 서버에서 결과를 확인하고 있어요.");
+            else CaptureScreen.this.failed(message);
+        }); }
     };
 
     private void registerOffer(String sdp) {
@@ -145,18 +150,17 @@ final class CaptureScreen implements AutoCloseable {
                 JSONObject response = api.post(route, body);
                 String id = response.getString("id");
                 if (closed) cancelNow(id);
-                else main.post(() -> {
-                    if (closed) {
-                        cancel(id);
-                        return;
-                    }
-                    session = id;
-                    main.postDelayed(this::poll, POLL_MS);
-                });
+                else main.post(() -> sessionOpened(id));
             } catch (Exception e) {
                 main.post(() -> failed(MainActivity.errorMessage(e)));
             }
         });
+    }
+
+    void sessionOpened(String id) {
+        if (closed) { cancel(id); return; }
+        session = id;
+        main.postDelayed(this::poll, POLL_MS);
     }
 
     private void poll() {
@@ -171,7 +175,8 @@ final class CaptureScreen implements AutoCloseable {
                     if (closed) return;
                     if (e instanceof MissionApi.RequestException
                             && ((MissionApi.RequestException) e).status < 500) {
-                        failed(MainActivity.errorMessage(e));
+                        if (settling) unconfirmed();
+                        else failed(MainActivity.errorMessage(e));
                     } else {
                         status.setText("서버 연결을 다시 확인하고 있습니다.");
                         main.postDelayed(this::poll, POLL_MS);
@@ -200,35 +205,28 @@ final class CaptureScreen implements AutoCloseable {
         }
     }
 
-    private void receive(JSONObject message) {
+    void receive(JSONObject message) {
         if (closed) return;
         String type = message.optString("type");
+        String sourceSession = message.optString("session_id");
+        if (session.isEmpty() || !session.equals(sourceSession)) return;
         if ("result".equals(type)) {
-            main.removeCallbacks(expireGuide);
-            main.removeCallbacks(captureTimeout);
-            main.removeCallbacks(storeTimeout);
-            main.postDelayed(storeTimeout, TIMEOUT_MS);
+            awaitStore();
             status.setText("서버 저장 결과를 확인하고 있습니다.");
-            settling = true;
-            targets.lock();
-            finish.setEnabled(false);
-            preview.overlay.direction("");
             return;
         }
-        String sourceSession = message.optString("session_id");
         if ("candidates".equals(type)) {
-            if (!settling && !session.isEmpty() && session.equals(sourceSession)) targets.receive(message);
+            if (!settling) targets.receive(message);
             return;
         }
         if ("framing".equals(type)) {
-            if (!settling && targets.capturing() && guideSeq <= 0 && session.equals(sourceSession)) {
+            if (!settling && targets.capturing() && guideSeq <= 0) {
                 status.setText(message.optString("reason"));
             }
             return;
         }
         long current = message.optLong("seq", -1);
-        if (!"guide".equals(type) || settling || current <= guideSeq
-                || (!sourceSession.isEmpty() && !sourceSession.equals(session))) return;
+        if (!"guide".equals(type) || settling || current <= guideSeq) return;
         guideSeq = current;
         if (!targets.capturing()) return;
         ready = message.optBoolean("ready");
@@ -247,7 +245,8 @@ final class CaptureScreen implements AutoCloseable {
         main.removeCallbacks(expireGuide);
         ready = false;
         preview.overlay.direction("");
-        finish.setEnabled(false);
+        finish.setText(registering ? "등록 완료" : "현재 장면으로 판정 요청");
+        finish.setEnabled(!registering && connected && targets.capturing() && !settling);
     }
 
     private void clearGuide() {
@@ -283,6 +282,12 @@ final class CaptureScreen implements AutoCloseable {
             status.setText("Edge 연결을 확인해 주세요.");
             return;
         }
+        awaitStore();
+        status.setText("분석 결과를 저장하고 있습니다.");
+    }
+
+    private void awaitStore() {
+        if (settling) return;
         settling = true;
         targets.lock();
         main.removeCallbacks(captureTimeout);
@@ -290,7 +295,6 @@ final class CaptureScreen implements AutoCloseable {
         main.removeCallbacks(expireGuide);
         finish.setEnabled(false);
         preview.overlay.direction("");
-        status.setText("분석 결과를 저장하고 있습니다.");
     }
 
     private void failed(String reason) {
@@ -300,13 +304,21 @@ final class CaptureScreen implements AutoCloseable {
         complete.accept(failure);
     }
 
+    boolean awaitingResult() { return settling && !stored; }
+
+    private void unconfirmed() {
+        if (closed) return;
+        complete.accept(MainActivity.object("status", "unconfirmed", "reason",
+                "촬영 요청은 보냈지만 아직 결과를 확인할 수 없어요. 잠시 뒤 미션 목록을 다시 확인하세요."));
+    }
+
     @Override public void close() {
         if (closed) return;
         closed = true;
         targets.lock();
         main.removeCallbacksAndMessages(null);
         camera.close();
-        if (!stored && !session.isEmpty()) cancel(session);
+        if (!settling && !stored && !session.isEmpty()) cancel(session);
     }
 
     private void cancel(String id) {

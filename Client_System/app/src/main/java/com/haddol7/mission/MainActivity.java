@@ -3,6 +3,9 @@ package com.haddol7.mission;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -30,6 +33,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public final class MainActivity extends Activity {
     static final int INK = Color.rgb(24, 45, 39);
@@ -85,7 +89,7 @@ public final class MainActivity extends Activity {
         LinearLayout root = page();
         top(root, getString(R.string.app_name), "연결 설정", this::editIce);
         LinearLayout body = body(root);
-        TextView intro = label("목표를 찾고 촬영으로 인증하세요", 24, INK);
+        TextView intro = label("로그인", 24, INK);
         bold(intro);
         body.addView(intro);
         EditText user = input(body, "사용자 이름", "", InputType.TYPE_CLASS_TEXT);
@@ -177,30 +181,34 @@ public final class MainActivity extends Activity {
         LinearLayout root = page();
         top(root, "사진 미션", "계정", this::account);
         LinearLayout body = body(root);
-        actionRow(body, "내 미션", this::rooms, "인증 기록", this::images);
-        heading(body, "내 미션 공간");
-        actionRow(body, "공간 만들기", this::createRoom, "코드로 참여", this::joinRoom);
+        heading(body, "내 미션방");
+        boolean memberApp = "member".equals(BuildConfig.FLAVOR);
+        body.addView(button(memberApp ? "초대 코드로 참여" : "방 만들기", true,
+                memberApp ? this::joinRoom : this::createRoom));
+        actionRow(body, memberApp ? "방 만들기" : "초대 코드로 참여",
+                memberApp ? this::createRoom : this::joinRoom, "촬영 기록", this::images);
         TextView progress = small(body, "목록을 불러오는 중입니다.");
-        call(() -> api.list("rooms/"), rooms -> {
+        request(() -> api.list("rooms/"), rooms -> {
             body.removeView(progress);
-            if (rooms.length() == 0) small(body, "개인 미션을 만들거나 초대 코드로 모임에 참여하세요.");
+            if (rooms.length() == 0) small(body, memberApp
+                    ? "방장이 보낸 초대 코드로 참여하세요." : "방을 만든 뒤 첫 미션의 목표물을 촬영하세요.");
             for (int i = 0; i < rooms.length(); i++) {
                 JSONObject room = rooms.optJSONObject(i);
                 if (room == null) continue;
                 card(body, room.optString("name"), kind(room.optString("kind")) + " / "
-                        + (host(room) ? "운영 중" : "참여 중"), () -> room(room));
+                        + (host(room) ? "방장" : "팀원"), () -> room(room));
             }
         }, problem -> {
             progress.setText(errorMessage(problem));
             body.addView(button("다시 불러오기", false, this::rooms));
-        });
+        }, false);
     }
 
     private void createRoom() {
         LinearLayout form = dialogBody();
-        EditText name = input(form, "공간 이름", "", InputType.TYPE_CLASS_TEXT);
+        EditText name = input(form, "방 이름", "", InputType.TYPE_CLASS_TEXT);
         android.widget.RadioGroup options = new android.widget.RadioGroup(this);
-        String[] labels = {"개인", "게임", "모임"};
+        String[] labels = {"개인 미션", "게임", "모임"};
         String[] kinds = {"personal", "game", "gathering"};
         for (int i = 0; i < labels.length; i++) {
             android.widget.RadioButton choice = new android.widget.RadioButton(this);
@@ -208,31 +216,77 @@ public final class MainActivity extends Activity {
             choice.setText(labels[i]);
             options.addView(choice);
         }
-        options.check(1);
+        options.check("host".equals(BuildConfig.FLAVOR) ? 2 : 1);
         form.addView(options);
-        new AlertDialog.Builder(this).setTitle("미션 공간 만들기").setView(form)
-                .setNegativeButton("취소", null).setPositiveButton("만들기", (dialog, which) -> {
-                    String title = value(name);
-                    if (title.isEmpty()) {
-                        notifyUser("공간 이름을 입력해 주세요.");
-                        return;
-                    }
-                    call(() -> api.post("rooms/", object("name", title,
-                            "kind", kinds[options.getCheckedRadioButtonId() - 1])), this::room);
-                }).show();
+        small(form, "게임과 모임에서는 초대 코드로 팀원을 초대할 수 있어요.");
+        roomDialog("방 만들기", "만들기", form, name, "rooms/", () -> {
+            if (value(name).isEmpty()) {
+                name.setError("방 이름을 입력하세요.");
+                return null;
+            }
+            return object("name", value(name), "kind", kinds[options.getCheckedRadioButtonId() - 1]);
+        });
     }
 
     private void joinRoom() {
         LinearLayout form = dialogBody();
         EditText code = input(form, "초대 코드", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
-        new AlertDialog.Builder(this).setTitle("미션 공간에 참여").setView(form)
-                .setNegativeButton("취소", null).setPositiveButton("참여", (dialog, which) -> {
-                    String invite = value(code);
-                    if (invite.isEmpty()) {
-                        notifyUser("초대 코드를 입력해 주세요.");
-                        return;
-                    }
-                    call(() -> api.post("rooms/join/", object("invite_code", invite)), this::room);
+        roomDialog("초대 코드로 참여", "참여하기", form, code, "rooms/join/", () -> {
+            String invite = value(code);
+            if (invite.isEmpty() || invite.length() > 180) {
+                code.setError("방장이 보낸 10자리 코드나 초대 메시지를 입력하세요.");
+                return null;
+            }
+            return object("invite_code", invite);
+        });
+    }
+
+    private void roomDialog(String title, String submit, LinearLayout form, EditText field,
+                            String route, Supplier<JSONObject> formData) {
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title).setView(form)
+                .setNegativeButton("취소", null).setPositiveButton(submit, null).create();
+        dialog.show();
+        Button confirm = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        confirm.setOnClickListener(view -> {
+            JSONObject payload = formData.get();
+            if (payload == null) { field.requestFocus(); return; }
+            confirm.setEnabled(false);
+            confirm.setText("잠시만요…");
+            dialog.setCancelable(false);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
+            request(() -> api.post(route, payload), joined -> {
+                dialog.dismiss();
+                room(joined);
+            }, error -> {
+                if (api == null) { dialog.dismiss(); return; }
+                confirm.setEnabled(true);
+                confirm.setText(submit);
+                dialog.setCancelable(true);
+                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(true);
+                field.requestFocus();
+                field.setError(error instanceof MissionApi.RequestException && ((MissionApi.RequestException)error).status == 404
+                        ? "이 코드로 참여할 수 있는 방이 없어요. 코드를 다시 확인하세요." : errorMessage(error));
+            }, false);
+        });
+    }
+
+    private boolean canInvite(JSONObject room) {
+        return host(room) && !room.optBoolean("closed") && !room.isNull("invite_code")
+                && !room.optString("invite_code").isEmpty();
+    }
+
+    private void inviteTeam(JSONObject room) {
+        String code = room.optString("invite_code");
+        new AlertDialog.Builder(this).setTitle("팀원 초대").setMessage(room.optString("name") + " 초대 코드\n\n" + code)
+                .setNegativeButton("닫기", null)
+                .setNeutralButton("코드 복사", (dialog, which) -> {
+                    ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    clipboard.setPrimaryClip(ClipData.newPlainText("초대 코드", code));
+                    if (android.os.Build.VERSION.SDK_INT < 33) notifyUser("초대 코드를 복사했어요.");
+                }).setPositiveButton("공유", (dialog, which) -> {
+                    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, code);
+                    startActivity(Intent.createChooser(send, room.optString("name") + " 초대 코드 공유"));
                 }).show();
     }
 
@@ -241,27 +295,24 @@ public final class MainActivity extends Activity {
         LinearLayout root = page();
         top(root, room.optString("name"), "목록", this::rooms);
         LinearLayout body = body(root);
-        if (host(room) && !room.optString("invite_code", "").isEmpty()
-                && !room.isNull("invite_code")) {
-            TextView invite = small(body, "초대 코드 " + room.optString("invite_code"));
-            invite.setTextIsSelectable(true);
-            body.addView(button("초대 코드 공유", false, () -> {
-                android.content.Intent send = new android.content.Intent(android.content.Intent.ACTION_SEND);
-                send.setType("text/plain");
-                send.putExtra(android.content.Intent.EXTRA_TEXT, room.optString("name") + " 초대 코드 " + room.optString("invite_code"));
-                startActivity(android.content.Intent.createChooser(send, "미션 공간 초대"));
-            }));
-        }
-        if (host(room)) body.addView(button("미션 만들기", true, () -> createMission(room)));
-        if (!"personal".equals(room.optString("kind"))) {
+        small(body, kind(room.optString("kind")) + " / " + (host(room) ? "방장" : "팀원"));
+        if (host(room) && !room.optBoolean("closed")) body.addView(button("미션 만들기", true, () -> createMission(room)));
+        if (canInvite(room)) {
+            actionRow(body, "팀원 초대", () -> inviteTeam(room), "참여 현황", () -> progress(room));
+        } else if (!"personal".equals(room.optString("kind"))) {
             body.addView(button("참여 현황", false, () -> progress(room)));
         }
         heading(body, "미션");
         TextView loading = small(body, "미션을 불러오는 중입니다.");
         String route = "rooms/" + room.optString("id") + "/missions/";
-        call(() -> api.list(route), missions -> {
+        request(() -> api.list(route), missions -> {
             body.removeView(loading);
-            if (missions.length() == 0) small(body, "등록된 미션이 없습니다.");
+            if (missions.length() == 0) {
+                small(body, room.optBoolean("closed") ? "등록된 미션이 없어요." : host(room)
+                        ? "미션을 만들고 목표물을 촬영하면 인증을 시작할 수 있어요."
+                        : "방장이 목표물을 등록하면 여기에 미션이 표시돼요.");
+                if (!host(room) && !room.optBoolean("closed")) body.addView(button("새로고침", false, () -> room(room)));
+            }
             if ("game".equals(room.optString("kind"))) {
                 int published = 0, completed = 0;
                 for (int i = 0; i < missions.length(); i++) {
@@ -275,13 +326,17 @@ public final class MainActivity extends Activity {
             for (int i = 0; i < missions.length(); i++) {
                 JSONObject mission = missions.optJSONObject(i);
                 if (mission == null) continue;
-                String details = missionStatus(mission.optString("status")) + " / " + gpsLabel(mission);
+                String details = missionStatus(mission.optString("status"));
                 if (mission.optBoolean("completed")) details += " / 내 인증 완료";
+                if (mission.optBoolean("gps_enabled")) details += " / 위치 확인";
                 if (mission.optInt("pending_reviews") > 0) details += " / 확인 대기 " + mission.optInt("pending_reviews") + "건";
                 card(body, mission.optString("name"), details,
                         () -> mission(room, mission));
             }
-        });
+        }, problem -> {
+            loading.setText(errorMessage(problem));
+            body.addView(button("다시 불러오기", false, () -> room(room)));
+        }, false);
     }
 
     private void createMission(JSONObject room) {
@@ -290,20 +345,19 @@ public final class MainActivity extends Activity {
         top(root, "미션 만들기", "뒤로", back);
         LinearLayout form = body(root);
         EditText title = input(form, "미션 이름", "", InputType.TYPE_CLASS_TEXT);
-        EditText condition = input(form, "참가자에게 보여줄 안내 (선택)", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        TextView checks = small(form, "자동 확인 항목: 등록 물체");
+        EditText condition = input(form, "촬영 안내 (선택)", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         CheckBox gps = new CheckBox(this);
-        gps.setText("GPS 적용");
+        gps.setText("촬영 위치도 확인");
         form.addView(gps);
         LinearLayout geo = new LinearLayout(this);
         geo.setOrientation(LinearLayout.VERTICAL);
         form.addView(geo);
         EditText radius = input(geo, "허용 반경 (10~500 m)", "50", InputType.TYPE_CLASS_NUMBER);
         CheckBox browserLocation = new CheckBox(this);
-        browserLocation.setText("브라우저 위치 허용");
+        browserLocation.setText("웹에서도 위치 인증 허용");
         browserLocation.setChecked(true);
         geo.addView(browserLocation);
-        small(geo, "브라우저에서는 모의 위치 여부를 확인할 수 없습니다. 선택을 해제하면 Android 앱에서만 촬영할 수 있습니다.");
+        small(geo, "브라우저는 모의 위치를 확인할 수 없어요. 체크를 끄면 Android 앱에서만 인증할 수 있어요.");
         geo.setVisibility(View.GONE);
         Button submit = button("미션 만들기", true, () -> {
             String name = value(title);
@@ -347,7 +401,6 @@ public final class MainActivity extends Activity {
             if (locationTask != null) { locationTask.close(); locationTask = null; }
             locationPermissionAction = null;
             geo.setVisibility(checked ? View.VISIBLE : View.GONE);
-            checks.setText(checked ? "자동 확인 항목: 등록 물체와 현재 위치" : "자동 확인 항목: 등록 물체");
             submit.setText(checked ? "지도에서 위치 확인" : "미션 만들기");
         });
     }
@@ -364,11 +417,12 @@ public final class MainActivity extends Activity {
         top(root, mission.optString("name"), "뒤로", back);
         LinearLayout body = body(root);
         String state = mission.optString("status");
-        heading(body, missionStatus(state));
+        boolean draft = "draft".equals(state);
+        heading(body, mission.optBoolean("completed") && "active".equals(state) ? "내 인증 완료" : missionStatus(state));
         String condition = mission.optString("condition");
         if (!condition.isEmpty()) small(body, condition);
-        small(body, gpsLabel(mission) + (mission.optBoolean("gps_enabled")
-                ? " / 허용 반경 " + mission.optInt("radius_m", 50) + " m" : " / 물체만 확인"));
+        small(body, mission.optBoolean("gps_enabled") ? gpsLabel(mission)
+                + " / 허용 반경 " + mission.optInt("radius_m", 50) + " m" : "위치 확인 꺼짐");
         JSONObject center = mission.optJSONObject("map_center");
         if (mission.optBoolean("gps_enabled") && center != null)
             body.addView(button("미션 위치 지도", false, () -> MissionMap.show(this, center.optDouble("latitude"),
@@ -377,54 +431,82 @@ public final class MainActivity extends Activity {
             heading(body, "찾을 물체");
             referencePhoto(body, mission);
         }
-        if (host(room) && "draft".equals(state)) {
-            body.addView(button("목표 촬영하기", true, () -> new AlertDialog.Builder(this)
-                    .setTitle("어떻게 등록할까요?")
-                    .setItems(new String[]{"물체 전체", "가까운 부위"}, (dialog, which) ->
-                            openCapture(room, mission, true, which == 1))
-                    .show()));
-        }
         if ("active".equals(state)) {
             body.addView(button("미션 촬영하기", true, () -> openCapture(room, mission, false)));
         }
         if (host(room) && !"closed".equals(state)) {
-            body.addView(button("미션 종료", false, () -> new AlertDialog.Builder(this)
+            if (draft) small(body, "목표물을 여러 각도에서 촬영하면 미션이 열려요.");
+            body.addView(button(draft ? "목표 촬영하기" : "목표물 다시 등록", draft, () -> new AlertDialog.Builder(this)
+                    .setTitle("어느 부분을 촬영할까요?")
+                    .setItems(new String[]{"물체 전체", "가까운 부위"}, (dialog, which) ->
+                            openCapture(room, mission, true, which == 1))
+                    .show()));
+            if (!draft && canInvite(room)) body.addView(button("팀원 초대", false, () -> inviteTeam(room)));
+            Button close = new Button(this, null, android.R.attr.borderlessButtonStyle);
+            close.setText("미션 종료");
+            close.setTextColor(MUTED);
+            close.setMinHeight(dp(48));
+            close.setOnClickListener(view -> new AlertDialog.Builder(this)
                     .setTitle("미션을 종료할까요?")
+                    .setMessage("종료하면 팀원이 새로 인증할 수 없어요.")
                     .setNegativeButton("취소", null)
                     .setPositiveButton("종료", (dialog, which) -> call(
                             () -> api.post("missions/" + mission.optString("id") + "/close/", new JSONObject()),
-                            result -> room(room))).show()));
+                            result -> room(room))).show());
+            LinearLayout.LayoutParams manage = new LinearLayout.LayoutParams(-2, -2);
+            manage.gravity = Gravity.END;
+            body.addView(close, manage);
         }
-        heading(body, "인증 내역");
-        String route = "missions/" + mission.optString("id") + "/attempts/";
-        call(() -> api.list(route), attempts -> {
-            if (attempts.length() == 0) small(body, "인증 내역이 없습니다.");
-            for (int i = 0; i < attempts.length(); i++) {
-                JSONObject item = attempts.optJSONObject(i);
-                if (item != null) card(body, item.optString("username"), status(item.optString("status")),
-                        () -> attempt(room, mission, item));
-            }
-        });
+        if (draft) return;
+        heading(body, "촬영 기록");
+        if (host(room)) body.addView(button("확인 대기만 보기", false, () -> pendingReviews(room, mission)));
+        attempts(body, room, mission, false);
     }
 
-    private void attempt(JSONObject room, JSONObject mission, JSONObject attempt) {
+    private void pendingReviews(JSONObject room, JSONObject mission) {
         back = () -> mission(room, mission);
         LinearLayout root = page();
-        top(root, "인증 내역", "뒤로", back);
+        top(root, "방장 확인 대기", "뒤로", back);
+        LinearLayout body = body(root);
+        heading(body, mission.optString("name"));
+        attempts(body, room, mission, true);
+    }
+
+    private void attempts(LinearLayout body, JSONObject room, JSONObject mission, boolean pendingOnly) {
+        String route = "missions/" + mission.optString("id") + "/attempts/" + (pendingOnly ? "?pending_review=1" : "");
+        TextView loading = small(body, "촬영 기록을 불러오는 중이에요.");
+        Runnable list = pendingOnly ? () -> pendingReviews(room, mission) : () -> mission(room, mission);
+        request(() -> api.list(route), records -> {
+            body.removeView(loading);
+            if (records.length() == 0) small(body, pendingOnly ? "확인할 인증이 없어요." : "아직 촬영 기록이 없어요.");
+            for (int i = 0; i < records.length(); i++) {
+                JSONObject item = records.optJSONObject(i);
+                if (item != null) card(body, item.optString("username"), status(item.optString("status")),
+                        () -> attempt(room, item, list));
+            }
+        }, problem -> {
+            loading.setText(errorMessage(problem));
+            body.addView(button("다시 불러오기", false, list));
+        }, false);
+    }
+
+    private void attempt(JSONObject room, JSONObject attempt, Runnable list) {
+        back = list;
+        LinearLayout root = page();
+        top(root, "촬영 기록", "뒤로", back);
         LinearLayout body = body(root);
         heading(body, attempt.optString("username"));
         small(body, status(attempt.optString("status")));
         showResultDetails(body, attempt);
         evidence(body, attempt);
         if (host(room) && "review".equals(attempt.optString("status"))) {
-            actionRow(body, "승인", () -> review(room, mission, attempt, true),
-                    "거절", () -> review(room, mission, attempt, false));
+            actionRow(body, "승인", () -> review(attempt, true, list), "거절", () -> review(attempt, false, list));
         }
     }
 
-    private void review(JSONObject room, JSONObject mission, JSONObject attempt, boolean approved) {
+    private void review(JSONObject attempt, boolean approved, Runnable list) {
         call(() -> api.post("attempts/" + attempt.optString("id") + "/review/", object("approved", approved)),
-                result -> mission(room, mission));
+                result -> list.run());
     }
 
     private void progress(JSONObject room) {
@@ -476,11 +558,11 @@ public final class MainActivity extends Activity {
     private void images() {
         back = this::rooms;
         LinearLayout root = page();
-        top(root, "인증 기록", "내 미션", this::rooms);
+        top(root, "촬영 기록", "내 미션방", this::rooms);
         LinearLayout body = body(root);
         body.addView(button("새로고침", false, this::images));
         call(() -> api.list("images/"), records -> {
-            if (records.length() == 0) small(body, "표시할 인증 이미지가 없습니다.");
+            if (records.length() == 0) small(body, "아직 촬영 기록이 없어요.");
             for (int i = 0; i < records.length(); i++) {
                 JSONObject record = records.optJSONObject(i);
                 if (record == null) continue;
@@ -508,7 +590,10 @@ public final class MainActivity extends Activity {
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setContentDescription("촬영 기록 이미지");
         body.addView(image, new LinearLayout.LayoutParams(-1, -2));
-        call(() -> api.image(url), image::setImageBitmap);
+        request(() -> api.image(url), image::setImageBitmap, problem -> {
+            body.removeView(image);
+            small(body, errorMessage(problem));
+        }, false);
     }
 
     void referencePhoto(LinearLayout body, JSONObject mission) {
@@ -610,10 +695,14 @@ public final class MainActivity extends Activity {
 
     private void startCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, Location location) {
         if (capture != null) return;
-        captureBack = () -> mission(room, mission);
+        captureBack = () -> room(room);
         back = () -> {
+            boolean submitted = capture != null && capture.awaitingResult();
             exitCapture();
-            mission(room, mission);
+            if (submitted) {
+                room(room);
+                notifyUser("촬영을 보냈어요. 잠시 뒤 미션 목록에서 결과를 확인하세요.");
+            } else mission(room, mission);
         };
         capture = new CaptureScreen(this, api, network, mission, registering, closeup, location,
                 outcome -> {
@@ -635,6 +724,14 @@ public final class MainActivity extends Activity {
         top(root, mission.optString("name"), "미션 목록", back);
         LinearLayout body = body(root);
         heading(body, status(code));
+        if (registering && "registered".equals(code)) {
+            if (canInvite(room)) {
+                small(body, "팀원이 초대 코드로 들어와 이 미션을 촬영할 수 있어요.");
+                body.addView(button("팀원 초대", true, () -> inviteTeam(room)));
+            } else {
+                body.addView(button("미션으로 돌아가기", true, () -> room(room)));
+            }
+        }
         showResultDetails(body, outcome);
         if ("retry".equals(code) || "failed".equals(code) || "rejected".equals(code) || "expired".equals(code) || "cancelled".equals(code)) {
             body.addView(button("다시 촬영하기", true, () -> openCapture(room, mission, registering, closeup)));
@@ -676,11 +773,13 @@ public final class MainActivity extends Activity {
             locationTask = null;
         }
         if (capture != null) {
+            boolean submitted = capture.awaitingResult();
             Runnable next = captureBack;
             exitCapture();
             if (!isFinishing() && next != null) {
                 next.run();
-                notifyUser("화면을 벗어나 촬영을 중단했습니다. 이 미션에서 다시 촬영할 수 있습니다.");
+                notifyUser(submitted ? "촬영을 보냈어요. 잠시 뒤 미션 목록에서 결과를 확인하세요."
+                        : "화면을 벗어나 촬영을 중단했어요. 미션에서 다시 촬영할 수 있어요.");
             }
         }
     }
@@ -701,22 +800,26 @@ public final class MainActivity extends Activity {
     }
 
     private <T> void call(Callable<T> work, Consumer<T> success, Consumer<Exception> failure) {
-        if (busy) return;
-        busy = true;
+        request(work, success, failure, true);
+    }
+
+    private <T> void request(Callable<T> work, Consumer<T> success, Consumer<Exception> failure, boolean exclusive) {
+        if (exclusive && busy) return;
+        if (exclusive) busy = true;
         int target = pageVersion;
         network.execute(() -> {
             try {
                 T result = work.call();
                 runOnUiThread(() -> {
                     if (!isDestroyed() && target == pageVersion) {
-                        busy = false;
+                        if (exclusive) busy = false;
                         success.accept(result);
                     }
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
                     if (isDestroyed() || target != pageVersion) return;
-                    busy = false;
+                    if (exclusive) busy = false;
                     if (api != null && e instanceof MissionApi.RequestException && ((MissionApi.RequestException)e).status == 401) {
                         login.forget();
                         api = null;
@@ -851,8 +954,10 @@ public final class MainActivity extends Activity {
     }
 
     private EditText input(LinearLayout root, String label, String value, int type) {
-        small(root, label);
+        TextView caption = small(root, label);
         EditText field = new EditText(this);
+        field.setId(View.generateViewId());
+        caption.setLabelFor(field.getId());
         field.setText(value);
         field.setHint(label);
         field.setSingleLine(true);
@@ -906,6 +1011,7 @@ public final class MainActivity extends Activity {
             case "review": return "방장 확인 대기";
             case "retry": return "추가 확인 필요";
             case "failed": return "촬영을 처리하지 못했습니다";
+            case "unconfirmed": return "저장 결과 확인 중";
             case "canceled": case "cancelled": return "촬영 취소";
             case "expired": return "촬영 시간 만료";
             default: return "확인 중";
