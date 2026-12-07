@@ -14,7 +14,7 @@ function angle(pair){return pair?'수평 '+pair[0]+'° / 고도 '+pair[1]+'°':'
 function delta(a,b){if(!a||!b)return '';const yaw=((a[0]-b[0]+540)%360)-180;
   const fmt=n=>{const v=Math.round(n*10)/10;return (v>0?'+':'')+v+'°'};
   return '방장 첫 사진 대비 수평 '+fmt(yaw)+', 고도 '+fmt(a[1]-b[1])}
-function card(href,key,title,lines){const a=link('',href);a.className='card';a.append(image(key,title),node('strong',title));
+function card(href,key,title,lines){const a=link('',href);a.className='card';if(key)a.append(image(key,title));a.append(node('strong',title));
   lines.filter(Boolean).forEach(t=>a.append(node('small',t)));return a}
 function home(){const area=byId('objects');area.replaceChildren();
   const pilot=byId('pilot-links');pilot.replaceChildren();
@@ -135,7 +135,7 @@ function listing(p){
   const cards=byId('cards');cards.replaceChildren();
   for(const c of result.slice((page-1)*8,page*8)){
     const context=[c.lighting,c.condition].filter((v,i,a)=>v&&a.indexOf(v)===i&&!v.includes('_')).join(' · ');
-    cards.append(card(address({...p,case:c.id}),c.frames[0]?.p||c.cover,'#'+c.id+' '+c.state,[context,c.frames.length?angle(c.frames[0].camera):'최초 촬영 이미지',role==='user'?c.label+' · '+c.group:c.group]));
+    cards.append(card(address({...p,case:c.id}),c.frames[0]?.p||c.cover,'#'+c.id+' '+c.state,[context,c.frames.length?angle(c.frames[0].camera):c.cover?'최초 촬영 이미지':'촬영 미실행',role==='user'?c.label+' · '+c.group:c.group]));
   }
   if(!result.length)cards.append(node('p','이 조건에 기록된 사례가 없습니다.'));
 }

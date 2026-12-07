@@ -107,9 +107,9 @@
   },
   {
    "path": "host-feedback/build_gallery.py",
-   "bytes": 54559,
-   "sha256": "3037f49c047acb5bedd61ba31f6d27145a3ebed094df14874c12c569eea3773c",
-   "source_sha256": "3037f49c047acb5bedd61ba31f6d27145a3ebed094df14874c12c569eea3773c",
+   "bytes": 54720,
+   "sha256": "67ecb5219625fd6a200d816d07d293330699c2ec8bd4b6512ef3b9a84c443001",
+   "source_sha256": "67ecb5219625fd6a200d816d07d293330699c2ec8bd4b6512ef3b9a84c443001",
    "portable_asset_paths": false
   },
   {
@@ -121,9 +121,9 @@
   },
   {
    "path": "host-feedback/gallery_browser.js",
-   "bytes": 27873,
-   "sha256": "15885d4af3352eccc5bd011d177c043893994a672c5de3c718c528f544dfa8a8",
-   "source_sha256": "15885d4af3352eccc5bd011d177c043893994a672c5de3c718c528f544dfa8a8",
+   "bytes": 27917,
+   "sha256": "ccc2b59cd563c9aa49c02a7757ea1c40b28f426d7ef08195da2354bae6bee4ae",
+   "source_sha256": "ccc2b59cd563c9aa49c02a7757ea1c40b28f426d7ef08195da2354bae6bee4ae",
    "portable_asset_paths": false
   },
   {
@@ -1983,6 +1983,48 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/01fa5cf6f09d74c60de5c417f8d10c3bae6716321d53e0115d5c0c26591371d2.png",
+   "bytes": 54842,
+   "sha256": "01fa5cf6f09d74c60de5c417f8d10c3bae6716321d53e0115d5c0c26591371d2",
+   "source_sha256": "01fa5cf6f09d74c60de5c417f8d10c3bae6716321d53e0115d5c0c26591371d2",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/08924196d70c39cc2f3a16ea4c5883c413e7ee645d1b67c0bfd183d874401598.png",
+   "bytes": 415127,
+   "sha256": "08924196d70c39cc2f3a16ea4c5883c413e7ee645d1b67c0bfd183d874401598",
+   "source_sha256": "08924196d70c39cc2f3a16ea4c5883c413e7ee645d1b67c0bfd183d874401598",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/08ec88ada3838df7724a9698880e036d6e55640d5f8cb2a80f49e38a9aa024b9.png",
+   "bytes": 21475,
+   "sha256": "08ec88ada3838df7724a9698880e036d6e55640d5f8cb2a80f49e38a9aa024b9",
+   "source_sha256": "08ec88ada3838df7724a9698880e036d6e55640d5f8cb2a80f49e38a9aa024b9",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/193398cae1b385e1cba8605db0d80a2796cbbe21eab07bd807ed5e99e1083f8b.png",
+   "bytes": 64138,
+   "sha256": "193398cae1b385e1cba8605db0d80a2796cbbe21eab07bd807ed5e99e1083f8b",
+   "source_sha256": "193398cae1b385e1cba8605db0d80a2796cbbe21eab07bd807ed5e99e1083f8b",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/1fbe84586a4c433ad8e41ac6b3ab22048f1e04ab94b90077f51484ff666f4013.png",
+   "bytes": 28155,
+   "sha256": "1fbe84586a4c433ad8e41ac6b3ab22048f1e04ab94b90077f51484ff666f4013",
+   "source_sha256": "1fbe84586a4c433ad8e41ac6b3ab22048f1e04ab94b90077f51484ff666f4013",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/25852dc1982f28d86e6f899c24a35cefce070803436098686605c3e1f7dea072.png",
+   "bytes": 220879,
+   "sha256": "25852dc1982f28d86e6f899c24a35cefce070803436098686605c3e1f7dea072",
+   "source_sha256": "25852dc1982f28d86e6f899c24a35cefce070803436098686605c3e1f7dea072",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/2ec95885380968a3e9a56a029d2209daaff0d485b7152b1f53e85c2f7c36e921.png",
    "bytes": 496261,
    "sha256": "2ec95885380968a3e9a56a029d2209daaff0d485b7152b1f53e85c2f7c36e921",
@@ -2011,6 +2053,20 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/5faa0ff82cf22588c9526096372148ee9df4804c5b1f93ae23cde0add762816c.png",
+   "bytes": 202713,
+   "sha256": "5faa0ff82cf22588c9526096372148ee9df4804c5b1f93ae23cde0add762816c",
+   "source_sha256": "5faa0ff82cf22588c9526096372148ee9df4804c5b1f93ae23cde0add762816c",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/64991f908724d99e14ae7e8e1d651781d45e9bb74e5e25644371a419ae0fc93f.png",
+   "bytes": 24638,
+   "sha256": "64991f908724d99e14ae7e8e1d651781d45e9bb74e5e25644371a419ae0fc93f",
+   "source_sha256": "64991f908724d99e14ae7e8e1d651781d45e9bb74e5e25644371a419ae0fc93f",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/66a63b07e11cb5e93dc092ff310de345b62f200911f573df7dd1c1cb3f723dc3.png",
    "bytes": 693479,
    "sha256": "66a63b07e11cb5e93dc092ff310de345b62f200911f573df7dd1c1cb3f723dc3",
@@ -2025,10 +2081,45 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/6a8eb9c83d06587ce5cb419363047aaf811e3f56185b11697a252751dbc88107.png",
+   "bytes": 84621,
+   "sha256": "6a8eb9c83d06587ce5cb419363047aaf811e3f56185b11697a252751dbc88107",
+   "source_sha256": "6a8eb9c83d06587ce5cb419363047aaf811e3f56185b11697a252751dbc88107",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/6da877e22dadd2a8e5b0745a830c89ee849dd54beeb527ccc8395852077440c0.png",
+   "bytes": 52169,
+   "sha256": "6da877e22dadd2a8e5b0745a830c89ee849dd54beeb527ccc8395852077440c0",
+   "source_sha256": "6da877e22dadd2a8e5b0745a830c89ee849dd54beeb527ccc8395852077440c0",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/6dc16be55d3c00699c5807fe687ab872c80d4acb758ab8ae594540c3aaaa0524.png",
+   "bytes": 20175,
+   "sha256": "6dc16be55d3c00699c5807fe687ab872c80d4acb758ab8ae594540c3aaaa0524",
+   "source_sha256": "6dc16be55d3c00699c5807fe687ab872c80d4acb758ab8ae594540c3aaaa0524",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/7050bfffc26cd4642af40e5d497bfea01afc861a7f3c86182ed8392a06b947b0.png",
+   "bytes": 25076,
+   "sha256": "7050bfffc26cd4642af40e5d497bfea01afc861a7f3c86182ed8392a06b947b0",
+   "source_sha256": "7050bfffc26cd4642af40e5d497bfea01afc861a7f3c86182ed8392a06b947b0",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/7abbd8e89eb440901fd54560dcc6722b4fb1a4fec5f0bd65cb9b0df2a13e0ee2.png",
    "bytes": 616394,
    "sha256": "7abbd8e89eb440901fd54560dcc6722b4fb1a4fec5f0bd65cb9b0df2a13e0ee2",
    "source_sha256": "7abbd8e89eb440901fd54560dcc6722b4fb1a4fec5f0bd65cb9b0df2a13e0ee2",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/7dc663cc20ebea060a574c515af37b6c34598a0d1752dc146085493c16267dfc.png",
+   "bytes": 73120,
+   "sha256": "7dc663cc20ebea060a574c515af37b6c34598a0d1752dc146085493c16267dfc",
+   "source_sha256": "7dc663cc20ebea060a574c515af37b6c34598a0d1752dc146085493c16267dfc",
    "portable_asset_paths": false
   },
   {
@@ -2039,6 +2130,13 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/9b761c942259e4e1354dbe0e217404c9020f197246b8e75ff03934c6286140ca.png",
+   "bytes": 420665,
+   "sha256": "9b761c942259e4e1354dbe0e217404c9020f197246b8e75ff03934c6286140ca",
+   "source_sha256": "9b761c942259e4e1354dbe0e217404c9020f197246b8e75ff03934c6286140ca",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/a22ad946abf3ddf91533f94d7b9d6f830812bb24eccf34d523368d1e38abf5ee.png",
    "bytes": 282923,
    "sha256": "a22ad946abf3ddf91533f94d7b9d6f830812bb24eccf34d523368d1e38abf5ee",
@@ -2046,10 +2144,31 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/a88ceb0e1ca947edb6e452f7432d1f51c0ba73d96e963c11e359c8f64b746827.png",
+   "bytes": 347847,
+   "sha256": "a88ceb0e1ca947edb6e452f7432d1f51c0ba73d96e963c11e359c8f64b746827",
+   "source_sha256": "a88ceb0e1ca947edb6e452f7432d1f51c0ba73d96e963c11e359c8f64b746827",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/aafbf5e04855e2377b9898c94b179a4dfdf09a9e8ea36f3066719a932f75c8bc.png",
    "bytes": 161738,
    "sha256": "aafbf5e04855e2377b9898c94b179a4dfdf09a9e8ea36f3066719a932f75c8bc",
    "source_sha256": "aafbf5e04855e2377b9898c94b179a4dfdf09a9e8ea36f3066719a932f75c8bc",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/aba047e36c5cb97fca7da9edc02169b13db36b985237652ee29cecb84a191f2c.png",
+   "bytes": 220804,
+   "sha256": "aba047e36c5cb97fca7da9edc02169b13db36b985237652ee29cecb84a191f2c",
+   "source_sha256": "aba047e36c5cb97fca7da9edc02169b13db36b985237652ee29cecb84a191f2c",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/be59243ea95a123c9e852531a9bc0b57216aa45690be971ae8a290186e355bc0.png",
+   "bytes": 485788,
+   "sha256": "be59243ea95a123c9e852531a9bc0b57216aa45690be971ae8a290186e355bc0",
+   "source_sha256": "be59243ea95a123c9e852531a9bc0b57216aa45690be971ae8a290186e355bc0",
    "portable_asset_paths": false
   },
   {
@@ -2067,10 +2186,24 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/c7d211cd585447267d9ea5fd822b520d129a3e96704f7d4fc0567f2ed1cb6b08.png",
+   "bytes": 15622,
+   "sha256": "c7d211cd585447267d9ea5fd822b520d129a3e96704f7d4fc0567f2ed1cb6b08",
+   "source_sha256": "c7d211cd585447267d9ea5fd822b520d129a3e96704f7d4fc0567f2ed1cb6b08",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/cc37350c2cd5103c23c5da9b61fe22e0238fe2eb15d16503c9599c183a73a07e.png",
    "bytes": 689582,
    "sha256": "cc37350c2cd5103c23c5da9b61fe22e0238fe2eb15d16503c9599c183a73a07e",
    "source_sha256": "cc37350c2cd5103c23c5da9b61fe22e0238fe2eb15d16503c9599c183a73a07e",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/d6c3c1205679accc9d61a7d64a0b3bdcc0761433c28315c9b4b53ed474294a23.png",
+   "bytes": 19754,
+   "sha256": "d6c3c1205679accc9d61a7d64a0b3bdcc0761433c28315c9b4b53ed474294a23",
+   "source_sha256": "d6c3c1205679accc9d61a7d64a0b3bdcc0761433c28315c9b4b53ed474294a23",
    "portable_asset_paths": false
   },
   {
@@ -2088,6 +2221,20 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/df91592de1e33cf10975599a0c0dba282bc2bbdbff30b09f706ab00ea8f8cc15.png",
+   "bytes": 439862,
+   "sha256": "df91592de1e33cf10975599a0c0dba282bc2bbdbff30b09f706ab00ea8f8cc15",
+   "source_sha256": "df91592de1e33cf10975599a0c0dba282bc2bbdbff30b09f706ab00ea8f8cc15",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/e1175d1e408419ba1fc0b0753e8dde38278e145ac169422fe33391e565716381.png",
+   "bytes": 220168,
+   "sha256": "e1175d1e408419ba1fc0b0753e8dde38278e145ac169422fe33391e565716381",
+   "source_sha256": "e1175d1e408419ba1fc0b0753e8dde38278e145ac169422fe33391e565716381",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/efaff4182c84d9c398e0d9522c1e6c5c3028cb72140df86476ba3761e583125d.png",
    "bytes": 624002,
    "sha256": "efaff4182c84d9c398e0d9522c1e6c5c3028cb72140df86476ba3761e583125d",
@@ -2095,10 +2242,24 @@
    "portable_asset_paths": false
   },
   {
+   "path": "yolo-pilot/multi-adoption/product-clients/f2e07fb69fdecc11bbeba1e408a18b445369f9301252855189ed7455d98bce8a.png",
+   "bytes": 163865,
+   "sha256": "f2e07fb69fdecc11bbeba1e408a18b445369f9301252855189ed7455d98bce8a",
+   "source_sha256": "f2e07fb69fdecc11bbeba1e408a18b445369f9301252855189ed7455d98bce8a",
+   "portable_asset_paths": false
+  },
+  {
+   "path": "yolo-pilot/multi-adoption/product-clients/f9e3ab18933ee0e5890dbfa697d11b0a096d444ed938c5075c5ebaab95493aee.png",
+   "bytes": 21413,
+   "sha256": "f9e3ab18933ee0e5890dbfa697d11b0a096d444ed938c5075c5ebaab95493aee",
+   "source_sha256": "f9e3ab18933ee0e5890dbfa697d11b0a096d444ed938c5075c5ebaab95493aee",
+   "portable_asset_paths": false
+  },
+  {
    "path": "yolo-pilot/multi-adoption/product-clients/manifest.json",
-   "bytes": 5811,
-   "sha256": "935e0c76728cdc40a6f93233eaeea2cfeda9d48671982ef9379561a3c6460569",
-   "source_sha256": "935e0c76728cdc40a6f93233eaeea2cfeda9d48671982ef9379561a3c6460569",
+   "bytes": 19538,
+   "sha256": "281ea4fa60fdb62802fee02eb06fcb03ef6351ea82864447f69d2f5bf63a2c97",
+   "source_sha256": "281ea4fa60fdb62802fee02eb06fcb03ef6351ea82864447f69d2f5bf63a2c97",
    "portable_asset_paths": false
   },
   {
