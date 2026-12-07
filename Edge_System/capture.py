@@ -36,7 +36,7 @@ MESSAGES = {
     "blur": "흔들리지 않게 잠시 멈춰 주세요.",
     "too_dark": "대상이 보이도록 밝은 곳에서 촬영해 주세요.",
     "few_features": "물체의 글자나 무늬가 영역 안에 들어오게 해 주세요.",
-    "target_lost": "처음 선택한 물체를 다시 화면에 담아 주세요.",
+    "target_lost": "처음 찍은 면의 무늬나 모서리가 다시 보이게 물체를 화면에 맞춰 주세요.",
     "right": "물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
     "left": "물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
     "up": "물체를 화면에 두고 카메라를 조금 올려 주세요.",
@@ -922,6 +922,7 @@ def segment_with_context(image, region, prior=None):
 
 class Registration:
     """Freeze a supported capture profile at the first accepted observation."""
+    REFRAME_AFTER_SECONDS = 8.0
     REQUIRED_VIEWS=ClassicalRegistration.REQUIRED_VIEWS
     DIRECTIONS=ClassicalRegistration.DIRECTIONS
     MIN_VIEW_CHANGE=ClassicalRegistration.MIN_VIEW_CHANGE
@@ -964,6 +965,11 @@ class Registration:
         if (result.ready or self._framing == 'detail' or not self._capture.views
                 or len(self._capture.views) >= MAX_REFERENCE_VIEWS
                 or self._capture.registration_quality_issue in ('blur', 'too_dark')):
+            return result
+        # Once progress stalls, let the host correct the observed framing or
+        # matching problem before showing another direction to explore.
+        if (result.direction in ('hold', 'closer') and self._capture.last_accepted_at is not None
+                and timestamp - self._capture.last_accepted_at >= self.REFRAME_AFTER_SECONDS):
             return result
         # Count only views the registration validator actually accepted. A camera
         # command, by itself, gives no information about where the host moved.

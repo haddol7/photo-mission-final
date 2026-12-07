@@ -29,6 +29,7 @@ class FakeLane:
         self.observations=[]
         self.registration_quality_issue = None
         self.current_segmentation = None
+        self.last_accepted_at = None
 
     def set_region(self,region):
         self.region=region
@@ -39,6 +40,7 @@ class FakeLane:
         if self.accept:
             self.view=object();self.views.append(self.view)
             self.first_mask=self._mask.copy()
+            self.last_accepted_at=timestamp
         return capture.Guide('right' if self.accept else 'hold','controlled '+self.name,
                              False,len(self.views),5)
 
@@ -103,6 +105,19 @@ class FramedDetailCriterionTests(unittest.TestCase):
 
 
 class AutomaticProfileStateTests(unittest.TestCase):
+    def test_stalled_registration_shows_measured_framing_issue(self):
+        state = capture.Registration()
+        self.classic.views = [object()]
+        self.classic.last_accepted_at = 10.0
+        correction = capture.Guide("hold", "처음 찍은 무늬를 다시 보여 주세요.", False, 1, 5)
+        direction = capture.Guide("right", "오른쪽으로 이동해 주세요.", False, 1, 5)
+        self.classic.guide = Mock(return_value=direction)
+        with patch.object(state, "_observe_profile", return_value=correction):
+            self.assertEqual(state.observe(self.image, 11.0), direction)
+            self.assertEqual(state.observe(self.image, 18.0), correction)
+            self.classic.last_accepted_at = 18.0
+            self.assertEqual(state.observe(self.image, 19.0), direction)
+
     def setUp(self):
         self.small,self.complete=masks()
         self.image=np.zeros((100,100,3),np.uint8)
