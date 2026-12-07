@@ -4,6 +4,7 @@ import asyncio
 import json
 import logging
 import os
+from dataclasses import asdict, dataclass
 from uuid import UUID
 import cv2
 import numpy as np
@@ -23,6 +24,16 @@ MAX_SESSION_SECONDS = 125
 OFFER_TIMEOUT_SECONDS = 25
 MAX_FRAME_AGE = 2.0
 CONTROL_CHANNEL = "mission"
+
+
+@dataclass
+class CaptureProgress:
+    """Observations for the current region only; all frame IDs are session-wide."""
+
+    analyzed_frames: int = 0
+    stale_analysis_guides: int = 0
+    last_analysis: dict | None = None
+    last_sent_guide: dict | None = None
 
 
 class RegistrationPace:
@@ -73,6 +84,7 @@ class CaptureConnection:
         self.latest_frame = None
         self.framing_sent = False
         self.registration_pace = RegistrationPace()
+        self.progress = CaptureProgress()
         self.next_region = None
         self.target = None
         self.search_mode = "center"
@@ -151,6 +163,7 @@ class CaptureConnection:
         self.snapshots = SearchSnapshots()
         self.last_guide = None
         self.registration_pace = RegistrationPace()
+        self.progress = CaptureProgress()
 
     def select_region(self, region):
         if self.selection != region or self.search_mode != "selected":
@@ -259,6 +272,9 @@ class CaptureConnection:
         }):
             self.last_guide = (guide, scale)
             self.last_guidance = now
+            self.progress.last_sent_guide = {
+                **asdict(guide), "reason": reason, "source_frame_id": frame_id or None,
+            }
 
     async def watch_session(self):
         while True:
@@ -304,6 +320,31 @@ class CaptureConnection:
         _, timestamp, frame = video
         return self.capture.observe(frame.to_ndarray(format="bgr24"), timestamp)
 
+    def timeout_outcome(self):
+        progress = self.progress
+        analysis = progress.last_analysis
+        if self.frame_count == 0:
+            advice = "카메라 영상이 도착하지 않았습니다. 카메라 연결을 확인한 뒤 다시 시작해 주세요."
+        elif self.search_mode == "search":
+            advice = "다시 시작해 화면에서 물체를 선택하거나 중앙에 맞춰 주세요."
+        elif analysis is None:
+            advice = "현재 영역의 영상을 분석하지 못했습니다. 다시 시작하고 물체를 화면에 두세요."
+        elif self.purpose == "register" and analysis["ready"]:
+            advice = "등록에 필요한 각도를 확보했습니다. 다시 촬영하고 등록 완료 버튼을 눌러 주세요."
+        elif self.purpose == "register":
+            count = analysis["captured_views"]
+            required = analysis["required_views"]
+            progress_text = f"마지막 분석에서 확보한 각도 {count}개 (목표 {required}개). " if required else ""
+            advice = progress_text + "다시 시작해 물체의 무늬가 보이도록 옆면과 위쪽도 천천히 찍어 주세요."
+        else:
+            advice = "다시 시작해 등록한 물체를 여러 각도에서 찍고 판정 요청을 눌러 주세요."
+        metrics = {
+            "timeout_seconds": MAX_SESSION_SECONDS, "purpose": self.purpose, "framing": self.framing,
+            "capture_mode": self.search_mode, "mode_revision": self.mode_revision,
+            "region": self.selection, "session_received_frames": self.frame_count, **asdict(progress),
+        }
+        return Outcome("retry", "촬영 시간이 끝났습니다. " + advice, metrics=metrics)
+
     async def capture_result(self):
         previous_frame = 0
         loop = asyncio.get_running_loop()
@@ -312,7 +353,7 @@ class CaptureConnection:
         while not (self.finished.is_set() or self.lost.is_set() or self.remote_ended.is_set()):
             now = loop.time()
             if now - start >= MAX_SESSION_SECONDS:
-                return Outcome("retry", "촬영 시간이 끝났습니다. 다시 시작해 주세요.")
+                return self.timeout_outcome()
             region, self.next_region = self.next_region, None
             if region is not None:
                 self.reset_capture(region)
@@ -333,8 +374,16 @@ class CaptureConnection:
                 previous_frame = video[0]
                 result = await asyncio.to_thread(self.analyze, video)
                 display_at = loop.time()
-                if revision == self.mode_revision and display_at - video[1] <= MAX_FRAME_AGE and not self.remote_ended.is_set():
-                    self.guide(result, previous_frame, display_at)
+                if revision == self.mode_revision and not self.remote_ended.is_set():
+                    age = display_at - video[1]
+                    self.progress.analyzed_frames += 1
+                    self.progress.last_analysis = {
+                        **asdict(result), "source_frame_id": previous_frame, "frame_age_ms": round(age * 1000),
+                    }
+                    if age > MAX_FRAME_AGE:
+                        self.progress.stale_analysis_guides += 1
+                    else:
+                        self.guide(result, previous_frame, display_at)
                 next_sample = now + 0.22
             elif self.latest_frame is None and now - start > 3:
                 self.guide(Guide("hold", "카메라 영상 연결을 기다리는 중입니다."), 0, now)
