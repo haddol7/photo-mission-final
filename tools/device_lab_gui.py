@@ -147,6 +147,7 @@ class Manager:
         self.button(row,'연결 검사',self.check)
         self.button(row,'실행 로그',lambda:self.pc('logs'))
         self.button(row,'웹 열기',lambda:webbrowser.open(API_URL))
+        self.button(row,'아이폰 Wi-Fi',lambda:os.startfile(ROOT/'아이폰 Wi-Fi 테스트.cmd'))
         self.hint(pc,'Django와 엣지 코드를 바꾼 뒤 해당 항목을 선택해 재시작하세요.')
         device_row=self.row(mobile)
         ttk.Label(device_row,text='연결 기기').pack(side='left',padx=(0,10))

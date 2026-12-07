@@ -15,7 +15,14 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const labels = {registered:"목표 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
 const arrows = {left:"←", right:"→", up:"↑", down:"↓", closer:"가까이"};
 let current = null;
-function iceConfiguration() {
+const relayFields = document.querySelector("#relay-fields");
+async function iceConfiguration() {
+    if (camera.dataset.localRelay === "1") {
+        const response = await fetch("?ice=1", {cache:"no-store", headers:{Accept:"application/json"}});
+        if (!response.ok || !response.headers.get("content-type")?.includes("application/json"))
+            throw new Error("로그인 상태와 로컬 영상 중계 연결을 확인해 주세요.");
+        return response.json();
+    }
     const urls=document.querySelector("#turn-url").value.trim();
     const username=document.querySelector("#turn-user").value.trim();
     const credential=document.querySelector("#turn-password").value;
@@ -50,7 +57,7 @@ function end(run, message, cancelServer = false) {
     video.srcObject = null;
     cameraCover?.removeAttribute("hidden");
     aim.reset();
-    document.querySelector("#relay-fields").disabled=false;
+    if (relayFields) relayFields.disabled=false;
     start.hidden = false;
     cancel.hidden = finish.hidden = true;
     finish.disabled = true;
@@ -111,12 +118,13 @@ function guidance(run, event) {
 async function capture(run) {
     if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection)
         throw new Error("카메라를 지원하는 브라우저에서 HTTPS 주소를 열어 주세요.");
-    const ice=iceConfiguration();
     const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"},width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15,max:24}}});
     if (current !== run) { stream.getTracks().forEach(track => track.stop()); return; }
     run.stream = stream;
     video.srcObject = stream;
     cameraCover?.setAttribute("hidden", "");
+    const ice = await iceConfiguration();
+    if (current !== run) return;
     const pc = new RTCPeerConnection(ice);
     run.pc = pc;
     stream.getVideoTracks().forEach(track => pc.addTrack(track, stream));
@@ -168,7 +176,7 @@ start.onclick = async () => {
     if (current) return;
     const run = {seq:0, submitted:false};
     current = run;
-    document.querySelector("#relay-fields").disabled=true;
+    if (relayFields) relayFields.disabled=true;
     start.hidden = results.hidden = true;
     if (inviteNext) inviteNext.hidden = true;
     cancel.hidden = finish.hidden = false;

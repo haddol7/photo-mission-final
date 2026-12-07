@@ -134,6 +134,32 @@ class MissionFlowTests(APITestCase):
         browser.force_login(self.outsider)
         self.assertEqual(browser.get(room_url).status_code, 404)
 
+    def test_wifi_relay_is_scoped_to_camera_permission_and_enabled_lab(self):
+        camera = f'/rooms/{self.room["id"]}/{self.mission()}/register/'
+        browser = APIClient()
+        self.assertEqual(browser.get(camera + "?ice=1").status_code, 302)
+        browser.force_login(self.host)
+        self.assertEqual(browser.get(camera + "?ice=1").status_code, 404)
+        turn_url = "turn:192.168.10.2:3480?transport=tcp"
+        with override_settings(LAB_TURN_URL=turn_url, LAB_TURN_SECRET="unit-test-secret"):
+            page = browser.get(camera)
+            self.assertContains(page, 'data-local-relay="1"')
+            self.assertNotContains(page, 'id="relay-fields"')
+            response = browser.get(camera + "?ice=1")
+            self.assertIn("no-store", response.headers["Cache-Control"])
+            config = response.json()
+            self.assertEqual(config["iceTransportPolicy"], "relay")
+            self.assertEqual(len(config["iceServers"]), 1)
+            server = config["iceServers"][0]
+            expiry, user_id = server["username"].split(":")
+            self.assertGreater(int(expiry), timezone.now().timestamp())
+            self.assertEqual(user_id, str(self.host.pk))
+            self.assertEqual(server["urls"], turn_url)
+            self.assertNotContains(response, "unit-test-secret")
+            self.assertTrue(server["credential"])
+            browser.force_login(self.participant)
+            self.assertEqual(browser.get(camera + "?ice=1").status_code, 404)
+
     def session(self, client, mission, purpose, **options):
         response = client.post(PREFIX + f"missions/{mission}/sessions/", {
             "purpose": purpose, "offer": OFFER, **options,

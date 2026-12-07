@@ -1,8 +1,9 @@
+from django.conf import settings
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
@@ -15,6 +16,7 @@ from .api import Register, mission_cards, mission_data, room_progress
 from .models import Attempt, CaptureSession, Room
 from .security import member_rooms, visible_attempts
 from .services import review_attempt
+from .turn import relay_server
 
 
 @method_decorator(csrf_protect, name="dispatch")
@@ -81,8 +83,19 @@ def camera_page(request, room_id, mission_id, purpose):
     elif purpose != CaptureSession.Purpose.REGISTER or room.owner_id != request.user.pk:
         raise Http404
     mission = get_object_or_404(cards, pk=mission_id)
+    relay_url = getattr(settings, "LAB_TURN_URL", "")
+    if request.GET.get("ice") == "1":
+        if not relay_url:
+            raise Http404
+        response = JsonResponse({
+            "iceTransportPolicy": "relay",
+            "iceServers": [relay_server(relay_url, settings.LAB_TURN_SECRET, request.user.pk)],
+        })
+        response["Cache-Control"] = "private, no-store"
+        return response
     return render(request, "missions/camera.html", {
         "room": room, "mission": mission, "purpose": purpose,
+        "local_wifi_relay": bool(relay_url),
         "registering": purpose == CaptureSession.Purpose.REGISTER,
     })
 

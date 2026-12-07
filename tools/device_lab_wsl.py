@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import fcntl
 import hashlib
+import ipaddress
 import json
 import os
 import secrets
@@ -22,6 +23,24 @@ PRIVATE_TURN = Path.home() / '.local/share/photo-mission/usb-runtime/root'
 ROLES = ('service', 'relay', 'edge')
 API_PORT, TURN_PORT = 8183, 3479
 API = f'http://127.0.0.1:{API_PORT}/api/v1/'
+WIFI_IP = None
+HTTPS_PORT = 18443
+
+
+def configure_wifi(address, port):
+    """Use separate units, ports, keys, DB and outgoing queue from the existing USB lab."""
+    global LAB, STATE, API_PORT, TURN_PORT, API, WIFI_IP, HTTPS_PORT
+    ip = ipaddress.IPv4Address(address)
+    networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')
+    if not any(ip in ipaddress.IPv4Network(net) for net in networks):
+        raise ValueError('Wi-Fi 테스트에는 공유기의 사설 IPv4 주소를 지정해 주세요.')
+    if not 1024 <= port <= 65535:
+        raise ValueError('Wi-Fi HTTPS 포트를 확인해 주세요.')
+    WIFI_IP, HTTPS_PORT = str(ip), port
+    LAB += '-wifi'
+    STATE = STATE.parent / LAB
+    API_PORT, TURN_PORT = 8184, 3480
+    API = f'http://127.0.0.1:{API_PORT}/api/v1/'
 
 
 def unit(role):
@@ -114,8 +133,14 @@ async def relay_probe():
 
     peer, _ = await loop.create_datagram_endpoint(Echo, local_addr=(host_ip(), 0))
     try:
+        username, password = 'mission', secret('turn.key')
+        if WIFI_IP:
+            sys.path.insert(0, str(ROOT / 'Service_System'))
+            from missions.turn import relay_server
+            credentials = relay_server('', password, 'probe')
+            username, password = credentials['username'], credentials['credential']
         relay, _ = await create_turn_endpoint(Receiver, ('127.0.0.1', TURN_PORT),
-            'mission', secret('turn.key'), transport='tcp')
+            username, password, transport='tcp')
         try:
             relay.sendto(payload, peer.get_extra_info('sockname'))
             await asyncio.wait_for(received, 6)
@@ -129,14 +154,29 @@ async def relay_probe():
 def start(role):
     active = state(role) == 'active'
     if role == 'service':
+        origin = f'https://{WIFI_IP}:{HTTPS_PORT}'
+        if active and WIFI_IP and (STATE / 'origin').read_text().strip() != origin:
+            raise RuntimeError('Wi-Fi 주소가 바뀌었습니다. Wi-Fi 테스트를 다시 시작해 주세요 (restart).')
         if not active:
             config = {'DJANGO_DEBUG':'true', 'MISSION_EDGE_TOKEN':secret('edge.key'),
                       'DJANGO_SECRET_KEY':secret('django.key'), 'DJANGO_DB_PATH':str(STATE/'missions.sqlite3')}
             directory = ROOT / 'Service_System'
+            options = []
+            if WIFI_IP:
+                config.update({
+                    'DJANGO_SETTINGS_MODULE':'photomission.wifi_lab_settings',
+                    'DJANGO_DEBUG':'false', 'DJANGO_ALLOWED_HOSTS':'127.0.0.1,' + WIFI_IP,
+                    'DJANGO_CSRF_TRUSTED_ORIGINS':origin,
+                    'MISSION_WIFI_TURN_URL':f'turn:{WIFI_IP}:{TURN_PORT}?transport=tcp',
+                    'MISSION_WIFI_TURN_SECRET':secret('turn.key'),
+                })
+                # --insecure enables staticfiles with DEBUG=False. It does not change TLS.
+                options.append('--insecure')
+                private_file('origin', origin)
             run(sys.executable, 'manage.py', 'migrate', '--noinput', cwd=directory,
                 env=dict(os.environ, **config))
             launch(role, [sys.executable, '-u', 'manage.py', 'runserver',
-                          f'127.0.0.1:{API_PORT}', '--noreload'], directory, config)
+                          f'127.0.0.1:{API_PORT}', '--noreload', *options], directory, config)
         wait_for(health, role)
     elif role == 'relay':
         if not active:
@@ -144,12 +184,17 @@ def start(role):
             if not Path(binary).is_file():
                 raise RuntimeError('WSL coturn 실행 파일을 찾을 수 없습니다.')
             ip = host_ip()
+            auth = ['lt-cred-mech','user=mission:'+secret('turn.key')]
+            port_range = ['min-port=49730','max-port=49759']
+            if WIFI_IP:
+                auth = ['use-auth-secret','static-auth-secret='+secret('turn.key')]
+                port_range = ['min-port=49760','max-port=49789']
             private_file('turn.conf','\n'.join([
                 f'listening-port={TURN_PORT}', 'listening-ip=127.0.0.1', 'relay-ip='+ip,
                 'no-udp','no-tls','no-dtls','no-cli','no-tcp-relay','fingerprint',
-                'lt-cred-mech','realm=photo-mission.local','user=mission:'+secret('turn.key'),
+                *auth,'realm=photo-mission.local',
                 'denied-peer-ip=0.0.0.0-255.255.255.255','denied-peer-ip=::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff',
-                'allowed-peer-ip='+ip,'min-port=49730','max-port=49759','total-quota=12',
+                'allowed-peer-ip='+ip,*port_range,'total-quota=12',
                 'relay-threads=1','no-multicast-peers','log-file=stdout',
                 'pidfile='+str(STATE/'turn.pid'),'userdb='+str(STATE/'turn.sqlite3')])+'\n')
             env = {'LD_LIBRARY_PATH': str(PRIVATE_TURN/'usr/lib/x86_64-linux-gnu')} if binary.startswith(str(PRIVATE_TURN)+'/') else None
@@ -176,7 +221,13 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['start','restart','stop','status','logs','profile','probe'])
     parser.add_argument('role',nargs='?',choices=(*ROLES,'all'),default='all')
+    parser.add_argument('--wifi-ip', help='Windows LAN IPv4; selects the isolated iPhone Wi-Fi lab')
+    parser.add_argument('--https-port', type=int, default=18443)
     args=parser.parse_args()
+    if args.wifi_ip:
+        if args.action == 'profile':
+            parser.error('Wi-Fi relay credentials are issued only to an authenticated camera page.')
+        configure_wifi(args.wifi_ip, args.https_port)
     os.umask(0o077)
     STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
     with (STATE/'manage.lock').open('a') as lock:

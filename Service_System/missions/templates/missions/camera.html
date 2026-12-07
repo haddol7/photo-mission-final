@@ -7,7 +7,7 @@
 {% if mission.gps_enabled and not mission.allow_browser_location %}
 <p class="panel">이 미션은 방장이 안드로이드 위치 확인을 지정했습니다. 앱에서 촬영해 주세요.</p>
 {% else %}
-<section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}">
+<section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}"{% if local_wifi_relay %} data-local-relay="1"{% endif %}>
 {% csrf_token %}
 <div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><span class="camera-standby" id="camera-cover">카메라 꺼짐</span><div id="picture" hidden><span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div><b id="guide" aria-hidden="true"></b></div></div>
 <div class="panel camera-controls">
@@ -19,11 +19,11 @@
 <button id="cancel" class="secondary" hidden>촬영 취소</button>
 {% if registering and room.kind != 'personal' %}<a id="invite-next" class="action-link" href="{% url 'mission-room' room.pk %}#invite" hidden>팀원 초대하기</a>{% endif %}
 <a id="results" href="{% url 'mission-records' room.pk mission.pk %}" hidden>촬영 기록 보기</a>
-<details id="relay"><summary>영상 중계 서버 설정</summary><fieldset id="relay-fields"><legend>외부 네트워크 연결</legend>
+{% if not local_wifi_relay %}<details id="relay"><summary>영상 중계 서버 설정</summary><fieldset id="relay-fields"><legend>외부 네트워크 연결</legend>
 <label>TURN 주소<input id="turn-url" autocomplete="off" placeholder="turns:relay.example.org:5349"></label>
 <label>중계 사용자 이름<input id="turn-user" autocomplete="off"></label>
 <label>중계 비밀번호<input id="turn-password" type="password" autocomplete="off"></label>
-<small>분석 PC에 직접 연결할 수 없을 때 입력하세요.</small></fieldset></details>
+<small>분석 PC에 직접 연결할 수 없을 때 입력하세요.</small></fieldset></details>{% endif %}
 </div></div></section>
 <script defer src="{% static 'missions/portal.js' %}"></script>
 <script defer src="{% static 'missions/camera-aim.js' %}"></script>
