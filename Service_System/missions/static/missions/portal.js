@@ -28,8 +28,10 @@ async function currentPosition() {
             resolve, reject, {enableHighAccuracy: true, maximumAge: 0, timeout: 15000}));
         return {latitude: fix.coords.latitude, longitude: fix.coords.longitude, accuracy_m: fix.coords.accuracy,
             location_age_ms: Math.max(0, Date.now() - fix.timestamp)};
-    } catch {
-        throw new Error("위치를 측정할 수 없습니다. 브라우저 위치 권한을 확인해 주세요.");
+    } catch (error) {
+        if (error.code === 1) throw new Error("위치 접근이 차단됐어요. 브라우저의 이 사이트 설정에서 위치를 허용한 뒤 다시 시도해 주세요.");
+        if (error.code === 3) throw new Error("위치 확인 시간이 지났어요. 신호가 잘 잡히는 곳에서 다시 시도해 주세요.");
+        throw new Error("현재 위치를 찾을 수 없어요. 기기의 위치 설정을 켠 뒤 다시 시도해 주세요.");
     }
 }
 

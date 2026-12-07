@@ -42,6 +42,7 @@ final class CurrentLocation implements AutoCloseable {
     @SuppressLint("MissingPermission")
     void start() {
         main.postDelayed(() -> finish(null), 12_000);
+        boolean listening = false;
         if (manager != null) {
             for (String provider : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
                 try {
@@ -49,10 +50,15 @@ final class CurrentLocation implements AutoCloseable {
                     consider(manager.getLastKnownLocation(provider), CACHED_AGE_MS);
                     if (closed) return;
                     manager.requestLocationUpdates(provider, 1_000, 0f, listener, Looper.getMainLooper());
+                    listening = true;
                 } catch (SecurityException | IllegalArgumentException ignored) {
                     // Continue with the other location provider.
                 }
             }
+        }
+        if (!listening) {
+            problem = "위치 신호를 받을 수 없습니다. 기기의 위치 설정을 켜고 다시 확인해 주세요.";
+            finish(null);
         }
     }
 

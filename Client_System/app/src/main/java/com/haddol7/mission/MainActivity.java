@@ -3,6 +3,7 @@ package com.haddol7.mission;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
@@ -11,7 +12,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.location.Location;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
@@ -405,6 +408,7 @@ public final class MainActivity extends Activity {
         gps.setOnCheckedChangeListener((button, checked) -> {
             if (locationTask != null) { locationTask.close(); locationTask = null; }
             locationPermissionAction = null;
+            locationPermissionDeniedAction = null;
             geo.setVisibility(checked ? View.VISIBLE : View.GONE);
             submit.setText(checked ? "지도에서 위치 확인" : "미션 만들기");
         });
@@ -632,10 +636,8 @@ public final class MainActivity extends Activity {
     private void openCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup) {
         Runnable ready = () -> {
             if (mission.optBoolean("gps_enabled")) {
-                Consumer<String> onLocationUnavailable = registering ? this::notifyUser
-                        : problem -> startCapture(room, mission, false, false, null);
                 withLocation(Math.min(30, mission.optInt("radius_m", 50)),
-                        location -> startCapture(room, mission, registering, closeup, location), onLocationUnavailable);
+                        location -> startCapture(room, mission, registering, closeup, location));
             } else {
                 startCapture(room, mission, registering, closeup, null);
             }
@@ -649,32 +651,48 @@ public final class MainActivity extends Activity {
     }
 
     void withLocation(double maximumAccuracy, Consumer<Location> send) {
-        withLocation(maximumAccuracy, send, this::notifyUser);
-    }
-
-    private void withLocation(double maximumAccuracy, Consumer<Location> send, Consumer<String> unavailable) {
+        int where = pageVersion;
+        Runnable retry = () -> {
+            if (where == pageVersion) withLocation(maximumAccuracy, send);
+        };
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            int where = pageVersion;
-            locationPermissionAction = () -> {
-                if (where == pageVersion) withLocation(maximumAccuracy, send, unavailable);
-            };
+            locationPermissionAction = retry;
             locationPermissionDeniedAction = () -> {
-                if (where == pageVersion) unavailable.accept("위치 조건을 확인하려면 정확한 위치 권한이 필요합니다.");
+                if (where == pageVersion) showLocationHelp("앱의 위치 권한에서 ‘정확한 위치’를 허용한 뒤 다시 확인해 주세요.", true, retry);
             };
             requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
                     REQUEST_LOCATION);
             return;
         }
         if (locationTask != null) return;
-        int where = pageVersion;
         notifyUser("현재 위치를 확인하고 있습니다.");
         locationTask = new CurrentLocation(this, maximumAccuracy, (location, problem) -> {
             locationTask = null;
             if (where != pageVersion) return;
-            if (location == null) unavailable.accept(problem);
+            if (location == null) showLocationHelp(problem, false, retry);
             else send.accept(location);
         });
         locationTask.start();
+    }
+
+    private void showLocationHelp(String reason, boolean permission, Runnable retry) {
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("현재 위치를 확인할 수 없어요")
+                .setMessage(reason)
+                .setNegativeButton("돌아가기", null)
+                .setNeutralButton(permission ? "앱 설정" : "위치 설정", null)
+                .setPositiveButton("다시 확인", (d, which) -> retry.run())
+                .show();
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+            Intent settings = permission
+                    ? new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))
+                    : new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            try {
+                startActivity(settings);
+            } catch (ActivityNotFoundException e) {
+                notifyUser(permission ? "휴대폰 설정에서 이 앱의 위치 권한을 확인해 주세요." : "휴대폰 설정에서 위치를 켜 주세요.");
+            }
+        });
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] grants) {

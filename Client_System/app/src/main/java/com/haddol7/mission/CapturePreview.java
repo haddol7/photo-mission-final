@@ -105,6 +105,7 @@ final class CapturePreview extends FrameLayout {
         private String direction = "";
         private List<Choice> choices = Collections.emptyList();
         private RectF region = center();
+        private RectF observedObject;
         private boolean manual;
         private boolean highlighted;
         private boolean dragging;
@@ -132,6 +133,11 @@ final class CapturePreview extends FrameLayout {
         }
 
         void direction(String value) { direction = value; invalidate(); }
+
+        void observedObject(RectF box) {
+            observedObject = box;
+            invalidate();
+        }
 
         @Override public boolean onTouchEvent(MotionEvent event) {
             if (!hasVideo || touch == null || (!manual && choices.isEmpty())) return false;
@@ -176,7 +182,8 @@ final class CapturePreview extends FrameLayout {
         @Override protected void onDraw(Canvas canvas) {
             int w = getWidth(), h = getHeight();
             if (!hasVideo || w == 0 || h == 0) return;
-            if (region != null) drawBox(canvas, region, highlighted ? 0xff5de7bc : Color.WHITE, "");
+            if (observedObject != null) drawBox(canvas, observedObject, 0xff65f4c1, "분석 중인 물체");
+            else if (region != null) drawBox(canvas, region, Color.WHITE, highlighted ? "선택 영역" : "");
             if (dragging) drawBox(canvas, manualRegion(startX, startY, endX, endY), Color.WHITE, "");
             for (Choice c : choices) drawBox(canvas, c.box, c.recommended ? 0xff5de7bc : 0xffffdb68, String.valueOf(c.id));
             String arrow;

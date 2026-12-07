@@ -4,6 +4,8 @@ import static org.junit.Assert.*;
 
 import android.app.Instrumentation;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.os.Handler;
 import android.os.Looper;
@@ -91,6 +93,25 @@ public class CaptureTargetsTest {
         long now = SystemClock.uptimeMillis();
         MotionEvent event = MotionEvent.obtain(now, now, action, x, y, 0);
         try { view.dispatchTouchEvent(event); } finally { event.recycle(); }
+    }
+
+    @Test public void measuredObjectOutlineFollowsVideoAndDisappearsWhenEvidenceExpires() {
+        device.runOnMainSync(() -> {
+            layoutPreview(640, 480, 400, 600);
+            Bitmap pixels = Bitmap.createBitmap(400, 300, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(pixels);
+            try {
+                preview.overlay.observedObject(CapturePreview.readBox(values(.1, .2, .4, .6), true));
+                preview.overlay.draw(canvas);
+                assertEquals(0xff65f4c1, pixels.getPixel(40, 180));
+                preview.overlay.observedObject(null);
+                pixels.eraseColor(0);
+                preview.overlay.draw(canvas);
+                assertEquals(0, pixels.getPixel(40, 180));
+            } finally {
+                pixels.recycle();
+            }
+        });
     }
 
     @Test public void uprightVideoAndOverlayHaveIdenticalBoundsAndLetterboxRejectsTouches() {

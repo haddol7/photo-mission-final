@@ -11,10 +11,37 @@ const results = document.querySelector("#results");
 const missionRecordsUrl = results.href;
 const inviteNext = document.querySelector("#invite-next");
 const registering = camera.dataset.purpose === "register";
+const objectOutline = document.querySelector("#observed-object");
+const progress = document.querySelector("#capture-progress");
+const savedTarget = document.querySelector("#saved-target");
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const labels = {registered:"목표 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
 const arrows = {left:"←", right:"→", up:"↑", down:"↓", closer:"가까이"};
 let current = null;
+function clearObservation(resetProgress = false) {
+    if (objectOutline) objectOutline.hidden = true;
+    if (resetProgress && progress) progress.hidden = true;
+}
+
+function showObservation(msg) {
+    if (!registering) return;
+    clearObservation();
+    if (!(msg.source_frame_id > 0)) return;
+    const box = msg.object_region;
+    if (Array.isArray(box) && box.length === 4 && box.every(Number.isFinite)) {
+        const [x, y, w, h] = box;
+        if (x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 1.0001 && y+h <= 1.0001) {
+            Object.assign(objectOutline.style, {left:x*100+"%", top:y*100+"%", width:w*100+"%", height:h*100+"%"});
+            objectOutline.hidden = false;
+        }
+    }
+    const {captured_views: count, required_views: goal} = msg;
+    if (Number.isInteger(count) && count >= 0 && Number.isInteger(goal) && goal > 0) {
+        const text = `확보한 각도 ${count}개 / 목표 ${goal}개`;
+        if (progress.textContent !== text) progress.textContent = text;
+        progress.hidden = false;
+    }
+}
 const relayFields = document.querySelector("#relay-fields");
 async function iceConfiguration() {
     if (camera.dataset.localRelay === "1") {
@@ -41,7 +68,11 @@ const aim = cameraAim(video, message => {
 }, () => {
     finish.disabled = true;
     guide.textContent = "";
-    if (current) clearTimeout(current.guideTimer);
+    clearObservation(true);
+    if (current) {
+        clearTimeout(current.guideTimer);
+        current.readyFrame = null;
+    }
 });
 function allowManualDecision(run) {
     return !registering && !run.submitted && run.connected && aim.canFinish() &&
@@ -72,11 +103,12 @@ function awaitResult(run) {
     aim.lock();
     clearTimeout(run.guideTimer);
     guide.textContent = "";
+    clearObservation(true);
     finish.disabled = true;
     cancel.hidden = finish.hidden = true;
     results.href = missionRecordsUrl;
     results.hidden = true;
-    statusLine.textContent = "판정을 요청했습니다. 결과가 나올 때까지 이 화면을 열어 두세요.";
+    statusLine.textContent = registering ? "목표물 등록을 요청했습니다. 서버 저장을 확인하고 있어요." : "판정을 요청했습니다. 결과가 나올 때까지 이 화면을 열어 두세요.";
 }
 
 function guidance(run, event) {
@@ -102,22 +134,39 @@ function guidance(run, event) {
         statusLine.textContent = msg.reason;
     } else if (msg.type === "guide" && !run.submitted && msg.seq > run.seq) {
         run.seq = msg.seq;
+        run.readyFrame = null;
+        if (!aim.canFinish()) return;
+        const lifetime = Math.min(5000, Math.max(1, msg.ttl_ms ?? 2000));
+        if (!registering && msg.ready && Number.isSafeInteger(msg.source_frame_id) && msg.source_frame_id > 0)
+            run.readyFrame = {id:msg.source_frame_id, seq:msg.seq, expires:performance.now()+lifetime};
+        showObservation(msg);
         statusLine.textContent = msg.reason;
         guide.textContent = arrows[msg.direction] || "";
         finish.disabled = !aim.canFinish() || (registering && !msg.ready);
         clearTimeout(run.guideTimer);
         run.guideTimer = setTimeout(() => {
             if (current !== run || run.submitted) return;
+            run.readyFrame = null;
             guide.textContent = "";
+            clearObservation();
             finish.disabled = !allowManualDecision(run);
             statusLine.textContent = allowManualDecision(run) ? "추가로 촬영하거나 현재 영상으로 판정을 요청하세요." : "다음 촬영 안내를 기다립니다.";
-        }, Math.min(5000, Math.max(250, msg.ttl_ms || 2000)));
+        }, lifetime);
     }
 }
 
 async function capture(run) {
     if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection)
         throw new Error("카메라를 지원하는 브라우저에서 HTTPS 주소를 열어 주세요.");
+    let position = {};
+    let measuredAt;
+    if (camera.dataset.gps === "1") {
+        statusLine.textContent = "촬영 전에 현재 위치를 확인하고 있습니다.";
+        position = await currentPosition();
+        if (current !== run) return;
+        measuredAt = performance.now();
+    }
+    statusLine.textContent = "브라우저의 카메라 사용을 허용해 주세요.";
     const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"},width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15,max:24}}});
     if (current !== run) { stream.getTracks().forEach(track => track.stop()); return; }
     run.stream = stream;
@@ -141,8 +190,14 @@ async function capture(run) {
     const iceDeadline = Date.now() + 10000;
     while (current === run && pc.iceGatheringState !== "complete" && Date.now() < iceDeadline) await delay(150);
     if (current !== run) return;
-    const position = camera.dataset.gps === "1" ? await currentPosition() : {};
-    if (current !== run) return;
+    if (measuredAt !== undefined) {
+        position.location_age_ms += Math.round(performance.now() - measuredAt);
+        if (position.location_age_ms > 30000) {
+            statusLine.textContent = "현재 위치를 다시 확인하고 있습니다.";
+            position = await currentPosition();
+            if (current !== run) return;
+        }
+    }
     const data = {purpose:camera.dataset.purpose, framing:document.querySelector("#framing")?.value || "auto",
         offer:pc.localDescription.toJSON(), ...position};
     statusLine.textContent = "분석 PC에 연결하고 있습니다.";
@@ -159,6 +214,15 @@ async function capture(run) {
             end(run, [labels[state.status], state.reason].filter(Boolean).join(" · "));
             if (state.record_url) results.href = state.record_url;
             results.hidden = !state.record_url && !state.image_url;
+            if (savedTarget && state.status === "registered" && state.image_url) {
+                const photo = savedTarget.querySelector("img");
+                photo.onload = () => {
+                    if (current) return;
+                    savedTarget.hidden = false;
+                    cameraCover.hidden = true;
+                };
+                photo.src = new URL(state.image_url, location.href).pathname;
+            }
             if (state.status === "registered" && inviteNext) {
                 inviteNext.hidden = false;
                 start.hidden = true;
@@ -176,6 +240,12 @@ start.onclick = async () => {
     if (current) return;
     const run = {seq:0, submitted:false};
     current = run;
+    if (savedTarget) {
+        savedTarget.hidden = true;
+        const photo = savedTarget.querySelector("img");
+        photo.onload = null;
+        photo.removeAttribute("src");
+    }
     if (relayFields) relayFields.disabled=true;
     start.hidden = results.hidden = true;
     if (inviteNext) inviteNext.hidden = true;
@@ -193,7 +263,13 @@ start.onclick = async () => {
 };
 finish.onclick = () => {
     if (!current || current.submitted || finish.disabled || !aim.canFinish() || current.channel.readyState !== "open") return;
-    current.channel.send(JSON.stringify({type:"finish"}));
+    const frame = current.readyFrame;
+    const decision = {type:"finish"};
+    if (frame && performance.now() < frame.expires) {
+        decision.guide_seq = frame.seq;
+        decision.source_frame_id = frame.id;
+    }
+    current.channel.send(JSON.stringify(decision));
     awaitResult(current);
 };
 cancel.onclick = () => { if (current) end(current, "촬영을 취소했습니다.", true); };

@@ -101,6 +101,59 @@ public class LiveCandidateTest {
         } finally { bitmap.recycle(); }
     }
 
+    @Test public void gpsPermissionGatesCaptureBeforeConnecting() throws Exception {
+        Bundle args = InstrumentationRegistry.getArguments();
+        String password = args.getString("localGpsLabPassword", "");
+        assumeTrue("Requires a disposable GPS fixture, denied location and disabled device location", !password.isEmpty());
+        Context context = device.getTargetContext();
+        boolean host = context.getPackageName().endsWith(".host");
+        String username = host ? "gps_lab_host" : "gps_lab_member";
+        String endpoint = LoginStore.USB_ENDPOINT;
+        MissionApi api = new MissionApi(endpoint, "");
+        String token = api.post("auth/login/", MainActivity.object("username", username, "password", password)).getString("token");
+        LoginStore login = new LoginStore(context);
+        String priorEndpoint = login.endpoint(), priorUser = login.username(), priorToken = login.token();
+        login.save(endpoint, username, token);
+        ui.grantRuntimePermission(context.getPackageName(), Manifest.permission.CAMERA);
+        MainActivity activity = (MainActivity) device.startActivitySync(new Intent(context, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            click("GPS 시험방");
+            click("GPS 적용 5671");
+            if (host) {
+                click("목표 촬영하기");
+                click("물체 전체");
+            } else click("미션 촬영하기");
+            click(awaitWidget(node -> (String.valueOf(node.getViewIdResourceName()).endsWith(":id/permission_deny_button")
+                    || Pattern.compile("허용 안 함|허용하지 않음|Don't allow|Don’t allow", Pattern.CASE_INSENSITIVE)
+                    .matcher(String.valueOf(node.getText())).matches()) && String.valueOf(node.getPackageName()).contains("permissioncontroller"),
+                    "Android location permission dialog"));
+            await(Pattern.compile("현재 위치를 확인할 수 없어요"), 8);
+            snapshot("gps-denied");
+            assertNull(find(ui.getRootInActiveWindow(), Pattern.compile("인증 요청|목표 등록하기")));
+            click("앱 설정");
+            awaitWidget(node -> "com.android.settings".equals(String.valueOf(node.getPackageName())), "Android app settings");
+            assertTrue(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK));
+            await(Pattern.compile("다시 확인"), 8);
+            ui.grantRuntimePermission(context.getPackageName(), Manifest.permission.ACCESS_COARSE_LOCATION);
+            ui.grantRuntimePermission(context.getPackageName(), Manifest.permission.ACCESS_FINE_LOCATION);
+            click("다시 확인");
+            await(Pattern.compile("위치 신호를 받을 수 없습니다.*"), 8);
+            snapshot("gps-location-disabled");
+            click("돌아가기");
+            click("뒤로");
+            click("GPS 미적용 5671");
+            if (host) {
+                click("목표 촬영하기");
+                click("물체 전체");
+            } else click("미션 촬영하기");
+            awaitWidget(node -> "후보 찾기".contentEquals(node.getText() == null ? "" : node.getText()), "Capture screen without GPS");
+        } finally {
+            device.runOnMainSync(activity::finish);
+            login.save(priorEndpoint, priorUser, priorToken);
+        }
+    }
+
     @Test public void createOrJoinRoomThroughItsNativeScreens() throws Exception {
         Bundle args = InstrumentationRegistry.getArguments();
         assumeTrue("Requires a disposable local server", "yes".equals(args.getString("localRoomLab")));

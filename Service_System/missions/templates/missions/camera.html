@@ -9,7 +9,14 @@
 {% else %}
 <section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}"{% if local_wifi_relay %} data-local-relay="1"{% endif %}>
 {% csrf_token %}
-<div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><span class="camera-standby" id="camera-cover">카메라 꺼짐</span><div id="picture" hidden><span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div><b id="guide" aria-hidden="true"></b></div></div>
+<div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><span class="camera-standby" id="camera-cover">카메라 꺼짐</span>
+<div id="picture" hidden>
+<span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div>
+{% if registering %}<div id="observed-object" hidden><span>분석 중인 물체</span></div>{% endif %}
+<b id="guide" aria-hidden="true"></b></div>
+{% if registering %}<span id="capture-progress" role="status" hidden></span>
+<figure id="saved-target" hidden><img alt="이번에 등록한 기준 물체"><figcaption>저장된 기준 사진</figcaption></figure>{% endif %}
+</div>
 <div class="panel camera-controls">
 <h2>{% if registering %}기준 물체 촬영{% else %}등록 물체 인증{% endif %}</h2>
 {% if registering %}<label>촬영 범위<select id="framing"><option value="auto">물체 전체</option><option value="detail">특징적인 부분 가까이</option></select></label>{% elif mission.photo_id %}<img class="reference" src="{% url 'image-file' mission.photo_id %}" alt="등록한 기준 물체">{% endif %}
