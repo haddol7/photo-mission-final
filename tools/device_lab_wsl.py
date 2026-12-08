@@ -173,6 +173,10 @@ def start(role):
                 # --insecure enables staticfiles with DEBUG=False. It does not change TLS.
                 options.append('--insecure')
                 private_file('origin', origin)
+                # Optional workstation-only settings live outside the submission tree.
+                overrides = ROOT.parent / '.local' / 'wifi-debug-login'
+                if (overrides / 'wifi_debug_settings.py').is_file():
+                    config.update(PYTHONPATH=str(overrides), DJANGO_SETTINGS_MODULE='wifi_debug_settings')
             run(sys.executable, 'manage.py', 'migrate', '--noinput', cwd=directory,
                 env=dict(os.environ, **config))
             launch(role, [sys.executable, '-u', 'manage.py', 'runserver',
