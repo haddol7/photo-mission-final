@@ -16,6 +16,7 @@ from aiortc import RTCConfiguration, RTCIceServer, RTCPeerConnection, RTCSession
 from aiortc.mediastreams import MediaStreamError
 
 from capture import MAX_ARTIFACT_SIZE, Guide, Outcome, Registration, Target, Verification
+from capture_images import CaptureImages
 from matching import DEFAULT_REGION, parse_region
 from candidate_recommendation import CandidateRecommendation, overlap
 from candidate_search import DetectorUnavailable, SNAPSHOT_TTL, SearchSnapshots, load_detector
@@ -101,6 +102,8 @@ class CaptureConnection:
         self.candidate_region = None
         self.frame_count = 0
         self.diagnostics = False
+        self.image_directory = None
+        self.image_log = None
         self.next_receive_log = 0.
         self.seq = 0
         self.last_guide = None
@@ -389,6 +392,11 @@ class CaptureConnection:
         if self.purpose == "verify" and self.target_url:
             content = await self.api.call("GET", self.target_url, download_limit=MAX_ARTIFACT_SIZE)
             self.target = await asyncio.to_thread(Target.decode, content)
+            if self.image_directory is not None:
+                try:
+                    self.image_log = await asyncio.to_thread(CaptureImages, self.image_directory, self.target, content)
+                except (OSError, ValueError, cv2.error):
+                    log.exception("session=%s could not initialize image diagnostics", self.session_id)
         elif self.purpose != "register":
             raise ValueError("Capture does not have a supported purpose or target")
         self.reset_capture(DEFAULT_REGION)
@@ -428,6 +436,8 @@ class CaptureConnection:
             guide = capture.observe_candidate(image, timestamp, box)
             if self.mode_revision == revision and len(capture.views) > before:
                 self.candidate_region = box
+        if self.image_log is not None:
+            self.image_log.record(video[0], timestamp, image, capture, guide)
         return replace(guide, object_region=getattr(capture, "observed_region", None))
 
     def send_observation(self, revision, frame_id, arrived, region):
@@ -597,3 +607,5 @@ class CaptureConnection:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
             await self.connection.close()
+            if self.image_log is not None:
+                await asyncio.to_thread(self.image_log.close)

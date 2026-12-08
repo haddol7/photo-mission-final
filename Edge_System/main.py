@@ -63,6 +63,8 @@ async def worker():
                                 continue
                             capture = CaptureConnection(api, publisher, entry, configuration)
                             capture.diagnostics = capture.purpose == "verify" and diagnostic_flag.is_file()
+                            if capture.diagnostics:
+                                capture.image_directory = Path(location) / "capture-images" / capture.session_id
                         except (KeyError, ValueError, TypeError):
                             log.warning("Ignored an invalid capture invitation")
                             continue
