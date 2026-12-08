@@ -206,8 +206,8 @@
         panel("radar","보물찾기",`
             <aside><button class="shape" aria-label="찾을 타겟 확대"><img alt="찾을 타겟"><small>찾을 타겟</small></button>
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
-            <div class="radar-field"><div class="dial"><strong id="score">—</strong><span id="hunt-rank" aria-label="내 순위"></span></div></div>
-            <div class="radar-actions"><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
+            <div class="radar-field"><div class="dial"><span id="treasure-dot" role="img" aria-label="보물 위치" hidden></span></div></div>
+            <div class="radar-actions"><div class="radar-readout"><strong id="score" aria-label="신호 강도">—</strong><span id="hunt-rank" aria-label="내 순위"></span></div><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
             <div class="hunt-lock"><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
             <button id="activate">탐색 시작</button><button class="quiet" id="hunt-capture" disabled>보물 촬영하기</button></div>
             <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
@@ -228,6 +228,7 @@
         let lastPoint=null, lastQuery=0;
         let lockStart=null, locked=false, headingAt=0;
         const score=q("#score"),meter=q("meter"),activate=q("#activate");
+        const dot=q("#treasure-dot");
         function paint(){
             const valid=active && Number.isFinite(angle) && hint && Date.now()<expires && Date.now()-headingAt<15000;
             const alignment=valid?Math.max(0,Math.cos((angle-hint.bearing)*Math.PI/180)):0;
@@ -245,6 +246,13 @@
             score.textContent=valid?String(value):"—";meter.value=value;
             q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
+            dot.hidden=!valid;
+            if(valid){
+                const radians=(hint.bearing-angle)*Math.PI/180;
+                const radius=47*(1-hint.proximity);
+                dot.style.left=(50+radius*Math.sin(radians))+"%";
+                dot.style.top=(50-radius*Math.cos(radians))+"%";
+            }
             if(sound && audio && value>0 && performance.now()-lastBeep>1200-value*9){
                 lastBeep=performance.now();
                 const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;

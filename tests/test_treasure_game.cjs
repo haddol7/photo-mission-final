@@ -12,24 +12,38 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
         });
         return nodes.get(key);
     }
-    let time = 1000, tick, direction, capture = false;
+    let time = 1000, tick, direction, capture = false, proximity = 0.5;
     const context = {
         document: {getElementById: element, createElement: element, documentElement: element("html"), addEventListener() {}},
         window: {addEventListener() {}}, Date: {now: () => time}, performance: {now: () => time},
         setInterval(callback) { tick = callback; return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
         L: {latLng: () => ({distanceTo: () => 0})},
         huntIO: {config: {mode: "radar"}, image: async () => "shape", fix: async () => ({latitude: 37, longitude: 127}),
-            hint: async () => ({proximity: 1, bearing: 0, rank: 2, players: 3}), headings: async callback => { direction = callback; },
+            hint: async () => ({proximity, bearing: 0, rank: 2, players: 3}), headings: async callback => { direction = callback; },
             stop() {}, leave(toCamera) { capture = toCamera; }},
     };
     vm.runInNewContext(readFileSync(require.resolve("../Service_System/missions/static/missions/treasure/hunt.js"), "utf8"), context);
     const start = element("#activate"), camera = element("#hunt-capture");
     async function play() { await start.onclick(); await new Promise(setImmediate); }
     await play();
+    const dot = element("#treasure-dot");
+    assert.equal(dot.hidden, true);
+    direction(0);
+    assert.equal(dot.style.left, "50%");
+    assert.equal(dot.style.top, "26.5%");
+    direction(90);
+    assert.equal(dot.style.left, "26.5%");
+    assert.equal(dot.style.top, "50%");
+    await start.onclick();
+    assert.equal(dot.hidden, true);
+    proximity = 1;
+    await play();
     assert.equal(element("#hunt-rank").textContent, "2위 / 3명");
     camera.onclick();
     assert.equal(capture, false);
     direction(0);
+    assert.equal(dot.style.left, "50%");
+    assert.equal(dot.style.top, "50%");
     time += 1500; tick();
     assert.equal(camera.disabled, true);
     direction(90);
