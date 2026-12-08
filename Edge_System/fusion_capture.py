@@ -11,6 +11,7 @@ from parallax import foreground_nonplanarity_detail
 from learned_identity import LearnedIdentity
 from learned_matching import LearnedRuntimeUnavailable
 from object_matching import has_close_detail
+from foreground import DETECTED_FOREGROUND
 
 
 class ViewpointGuidance:
@@ -29,17 +30,22 @@ class ViewpointGuidance:
         self.probed_gap = False
         self.last_plane_fraction = None
         self.weak_start = None
+        self.search_since = None
 
     def next(self, guide, lane, timestamp, Guide):
         frame = lane.last_frame
         if guide.ready or guide.direction == 'closer' or frame is None:
             return guide
-        if self.timestamp is not None and not 0 <= timestamp - self.timestamp <= 2:
+        if self.timestamp is not None and not 0 <= timestamp - self.timestamp <= 5:
             self.__init__()
         self.timestamp = timestamp
         seg = lane.last_segmentation
         valid = seg is not None and seg.bbox is not None and seg.confidence >= .5
         matched = lane.currently_matched
+        if matched or not valid:
+            self.search_since = None
+        elif self.search_since is None:
+            self.search_since = timestamp
         if not matched and self.had_match and self.action in self.opposite:
             self.had_match = False
             self.previous = None
@@ -48,6 +54,12 @@ class ViewpointGuidance:
                 self.horizontal = self.action
             return Guide(self.action, f'무늬 일치가 끊겼습니다. {self.directions[self.action]} 조금 돌아가 주세요.')
         quality = frame.quality() if not matched else 'clear'
+        if (not matched and valid and quality == 'clear'
+                and (getattr(seg, 'method', None) == DETECTED_FOREGROUND or timestamp - self.search_since >= 3)):
+            # A detected outline supplies no evidence about which side carries
+            # the registered markings. Give directional cues after an identity lock.
+            self.previous = self.action = None
+            return Guide('hold', '등록 사진과 같은 면의 무늬가 보이게 비춰 주세요.')
         weak = not matched and (not valid or quality not in ('clear','too_dark')
                                 or lane.color_conflicts or lane.silhouette_conflicts)
         if weak and self.previous is not None and self.action and not self.probed_gap:
@@ -111,7 +123,7 @@ class ViewpointGuidance:
         self.last_plane_fraction = plane_fraction
         direction = self.directions[self.action]
         if not matched:
-            return Guide(self.action, f'등록한 무늬를 찾는 중입니다. 타겟를 화면에 두고 {direction} 조금 움직여 주세요.')
+            return Guide(self.action, f'등록한 무늬를 찾는 중입니다. 타겟을 화면에 두고 {direction} 조금 움직여 주세요.')
         return Guide(self.action, f'{direction} 움직여 모서리와 옆면을 함께 담아 주세요.')
 
 

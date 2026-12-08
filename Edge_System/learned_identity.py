@@ -1,10 +1,10 @@
 """Appearance-checked learned correspondences; never a depth decision."""
-from types import SimpleNamespace
+from dataclasses import replace
 import cv2
 from matching import Match
 from foreground import Segmentation, DETECTED_FOREGROUND
 from reference_images import unpack_reference
-from object_matching import silhouette_agreement,object_color_signature
+from object_matching import silhouette_agreement,object_color_signature,project_object_region
 from learned_matching import get_matcher,get_recovery_matcher,geometry,affine_geometry
 from photometric import photometric_support
 
@@ -19,6 +19,8 @@ class LearnedIdentity:
         self.recovery_model = None
         self.recovery_references = None
         self.strong_match_time = None
+        self.anchor_observation = None
+        self.current_observation = None
 
     def prepare(self):
         if self.model is None:
@@ -32,14 +34,25 @@ class LearnedIdentity:
         primary = self.primary
         if primary.currently_matched and primary.last_geometry is not None:
             self.strong_match_time=timestamp
+            self.anchor_observation = None
             self.latest = {'source':'rootsift','reference':primary.last_reference_index}
             return (primary.last_geometry,primary.last_reference_index,primary.last_direct,primary.last_identity_features)
         self.prepare()
         self.calls += 1
+        self.current_observation = None
         found=self.match_bank(frame,segmentation,self.model,self.references,'aliked-default')
         if found is not None:
             self.strong_match_time=timestamp
+            self.anchor_observation = None
+            if self.current_observation is not None:
+                fit, index, _, _ = found
+                self.anchor_observation = self.current_observation, fit.matrix, index
             return found
+        if (self.anchor_observation is not None and self.latest.get('supporting_views')
+                and 0 <= timestamp - self.strong_match_time <= 3):
+            tracked = self.track_confirmed_view(frame, segmentation)
+            if tracked is not None:
+                return tracked
         default_pairs=self.latest.get('best_pairs',0)
         candidates=self.latest.get('recovery_candidates',list(range(min(2,len(self.references)))))
         # Bridge a short angle/appearance change only after independent strong
@@ -62,6 +75,25 @@ class LearnedIdentity:
                 return found
         return Match(pairs=max(default_pairs,self.latest.get('best_pairs',0))),0,False,frame.features
 
+    def track_confirmed_view(self, frame, segmentation):
+        anchor, reference_matrix, index = self.anchor_observation
+        observed = self.current_observation
+        start, end, scores = self.model.correspondences(anchor, observed)
+        fit = geometry(anchor, observed, start, end, scores)
+        if not fit.confirmed or fit.inliers < 25 or fit.coverage < .2:
+            return None
+        patches = photometric_support(anchor, observed, start, end, fit.matrix, aligned_region=anchor.bbox)
+        if patches['aligned_patches'] < 12 or patches['aligned_cells'] < 3:
+            return None
+        matrix = fit.matrix @ reference_matrix
+        view = self.target.views[index]
+        region = project_object_region(view.region, matrix)
+        if region is None or silhouette_agreement(view, self.target.silhouettes[index], matrix, segmentation.mask) < .75:
+            return None
+        self.latest.update(accepted=True, source='tracked-confirmed-view', reference=index)
+        # A continued observation can supply motion, but cannot renew its own anchor.
+        return replace(fit, matrix=matrix, region=region), index, False, frame.features
+
     def match_bank(self,frame,segmentation,model,references,extraction,indices=None):
         observed = model.extract(frame.image,segmentation)
         self.latest = {'source':'learned','accepted':False,'informative_patches':0}
@@ -73,7 +105,12 @@ class LearnedIdentity:
         ranks=[]
         supporters = []
         strong_view = None
-        whole = extraction == 'aliked-default' and getattr(segmentation, 'method', None) == DETECTED_FOREGROUND
+        method = getattr(segmentation, 'method', None)
+        whole_fallback = (method == 'mobile_sam' and getattr(self.target, 'registration_revision', None) == 4
+                          and self.primary.segmenter is not None)
+        whole = extraction == 'aliked-default' and (method == DETECTED_FOREGROUND or whole_fallback)
+        if whole:
+            self.current_observation = observed
         for index in (range(len(references)) if indices is None else indices):
             reference=references[index]
             start,end,scores = model.correspondences(reference,observed)
@@ -100,18 +137,23 @@ class LearnedIdentity:
             # Reflections on a curved surface move between views. Back up a
             # distributed patch match with an independent registered angle.
             aligned = affine_geometry(reference, observed, start, end)
-            if not aligned.confirmed:
+            if (aligned.matrix is None or aligned.region is None or aligned.ratio < .4
+                    or aligned.coverage < .12 or aligned.supported_cells < 3):
                 continue
             overlap = silhouette_agreement(self.target.views[index],self.target.silhouettes[index],aligned.matrix,segmentation.mask)
             if overlap < .75:
                 continue
             photo = photometric_support(reference,observed,start,end,aligned.matrix,aligned_region=reference.bbox)
-            if (photo['aligned_patches'] < 6 or photo['aligned_cells'] < 2
-                    or photo['median_ncc'] < .60):
+            # The affine fit explicitly rejects inconsistent reflections. Do
+            # not let those same outliers veto the patches on the fitted surface.
+            surface_ncc = photo.get('aligned_median_ncc')
+            distributed = photo['aligned_patches'] >= 12 and photo['aligned_cells'] >= 3
+            if (photo['aligned_patches'] < 5 or photo['aligned_cells'] < 2
+                    or (not distributed and max(photo['median_ncc'] or 0, surface_ncc or 0) < .55)):
                 continue
             supporters.append(index)
-            if (photo['aligned_patches'] >= 12 and photo['aligned_cells'] >= 3
-                    and aligned.inliers >= 30 and aligned.coverage >= .20 and overlap >= .80):
+            if (distributed and aligned.confirmed and aligned.inliers >= 30
+                    and aligned.coverage >= .20 and overlap >= .80):
                 strong_view = (aligned, index, photo)
             if len(supporters) >= 2 and strong_view is not None:
                 fit, best_index, best_photo = strong_view
@@ -119,5 +161,6 @@ class LearnedIdentity:
                                    informative_patches=best_photo['informative_patches'], median_ncc=best_photo['median_ncc'])
                 return fit,best_index,True,frame.features
         self.latest['best_pairs']=best_pairs
+        self.latest['supporting_views']=supporters
         self.latest['recovery_candidates']=[-row[2] for row in sorted(ranks,reverse=True)[:2]]
         return None

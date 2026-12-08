@@ -145,6 +145,20 @@ class FusionSafetyTests(unittest.TestCase):
 
 
 class ViewpointGuidanceTests(unittest.TestCase):
+    def test_clear_cup_outline_without_identity_does_not_keep_pointing_right(self):
+        from foreground import DETECTED_FOREGROUND
+        lane = self.lane(False)
+        lane.currently_matched = False
+        lane.last_segmentation.method = DETECTED_FOREGROUND
+        planner = ViewpointGuidance()
+        for t in (0, 3.5, 5.3, 7.1, 9.0):
+            hint = planner.next(Guide('hold','pending'), lane, t, Guide)
+            self.assertEqual(hint.direction, 'hold')
+            self.assertFalse(hint.ready)
+        lane.currently_matched = True
+        lane.last_geometry = SimpleNamespace(inliers=40)
+        self.assertEqual(planner.next(Guide('right','pending'),lane,10.7,Guide).direction, 'right')
+
     def test_initial_texture_search_waits_then_requests_a_new_view_without_approval(self):
         lane = self.lane()
         lane.currently_matched = False

@@ -129,10 +129,24 @@ class WeakFeatureRecoveryTests(unittest.TestCase):
                 patch('learned_identity.affine_geometry', return_value=fit), \
                 patch('learned_identity.silhouette_agreement', return_value=.9), \
                 patch('learned_identity.object_color_signature', return_value=(color, None)):
-            for evidence, accepted in (([strong], False), ([partial, partial], False),
+            glare = dict(strong, median_ncc=.45, aligned_median_ncc=.52)
+            for evidence, accepted in (([strong], False), ([partial, partial], False), ([glare, glare], True),
                                        ([strong, dict(partial, aligned_cells=1)], False), ([partial, strong], True)):
                 with self.subTest(evidence=evidence), patch('learned_identity.photometric_support', side_effect=evidence):
                     result = provider.match_bank(frame, seg, model, [ref]*len(evidence), 'aliked-default')
                     self.assertEqual(result is not None, accepted)
                     if accepted:
                         self.assertEqual(provider.latest['corroborating_references'], [0, 1])
+
+    def test_tracking_needs_current_reference_support_and_cannot_extend_its_deadline(self):
+        provider, frame = self.provider()
+        provider.strong_match_time = 5.
+        provider.anchor_observation = (object(), np.eye(3), 0)
+        tracked = (Match(), 0, False, frame.features)
+        with patch.object(provider,'match_bank',return_value=None), patch.object(provider,'track_confirmed_view',return_value=tracked) as bridge:
+            self.assertFalse(provider.match(frame,object(),7.2)[0].confirmed)
+            bridge.assert_not_called()
+            provider.latest['supporting_views'] = [0]
+            self.assertIs(provider.match(frame,object(),7.5), tracked)
+            self.assertFalse(provider.match(frame,object(),8.1)[0].confirmed)
+            bridge.assert_called_once()
