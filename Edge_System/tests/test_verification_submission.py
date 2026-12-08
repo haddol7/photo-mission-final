@@ -24,12 +24,13 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         self.conn.capture = Mock()
         self.conn.capture.finish.side_effect = lambda: Outcome("approved", "matched", b"prior", metrics={"matches": 3})
 
-    def issue(self, age=.1):
+    def issue(self, age=.1, analysis_duration=None):
         now = asyncio.get_running_loop().time()
         pixels = np.full((48, 64, 3), [60, 100, 200], dtype=np.uint8)
         video = (63, now - age, VideoFrame.from_ndarray(pixels, format='bgr24'))
         self.conn.latest_frame = video
-        self.conn.verification_guide(Guide("none", "ready", True), video, now)
+        started = now - analysis_duration if analysis_duration is not None else None
+        self.conn.verification_guide(Guide("none", "ready", True), video, now, analysis_started=started)
         return self.conn.send.call_args.args[0], video
 
     def submit(self, seq, frame):
@@ -98,6 +99,20 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         packet, _ = self.issue(age=3.)
         self.assertFalse(packet["ready"])
         self.assertFalse(self.conn.ready_decisions)
+
+    async def test_fresh_admission_allows_bounded_processing_of_its_exact_frame(self):
+        packet, video = self.issue(age=3.6, analysis_duration=2.5)
+        self.assertTrue(packet['ready'])
+        self.submit(packet['seq'], video[0])
+        self.assertEqual(self.conn.submitted_decision.metrics['source_frame_id'], video[0])
+
+    async def test_stale_admission_or_slow_analysis_cannot_extend_approval(self):
+        for age, duration in ((3.6, 1.0), (4.1, 3.1)):
+            with self.subTest(age=age, duration=duration):
+                self.conn.last_guide = None
+                packet, _ = self.issue(age=age, analysis_duration=duration)
+                self.assertFalse(packet['ready'])
+                self.assertFalse(self.conn.ready_decisions)
 
     async def test_ready_frame_near_deadline_allows_the_web_clients_round_trip(self):
         packet, video = self.issue(age=2.9)
@@ -169,3 +184,21 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         self.conn.verification_guide(Guide("hold", "different object"), (64, now, video[2]), now)
         self.assertEqual((await self.conn.capture_result()).status, "retry")
         self.assertFalse(self.conn.ready_decisions)
+
+    async def test_auto_reply_gets_a_turn_before_another_analysis_starts(self):
+        loop = asyncio.get_running_loop()
+        photo = VideoFrame.from_ndarray(np.zeros((48,64,3), np.uint8), format='bgr24')
+        self.conn.latest_frame = (63, loop.time(), photo)
+        self.conn.analyze = Mock(side_effect=[Guide('none','ready',True), Guide('hold','changed')])
+
+        def received(packet):
+            if packet['type'] == 'guide' and packet['ready']:
+                self.conn.latest_frame = (64, loop.time(), photo)
+                loop.call_later(.32, self.submit, packet['seq'], packet['source_frame_id'])
+            return True
+
+        self.conn.send.side_effect = received
+        result = await asyncio.wait_for(self.conn.capture_result(), timeout=2)
+        self.assertEqual(result.status, 'approved')
+        self.assertEqual(result.metrics['source_frame_id'], 63)
+        self.conn.analyze.assert_called_once()

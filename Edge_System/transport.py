@@ -332,9 +332,14 @@ class CaptureConnection:
             log.warning("session=%s could not prepare verification evidence", self.session_id)
         return Outcome("retry", "확인한 장면을 저장하지 못했습니다. 타겟를 화면에 두고 잠시 멈춰 주세요.")
 
-    def verification_guide(self, result, video, now):
+    def verification_guide(self, result, video, now, *, analysis_started=None):
         frame_id, arrived, frame = video
-        expires = arrived + VERIFICATION_RESULT_TTL
+        deadline_origin = arrived
+        if result.ready and analysis_started is not None and 0 <= analysis_started - arrived < MAX_FRAME_AGE:
+            # Admission already checked the camera frame's age. Allow one
+            # bounded analysis of that frame, then offer only its exact JPEG.
+            deadline_origin = analysis_started
+        expires = deadline_origin + VERIFICATION_RESULT_TTL
         if result.ready and now < expires:
             started = monotonic()
             outcome = self.prepare_verification(frame)
@@ -533,10 +538,11 @@ class CaptureConnection:
                         **asdict(result), "source_frame_id": previous_frame, "frame_age_ms": round(age * 1000),
                     }
                     if self.purpose == "verify":
-                        if age >= VERIFICATION_RESULT_TTL:
+                        guide_age = display_at - now if result.ready else age
+                        if guide_age >= VERIFICATION_RESULT_TTL:
                             self.progress.stale_analysis_guides += 1
                         previous_guide = self.progress.last_sent_guide
-                        self.verification_guide(result, video, display_at)
+                        self.verification_guide(result, video, display_at, analysis_started=now)
                         self.trace("guide", frame=previous_frame,
                                    emitted=self.progress.last_sent_guide is not previous_guide,
                                    approval_token=self.seq in self.ready_decisions,
@@ -546,6 +552,12 @@ class CaptureConnection:
                     else:
                         self.progress.stale_analysis_guides += 1
                 next_sample = now + 0.22
+                if (self.purpose == "verify" and revision == self.mode_revision
+                        and self.seq in self.ready_decisions):
+                    # The client is replying to this exact approved photo. Keep
+                    # receiving video, but allow the reply before starting a
+                    # costly verification that could supersede it mid-flight.
+                    next_sample = max(next_sample, loop.time() + MIN_SUBMIT_WINDOW)
             elif self.latest_frame is None and now - start > 3:
                 self.guide(Guide("hold", "카메라 영상 연결을 기다리는 중입니다."), 0, now)
             await asyncio.sleep(0.04)
