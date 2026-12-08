@@ -132,7 +132,11 @@ final class CapturePreview extends FrameLayout {
             invalidate();
         }
 
-        void direction(String value) { direction = value; invalidate(); }
+        void direction(String value) {
+            if (direction.equals(value)) return;
+            direction = value;
+            invalidate();
+        }
 
         void observedObject(RectF box) {
             observedObject = box;
@@ -192,17 +196,18 @@ final class CapturePreview extends FrameLayout {
                 case "right": arrow = "→"; break;
                 case "up": arrow = "↑"; break;
                 case "down": arrow = "↓"; break;
-                case "closer": arrow = "가까이"; break;
+                case "closer": arrow = "⊕"; break;
                 default: return;
             }
-            float size = Math.min(w, h) * .13f;
-            float x = "left".equals(direction) ? w*.10f : "right".equals(direction) ? w*.90f : w*.50f;
-            float y = "up".equals(direction) ? h*.12f : "down".equals(direction) ? h*.88f : h*.50f;
+            float size = Math.min(66*density, Math.max(46*density, Math.min(w, h)*.22f));
+            float x = w*.50f, y = Math.max(size*.62f + 4*density, h*.22f);
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.argb(190, 12, 57, 48));
-            canvas.drawCircle(x, y, size*.67f, paint);
             paint.setColor(Color.WHITE);
-            paint.setTextSize("closer".equals(direction) ? size*.31f : size);
+            canvas.drawCircle(x, y, size*.62f, paint);
+            paint.setColor(0xffa7fbd9);
+            canvas.drawCircle(x, y, size*.62f - 2*density, paint);
+            paint.setColor(0xff172821);
+            paint.setTextSize(size);
             paint.setTextAlign(Paint.Align.CENTER);
             canvas.drawText(arrow, x, y - (paint.ascent()+paint.descent()) / 2f, paint);
         }

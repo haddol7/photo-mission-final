@@ -46,6 +46,21 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         packet, _ = self.issue()
         self.assertTrue(packet['ready'])
 
+    async def test_verification_packet_reports_observed_region_and_clears_it_when_lost(self):
+        pixels = np.full((48, 64, 3), 120, dtype=np.uint8)
+        frame = VideoFrame.from_ndarray(pixels, format='bgr24')
+        now = asyncio.get_running_loop().time()
+        self.conn.capture.observe.return_value = Guide("hold", "move")
+        for frame_id, region in ((10, (.22, .17, .48, .60)), (11, None)):
+            self.conn.capture.observed_region = region
+            video = (frame_id, now, frame)
+            result = self.conn.analyze(video)
+            self.conn.verification_guide(result, video, now)
+            packet = self.conn.send.call_args.args[0]
+            self.assertEqual(packet["source_frame_id"], frame_id)
+            self.assertEqual(packet["object_region"], region)
+            self.assertFalse(packet["ready"])
+
     async def test_final_review_revokes_an_earlier_approval_and_reports_guidance(self):
         old, _ = self.issue()
         self.conn.capture.finish.side_effect = lambda: Outcome('review', '다른 면을 더 촬영해 주세요.')

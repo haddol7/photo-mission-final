@@ -132,17 +132,17 @@ function cameraAim(video, send, clearGuide) {
         }
         for(const [id,p] of buttons) if(!fresh.has(id)){p.overlay.remove();p.item.remove();buttons.delete(id);}
         region.hidden=true;
-        display("search",message.reason || (buttons.size ? "촬영할 타겟를 선택하세요." : "후보가 보이지 않으면 직접 영역을 지정하세요."));
+        display("search",message.reason || "타겟 후보를 누르거나 직접 영역을 지정하세요.");
         const ttl=clamp(Number(message.ttl_ms)||2000,1,2000);
         expires=performance.now()+ttl;
         clearTimeout(timer);
-        timer=setTimeout(()=>{removeBoxes();note.textContent="새 후보를 기다립니다. 중앙 조준이나 직접 영역 지정을 사용할 수 있습니다.";},ttl);
+        timer=setTimeout(removeBoxes,ttl);
     }
     return {
         candidates,
         canFinish:()=>mode==="center" || mode==="selected",
         open(){controls.hidden=false;layout();},
-        reset(){frameId=-1;change("center","타겟를 중앙에 맞추거나 후보를 선택하세요.");controls.hidden=picture.hidden=true;},
-        lock(){clearTimeout(commandTimer);removeBoxes();controls.hidden=true;}
+        reset(){frameId=-1;change("center","타겟을 중앙에 맞추거나 후보를 선택하세요.");controls.open=false;controls.hidden=picture.hidden=true;},
+        lock(){clearTimeout(commandTimer);removeBoxes();controls.open=false;controls.hidden=true;}
     };
 }

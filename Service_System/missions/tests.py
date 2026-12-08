@@ -169,7 +169,10 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(browser.get(f"{room_url}{mission}/verify/").status_code, 404)
         self.answer(session_id)
         self.result(session_id, "registered")
-        self.assertContains(browser.get(f"{room_url}{mission}/verify/"), "카메라 켜고 시작")
+        verify_page = browser.get(f"{room_url}{mission}/verify/")
+        self.assertContains(verify_page, "카메라 켜고 시작")
+        self.assertContains(verify_page, 'id="observed-object"')
+        self.assertNotContains(verify_page, 'id="finish"')
         browser.force_login(self.outsider)
         self.assertEqual(browser.get(room_url).status_code, 404)
 

@@ -4,11 +4,9 @@ import android.graphics.RectF;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.view.MotionEvent;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -40,7 +38,7 @@ final class CaptureTargets implements CapturePreview.Touch {
     private final Runnable expire = this::expireSnapshot;
     private final Runnable timeout = this::commandTimedOut;
 
-    CaptureTargets(MainActivity activity, LinearLayout layout, FrameLayout cameraPane, CapturePreview.Overlay overlay, TextView status,
+    CaptureTargets(MainActivity activity, LinearLayout layout, CapturePreview.Overlay overlay, TextView status,
                    Handler main, Predicate<JSONObject> send, Runnable resetGuide) {
         this.activity = activity;
         this.overlay = overlay;
@@ -65,7 +63,7 @@ final class CaptureTargets implements CapturePreview.Touch {
         scroll = new HorizontalScrollView(activity);
         list = new LinearLayout(activity);
         scroll.addView(list);
-        cameraPane.addView(scroll, new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.START));
+        layout.addView(scroll, new LinearLayout.LayoutParams(-1, -2));
         render();
     }
 
@@ -145,6 +143,7 @@ final class CaptureTargets implements CapturePreview.Touch {
                 if (mode != Mode.ENTER_SEARCH && mode != Mode.SEARCH && mode != Mode.WAIT_CHOICE) return;
                 if (number < snapshot || number < 0) return;
                 if (mode == Mode.WAIT_CHOICE && !"stale_selection".equals(data.optString("code"))) return;
+                boolean enteringSearch = mode != Mode.SEARCH;
                 mode = Mode.SEARCH;
                 main.removeCallbacks(timeout);
                 main.removeCallbacks(expire);
@@ -161,7 +160,9 @@ final class CaptureTargets implements CapturePreview.Touch {
                 region = null;
                 render();
                 main.postDelayed(expire, ttl);
-                status.setText(reason.isEmpty() ? (choices.isEmpty() ? "타겟를 찾는 중입니다. 직접 영역을 지정할 수도 있습니다." : "촬영할 타겟를 선택해 주세요.") : reason);
+                if (enteringSearch || "stale_selection".equals(data.optString("code"))) {
+                    status.setText(reason.isEmpty() ? "타겟 후보를 누르거나 직접 영역을 지정하세요." : reason);
+                }
                 break;
             case "selected":
                 if (mode != Mode.WAIT_CHOICE && mode != Mode.WAIT_ROI) return;
@@ -207,7 +208,6 @@ final class CaptureTargets implements CapturePreview.Touch {
         if (mode != Mode.SEARCH || locked) return;
         clearChoices();
         render();
-        status.setText("최신 후보 화면을 기다리고 있습니다.");
     }
 
     private void render() {

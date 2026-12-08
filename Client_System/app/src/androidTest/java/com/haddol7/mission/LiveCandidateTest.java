@@ -147,7 +147,7 @@ public class LiveCandidateTest {
                 click("목표 촬영하기");
                 click("물체 전체");
             } else click("미션 촬영하기");
-            awaitWidget(node -> "후보 찾기".contentEquals(node.getText() == null ? "" : node.getText()), "Capture screen without GPS");
+            await(Pattern.compile("촬영 방식"), 45);
         } finally {
             device.runOnMainSync(activity::finish);
             login.save(priorEndpoint, priorUser, priorToken);
@@ -184,20 +184,20 @@ public class LiveCandidateTest {
                 click("목표 촬영하기");
                 click("물체 전체");
             } else click("미션 촬영하기");
-            awaitWidget(node -> "후보 찾기".contentEquals(node.getText() == null ? "" : node.getText()), "Native camera controls");
-            Pattern readyText = Pattern.compile(host ? "확보한 각도 5개 / 목표 5개" : "등록한 물체의 여러 면을 확인했습니다.");
-            Pattern submit = Pattern.compile(host ? "등록 완료" : "인증 요청");
+            await(Pattern.compile("촬영 방식"), 45);
+            Pattern readyText = Pattern.compile("확보한 각도 5개 / 목표 5개");
+            Pattern submit = Pattern.compile("등록 완료");
             Pattern result = Pattern.compile("목표 등록 완료|인증 완료|추가 확인 필요|인증 조건 불일치|촬영을 처리하지 못했습니다");
             boolean submitted = false, observed = false;
             long start = SystemClock.elapsedRealtime();
             while (SystemClock.elapsedRealtime()-start<172_000L) {
                 AccessibilityNodeInfo screen = ui.getRootInActiveWindow();
                 AccessibilityNodeInfo button = find(screen, submit);
-                if (!submitted && button != null && find(screen, readyText) != null) {
+                if (host && !submitted && button != null && find(screen, readyText) != null) {
                     click(button);
                     submitted = true;
                     snapshot("scenario-submitted");
-                } else if (!observed && find(screen, Pattern.compile(host ? "확보한 각도 [1-4]개 / 목표 5개" : "현재 장면으로 판정 요청")) != null) {
+                } else if (!observed && find(screen, Pattern.compile(host ? "확보한 각도 [1-4]개 / 목표 5개" : ".*자동으로 판정해요.*")) != null) {
                     observed = true;
                     snapshot("scenario-observation");
                 }
@@ -205,7 +205,7 @@ public class LiveCandidateTest {
                 if (verdict != null) {
                     snapshot("scenario-verdict");
                     assertEquals(host ? "목표 등록 완료" : "인증 완료", verdict.getText().toString());
-                    assertTrue("Result must follow the on-screen capture action", submitted);
+                    assertEquals("Only registration should require a capture action", host, submitted);
                     return;
                 }
                 SystemClock.sleep(80L);
@@ -389,7 +389,7 @@ public class LiveCandidateTest {
             click("미션 촬영하기");
             await(Pattern.compile("목표 사진 보기"), 10);
             if ("yes".equals(args.getString("localLivePreview"))) {
-                await(Pattern.compile("후보 찾기"), 60);
+                await(Pattern.compile("촬영 방식"), 60);
             }
             snapshot("member-camera");
             click("닫기");
@@ -431,6 +431,7 @@ public class LiveCandidateTest {
                 click("목표 촬영하기");
                 click("물체 전체");
             } else click("미션 촬영하기");
+            click(await(Pattern.compile("촬영 방식"), 90));
             click(await(Pattern.compile("후보 찾기"), 90));
             Pattern candidate = Pattern.compile("[0-9]+ .+");
             await(candidate, 60);
@@ -443,11 +444,7 @@ public class LiveCandidateTest {
             if (registering) {
                 click("닫기");
             } else {
-                AccessibilityNodeInfo submit = await(Pattern.compile("현재 장면으로 판정 요청|인증 요청"), 45);
-                boolean confirm = "현재 장면으로 판정 요청".contentEquals(submit.getText());
-                click(submit);
-                if (confirm) click("판정 요청");
-                await(Pattern.compile("미션 목록"), 35);
+                await(Pattern.compile("미션 목록"), 145);
                 snapshot("result");
                 org.json.JSONArray attempts = api.list("missions/" + mission.getLong("id") + "/attempts/");
                 JSONObject stored = null;

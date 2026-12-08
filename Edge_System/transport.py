@@ -319,7 +319,7 @@ class CaptureConnection:
             outcome = self.prepare_verification(frame)
             now += monotonic() - started
             if outcome.status != 'approved':
-                result = Guide("hold", outcome.reason)
+                result = Guide("hold", outcome.reason, object_region=result.object_region)
             elif now < expires:
                 # Make the exact decision and photo available before advertising
                 # them. A failed send cannot create a usable submission token.
@@ -411,9 +411,7 @@ class CaptureConnection:
             guide = capture.observe_candidate(image, timestamp, box)
             if self.mode_revision == revision and len(capture.views) > before:
                 self.candidate_region = box
-        if self.purpose == "register":
-            return replace(guide, object_region=capture.observed_region)
-        return guide
+        return replace(guide, object_region=getattr(capture, "observed_region", None))
 
     def timeout_outcome(self):
         progress = self.progress
@@ -432,7 +430,7 @@ class CaptureConnection:
             progress_text = f"마지막 분석에서 확보한 각도 {count}개 (목표 {required}개). " if required else ""
             advice = progress_text + "다시 시작해 타겟의 무늬가 보이도록 옆면과 위쪽도 천천히 찍어 주세요."
         else:
-            advice = "다시 시작해 등록한 타겟를 여러 각도에서 찍고 판정 요청을 눌러 주세요."
+            advice = "인증 근거를 모으지 못했어요. 다시 시작해 등록한 타겟을 여러 각도에서 천천히 비춰 주세요."
         metrics = {
             "timeout_seconds": MAX_SESSION_SECONDS, "purpose": self.purpose, "framing": self.framing,
             "capture_mode": self.search_mode, "mode_revision": self.mode_revision,

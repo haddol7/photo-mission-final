@@ -75,6 +75,11 @@ class ObjectVerification:
         self.region = region
 
     @property
+    def observed_region(self):
+        segmentation = self.last_segmentation
+        return segmentation.bbox if segmentation is not None and segmentation.valid else None
+
+    @property
     def ready(self):
         return (self.currently_matched and len(self.frames)>=2 and self.distinct and self.spatial
                 and (not self.current_low_light or self.low_light_run>=3))

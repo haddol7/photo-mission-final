@@ -141,6 +141,10 @@ class FusionVerification:
         return self.primary.segmentation
 
     @property
+    def observed_region(self):
+        return self.primary.observed_region or (self.night.primary.observed_region if self.channel_support else None)
+
+    @property
     def current_low_light(self):
         # Both lanes receive the identical prepared RGB frame and quality check.
         return self.primary.current_low_light

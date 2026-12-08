@@ -15,8 +15,15 @@ const objectOutline = document.querySelector("#observed-object");
 const progress = document.querySelector("#capture-progress");
 const savedTarget = document.querySelector("#saved-target");
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-const labels = {registered:"목표 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
-const arrows = {left:"←", right:"→", up:"↑", down:"↓", closer:"가까이"};
+const labels = {registered:"타겟 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
+const motion = {
+    left:["←", "왼쪽으로 천천히 이동하세요."], right:["→", "오른쪽으로 천천히 이동하세요."],
+    up:["↑", "카메라를 조금 높이세요."], down:["↓", "카메라를 조금 낮추세요."],
+    closer:["⊕", "타겟에 조금 더 가까이 가세요."],
+};
+const MIN_GUIDE_DISPLAY_MS = 1800;
+const GUIDE_SWITCH_MS = 350;
+const GUIDE_SILENCE_MS = 4500;
 let current = null;
 function clearObservation(resetProgress = false) {
     if (objectOutline) objectOutline.hidden = true;
@@ -24,7 +31,6 @@ function clearObservation(resetProgress = false) {
 }
 
 function showObservation(msg) {
-    if (!registering) return;
     clearObservation();
     if (!(msg.source_frame_id > 0)) return;
     const box = msg.object_region;
@@ -36,7 +42,7 @@ function showObservation(msg) {
         }
     }
     const {captured_views: count, required_views: goal} = msg;
-    if (Number.isInteger(count) && count >= 0 && Number.isInteger(goal) && goal > 0) {
+    if (progress && Number.isInteger(count) && count >= 0 && Number.isInteger(goal) && goal > 0) {
         const text = `확보한 각도 ${count}개 / 목표 ${goal}개`;
         if (progress.textContent !== text) progress.textContent = text;
         progress.hidden = false;
@@ -66,23 +72,54 @@ const aim = cameraAim(video, message => {
     current.channel.send(JSON.stringify(message));
     return true;
 }, () => {
-    finish.disabled = true;
-    guide.textContent = "";
+    if (finish) finish.disabled = true;
     clearObservation(true);
     if (current) {
-        clearTimeout(current.guideTimer);
-        current.readyFrame = null;
+        clearGuidance(current);
+        if (current.connected && !current.submitted) statusLine.textContent = "타겟을 화면에 맞춰 주세요.";
     }
 });
-function allowManualDecision(run) {
-    return !registering && !run.submitted && run.connected && aim.canFinish() &&
-        run.stream?.active && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+
+function clearGuidance(run) {
+    clearTimeout(run.guideTimer);
+    clearTimeout(run.displayTimer);
+    run.shownGuide = run.candidateGuide = null;
+    guide.hidden = true;
+}
+
+function renderGuidance(run, msg) {
+    const step = motion[msg.direction];
+    const moveFurther = registering && step && msg.direction !== "closer" && msg.motion_scale >= 1;
+    const instruction = step && registering
+        ? step[1] + (moveFurther ? " 이번에는 조금 더 이동하세요." : "")
+        : msg.reason || step?.[1];
+    const key = `${msg.direction}:${instruction || ""}`;
+    if (!instruction) return;
+    const now = performance.now();
+    if (run.shownGuide?.key === key) {
+        run.candidateGuide = null;
+    } else {
+        if (run.candidateGuide?.key !== key) run.candidateGuide = {key, since:now};
+        if (!run.shownGuide || msg.ready || (now - run.shownGuide.since >= MIN_GUIDE_DISPLAY_MS &&
+                now - run.candidateGuide.since >= GUIDE_SWITCH_MS)) {
+            run.shownGuide = {key, since:now};
+            statusLine.textContent = instruction;
+            guide.textContent = step?.[0] ?? "";
+            guide.hidden = !step;
+        }
+    }
+    clearTimeout(run.displayTimer);
+    run.displayTimer = setTimeout(() => {
+        if (current !== run || run.submitted) return;
+        clearGuidance(run);
+        statusLine.textContent = "영상을 기다리고 있어요. 타겟을 화면에 유지하세요.";
+    }, GUIDE_SILENCE_MS);
 }
 
 function end(run, message, cancelServer = false) {
     if (current !== run) return;
     current = null;
-    clearTimeout(run.guideTimer);
+    clearGuidance(run);
     run.stream?.getTracks().forEach(track => track.stop());
     run.pc?.close();
     video.srcObject = null;
@@ -90,8 +127,9 @@ function end(run, message, cancelServer = false) {
     aim.reset();
     if (relayFields) relayFields.disabled=false;
     start.hidden = false;
-    cancel.hidden = finish.hidden = true;
-    finish.disabled = true;
+    delete camera.dataset.running;
+    cancel.hidden = true;
+    if (finish) finish.hidden = finish.disabled = true;
     statusLine.textContent = message;
     if (cancelServer && run.id && !run.submitted) {
         missionAPI("sessions/" + run.id + "/cancel/", {}, {keepalive: true}).catch(() => {});
@@ -101,14 +139,20 @@ function end(run, message, cancelServer = false) {
 function awaitResult(run) {
     run.submitted = true;
     aim.lock();
-    clearTimeout(run.guideTimer);
-    guide.textContent = "";
+    clearGuidance(run);
     clearObservation(true);
-    finish.disabled = true;
-    cancel.hidden = finish.hidden = true;
+    if (finish) finish.hidden = finish.disabled = true;
+    cancel.hidden = true;
     results.href = missionRecordsUrl;
     results.hidden = true;
-    statusLine.textContent = registering ? "타겟 등록을 요청했습니다. 서버 저장을 확인하고 있어요." : "판정을 요청했습니다. 결과가 나올 때까지 이 화면을 열어 두세요.";
+    statusLine.textContent = registering ? "등록한 타겟을 저장하고 있어요." : "촬영 근거를 확인했어요. 인증 결과를 저장하고 있어요.";
+}
+
+function submitCapture(run, frame) {
+    if (current !== run || run.submitted || !aim.canFinish() || run.channel?.readyState !== "open") return;
+    const decision = frame ? {type:"finish", guide_seq:frame.seq, source_frame_id:frame.source_frame_id} : {type:"finish"};
+    run.channel.send(JSON.stringify(decision));
+    awaitResult(run);
 }
 
 function guidance(run, event) {
@@ -126,32 +170,24 @@ function guidance(run, event) {
         }
     } else if (msg.type === "candidates" && !run.submitted) {
         aim.candidates(msg);
-        if (msg.source_frame_id > 0 && ["search","selected","center","unavailable"].includes(msg.mode))
-            statusLine.textContent = msg.mode === "search" ? "영상에서 타겟를 찾고 있습니다." :
-                msg.mode === "selected" ? "선택한 영역에서 타겟를 촬영하고 있습니다." : "화면 중앙에서 타겟를 촬영하고 있습니다.";
-        if (allowManualDecision(run)) finish.disabled=false;
     } else if (msg.type === "framing" && !run.submitted && !run.seq) {
         statusLine.textContent = msg.reason;
     } else if (msg.type === "guide" && !run.submitted && msg.seq > run.seq) {
         run.seq = msg.seq;
-        run.readyFrame = null;
         if (!aim.canFinish()) return;
         const lifetime = Math.min(5000, Math.max(1, msg.ttl_ms ?? 2000));
-        if (!registering && msg.ready && Number.isSafeInteger(msg.source_frame_id) && msg.source_frame_id > 0)
-            run.readyFrame = {id:msg.source_frame_id, seq:msg.seq, expires:performance.now()+lifetime};
+        if (!registering && msg.ready && Number.isSafeInteger(msg.seq) && Number.isSafeInteger(msg.source_frame_id) && msg.source_frame_id > 0) {
+            submitCapture(run, msg);
+            return;
+        }
         showObservation(msg);
-        statusLine.textContent = msg.reason;
-        guide.textContent = arrows[msg.direction] || "";
-        guide.dataset.direction = msg.direction;
-        finish.disabled = !aim.canFinish() || (registering && !msg.ready);
+        renderGuidance(run, msg);
+        if (finish) finish.hidden = finish.disabled = !msg.ready;
         clearTimeout(run.guideTimer);
         run.guideTimer = setTimeout(() => {
             if (current !== run || run.submitted) return;
-            run.readyFrame = null;
-            guide.textContent = "";
             clearObservation();
-            finish.disabled = !allowManualDecision(run);
-            statusLine.textContent = allowManualDecision(run) ? "추가로 촬영하거나 현재 영상으로 판정을 요청하세요." : "다음 촬영 안내를 기다립니다.";
+            if (finish) finish.disabled = true;
         }, lifetime);
     }
 }
@@ -168,10 +204,13 @@ async function capture(run) {
         measuredAt = performance.now();
     }
     statusLine.textContent = "브라우저의 카메라 사용을 허용해 주세요.";
-    const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"},width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15,max:24}}});
+    const portrait = matchMedia("(orientation: portrait)").matches;
+    const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"},
+        width:{ideal:portrait ? 480 : 640}, height:{ideal:portrait ? 640 : 480}, frameRate:{ideal:15,max:24}}});
     if (current !== run) { stream.getTracks().forEach(track => track.stop()); return; }
     run.stream = stream;
     video.srcObject = stream;
+    camera.dataset.running = "1";
     cameraCover?.setAttribute("hidden", "");
     const ice = await iceConfiguration();
     if (current !== run) return;
@@ -185,7 +224,7 @@ async function capture(run) {
         if (current !== run) return;
         run.connected = true;
         aim.open();
-        statusLine.textContent = "영상이 연결됐습니다. 타겟를 중앙에 맞춰 주세요.";
+        statusLine.textContent = registering ? "타겟 전체를 중앙에 맞춰 주세요." : "타겟을 비추고 천천히 움직이세요. 자동으로 판정해요.";
     };
     await pc.setLocalDescription(await pc.createOffer());
     const iceDeadline = Date.now() + 10000;
@@ -262,8 +301,8 @@ start.onclick = async () => {
     cameraCover.hidden = false;
     if (relayFields) relayFields.disabled=true;
     start.hidden = results.hidden = true;
-    cancel.hidden = finish.hidden = false;
-    finish.disabled = true;
+    cancel.hidden = false;
+    if (finish) finish.hidden = finish.disabled = true;
     statusLine.textContent = "브라우저의 카메라 사용을 허용해 주세요.";
     try { await capture(run); }
     catch (e) {
@@ -274,17 +313,7 @@ start.onclick = async () => {
         if (run.submitted) results.hidden = false;
     }
 };
-finish.onclick = () => {
-    if (!current || current.submitted || finish.disabled || !aim.canFinish() || current.channel.readyState !== "open") return;
-    const frame = current.readyFrame;
-    const decision = {type:"finish"};
-    if (frame && performance.now() < frame.expires) {
-        decision.guide_seq = frame.seq;
-        decision.source_frame_id = frame.id;
-    }
-    current.channel.send(JSON.stringify(decision));
-    awaitResult(current);
-};
+if (finish) finish.onclick = () => { if (!finish.disabled && current) submitCapture(current); };
 cancel.onclick = () => { if (current) end(current, "촬영을 취소했습니다.", true); };
 window.addEventListener("beforeunload", event => {
     if (current?.submitted && results.hidden) {

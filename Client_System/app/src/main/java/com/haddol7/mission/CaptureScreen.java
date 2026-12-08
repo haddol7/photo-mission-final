@@ -21,6 +21,9 @@ final class CaptureScreen implements AutoCloseable {
     private static final long TIMEOUT_MS = 120_000L;
     // The Edge has 125 s to capture. Allow its result to be posted and polled before cancelling.
     private static final long CAPTURE_TIMEOUT_MS = 150_000L;
+    private static final long MIN_GUIDE_DISPLAY_MS = 1_800L;
+    private static final long GUIDE_SWITCH_MS = 350L;
+    private static final long GUIDE_SILENCE_MS = 4_500L;
     private final MainActivity activity;
     private final MissionApi api;
     private final Executor network;
@@ -41,8 +44,8 @@ final class CaptureScreen implements AutoCloseable {
     private volatile boolean closed;
     private String session = "";
     private long guideSeq = -1;
-    private long readyFrameId = -1;
-    private long readyUntil;
+    private String shownGuide = "", candidateGuide = "";
+    private long shownGuideSince, candidateGuideSince;
     private boolean answering;
     private boolean connected;
     private boolean settling;
@@ -50,7 +53,8 @@ final class CaptureScreen implements AutoCloseable {
     private android.app.AlertDialog leaveDialog;
     private boolean ready;
     private boolean stored;
-    private final Runnable expireGuide = this::clearGuide;
+    private final Runnable expireGuide = this::expireEvidence;
+    private final Runnable expireDisplay = this::expireDisplay;
     private final Runnable connectTimeout = () -> failed("영상 분석 장치에 연결하지 못했습니다. 연결 설정을 확인해 주세요.");
     private final Runnable captureTimeout = () -> failed("촬영 시간이 지났습니다. 같은 미션에서 다시 촬영해 주세요.");
     private final Runnable storeTimeout = this::unconfirmed;
@@ -67,14 +71,7 @@ final class CaptureScreen implements AutoCloseable {
         this.complete = complete;
 
         LinearLayout layout = activity.page();
-        activity.top(layout, closeup ? "가까운 부위 등록" : (registering ? "타겟 등록하기" : "미션 인증"), "닫기", back);
-        LinearLayout subject = new LinearLayout(activity);
-        subject.setGravity(Gravity.CENTER_VERTICAL);
-        subject.setPadding(activity.dp(16), activity.dp(4), activity.dp(16), activity.dp(4));
-        TextView title = activity.label(mission.optString("name"), 17, MainActivity.INK);
-        title.setPadding(0, activity.dp(8), activity.dp(8), activity.dp(8));
-        subject.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        layout.addView(subject);
+        activity.top(layout, mission.optString("name", registering ? "타겟 등록" : "미션 인증"), "닫기", back);
         FrameLayout cameraPane = new FrameLayout(activity);
         preview = new CapturePreview(activity);
         cameraPane.addView(preview, new FrameLayout.LayoutParams(-1, -1));
@@ -106,25 +103,36 @@ final class CaptureScreen implements AutoCloseable {
         progress.setPadding(activity.dp(8), activity.dp(4), activity.dp(8), activity.dp(4));
         progress.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         progress.setVisibility(View.GONE);
-        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.START);
+        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
         progressParams.setMarginStart(activity.dp(8));
-        progressParams.bottomMargin = activity.dp(8);
+        progressParams.topMargin = activity.dp(8);
         cameraPane.addView(progress, progressParams);
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, 0, 1f);
         layout.addView(cameraPane, previewParams);
 
         LinearLayout controls = new LinearLayout(activity);
         controls.setOrientation(LinearLayout.VERTICAL);
-        controls.setBackgroundColor(MainActivity.INK);
-        controls.setPadding(activity.dp(16), activity.dp(6), activity.dp(16), activity.dp(8));
-        layout.addView(controls);
+        controls.setBackgroundColor(0xea162320);
+        controls.setPadding(activity.dp(14), activity.dp(6), activity.dp(14), activity.dp(8));
+        cameraPane.addView(controls, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         status = activity.label("카메라와 분석 장치를 연결하고 있습니다.", 16, android.graphics.Color.WHITE);
         status.setGravity(Gravity.CENTER_VERTICAL);
         status.setMinHeight(activity.dp(48));
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         camera = new LiveCamera(preview.renderer, listener);
-        targets = new CaptureTargets(activity, controls, cameraPane, preview.overlay, status, main, camera::send, this::resetGuide);
         controls.addView(status);
-        finish = activity.button(registering ? "등록 완료" : "인증 요청", true, this::finishCapture);
+        LinearLayout targetOptions = new LinearLayout(activity);
+        targetOptions.setOrientation(LinearLayout.VERTICAL);
+        targetOptions.setVisibility(View.GONE);
+        Button toggleOptions = activity.button("촬영 방식", false, () ->
+                targetOptions.setVisibility(targetOptions.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
+        controls.addView(toggleOptions);
+        controls.addView(targetOptions);
+        targets = new CaptureTargets(activity, targetOptions, preview.overlay, status, main, camera::send, this::resetGuide);
+        finish = activity.button("등록 완료", true, () -> {
+            if (ready) submitCapture(MainActivity.object("type", "finish"));
+        });
+        finish.setVisibility(View.GONE);
         finish.setEnabled(false);
         controls.addView(finish);
         records = activity.button("촬영 기록 보기", false, openRecords);
@@ -155,9 +163,7 @@ final class CaptureScreen implements AutoCloseable {
                 status.setText(registering
                         ? (closeup ? "볼트나 접합부처럼 구별되는 부분을 가까이에서 담아 주세요."
                                    : "타겟의 전체 모습을 사각형 안에 맞춰 주세요.")
-                        : "등록 사진과 같은 부분을 사각형 안에 맞춰 주세요.");
-                finish.setEnabled(targets.capturing() && (ready || !registering));
-                if (!registering && !ready) finish.setText("현재 장면으로 판정 요청");
+                        : "타겟을 비추고 천천히 움직이세요. 자동으로 판정해요.");
             });
         }
 
@@ -270,38 +276,38 @@ final class CaptureScreen implements AutoCloseable {
         long current = message.optLong("seq", -1);
         if (!"guide".equals(type) || settling || current <= guideSeq) return;
         guideSeq = current;
-        readyFrameId = -1;
         if (!targets.capturing()) return;
         ready = message.optBoolean("ready");
         long lifetime = Math.max(1L, Math.min(5_000L, message.optLong("ttl_ms", 2_000L)));
+        long frame = message.optLong("source_frame_id", -1);
         if (!registering && ready) {
-            readyFrameId = message.optLong("source_frame_id", -1);
-            readyUntil = SystemClock.elapsedRealtime() + lifetime;
+            if (frame > 0) submitCapture(MainActivity.object("type", "finish", "guide_seq", current, "source_frame_id", frame));
+            return;
         }
-        if (registering) showObservation(message);
-        String direction = message.optString("direction");
-        preview.overlay.direction(direction);
-        String detail = message.optString("reason", "");
-        status.setText(detail.trim().isEmpty() ? guidance(direction) : detail);
-        finish.setText(registering ? "등록 완료" : ready ? "인증 요청" : "현재 장면으로 판정 요청");
-        finish.setEnabled(connected && (!registering || ready));
+        showObservation(message);
+        renderGuide(message.optString("direction"), message.optString("reason"), ready, message.optDouble("motion_scale"));
+        if (registering) {
+            finish.setVisibility(ready ? View.VISIBLE : View.GONE);
+            finish.setEnabled(connected && ready);
+        }
         main.removeCallbacks(expireGuide);
         main.postDelayed(expireGuide, lifetime);
     }
 
     private void resetGuide() {
         progress.setVisibility(View.GONE);
-        clearLiveGuide();
+        expireEvidence();
+        finish.setVisibility(View.GONE);
+        main.removeCallbacks(expireDisplay);
+        shownGuide = candidateGuide = "";
+        preview.overlay.direction("");
     }
 
-    private void clearLiveGuide() {
+    private void expireEvidence() {
         main.removeCallbacks(expireGuide);
         ready = false;
-        readyFrameId = -1;
-        preview.overlay.direction("");
         preview.overlay.observedObject(null);
-        finish.setText(registering ? "등록 완료" : "현재 장면으로 판정 요청");
-        finish.setEnabled(!registering && connected && targets.capturing() && !settling);
+        finish.setEnabled(false);
     }
 
     private void showObservation(JSONObject message) {
@@ -309,44 +315,60 @@ final class CaptureScreen implements AutoCloseable {
         preview.overlay.observedObject(fresh ? CapturePreview.readBox(message.optJSONArray("object_region"), true) : null);
         int count = message.optInt("captured_views", -1);
         int goal = message.optInt("required_views", 0);
-        if (!fresh || count < 0 || goal < 1) return;
+        if (!registering || !fresh || count < 0 || goal < 1) return;
         String text = "확보한 각도 " + count + "개 / 목표 " + goal + "개";
         if (!text.contentEquals(progress.getText())) progress.setText(text);
         progress.setVisibility(View.VISIBLE);
     }
 
-    private void clearGuide() {
+    private void expireDisplay() {
         if (closed || settling || !targets.capturing()) return;
-        clearLiveGuide();
-        status.setText("촬영 안내를 기다리고 있습니다.");
+        resetGuide();
+        status.setText("영상을 기다리고 있어요. 타겟을 화면에 유지하세요.");
     }
 
-    private String guidance(String direction) {
+    private String directionText(String direction) {
         switch (direction) {
-            case "left": return "대상을 화면에 두고 왼쪽으로 이동해 주세요.";
-            case "right": return "대상을 화면에 두고 오른쪽으로 이동해 주세요.";
-            case "up": return "카메라를 위로 이동해 주세요.";
-            case "down": return "카메라를 아래로 이동해 주세요.";
-            case "closer": return "구별되는 부분이 크게 보이도록 가까이 이동해 주세요.";
-            default: return ready ? "필요한 촬영 장면을 모았습니다." : "타겟을 사각형 안에 맞춰 주세요.";
+            case "left": return "왼쪽으로 천천히 이동하세요.";
+            case "right": return "오른쪽으로 천천히 이동하세요.";
+            case "up": return "카메라를 조금 높이세요.";
+            case "down": return "카메라를 조금 낮추세요.";
+            case "closer": return "타겟에 조금 더 가까이 가세요.";
+            default: return "";
         }
     }
 
-    private void finishCapture() {
-        if (closed || settling || !connected || !targets.capturing()) return;
-        if (!registering && !ready) {
-            new android.app.AlertDialog.Builder(activity).setMessage("아직 촬영 근거가 부족합니다. 현재 장면으로 판정을 요청할까요?")
-                    .setNegativeButton("촬영 계속", null).setPositiveButton("판정 요청", (d,w) -> submitCapture(false)).show();
-            return;
+    private void renderGuide(String direction, String reason, boolean actionable, double motionScale) {
+        String instruction = directionText(direction);
+        if (registering && !instruction.isEmpty()) {
+            if (!"closer".equals(direction) && motionScale >= 1) instruction += " 이번에는 조금 더 이동하세요.";
+        } else if (!reason.isEmpty()) {
+            instruction = reason;
         }
-        submitCapture(!registering);
+        if (instruction.isEmpty()) return;
+        String key = direction + ":" + instruction;
+        long now = SystemClock.elapsedRealtime();
+        if (shownGuide.equals(key)) {
+            candidateGuide = "";
+        } else {
+            if (!candidateGuide.equals(key)) {
+                candidateGuide = key;
+                candidateGuideSince = now;
+            }
+            if (shownGuide.isEmpty() || actionable || (now - shownGuideSince >= MIN_GUIDE_DISPLAY_MS
+                    && now - candidateGuideSince >= GUIDE_SWITCH_MS)) {
+                shownGuide = key;
+                shownGuideSince = now;
+                status.setText(instruction);
+                preview.overlay.direction(direction);
+            }
+        }
+        main.removeCallbacks(expireDisplay);
+        main.postDelayed(expireDisplay, GUIDE_SILENCE_MS);
     }
 
-    private void submitCapture(boolean useDisplayedGuide) {
+    private void submitCapture(JSONObject decision) {
         if (closed || settling || !connected || !targets.capturing()) return;
-        JSONObject decision = useDisplayedGuide && ready && readyFrameId > 0 && SystemClock.elapsedRealtime() < readyUntil
-                ? MainActivity.object("type", "finish", "guide_seq", guideSeq, "source_frame_id", readyFrameId)
-                : MainActivity.object("type", "finish");
         if (!camera.send(decision)) {
             status.setText("Edge 연결을 확인해 주세요.");
             return;
@@ -361,13 +383,9 @@ final class CaptureScreen implements AutoCloseable {
         main.removeCallbacks(connectTimeout);
         main.removeCallbacks(captureTimeout);
         main.postDelayed(storeTimeout, TIMEOUT_MS);
-        main.removeCallbacks(expireGuide);
-        finish.setEnabled(false);
-        preview.overlay.direction("");
-        preview.overlay.observedObject(null);
-        progress.setVisibility(View.GONE);
-        status.setText(registering ? "타겟 등록을 요청했어요. 서버 저장을 확인하고 있어요."
-                : "판정을 요청했어요. 결과가 나올 때까지 이 화면에서 기다려 주세요.");
+        resetGuide();
+        status.setText(registering ? "등록한 타겟을 저장하고 있어요."
+                : "촬영 근거를 확인했어요. 인증 결과를 저장하고 있어요.");
     }
 
     private void failed(String reason) {

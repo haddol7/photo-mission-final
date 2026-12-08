@@ -46,7 +46,7 @@ public class CaptureTargetsTest {
             FrameLayout cameraPane = new FrameLayout(activity);
             cameraPane.addView(preview);
             root.addView(cameraPane, new LinearLayout.LayoutParams(-1, 0, 1));
-            picker = new CaptureTargets(activity, root, cameraPane, preview.overlay, new TextView(activity),
+            picker = new CaptureTargets(activity, root, preview.overlay, new TextView(activity),
                     new Handler(Looper.getMainLooper()), command -> outbound.add(command), () -> {});
             picker.connected();
         });
