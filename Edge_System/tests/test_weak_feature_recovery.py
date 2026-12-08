@@ -115,10 +115,10 @@ class WeakFeatureRecoveryTests(unittest.TestCase):
         frame.image = np.zeros((32, 32, 3), np.uint8)
         seg = SimpleNamespace(method=DETECTED_FOREGROUND, mask=np.ones((32, 32), np.uint8))
         ref = SimpleNamespace(bbox=(.1, .1, .8, .8))
-        provider.target.views = [ref, ref]
-        provider.target.silhouettes = [seg.mask] * 2
+        provider.target.views = [ref] * 3
+        provider.target.silhouettes = [seg.mask] * 3
         color = np.ones(18, np.float32) / 18
-        provider.target.colors = [(color, None)] * 2
+        provider.target.colors = [(color, None)] * 3
         model = Mock()
         model.correspondences.return_value = (np.zeros((50, 2)), np.zeros((50, 2)), np.ones(50))
         fit = Match(inliers=40, pairs=50, ratio=.8, coverage=.3, error=.001,
@@ -130,13 +130,15 @@ class WeakFeatureRecoveryTests(unittest.TestCase):
                 patch('learned_identity.silhouette_agreement', return_value=.9), \
                 patch('learned_identity.object_color_signature', return_value=(color, None)):
             glare = dict(strong, median_ncc=.45, aligned_median_ncc=.52)
+            across_views = dict(partial, aligned_patches=9)
             for evidence, accepted in (([strong], False), ([partial, partial], False), ([glare, glare], True),
+                                       ([across_views, partial], False), ([across_views, partial, partial], True),
                                        ([strong, dict(partial, aligned_cells=1)], False), ([partial, strong], True)):
                 with self.subTest(evidence=evidence), patch('learned_identity.photometric_support', side_effect=evidence):
                     result = provider.match_bank(frame, seg, model, [ref]*len(evidence), 'aliked-default')
                     self.assertEqual(result is not None, accepted)
                     if accepted:
-                        self.assertEqual(provider.latest['corroborating_references'], [0, 1])
+                        self.assertEqual(provider.latest['corroborating_references'], list(range(len(evidence))))
 
     def test_tracking_needs_current_reference_support_and_cannot_extend_its_deadline(self):
         provider, frame = self.provider()

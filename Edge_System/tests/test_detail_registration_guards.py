@@ -1,16 +1,27 @@
 """Keep new registration's 3D exception subordinate to immutable identity."""
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from types import SimpleNamespace
 import numpy as np
 
 import capture
 from capture import DetailRegistration as Registration
-from foreground import Segmentation
+from foreground import Segmentation, _set_predictor_frame
 from matching import Features,Match
 
 
 class RegistrationPixelGuardTests(unittest.TestCase):
+    def test_second_prompt_reuses_only_identical_frame_pixels(self):
+        predictor = SimpleNamespace(set_image=Mock())
+        pixels = np.zeros((4,8,3),np.uint8)
+        _set_predictor_frame(predictor, pixels)
+        _set_predictor_frame(predictor, pixels.copy())
+        self.assertEqual(predictor.set_image.call_count, 1)
+        pixels[0,0,0] = 1
+        _set_predictor_frame(predictor, pixels)
+        _set_predictor_frame(predictor, pixels.reshape(8,4,3))
+        self.assertEqual(predictor.set_image.call_count, 3)
+
     def state(self,coverage=.5):
         state=Registration()
         points=np.array([[x,y] for x in (.31,.39,.47,.59) for y in (.31,.39,.47,.59)],np.float32)

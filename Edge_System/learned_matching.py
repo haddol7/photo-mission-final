@@ -15,6 +15,7 @@ MODEL_HASHES={'aliked-n16.pth':'5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0
  'aliked_lightglue_v0-1_arxiv.pth':'d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503'}
 _INFERENCE_LOCK=threading.RLock()
 _MATCHER=None
+_COMPACT_MATCHER=None
 _RECOVERY_MATCHER=None
 
 
@@ -150,6 +151,14 @@ def get_matcher():
     with _INFERENCE_LOCK:
         if _MATCHER is None:_MATCHER=LearnedMatcher(max_features=512,longside=768)
         return _MATCHER
+
+def get_compact_matcher():
+    """Resolve markings at a second image scale for small whole targets."""
+    global _COMPACT_MATCHER
+    with _INFERENCE_LOCK:
+        if _COMPACT_MATCHER is None:
+            _COMPACT_MATCHER = LearnedMatcher(longside=512, detection_threshold=.05)
+        return _COMPACT_MATCHER
 
 
 def get_recovery_matcher():

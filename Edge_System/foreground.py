@@ -185,6 +185,15 @@ def prepare_segmenter():
             _predictor()
 
 
+def _set_predictor_frame(predictor, image):
+    """Under _MODEL_LOCK, reuse the encoder when a second prompt sees identical RGB."""
+    key = (image.shape, image.dtype.str, hashlib.sha256(np.ascontiguousarray(image)).digest())
+    if getattr(predictor, '_mission_frame_key', None) != key:
+        predictor._mission_frame_key = None
+        predictor.set_image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+        predictor._mission_frame_key = key
+
+
 def segment(image, region, prior=None):
     """Return a full-resolution uint8 mask, normalized bbox and model confidence.
 
@@ -216,7 +225,7 @@ def segment(image, region, prior=None):
     prompts = _prompts(region, image.shape, prior)
     candidates = []
     with _MODEL_LOCK:
-        predictor.set_image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+        _set_predictor_frame(predictor, image)
         for point in prompts:
             masks, scores, _ = predictor.predict(point_coords=point[None],
                 point_labels=np.array([1]), multimask_output=True)
@@ -295,7 +304,7 @@ def segment_detail(image, region, prior=None, *, whole_candidate=False):
         interior=cv2.erode((candidate[1].mask>0).astype(np.uint8),np.ones((3,3),np.uint8))>0
         return np.count_nonzero(interior)>=64 and np.var(laplacian[interior])>=35
     with _MODEL_LOCK:
-        predictor.set_image(cv2.cvtColor(image,cv2.COLOR_BGR2RGB))
+        _set_predictor_frame(predictor, image)
         def evaluate(positive):
             accepted_candidates=[]
             locations=np.vstack((positive,negatives))
