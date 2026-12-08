@@ -12,7 +12,7 @@ from aiortc import RTCConfiguration
 from av import VideoFrame
 
 from capture import Guide, Outcome
-from transport import CaptureConnection, VERIFICATION_RESULT_TTL
+from transport import CaptureConnection, MIN_SUBMIT_WINDOW, VERIFICATION_RESULT_TTL
 
 
 class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
@@ -98,6 +98,16 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         packet, _ = self.issue(age=3.)
         self.assertFalse(packet["ready"])
         self.assertFalse(self.conn.ready_decisions)
+
+    async def test_ready_frame_near_deadline_allows_the_web_clients_round_trip(self):
+        packet, video = self.issue(age=2.9)
+        self.assertTrue(packet['ready'])
+        self.assertAlmostEqual(packet['ttl_ms'], MIN_SUBMIT_WINDOW * 1000, delta=1)
+        source_deadline = video[1] + VERIFICATION_RESULT_TTL
+        with patch.object(asyncio.get_running_loop(), 'time', return_value=source_deadline + .25):
+            self.submit(packet['seq'], video[0])
+        self.assertEqual(self.conn.submitted_decision.status, 'approved')
+        self.assertEqual(self.conn.submitted_decision.metrics['source_frame_id'], video[0])
 
     async def test_preview_coordinates_cannot_submit_and_expire_on_mode_change(self):
         now = asyncio.get_running_loop().time()

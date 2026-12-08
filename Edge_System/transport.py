@@ -27,7 +27,8 @@ log = logging.getLogger(__name__)
 MAX_SESSION_SECONDS = 125
 OFFER_TIMEOUT_SECONDS = 25
 MAX_FRAME_AGE = 2.0
-VERIFICATION_RESULT_TTL = 3.0  # From frame arrival through evidence preparation and submission.
+VERIFICATION_RESULT_TTL = 3.0  # Maximum age when issuing a decision for this frame.
+MIN_SUBMIT_WINDOW = .75  # Allow a client round trip after the exact JPEG is ready.
 OUTLINE_HOLD_MS = 4500  # Display time after a fresh localization, independent of approval.
 CONTROL_CHANNEL = "mission"
 
@@ -345,6 +346,7 @@ class CaptureConnection:
                 # them. A failed send cannot create a usable submission token.
                 seq = self.seq + 1
                 outcome.metrics.update(guide_seq=seq, source_frame_id=frame_id)
+                expires = max(expires, now + MIN_SUBMIT_WINDOW)
                 self.ready_decisions = {key: value for key, value in self.ready_decisions.items() if now < value[1]}
                 self.ready_decisions[seq] = (frame_id, expires, outcome)
                 sent = self.guide(result, frame_id, now, max(1, int((expires - now) * 1000)))
