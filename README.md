@@ -31,6 +31,7 @@ uv venv --python 3.12 ~/.venvs/final_project
 source ~/.venvs/final_project/bin/activate
 uv pip install -r Service_System/requirements.txt -r Edge_System/requirements.txt
 python tools/setup_foreground_runtime.py
+uv pip install kornia==0.8.2
 python tools/setup_learned_runtime.py --install
 ```
 
