@@ -49,7 +49,7 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
     assert.equal(camera.disabled,true);
     await gps({latitude:37.000017,longitude:127,accuracy_m:5});
     assert.match(element("#gps-quality").textContent,/5 m/);
-    for (const [angle, expected] of [[330,100],[30,100],[60,80],[90,60],[180,0]]) {
+    for (const [angle, expected] of [[300,100],[60,100],[61,99],[90,75],[270,75],[120,50],[180,0]]) {
         direction(angle);
         assert.equal(element("#score").textContent, expected+"점");
     }
@@ -72,9 +72,9 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
     assert.equal(dot.style.top, "50%");
     time += 1500; tick();
     assert.equal(camera.disabled, true);
-    direction(90);
+    direction(91);
     assert.equal(element("#lock-progress").value, 0);
-    direction(0);
+    direction(90);
     time += 2000; tick();
     assert.equal(camera.disabled, false);
     time += 16000; tick();

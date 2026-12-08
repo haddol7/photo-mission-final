@@ -233,7 +233,8 @@
             const hasFix=active && hint && Date.now()<expires;
             const valid=hasFix && Number.isFinite(angle) && Date.now()-headingAt<15000;
             const error=valid?Math.abs((angle-hint.bearing+540)%360-180):180;
-            const directionScore=error<=30?100:Math.floor(100*(180-error)/150);
+            const fullScoreAngle=60;
+            const directionScore=error<=fullScoreAngle?100:Math.floor(100*(180-error)/(180-fullScoreAngle));
             const withinAccuracy=hasFix && Number.isFinite(hint.accuracy_m) && hint.accuracy_m>0
                 && Number.isFinite(hint.distance_m) && hint.distance_m<=hint.accuracy_m;
             const value=withinAccuracy?100:directionScore;
