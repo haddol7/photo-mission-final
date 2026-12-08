@@ -730,8 +730,19 @@ class ClassicalRegistration:
     def finish(self):
         if self.ready_target is None:
             return Outcome("retry", f"촬영한 각도 {len(self.views)}개. 같은 물체의 다른 면도 보이게 다시 찍어 주세요.")
+        image = self.image
+        if self.first_rgb is not None and self.first_mask is not None:
+            # Mark the foreground kept by registration on the original frame.
+            # The context is useful when only part of the object was retained.
+            preview = self.first_rgb.copy()
+            outlines, _ = cv2.findContours(self.first_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            cv2.drawContours(preview, outlines, -1, (20, 35, 35), 5, cv2.LINE_AA)
+            cv2.drawContours(preview, outlines, -1, (130, 255, 80), 2, cv2.LINE_AA)
+            encoded, jpeg = cv2.imencode(".jpg", preview, [cv2.IMWRITE_JPEG_QUALITY, 90])
+            if encoded:
+                image = jpeg.tobytes()
         return Outcome(
-            "registered", f"{len(self.ready_target.views)}개 각도에서 찍은 물체를 등록했습니다.", self.image, self.ready_target.encode(),
+            "registered", f"{len(self.ready_target.views)}개 각도에서 찍은 물체를 등록했습니다.", image, self.ready_target.encode(),
             {
                 "algorithm": "rootsift-native-multiview-v4",
                 "views": len(self.ready_target.views),
