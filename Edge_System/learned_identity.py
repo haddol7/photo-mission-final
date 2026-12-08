@@ -2,10 +2,10 @@
 from types import SimpleNamespace
 import cv2
 from matching import Match
-from foreground import Segmentation
+from foreground import Segmentation, DETECTED_FOREGROUND
 from reference_images import unpack_reference
 from object_matching import silhouette_agreement,object_color_signature
-from learned_matching import get_matcher,get_recovery_matcher,geometry
+from learned_matching import get_matcher,get_recovery_matcher,geometry,affine_geometry
 from photometric import photometric_support
 
 
@@ -71,27 +71,53 @@ class LearnedIdentity:
         current_color = object_color_signature(frame.image,segmentation)[0]
         best_pairs = 0
         ranks=[]
+        supporters = []
+        strong_view = None
+        whole = extraction == 'aliked-default' and getattr(segmentation, 'method', None) == DETECTED_FOREGROUND
         for index in (range(len(references)) if indices is None else indices):
             reference=references[index]
             start,end,scores = model.correspondences(reference,observed)
             best_pairs = max(best_pairs,len(start))
             matched = geometry(reference,observed,start,end,scores)
             ranks.append((matched.score,len(start),-index))
-            if not matched.confirmed:
-                continue
-            overlap = silhouette_agreement(self.target.views[index],self.target.silhouettes[index],matched.matrix,segmentation.mask)
-            if overlap<.5:
+            if not matched.confirmed and not whole:
                 continue
             color = self.target.colors[index][0]
-            if color.sum()>.9 and current_color.sum()>.9 and cv2.compareHist(color,current_color,cv2.HISTCMP_BHATTACHARYYA)>.55:
+            color_distance = (cv2.compareHist(color,current_color,cv2.HISTCMP_BHATTACHARYYA)
+                              if color.sum()>.9 and current_color.sum()>.9 else None)
+            if color_distance is not None and color_distance > .55:
                 continue
-            photo = photometric_support(reference,observed,start,end,matched.matrix)
-            if photo['informative_patches']<12 or photo['median_ncc'] is None or photo['median_ncc']<.8:
+            if matched.confirmed:
+                overlap = silhouette_agreement(self.target.views[index],self.target.silhouettes[index],matched.matrix,segmentation.mask)
+                if overlap >= .5:
+                    photo = photometric_support(reference,observed,start,end,matched.matrix)
+                    if photo['informative_patches'] >= 12 and photo['median_ncc'] is not None and photo['median_ncc'] >= .8:
+                        self.latest.update(accepted=True, reference=index, informative_patches=photo['informative_patches'],
+                                           median_ncc=photo['median_ncc'])
+                        return matched,index,True,frame.features
+            if not whole or color_distance is None or color_distance > .25:
                 continue
-            self.latest = {'source':'learned','accepted':True,'reference':index,
-                'informative_patches':photo['informative_patches'],'median_ncc':photo['median_ncc'],
-                'extraction':extraction}
-            return matched,index,True,frame.features
+            # Reflections on a curved surface move between views. Back up a
+            # distributed patch match with an independent registered angle.
+            aligned = affine_geometry(reference, observed, start, end)
+            if not aligned.confirmed:
+                continue
+            overlap = silhouette_agreement(self.target.views[index],self.target.silhouettes[index],aligned.matrix,segmentation.mask)
+            if overlap < .75:
+                continue
+            photo = photometric_support(reference,observed,start,end,aligned.matrix,aligned_region=reference.bbox)
+            if (photo['aligned_patches'] < 6 or photo['aligned_cells'] < 2
+                    or photo['median_ncc'] < .60):
+                continue
+            supporters.append(index)
+            if (photo['aligned_patches'] >= 12 and photo['aligned_cells'] >= 3
+                    and aligned.inliers >= 30 and aligned.coverage >= .20 and overlap >= .80):
+                strong_view = (aligned, index, photo)
+            if len(supporters) >= 2 and strong_view is not None:
+                fit, best_index, best_photo = strong_view
+                self.latest.update(accepted=True, reference=best_index, corroborating_references=supporters,
+                                   informative_patches=best_photo['informative_patches'], median_ncc=best_photo['median_ncc'])
+                return fit,best_index,True,frame.features
         self.latest['best_pairs']=best_pairs
         self.latest['recovery_candidates']=[-row[2] for row in sorted(ranks,reverse=True)[:2]]
         return None

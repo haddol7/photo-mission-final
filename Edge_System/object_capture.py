@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 from dataclasses import replace
 
-from foreground import segment
+from foreground import DETECTED_FOREGROUND, segment
 from matching import DEFAULT_REGION
 from parallax import foreground_nonplanarity
 from object_matching import (
@@ -191,7 +191,10 @@ class ObjectVerification:
             self.anchor_reference = index
         if self.last_sample is not None and timestamp-self.last_sample<.2:
             return Guide(self.direction,'타겟를 유지하며 조금 옆으로 이동해 주세요.',self.ready)
-        if self.last_sample is not None and timestamp-self.last_sample>2:
+        # Full-object detection and matching can take over two seconds on the
+        # edge CPU. Both samples must still independently pass identity checks.
+        sample_gap = 3.0 if getattr(segmentation, 'method', None) == DETECTED_FOREGROUND else 2.0
+        if self.last_sample is not None and timestamp-self.last_sample>sample_gap:
             self.frames.clear()
             self.spatial = self.distinct = False
             self.distributed_motion_run = 0

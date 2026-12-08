@@ -1,6 +1,7 @@
 """Session state for target registration and multi-frame verification."""
 
 from dataclasses import dataclass, field
+from functools import partial
 from io import BytesIO
 import math
 from zipfile import BadZipFile, ZipFile
@@ -1182,7 +1183,7 @@ class Registration:
 
 
 class Verification:
-    def __new__(cls,target):
+    def __new__(cls,target, *, whole_object_segmenter=None):
         if target.registration_revision in (5, 6):
             if _fusion_capture is None:
                 raise RuntimeError('Framed verification requires the fusion_capture module')
@@ -1192,7 +1193,9 @@ class Verification:
         if target.registration_revision == 4:
             if _fusion_capture is None:
                 raise RuntimeError("Revision 4 verification requires the fusion_capture module")
-            return _fusion_capture.FusionVerification(target,Guide,Outcome)
+            segmenter = (partial(whole_object_segmenter, references=target.reference_images)
+                         if whole_object_segmenter is not None else None)
+            return _fusion_capture.FusionVerification(target,Guide,Outcome,segmenter=segmenter)
         if target.registration_revision == 3:
             return ObjectVerification(target,Guide,Outcome)
         return RegistrationRequired(target,Guide,Outcome)

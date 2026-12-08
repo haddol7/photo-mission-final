@@ -5,6 +5,7 @@ from unittest.mock import Mock,patch
 import numpy as np
 from learned_identity import LearnedIdentity
 from learned_matching import LearnedMatcher
+from foreground import DETECTED_FOREGROUND
 from matching import Match
 
 
@@ -108,3 +109,30 @@ class WeakFeatureRecoveryTests(unittest.TestCase):
                         patch('learned_identity.photometric_support',return_value={'informative_patches':patches,'median_ncc':ncc}):
                     result=provider.match_bank(frame,SimpleNamespace(mask=np.ones((16,16),np.uint8)),model,[object()],'aliked-weak-feature-recovery')
                     self.assertEqual(result is not None,accepted)
+
+    def test_reflective_surface_needs_two_registered_views_with_distributed_aligned_patches(self):
+        provider, frame = self.provider()
+        frame.image = np.zeros((32, 32, 3), np.uint8)
+        seg = SimpleNamespace(method=DETECTED_FOREGROUND, mask=np.ones((32, 32), np.uint8))
+        ref = SimpleNamespace(bbox=(.1, .1, .8, .8))
+        provider.target.views = [ref, ref]
+        provider.target.silhouettes = [seg.mask] * 2
+        color = np.ones(18, np.float32) / 18
+        provider.target.colors = [(color, None)] * 2
+        model = Mock()
+        model.correspondences.return_value = (np.zeros((50, 2)), np.zeros((50, 2)), np.ones(50))
+        fit = Match(inliers=40, pairs=50, ratio=.8, coverage=.3, error=.001,
+                    supported_cells=4, matrix=np.eye(3), region=ref.bbox)
+        strong = dict(aligned_patches=14, aligned_cells=4, median_ncc=.68, informative_patches=30)
+        partial = dict(strong, aligned_patches=7, aligned_cells=2)
+        with patch('learned_identity.geometry', return_value=Match()), \
+                patch('learned_identity.affine_geometry', return_value=fit), \
+                patch('learned_identity.silhouette_agreement', return_value=.9), \
+                patch('learned_identity.object_color_signature', return_value=(color, None)):
+            for evidence, accepted in (([strong], False), ([partial, partial], False),
+                                       ([strong, dict(partial, aligned_cells=1)], False), ([partial, strong], True)):
+                with self.subTest(evidence=evidence), patch('learned_identity.photometric_support', side_effect=evidence):
+                    result = provider.match_bank(frame, seg, model, [ref]*len(evidence), 'aliked-default')
+                    self.assertEqual(result is not None, accepted)
+                    if accepted:
+                        self.assertEqual(provider.latest['corroborating_references'], [0, 1])

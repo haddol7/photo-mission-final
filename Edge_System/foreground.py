@@ -37,6 +37,7 @@ class Segmentation:
 _MODEL_LOCK = threading.RLock()
 SEGMENTATION_VERSION = 'center-object-mask-v1'
 DETAIL_SEGMENTATION_VERSION = 'user-roi-box-quality-search-v4'
+DETECTED_FOREGROUND = 'detected_whole_object'
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / '.local/final-3d-audit/mobile-sam/mobile_sam.pt'
 EXPECTED_MODEL_SHA256 = '6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f'
 

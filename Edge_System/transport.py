@@ -19,7 +19,7 @@ from capture import MAX_ARTIFACT_SIZE, Guide, Outcome, Registration, Target, Ver
 from capture_images import CaptureImages
 from matching import DEFAULT_REGION, parse_region
 from candidate_recommendation import CandidateRecommendation, overlap
-from candidate_search import DetectorUnavailable, SNAPSHOT_TTL, SearchSnapshots, load_detector
+from candidate_search import DetectorUnavailable, SNAPSHOT_TTL, SearchSnapshots, load_detector, segment_aimed_candidate
 from server import ApiError
 
 
@@ -412,7 +412,8 @@ class CaptureConnection:
             else:
                 self.capture = Registration(framing=self.framing)
         else:
-            self.capture = Verification(self.target)
+            whole_object = self.search_mode == "center" or self.detected_selection
+            self.capture = Verification(self.target, whole_object_segmenter=segment_aimed_candidate if whole_object else None)
         if region != DEFAULT_REGION:
             self.capture.set_region(region)
 

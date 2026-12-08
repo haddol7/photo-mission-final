@@ -9,6 +9,8 @@ import cv2
 import numpy as np
 
 from candidate_recommendation import overlap
+from foreground import DETECTED_FOREGROUND, segment, segment_detail
+from matching import DEFAULT_REGION
 
 
 MODEL_DIR = Path(__file__).resolve().parent / "models"
@@ -95,6 +97,43 @@ def load_detector():
         return CandidateDetector()
     except (OSError,ValueError,KeyError,cv2.error) as err:
         raise DetectorUnavailable("YOLOv5 candidate model unavailable") from err
+
+
+def segment_aimed_candidate(image, region, prior=None, *, references=()):
+    """Use a unique detection under the aiming point as a SAM box prompt."""
+    # In the original camera orientation the stored shape is already a useful
+    # point-prompt prior. Keep a full-looking mask, including thin protrusions
+    # such as a straw that a category detector often leaves outside its box.
+    observed = None
+    height, width = image.shape[:2]
+    if references and tuple(region) == DEFAULT_REGION:
+        rh, rw = references[0].original_shape
+        if (width >= height) == (rw >= rh):
+            observed = segment(image, region, prior)
+            if observed.valid:
+                _, _, sw, sh = observed.bbox
+                aspect = sw * width / (sh * height)
+                for ref in references:
+                    _, _, w, h = cv2.boundingRect(ref.mask)
+                    if .75 <= aspect / (w / h) <= 1.33:
+                        return observed
+    try:
+        boxes = load_detector().detect(image)
+    except (DetectorUnavailable, cv2.error):
+        boxes = []
+    x, y, width, height = region
+    cx, cy = x + width / 2, y + height / 2
+    aimed = [row['box'] for row in boxes
+             if row['box'][0] <= cx <= row['box'][2] and row['box'][1] <= cy <= row['box'][3]]
+    if len(aimed) == 1 and (tuple(region) == DEFAULT_REGION or overlap((x,y,x+width,y+height),aimed[0]) >= .35):
+        left, top, right, bottom = aimed[0]
+        # A portrait reference box has different normalized proportions on a
+        # landscape camera. The current detector supplies the whole extent.
+        whole = segment_detail(image, (left, top, right-left, bottom-top), whole_candidate=True)
+        if whole.valid:
+            whole.method = DETECTED_FOREGROUND
+            return whole
+    return observed if observed is not None else segment(image, region, prior)
 
 
 class SearchSnapshots:

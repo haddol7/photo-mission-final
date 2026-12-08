@@ -177,6 +177,26 @@ def geometric_metrics(first,second,start,end,scores):
     return result
 
 
+def affine_geometry(first, second, start, end):
+    """Estimate a whole-object warp without extrapolating projective skew from a small patch."""
+    if len(start) < 20:
+        return Match(pairs=len(start))
+    tolerance = max(.0015, min(.006, max(second.bbox[2:]) * .014))
+    affine, mask = cv2.estimateAffine2D(start, end, method=cv2.RANSAC,
+                                        ransacReprojThreshold=tolerance, maxIters=2500)
+    if affine is None or mask is None:
+        return Match(pairs=len(start))
+    good = mask.ravel().astype(bool)
+    if good.sum() < 20:
+        return Match(pairs=len(start))
+    matrix = np.vstack((affine, [0, 0, 1]))
+    residual = cv2.transform(start[good, None], affine).reshape(-1, 2) - end[good]
+    return Match(pairs=len(start), inliers=int(good.sum()), ratio=float(good.mean()),
+                 coverage=coverage(start[good], first.bbox), supported_cells=supported_cells(start[good], first.bbox),
+                 region=project_object_region(first.bbox, matrix), error=float(np.median(np.linalg.norm(residual, axis=1))),
+                 matrix=matrix)
+
+
 def geometry(first,second,start,end,scores):
     """Apply the existing foreground acceptance contract to learned pairs."""
     if len(start)<4:return Match(pairs=len(start))

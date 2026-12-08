@@ -3,6 +3,7 @@ import asyncio
 import json
 import unittest
 from unittest.mock import Mock, patch
+from types import SimpleNamespace
 from uuid import uuid4
 
 import cv2
@@ -10,7 +11,8 @@ import numpy as np
 from aiortc import RTCConfiguration
 from av import VideoFrame
 
-from candidate_search import DetectorUnavailable, SearchSnapshots, load_detector
+from candidate_search import DetectorUnavailable, SearchSnapshots, load_detector, segment_aimed_candidate
+from foreground import DETECTED_FOREGROUND, Segmentation
 from matching import DEFAULT_REGION
 from transport import CaptureConnection
 
@@ -21,6 +23,38 @@ def box(candidate_id, left=.2):
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_intact_portrait_mask_keeps_protruding_parts_when_camera_layout_matches_registration(self):
+        image = np.zeros((64, 48, 3), np.uint8)
+        ref = SimpleNamespace(mask=np.full((40, 20), 255, np.uint8), original_shape=(64, 48))
+        # 12 by 24 native pixels, like the registered whole-object aspect.
+        initial = Segmentation(np.ones((64, 48), np.uint8), (.3,.2,.25,.375), .9, 'mobile_sam')
+        with patch('candidate_search.segment', return_value=initial), patch('candidate_search.load_detector') as loader:
+            result = segment_aimed_candidate(image, DEFAULT_REGION, references=[ref])
+            self.assertIs(result, initial)
+            loader.assert_not_called()
+
+    def test_verification_passes_whole_box_and_keeps_ambiguous_or_missing_detections_on_manual_path(self):
+        image = np.zeros((48, 64, 3), np.uint8)
+        mask = np.ones(image.shape[:2], np.uint8)
+        prior = (.4, .4, .1, .2)
+        cup = {'box': [.375, .125, .625, .875]}
+        whole = Segmentation(mask, (.375, .125, .25, .75), .9, 'sam')
+        empty = Segmentation(mask * 0, None, 0, 'sam')
+        with patch('candidate_search.load_detector') as detector, patch('candidate_search.segment_detail') as detail, \
+                patch('candidate_search.segment') as fallback:
+            detector.return_value.detect.return_value = [cup, {'box':[0,0,.25,.25]}]
+            detail.return_value = whole
+            self.assertIs(segment_aimed_candidate(image, DEFAULT_REGION, prior), whole)
+            detail.assert_called_once_with(image, whole.bbox, whole_candidate=True)
+            self.assertEqual(whole.method, DETECTED_FOREGROUND)
+            for boxes in ([], [cup, cup], [cup]):
+                detector.return_value.detect.return_value = boxes
+                detail.return_value = empty
+                self.assertIs(segment_aimed_candidate(image, DEFAULT_REGION, prior), fallback.return_value)
+            detector.side_effect = DetectorUnavailable()
+            self.assertIs(segment_aimed_candidate(image, DEFAULT_REGION, prior), fallback.return_value)
+            self.assertEqual(fallback.call_count, 4)
+
     def test_stale_and_ambiguous_taps_cannot_select_another_object(self):
         history = SearchSnapshots()
         history.add(11, 0, [box(1)])
