@@ -27,7 +27,8 @@ log = logging.getLogger(__name__)
 MAX_SESSION_SECONDS = 125
 OFFER_TIMEOUT_SECONDS = 25
 MAX_FRAME_AGE = 2.0
-VERIFICATION_RESULT_TTL = 3.0  # Maximum age when issuing a decision for this frame.
+VERIFICATION_RESULT_TTL = 3.0  # Lifetime of camera guidance from frame arrival.
+MAX_VERIFY_PROCESSING = 5.0  # CPU budget for an already admitted, fresh source frame.
 MIN_SUBMIT_WINDOW = .75  # Allow a client round trip after the exact JPEG is ready.
 OUTLINE_HOLD_MS = 4500  # Display time after a fresh localization, independent of approval.
 CONTROL_CHANNEL = "mission"
@@ -334,12 +335,11 @@ class CaptureConnection:
 
     def verification_guide(self, result, video, now, *, analysis_started=None):
         frame_id, arrived, frame = video
-        deadline_origin = arrived
+        expires = arrived + VERIFICATION_RESULT_TTL
         if result.ready and analysis_started is not None and 0 <= analysis_started - arrived < MAX_FRAME_AGE:
             # Admission already checked the camera frame's age. Allow one
             # bounded analysis of that frame, then offer only its exact JPEG.
-            deadline_origin = analysis_started
-        expires = deadline_origin + VERIFICATION_RESULT_TTL
+            expires = analysis_started + MAX_VERIFY_PROCESSING
         if result.ready and now < expires:
             started = monotonic()
             outcome = self.prepare_verification(frame)
@@ -351,7 +351,7 @@ class CaptureConnection:
                 # them. A failed send cannot create a usable submission token.
                 seq = self.seq + 1
                 outcome.metrics.update(guide_seq=seq, source_frame_id=frame_id)
-                expires = max(expires, now + MIN_SUBMIT_WINDOW)
+                expires = max(arrived + VERIFICATION_RESULT_TTL, now + MIN_SUBMIT_WINDOW)
                 self.ready_decisions = {key: value for key, value in self.ready_decisions.items() if now < value[1]}
                 self.ready_decisions[seq] = (frame_id, expires, outcome)
                 sent = self.guide(result, frame_id, now, max(1, int((expires - now) * 1000)))
@@ -538,8 +538,8 @@ class CaptureConnection:
                         **asdict(result), "source_frame_id": previous_frame, "frame_age_ms": round(age * 1000),
                     }
                     if self.purpose == "verify":
-                        guide_age = display_at - now if result.ready else age
-                        if guide_age >= VERIFICATION_RESULT_TTL:
+                        stale = display_at - now >= MAX_VERIFY_PROCESSING if result.ready else age >= VERIFICATION_RESULT_TTL
+                        if stale:
                             self.progress.stale_analysis_guides += 1
                         previous_guide = self.progress.last_sent_guide
                         self.verification_guide(result, video, display_at, analysis_started=now)

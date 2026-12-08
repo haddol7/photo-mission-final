@@ -101,13 +101,14 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.conn.ready_decisions)
 
     async def test_fresh_admission_allows_bounded_processing_of_its_exact_frame(self):
-        packet, video = self.issue(age=3.6, analysis_duration=2.5)
+        packet, video = self.issue(age=4.4, analysis_duration=3.9)
         self.assertTrue(packet['ready'])
+        self.assertAlmostEqual(packet['ttl_ms'], MIN_SUBMIT_WINDOW * 1000, delta=1)
         self.submit(packet['seq'], video[0])
         self.assertEqual(self.conn.submitted_decision.metrics['source_frame_id'], video[0])
 
     async def test_stale_admission_or_slow_analysis_cannot_extend_approval(self):
-        for age, duration in ((3.6, 1.0), (4.1, 3.1)):
+        for age, duration in ((3.6, 1.0), (5.4, 5.1)):
             with self.subTest(age=age, duration=duration):
                 self.conn.last_guide = None
                 packet, _ = self.issue(age=age, analysis_duration=duration)
