@@ -245,9 +245,16 @@ async function capture(run) {
         aim.open();
         statusLine.textContent = registering ? "타겟 전체를 중앙에 맞춰 주세요." : "타겟을 비추고 천천히 움직이세요. 자동으로 판정해요.";
     };
-    await pc.setLocalDescription(await pc.createOffer());
-    const iceDeadline = Date.now() + 10000;
-    while (current === run && pc.iceGatheringState !== "complete" && Date.now() < iceDeadline) await delay(150);
+    const relayOnly = ice.iceTransportPolicy === "relay";
+    for (let attempt = 0; attempt < 2; attempt++) {
+        await pc.setLocalDescription(await pc.createOffer({iceRestart:attempt > 0}));
+        const deadline = Date.now() + 10000;
+        while (current === run && pc.iceGatheringState !== "complete" && Date.now() < deadline) await delay(150);
+        if (current !== run) return;
+        if (!relayOnly || /^a=candidate:.* typ relay\b/m.test(pc.localDescription.sdp)) break;
+        if (attempt === 1) throw new Error("휴대폰에서 영상 중계 서버에 연결하지 못했습니다. PC와 같은 Wi-Fi에 연결되어 있는지 확인한 뒤 다시 촬영하세요.");
+        statusLine.textContent = "Wi-Fi 영상 연결을 다시 시도하고 있습니다.";
+    }
     if (current !== run) return;
     if (measuredAt !== undefined) {
         position.location_age_ms += Math.round(performance.now() - measuredAt);
