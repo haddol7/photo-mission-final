@@ -23,7 +23,7 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
             stop() {}, leave(toCamera) { capture = toCamera; }},
     };
     vm.runInNewContext(readFileSync(require.resolve("../Service_System/missions/static/missions/treasure/hunt.js"), "utf8"), context);
-    const start = element("#activate"), camera = element("#camera");
+    const start = element("#activate"), camera = element("#hunt-capture");
     async function play() { await start.onclick(); await new Promise(setImmediate); }
     await play();
     camera.onclick();
