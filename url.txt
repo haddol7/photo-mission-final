@@ -2,3 +2,4 @@
 소스코드 Git URL: https://github.com/haddol7/photo-mission-final
 채점용 아이디: 5671_guest
 채점용 비밀번호: rlarlarla
+※ 기재 근거: 보고서 양식 22쪽은 로그인이 필요한 서비스의 조회용 계정을 `url.txt`에 기재하도록 명시한다. 제출란은 GitHub URL만 허용한다. 위 계정은 채점자가 배포 서비스의 촬영 기록을 조회하는 데 사용되며, 해당 계정으로 로그인 및 기록 11건 조회를 확인했다.
