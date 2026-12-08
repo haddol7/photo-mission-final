@@ -105,25 +105,13 @@ class Editor(APIView):
 
 
 def radar_hint(pose, point):
-    def inverse(destination):
-        return Geodesic.WGS84.Inverse(point["latitude"], point["longitude"],
-                                      destination["latitude"], destination["longitude"])
-    obj = inverse(pose["object"])
-    camera = inverse(pose["camera"])
+    target = pose["object"]
+    distance = Geodesic.WGS84.Inverse(point["latitude"], point["longitude"],
+                                      target["latitude"], target["longitude"])["s12"]
     # Strength follows the actual pin. Within ordinary GPS jitter, do not
     # require a participant to hit a single coordinate to reach full strength.
-    proximity = max(0, min(1, (150 - obj["s12"]) / 142))
-    # The client can lock the treasure at proximity >= .8. Throughout that
-    # zone, or within GPS uncertainty of the camera, use the recorded heading.
-    if proximity >= .8 or camera["s12"] <= 30:
-        return {"proximity": proximity, "bearing": pose["heading"] % 360}
-    # Ease into that heading over the last 20 m of the approach.
-    near_object_m = 150 - .8 * 142
-    remaining = min(camera["s12"] - 30, obj["s12"] - near_object_m)
-    weight = max(0, 1 - remaining / 20)
-    approach = obj["azi1"]
-    turn = (pose["heading"] - approach + 180) % 360 - 180
-    return {"proximity": proximity, "bearing": (approach + turn * weight) % 360}
+    proximity = max(0, min(1, (150 - distance) / 142))
+    return {"proximity": proximity, "bearing": pose["heading"] % 360}
 
 
 class Radar(APIView):

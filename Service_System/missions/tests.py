@@ -306,8 +306,10 @@ class MissionFlowTests(APITestCase):
         nearby = {**sample, "latitude": 37.5003, "longitude": 127.0001}
         self.assertEqual(post(radar, nearby).json()["bearing"], 359)
         distant = {**nearby, "latitude": 37.5011}
-        self.assertAlmostEqual(post(radar, distant).json()["bearing"], 180)
-        self.assertEqual(post(radar, {**sample, "latitude": 37}).json()["proximity"], 0)
+        far_hint = post(radar, distant).json()
+        self.assertEqual(far_hint["bearing"], 359)
+        self.assertLess(far_hint["proximity"], at_camera["proximity"])
+        self.assertEqual(post(radar, {**sample, "latitude": 37}).json(), {"proximity": 0, "bearing": 359})
         cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
         self.assertNotIn("pose", self.member_client.get(cards).json()[0])
