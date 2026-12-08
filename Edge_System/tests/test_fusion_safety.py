@@ -15,6 +15,7 @@ from object_matching import descriptor_plane_support
 
 class FakeLane:
     def __init__(self, target, guide, outcome, provider=None):
+        self.target = target
         self.ready = False
         self.currently_matched = False
         self.distributed_motion_run = 0

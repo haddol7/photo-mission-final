@@ -10,7 +10,7 @@ from object_capture import ObjectVerification
 from parallax import foreground_nonplanarity_detail
 from learned_identity import LearnedIdentity
 from learned_matching import LearnedRuntimeUnavailable
-from object_matching import has_close_detail
+from object_matching import has_close_detail, registered_surface_changed
 from foreground import DETECTED_FOREGROUND
 
 
@@ -215,6 +215,10 @@ class FusionVerification:
         mask = lane.last_segmentation.mask
         self.previous_raw = (timestamp, image, mask, lane.last_reference_index, lane.last_direct)
         if lane.ready and previous is not None and .2 <= timestamp - previous[0] <= 1.:
+            references = getattr(self.primary.target, 'reference_images', ())
+            if references and registered_surface_changed(references[lane.last_reference_index],
+                                                         image, mask, lane.last_geometry.matrix):
+                return guide
             channels = []
             for channel in range(3):
                 first = cv2.cvtColor(previous[1][:,:,channel], cv2.COLOR_GRAY2BGR)

@@ -40,6 +40,20 @@ def replace_member(content, name, replacement, duplicate=False):
 
 
 class TargetV5Tests(unittest.TestCase):
+    def test_replaced_label_is_detected_but_dimmer_label_is_retained(self):
+        from object_matching import registered_surface_changed, dimmed_reference_histogram
+        mask = np.full((100, 60), 255, np.uint8)
+        image = np.full((100, 60, 3), (140, 135, 130), np.uint8)
+        image[25:75] = (198, 158, 215)
+        reference = pack_reference(image, mask)
+        changed = image.copy()
+        changed[25:75] = (225, 180, 85)
+        dark = np.rint(255 * (image / 255) ** 2.4).astype(np.uint8)
+        self.assertTrue(registered_surface_changed(reference, changed, mask, np.eye(3)))
+        self.assertFalse(registered_surface_changed(reference, dark, mask, np.eye(3)))
+        self.assertIsNotNone(dimmed_reference_histogram(reference, dark[mask > 0]))
+        self.assertIsNone(dimmed_reference_histogram(reference, image[mask > 0]))
+
     def setUp(self):
         rng=np.random.default_rng(5671)
         self.image=rng.integers(0,256,(160,200,3),dtype=np.uint8)

@@ -9,7 +9,8 @@ from matching import DEFAULT_REGION
 from parallax import foreground_nonplanarity
 from object_matching import (
     compare_objects, describe_object, object_color_signature, object_spatial_metrics,
-    silhouette_agreement, project_object_region, descriptor_plane_support,
+    silhouette_agreement, project_object_region, descriptor_plane_support, registered_surface_changed,
+    dimmed_reference_histogram,
 )
 
 
@@ -169,6 +170,13 @@ class ObjectVerification:
         color_a,color_b = self.target.colors[index][0],current_color[0]
         conflict = (color_a.sum()>.9 and color_b.sum()>.9
                     and cv2.compareHist(color_a,color_b,cv2.HISTCMP_BHATTACHARYYA)>.55)
+        references = getattr(self.target, 'reference_images', ())
+        if conflict and direct and match.inliers >= 18 and overlap >= .75 and references and index < len(references):
+            predicted = dimmed_reference_histogram(references[index], image[segmentation.mask > 0])
+            if predicted is not None and predicted.sum() > .9:
+                conflict = cv2.compareHist(predicted, color_b, cv2.HISTCMP_BHATTACHARYYA) > .55
+        if not conflict and overlap >= .5 and references and index < len(references):
+            conflict = registered_surface_changed(references[index], image, segmentation.mask, match.matrix)
         if overlap < .5 or conflict:
             self.low_light_run = 0
             self.color_conflicts += int(conflict)

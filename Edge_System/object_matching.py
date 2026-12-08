@@ -137,16 +137,51 @@ def object_color_signature(image, segmentation):
         for col in range(3):
             cells.append(pixels & (xx >= (x + col*w/3)*cols) & (xx < (x + (col+1)*w/3)*cols)
                          & (yy >= (y + row*h/3)*rows) & (yy < (y + (row+1)*h/3)*rows))
-    result = []
-    for cell in cells:
-        selected = cell & (hsv[..., 1] >= 65) & (hsv[..., 2] >= 32)
-        if selected.sum() < max(8, cell.sum() * .01):
-            result.append(np.zeros(18, np.float32))
-            continue
-        hist = cv2.calcHist([hsv], [0], selected.astype(np.uint8), [18], [0, 180]).ravel()
-        hist = .2*np.roll(hist, -1) + .6*hist + .2*np.roll(hist, 1)
-        result.append((hist / hist.sum()).astype(np.float32))
-    return np.stack(result)
+    return np.stack([hue_histogram(hsv, cell) for cell in cells])
+
+
+def hue_histogram(hsv, cell):
+    selected = cell & (hsv[..., 1] >= 65) & (hsv[..., 2] >= 32)
+    if selected.sum() < max(8, cell.sum() * .01):
+        return np.zeros(18, np.float32)
+    hist = cv2.calcHist([hsv], [0], selected.astype(np.uint8), [18], [0, 180]).ravel()
+    hist = .2*np.roll(hist, -1) + .6*hist + .2*np.roll(hist, 1)
+    return (hist / hist.sum()).astype(np.float32)
+
+
+def registered_surface_changed(reference, image, mask, matrix):
+    """Check for a broad change of surface colour at corresponding foreground pixels."""
+    height, width = image.shape[:2]
+    rh, rw = map(int, reference.original_shape)
+    x, y = map(int, reference.crop_box[:2])
+    crop_to_unit = np.array([[1/rw, 0, x/rw], [0, 1/rh, y/rh], [0, 0, 1]])
+    warp = np.diag([width, height, 1]) @ matrix @ crop_to_unit
+    mapped = cv2.warpPerspective(reference.rgb, warp, (width, height))
+    interior = cv2.warpPerspective(reference.mask, warp, (width, height), flags=cv2.INTER_NEAREST)
+    valid = (cv2.erode(interior, np.ones((3, 3), np.uint8)) > 0) & (mask > 0)
+    if valid.sum() < 256:
+        return False
+    ref = cv2.cvtColor(mapped[valid][:, None], cv2.COLOR_RGB2LAB)[:, 0].astype(np.float32)
+    obs = cv2.cvtColor(image[valid][:, None], cv2.COLOR_BGR2LAB)[:, 0].astype(np.float32)
+    # Exclude lightness: a darker copy of the same label should not trip
+    # the removed-label check. Require a consistent shift over the object.
+    delta = ref[:, 1:] - obs[:, 1:]
+    shift = np.mean(delta > 18, axis=0) - np.mean(delta < -18, axis=0)
+    return bool(np.max(np.abs(shift)) >= .25)
+
+
+def dimmed_reference_histogram(reference, current_pixels):
+    """Predict the enrolled hue histogram at the observed exposure."""
+    rgb = reference.rgb[reference.mask > 0]
+    source, observed = float(np.median(rgb)), float(np.median(current_pixels))
+    if not (0 < observed < source - 30 and source < 255):
+        return None
+    gamma = np.log(observed / 255) / np.log(source / 255)
+    if not 1 < gamma <= 4:
+        return None
+    lut = np.rint(255 * (np.arange(256) / 255) ** gamma).astype(np.uint8)
+    hsv = cv2.cvtColor(cv2.LUT(rgb[:, None], lut), cv2.COLOR_RGB2HSV)
+    return hue_histogram(hsv, np.ones(hsv.shape[:2], dtype=bool))
 
 
 def mask_signature(segmentation):
