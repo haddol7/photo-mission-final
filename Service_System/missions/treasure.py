@@ -51,6 +51,7 @@ class Edit(serializers.Serializer):
 
 class RadarFix(Point):
     target_id = serializers.IntegerField(min_value=1, max_value=2**63-1)
+    accuracy_m = serializers.FloatField(min_value=0, required=False)
 
 
 def active_target(request, mission_id, host=False):
@@ -157,6 +158,8 @@ class Radar(APIView):
         if target.mission.room.hunt_day != today or not target.mission.runs_on(today):
             raise Conflict("방장이 오늘 보물찾기를 시작하면 참여할 수 있어요.")
         hint = radar_hint(target.treasure_pose, form.validated_data)
+        if form.validated_data.get("accuracy_m", 0) > 30:
+            return Response(hint)
         return Response({**hint, **hunt_standing(target, request.user, today, hint["proximity"])})
 
 

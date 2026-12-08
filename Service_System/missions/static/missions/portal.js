@@ -15,8 +15,8 @@ if (huntLobby) {
     }
     setTimeout(checkLobby, 8000);
 }
-async function missionAPI(route, data, {keepalive = false} = {}) {
-    const options = {headers: {Accept: "application/json"}, keepalive};
+async function missionAPI(route, data, {keepalive = false, signal} = {}) {
+    const options = {headers: {Accept: "application/json"}, keepalive, signal};
     if (data !== undefined) {
         options.method = "POST";
         options.headers["Content-Type"] = "application/json";

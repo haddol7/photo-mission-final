@@ -31,20 +31,45 @@ const huntIO = (() => {
         watchFix: native ? null : (receive, fail) => {
             if(!navigator.geolocation)throw new Error("이 기기에서 위치를 확인할 수 없어요.");
             const gps=navigator.geolocation;
-            const id=gps.watchPosition(position=>{
+            let closed=false, polling=false, lastEvent=Date.now(), lastTimestamp=-1;
+            const options={enableHighAccuracy:true,maximumAge:0,timeout:10000};
+            function accept(position){
+                if(closed || position.timestamp<=lastTimestamp)return;
                 const {latitude,longitude,accuracy}=position.coords;
-                if(!(accuracy>0 && accuracy<=30) || Date.now()-position.timestamp>30000){
-                    fail(new Error("위치 오차가 커요. 실외에서 다시 확인하세요."));
+                if(!Number.isFinite(accuracy) || accuracy<=0 || Date.now()-position.timestamp>20000){
+                    fail(new Error("새 GPS 위치를 기다리고 있어요."));
                     return;
                 }
-                receive({latitude,longitude});
-            },error=>fail(new Error(error.code===1?"위치 접근을 허용해 주세요.":"GPS 신호를 기다리고 있어요.")),
-            {enableHighAccuracy:true,maximumAge:0,timeout:15000});
-            return ()=>gps.clearWatch(id);
+                lastTimestamp=position.timestamp;
+                lastEvent=Date.now();
+                receive({latitude,longitude,accuracy_m:accuracy,measured_at:position.timestamp});
+            }
+            function problem(error){
+                if(!closed)fail(new Error(error.code===1?"위치 접근을 허용해 주세요.":"GPS 신호를 기다리고 있어요."));
+            }
+            const id=gps.watchPosition(accept,problem,options);
+            const timer=setInterval(()=>{
+                if(polling || Date.now()-lastEvent<5000)return;
+                polling=true;
+                const previous=lastTimestamp;
+                gps.getCurrentPosition(p=>{polling=false;accept(p);},e=>{
+                    polling=false;
+                    if(lastTimestamp===previous)problem(e);
+                },options);
+            },5000);
+            return ()=>{closed=true;clearInterval(timer);gps.clearWatch(id);};
         },
         read: () => native ? nativeRequest("read") : missionAPI(prefix+"treasure/"),
         save: data => native ? nativeRequest("save",data) : missionAPI(prefix+"treasure/",data),
-        hint: point => native ? nativeRequest("hint",{...point,target_id:target}) : missionAPI(prefix+"radar/",{...point,target_id:target}),
+        async hint(point) {
+            const data={latitude:point.latitude,longitude:point.longitude,target_id:target};
+            if(point.accuracy_m)data.accuracy_m=point.accuracy_m;
+            if(native)return nativeRequest("hint",data);
+            const controller=new AbortController();
+            const timeout=setTimeout(()=>controller.abort(),8000);
+            try{return await missionAPI(prefix+"radar/",data,{signal:controller.signal});}
+            finally{clearTimeout(timeout);}
+        },
         async fix() {
             const p=native ? await nativeRequest("fix") : await currentPosition();
             if (!(p.accuracy_m>0 && p.accuracy_m<=30) || p.location_age_ms>30000) throw new Error("위치 오차가 커요. 실외에서 다시 확인하세요.");

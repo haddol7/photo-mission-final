@@ -208,7 +208,7 @@
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
             <div class="radar-field"><div class="dial"><span id="treasure-dot" role="img" aria-label="보물 위치" hidden></span></div></div>
             <div class="radar-actions"><div class="radar-readout"><span>방향 <strong id="score">—</strong></span><span>남은 거리 <strong id="distance">—</strong></span><span id="hunt-rank" aria-label="내 순위"></span></div><meter min="0" max="100" value="0" aria-label="방향 점수"></meter>
-            <div class="hunt-lock"><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
+            <div class="hunt-lock"><small id="gps-quality"></small><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
             <button id="activate">탐색 시작</button><button class="quiet" id="hunt-capture" disabled>보물 촬영하기</button></div>
             <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
         document.documentElement.classList.add("radar-screen");
@@ -234,7 +234,8 @@
             const valid=hasFix && Number.isFinite(angle) && Date.now()-headingAt<15000;
             const error=valid?Math.abs((angle-hint.bearing+540)%360-180):180;
             const value=error<=30?100:Math.floor(100*(180-error)/150);
-            const near=valid && hint.proximity===1;
+            const coarse=hasFix && hint.accuracy_m>30;
+            const near=valid && !coarse && hint.proximity===1;
             if(!near)locked=false;
             if(!near || value<75)lockStart=null;
             else if(lockStart===null)lockStart=performance.now();
@@ -245,7 +246,10 @@
             const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":near?"도착했어요. 등록된 촬영 방향에 맞춰 주세요.":valid?"레이더가 가리키는 쪽으로 이동하세요.":"위치와 방향 확인 중";
             if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
             score.textContent=valid?value+"점":"—";meter.value=value;
-            q("#distance").textContent=hasFix && Number.isFinite(hint.distance_m)?Math.round(hint.distance_m)+" m":"—";
+            q("#distance").textContent=active && Number.isFinite(hint?.distance_m)?Math.round(hint.distance_m)+" m":"—";
+            q("#gps-quality").textContent=hasFix && hint.accuracy_m
+                ? "GPS 오차 약 "+Math.ceil(hint.accuracy_m)+" m"+(coarse?" · 정확한 위치 대기 중":"")
+                :active && hint && !hasFix?"마지막 측정 · 새 위치 대기 중":active && !hasFix?"GPS 위치 갱신 대기 중":"";
             q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
             dot.hidden=!valid;
@@ -280,7 +284,7 @@
             let latest=null, sending=false, generation=0;
             function failed(error){
                 if(run!==epoch)return;
-                generation++;latest=null;hint=null;tell(error.message);paint();
+                generation++;latest=null;expires=0;tell(error.message);paint();
             }
             stopLocation=io.watchFix(async fix=>{
                 if(run!==epoch)return;
@@ -293,9 +297,10 @@
                     try{
                         const next=await io.hint(point);
                         if(run!==epoch || version!==generation)continue;
-                        hint=next;expires=Date.now()+20000;tell("");paint();
+                        hint={...next,accuracy_m:point.accuracy_m};
+                        expires=(point.measured_at??Date.now())+20000;tell("");paint();
                     }catch(error){
-                        if(run===epoch && version===generation){hint=null;tell(error.message);paint();}
+                        if(run===epoch && version===generation){expires=0;tell(error.message);paint();}
                     }
                 }
                 sending=false;

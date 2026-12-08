@@ -13,14 +13,14 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
         return nodes.get(key);
     }
     let time = 1000, tick, direction, capture = false, proximity = 0.5;
-    let gps, distance = 79.2;
+    let gps, gpsFailure, distance = 79.2;
     const context = {
         document: {getElementById: element, createElement: element, documentElement: element("html"), addEventListener() {}},
         window: {addEventListener() {}}, Date: {now: () => time}, performance: {now: () => time},
         setInterval(callback) { tick = callback; return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
         L: {latLng: () => ({distanceTo: () => 0})},
         huntIO: {config: {mode: "radar"}, image: async () => "shape", fix: async () => ({latitude: 37, longitude: 127}),
-            watchFix(receive) { gps=receive;receive({longitude:127,latitude:37});return ()=>{gps=null;}; },
+            watchFix(receive,fail) { gps=receive;gpsFailure=fail;receive({longitude:127,latitude:37});return ()=>{gps=null;}; },
             hint: async () => ({proximity, distance_m: proximity===1?4:distance, bearing: 0, rank: 2, players: 3}), headings: async callback => { direction = callback; },
             stop() {}, leave(toCamera) { capture = toCamera; }},
     };
@@ -34,6 +34,12 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
     distance=77.3;
     await gps({latitude:37.000017,longitude:127});
     assert.equal(element("#distance").textContent, "77 m");
+    gpsFailure(new Error("GPS 신호 대기"));
+    assert.equal(element("#distance").textContent, "77 m");
+    assert.match(element("#gps-quality").textContent,/마지막 측정/);
+    assert.equal(camera.disabled,true);
+    await gps({latitude:37.000017,longitude:127,accuracy_m:5});
+    assert.match(element("#gps-quality").textContent,/5 m/);
     for (const [angle, expected] of [[330,100],[30,100],[60,80],[90,60],[180,0]]) {
         direction(angle);
         assert.equal(element("#score").textContent, expected+"점");
