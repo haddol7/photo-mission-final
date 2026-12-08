@@ -766,9 +766,12 @@ class MissionFlowTests(APITestCase):
     def test_browser_signup_creates_a_session_with_csrf_and_without_an_android_key(self):
         browser = APIClient(enforce_csrf_checks=True)
         url = PREFIX + "auth/browser-register/"
-        signup = {"username": "web-player", "password": "Fixture-web-82@only"}
-        page = browser.get("/accounts/login/")
+        signup = {"username": "눈도장회원", "password": "Fixture-web-82@only"}
+        login_url = reverse("login")
+        page = browser.get(login_url)
         self.assertContains(page, 'data-action="signup" method="post"')
+        self.assertContains(page, '<label for="id_username">ID</label>', html=True)
+        self.assertContains(page, '<label>ID<input name="username" autocomplete="username" maxlength="150" required></label>', html=True)
         self.assertEqual(browser.post(url, signup, format="json").status_code, 403)
         headers = {"HTTP_X_CSRFTOKEN": browser.cookies["csrftoken"].value}
         created = browser.post(url, signup, format="json", **headers)
@@ -776,6 +779,11 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(created.json(), {"username": signup["username"]})
         self.assertEqual(browser.get(PREFIX + "auth/me/").json()["username"], signup["username"])
         self.assertFalse(Token.objects.filter(user__username=signup["username"]).exists())
+        login_browser = APIClient(enforce_csrf_checks=True)
+        login_browser.get(login_url)
+        login = login_browser.post(login_url, {**signup, "csrfmiddlewaretoken": login_browser.cookies["csrftoken"].value})
+        self.assertRedirects(login, reverse("image-blog"), fetch_redirect_response=False)
+        self.assertEqual(login_browser.get(PREFIX + "auth/me/").json()["username"], signup["username"])
 
     def test_signed_out_browser_cannot_revisit_private_pages(self):
         mission = self.mission()

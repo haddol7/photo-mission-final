@@ -5,8 +5,8 @@
     <h1>로그인</h1>
     <form method="post">
         {% csrf_token %}
-        {% if form.errors %}<p class="error" role="alert">사용자 이름과 비밀번호를 확인해 주세요.</p>{% endif %}
-        <label for="id_username">사용자 이름</label>
+        {% if form.errors %}<p class="error" role="alert">ID와 비밀번호를 확인해 주세요.</p>{% endif %}
+        <label for="id_username">ID</label>
         {{ form.username }}
         <label for="id_password">비밀번호</label>
         {{ form.password }}
@@ -15,7 +15,7 @@
     </form>
     <details class="signup"><summary>새 계정 만들기</summary>
         <form data-action="signup" method="post" action="{% url 'browser-signup' %}">{% csrf_token %}
-            <label>사용자 이름<input name="username" autocomplete="username" maxlength="150" required></label>
+            <label>ID<input name="username" autocomplete="username" maxlength="150" required></label>
             <label>비밀번호<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
             <button>가입하고 시작하기</button><output role="status"></output>
         </form>

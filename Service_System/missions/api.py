@@ -145,7 +145,7 @@ class Register(APIView):
             with transaction.atomic():
                 return get_user_model().objects.create_user(**data)
         except IntegrityError as exc:
-            raise ValidationError({"username": "사용 중인 사용자 이름입니다."}) from exc
+            raise ValidationError({"username": "사용 중인 ID입니다."}) from exc
 
     def post(self, request):
         with transaction.atomic():
@@ -163,7 +163,7 @@ class Login(APIView):
     def post(self, request):
         user = authenticate(request=request, **inputs.cleaned(inputs.Credentials, request.data))
         if user is None:
-            return Response({"detail": "사용자 이름이나 비밀번호를 확인해 주세요."}, status=401)
+            return Response({"detail": "ID와 비밀번호를 확인해 주세요."}, status=401)
         token, _ = Token.objects.get_or_create(user=user)
         return Response({"token": token.key, "username": user.get_username()})
 
