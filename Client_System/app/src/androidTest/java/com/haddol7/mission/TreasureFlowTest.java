@@ -35,8 +35,9 @@ public class TreasureFlowTest {
     private void open(MissionApi api,JSONObject mission,int target,boolean editor){
         runner.runOnMainSync(()->{
             if(screen!=null)screen.close();
+            android.widget.LinearLayout page=activity.page();
             screen=new HuntScreen(activity,api,network,mission,target,editor,left::set);
-            activity.setContentView(screen.view);
+            page.addView(screen.view,new android.widget.LinearLayout.LayoutParams(-1,-1));
         });
     }
     @Test public void mapAndRadarUseTheSameRegisteredTarget()throws Exception{
@@ -67,6 +68,14 @@ public class TreasureFlowTest {
             assertTrue(member.list("rooms/"+fixture.getInt("room")+"/missions/").getJSONObject(0).getBoolean("treasure_available"));
             open(member,mission,target,false);
             until("!!document.querySelector('#activate') && document.querySelector('.shape img').naturalWidth>0");
+            until("(()=>{const r=document.querySelector('#hunt').getBoundingClientRect();return r.top===0 && r.left===0 && Math.abs(r.height-innerHeight)<=1 && Math.abs(r.width-innerWidth)<=1 && document.querySelector('#camera').getBoundingClientRect().bottom<=innerHeight+1})()");
+            if(android.os.Build.VERSION.SDK_INT>=30){
+                runner.runOnMainSync(()->{
+                    android.view.WindowInsets insets=screen.view.getRootWindowInsets();
+                    assertFalse(insets.isVisible(android.view.WindowInsets.Type.statusBars()));
+                    assertFalse(insets.isVisible(android.view.WindowInsets.Type.navigationBars()));
+                });
+            }
             // Simulate only the phone readings; all hints and saves use authenticated HTTP.
             js("huntIO.fix=async()=>("+pose.getJSONObject("object")+");huntIO.headings=async(cb)=>{window.testHeading=cb;cb(78)};document.querySelector('#activate').click()");
             until("document.querySelector('#score')?.textContent==='100'");

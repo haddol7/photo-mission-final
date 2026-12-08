@@ -9,6 +9,10 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.net.Uri;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -37,6 +41,7 @@ final class HuntScreen implements SensorEventListener {
     private final int target;
     private final boolean editor;
     private boolean closed;
+    private int previousUiFlags, previousBarBehavior, previouslyVisibleBars;
     private float declination;
     private long lastHeading;
     private final float[] matrix = new float[9];
@@ -71,7 +76,34 @@ final class HuntScreen implements SensorEventListener {
             }
         });
         view.addJavascriptInterface(new Bridge(),"HuntNative");
+        if (!editor) enterRadarFullscreen();
         view.loadUrl(ORIGIN+"index.html");
+    }
+
+    private void enterRadarFullscreen() {
+        View decor = activity.getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= 30 && activity.getWindow().getInsetsController() != null) {
+            WindowInsetsController bars = activity.getWindow().getInsetsController();
+            WindowInsets insets = decor.getRootWindowInsets();
+            for (int type : new int[]{WindowInsets.Type.statusBars(), WindowInsets.Type.navigationBars()}) {
+                if (insets == null || insets.isVisible(type)) previouslyVisibleBars |= type;
+            }
+            previousBarBehavior = bars.getSystemBarsBehavior();
+            bars.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            bars.hide(WindowInsets.Type.systemBars());
+        } else {
+            previousUiFlags = decor.getSystemUiVisibility();
+            decor.setSystemUiVisibility(previousUiFlags | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
+    }
+
+    private void restoreBars() {
+        if (Build.VERSION.SDK_INT >= 30 && activity.getWindow().getInsetsController() != null) {
+            WindowInsetsController bars = activity.getWindow().getInsetsController();
+            bars.setSystemBarsBehavior(previousBarBehavior);
+            bars.show(previouslyVisibleBars);
+        } else activity.getWindow().getDecorView().setSystemUiVisibility(previousUiFlags);
     }
     private void script(String js){if(!closed)view.evaluateJavascript(js,null);}
     private void reply(int id,Object data,String error){
@@ -137,6 +169,7 @@ final class HuntScreen implements SensorEventListener {
     void close(){
         if(closed)return;
         closed=true;sensors.unregisterListener(this);
+        if (!editor) restoreBars();
         view.removeJavascriptInterface("HuntNative");
         if(view.getParent() instanceof android.view.ViewGroup)((android.view.ViewGroup)view.getParent()).removeView(view);
         view.destroy();

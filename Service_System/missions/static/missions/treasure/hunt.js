@@ -130,7 +130,18 @@
         }catch(e){tell(e.message);}
     }
     function radar(){
-        panel("radar","보물찾기",'<aside><button class="shape" aria-label="찾을 물체 확대"><img alt="찾을 물체"><small>찾을 물체</small></button><button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside><div class="dial"><strong id="score">—</strong></div><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter><button id="activate">레이더 켜기</button><button class="quiet" id="camera">보물 촬영하기</button><dialog><img alt="등록한 물체 확대"><button>닫기</button></dialog>');
+        panel("radar","보물찾기",`
+            <aside><button class="shape" aria-label="찾을 물체 확대"><img alt="찾을 물체"><small>찾을 물체</small></button>
+            <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
+            <div class="radar-field"><div class="dial"><strong id="score">—</strong></div></div>
+            <div class="radar-actions"><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
+            <button id="activate">레이더 켜기</button><button class="quiet" id="camera">보물 촬영하기</button></div>
+            <dialog><img alt="등록한 물체 확대"><button>닫기</button></dialog>`);
+        document.documentElement.classList.add("radar-screen");
+        const mast=document.createElement("div");
+        mast.className="radar-heading";
+        root.prepend(mast);
+        mast.append(q(".hunt-top"),q("h1"),q("aside"));
         const img=q(".shape img"),dialog=q("dialog");
         async function shape(){
             try{const url=await io.image("silhouette");if(!url)throw Error();img.src=url;await img.decode();}
