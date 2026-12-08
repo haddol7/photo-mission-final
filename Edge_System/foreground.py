@@ -232,7 +232,21 @@ def segment(image, region, prior=None):
     return result
 
 
-def segment_detail(image, region, prior=None):
+def covers_candidate(segmentation, box):
+    if not segmentation.valid:
+        return False
+    x, y, width, height = box
+    sx, sy, sw, sh = segmentation.bbox
+    horizontal = max(0, min(x+width, sx+sw)-max(x, sx))
+    vertical = max(0, min(y+height, sy+sh)-max(y, sy))
+    x0, y0, x1, y1 = _region_pixels(box, segmentation.mask.shape)
+    within = np.count_nonzero(segmentation.mask[y0:y1, x0:x1])
+    return (horizontal >= .72*width and vertical >= .78*height
+            and within >= .42*(x1-x0)*(y1-y0)
+            and within >= .83*np.count_nonzero(segmentation.mask))
+
+
+def segment_detail(image, region, prior=None, *, whole_candidate=False):
     """Use the separately selected detail profile's ROI box/negative prompts.
 
     This does not replace the classic segment() path. Both profiles use the
@@ -244,14 +258,20 @@ def segment_detail(image, region, prior=None):
         raise ValueError('Expected a BGR image')
     region=tuple(float(v) for v in region)
     x0,y0,x1,y1=_region_pixels(region,image.shape)
+    ranking_region = region
+    if whole_candidate:
+        x, y, width, height = region
+        left, top = max(0, x-.20*width), max(0, y-.20*height)
+        ranking_region = (left, top, min(1, x+1.20*width)-left, min(1, y+1.20*height)-top)
     if os.environ.get('PHOTO_MISSION_SEGMENTER')=='grabcut':
-        return segment_grabcut(image,region,prior)
+        result = segment_grabcut(image,ranking_region,prior)
+        return result if not whole_candidate or covers_candidate(result,region) else _empty(image,'grabcut')
     path=None
     cache_dir=os.environ.get('PHOTO_MISSION_SEGMENT_CACHE')
     if cache_dir:
         key=hashlib.sha256(np.ascontiguousarray(image).tobytes())
         key.update(json.dumps({'region':region,'prior_bbox':_prior_bbox(prior),
-                              'policy':DETAIL_SEGMENTATION_VERSION,
+                              'policy':DETAIL_SEGMENTATION_VERSION, 'whole_candidate':whole_candidate,
                               'model':model_provenance()},sort_keys=True).encode())
         directory=Path(cache_dir);directory.mkdir(parents=True,exist_ok=True)
         path=directory/(key.hexdigest()+'.npz')
@@ -281,8 +301,9 @@ def segment_detail(image, region, prior=None):
             masks,scores,_=predictor.predict(point_coords=locations,point_labels=np.asarray([1,0,0,0,0]),
                 box=np.asarray((x0,y0,x1,y1),np.float32),multimask_output=True)
             for mask,score in zip(masks,scores):
-                accepted=_rank(mask,positive,float(score),region,prior)
-                if accepted is not None:accepted_candidates.append(accepted)
+                accepted=_rank(mask,positive,float(score),ranking_region,prior)
+                if accepted is not None and (not whole_candidate or covers_candidate(accepted[1],region)):
+                    accepted_candidates.append(accepted)
             return accepted_candidates
         central=np.asarray((cx*cols,cy*rows),np.float32)
         primary=evaluate(central)
@@ -291,7 +312,13 @@ def segment_detail(image, region, prior=None):
             candidates=[preferred]
         else:
             candidates=[item for item in primary if sharp(item)]
-            for positive in _prompts(region,image.shape,prior):
+            prompts = _prompts(region,image.shape,prior)
+            if whole_candidate:
+                prompts = np.concatenate((prompts, np.asarray([
+                    ((x+ux*rw)*cols, (y+uy*rh)*rows)
+                    for ux,uy in ((.25,.5),(.75,.5),(.5,.25),(.5,.75))
+                ], np.float32)))
+            for positive in prompts:
                 if np.allclose(positive,central):continue
                 candidates.extend(item for item in evaluate(positive) if sharp(item))
     result=max(candidates,key=lambda item:item[0])[1] if candidates else _empty(image,'mobile_sam_roi_box')

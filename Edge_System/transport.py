@@ -16,7 +16,7 @@ from aiortc.mediastreams import MediaStreamError
 
 from capture import MAX_ARTIFACT_SIZE, Guide, Outcome, Registration, Target, Verification
 from matching import DEFAULT_REGION, parse_region
-from candidate_recommendation import CandidateRecommendation
+from candidate_recommendation import CandidateRecommendation, overlap
 from candidate_search import DetectorUnavailable, SNAPSHOT_TTL, SearchSnapshots, load_detector
 from server import ApiError
 
@@ -94,6 +94,8 @@ class CaptureConnection:
         self.snapshots = SearchSnapshots()
         self.recommender = None
         self.selection = None
+        self.detected_selection = False
+        self.candidate_region = None
         self.frame_count = 0
         self.seq = 0
         self.last_guide = None
@@ -160,16 +162,17 @@ class CaptureConnection:
                 if region is None:
                     self.candidate_message(code="stale_selection", reason="후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요.")
                 else:
-                    self.select_region(parse_region(region))
+                    self.select_region(parse_region(region), detected=True)
             elif kind == "roi":
                 self.select_region(parse_region(data[key] for key in ("x", "y", "w", "h")))
         except (ValueError, TypeError, KeyError) as error:
             log.debug("session=%s ignored control message: %s", self.session_id, type(error).__name__)
 
-    def change_capture_mode(self, mode, region=None):
+    def change_capture_mode(self, mode, region=None, *, detected=False):
         self.search_mode = mode
         self.mode_revision += 1
         self.selection = region
+        self.detected_selection = detected
         self.next_region = region if region is not None else DEFAULT_REGION
         self.recommender = None
         self.snapshots = SearchSnapshots()
@@ -178,9 +181,9 @@ class CaptureConnection:
         self.registration_pace = RegistrationPace()
         self.progress = CaptureProgress()
 
-    def select_region(self, region):
-        if self.selection != region or self.search_mode != "selected":
-            self.change_capture_mode("selected", region)
+    def select_region(self, region, *, detected=False):
+        if self.selection != region or self.search_mode != "selected" or self.detected_selection != detected:
+            self.change_capture_mode("selected", region, detected=detected)
         self.candidate_message(code="selected", reason="선택한 물체를 여러 각도에서 촬영해 주세요.")
 
     def candidate_message(self, *, code=None, reason="", mode=None):
@@ -376,14 +379,38 @@ class CaptureConnection:
     def reset_capture(self, region):
         # A different object cannot inherit frames, motion or readiness from the
         # previous selection. Reset both classical and learned evidence together.
-        self.capture = Registration(framing=self.framing) if self.purpose == "register" else Verification(self.target)
+        self.candidate_region = None
+        if self.purpose == "register":
+            if self.detected_selection and self.framing == "auto":
+                self.candidate_region = region
+                self.capture = Registration(whole_candidate=True)
+            else:
+                self.capture = Registration(framing=self.framing)
+        else:
+            self.capture = Verification(self.target)
         if region != DEFAULT_REGION:
             self.capture.set_region(region)
 
     def analyze(self, video):
         _, timestamp, frame = video
         capture = self.capture
-        guide = capture.observe(frame.to_ndarray(format="bgr24"), timestamp)
+        revision = self.mode_revision
+        image = frame.to_ndarray(format="bgr24")
+        if self.candidate_region is None:
+            guide = capture.observe(image, timestamp)
+        else:
+            x, y, w, h = self.candidate_region
+            anchor = (x, y, x+w, y+h)
+            boxes = load_detector().detect(image)
+            ordered = sorted(((overlap(anchor, row["box"]), row["box"]) for row in boxes), reverse=True)
+            box = None
+            if ordered and ordered[0][0] >= .25 and (len(ordered) == 1 or ordered[0][0]-ordered[1][0] >= .10):
+                left, top, right, bottom = ordered[0][1]
+                box = (left, top, right-left, bottom-top)
+            before = len(capture.views)
+            guide = capture.observe_candidate(image, timestamp, box)
+            if self.mode_revision == revision and len(capture.views) > before:
+                self.candidate_region = box
         if self.purpose == "register":
             return replace(guide, object_region=capture.observed_region)
         return guide

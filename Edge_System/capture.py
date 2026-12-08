@@ -971,17 +971,23 @@ class Registration:
     MIN_VIEW_CHANGE=ClassicalRegistration.MIN_VIEW_CHANGE
     MIN_AXIS_CUE=ClassicalRegistration.MIN_AXIS_CUE
 
-    def __init__(self, framing='auto'):
+    def __init__(self, framing='auto', *, whole_candidate=False):
         if framing not in ('auto', 'detail'):
             raise ValueError('Unsupported registration framing')
         object.__setattr__(self, '_framing', framing)
+        self._whole_candidate = whole_candidate and framing == 'auto'
         self._reset_capture()
 
     def _reset_capture(self):
         manual_detail = self._framing == 'detail'
-        lane = DetailRegistration(requires_close_detail=True) if manual_detail else ClassicalRegistration()
+        if self._whole_candidate:
+            lane = DetailRegistration(include_body=True)
+            lane.segment = self._segment_candidate
+        else:
+            lane = DetailRegistration(requires_close_detail=True) if manual_detail else ClassicalRegistration()
         object.__setattr__(self,'_capture',lane)
-        object.__setattr__(self,'_profile_locked',manual_detail)
+        object.__setattr__(self,'_profile_locked',manual_detail or self._whole_candidate)
+        self._observed_candidate_box = None
         self._framing_started = None
         self._progress_at = None
         self._host_direction = 'right'
@@ -1002,9 +1008,21 @@ class Registration:
         self._reset_capture()
         self._capture.set_region(region)
 
+    def _segment_candidate(self, image, region, prior=None):
+        return segment_detail(image, self._observed_candidate_box, prior, whole_candidate=True)
+
+    def observe_candidate(self, image, timestamp, box):
+        self._observed_candidate_box = box
+        if box is None:
+            self._capture.observed_region = None
+            return self._capture.guide("선택한 물체의 전체가 다시 보이도록 촬영해 주세요.", direction="hold")
+        return self.observe(image, timestamp)
+
     def observe(self,image,timestamp):
         before = len(self._capture.views)
         result = self._observe_profile(image, timestamp)
+        if self._whole_candidate and self._capture.observed_region is None:
+            return self._capture.guide("물체의 일부만 잡혔습니다. 몸체 전체가 보이도록 각도를 바꿔 주세요.", direction="hold")
         if (result.ready or self._framing == 'detail' or not self._capture.views
                 or len(self._capture.views) >= MAX_REFERENCE_VIEWS
                 or self._capture.registration_quality_issue in ('blur', 'too_dark')):
