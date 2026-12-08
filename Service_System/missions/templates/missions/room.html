@@ -7,10 +7,11 @@
 {% block content %}
 {% if hunt_eligible and not room.closed and not hunt_open %}
 <div id="hunt-lobby" data-room="{{ room.pk }}">
-{% if host %}<button type="button" class="button" id="start-room-hunt">보물찾기 시작</button>{% endif %}
+{% if host %}<form method="post">{% csrf_token %}<button class="button" id="start-room-hunt" name="action" value="start-hunt">보물찾기 시작</button></form>{% endif %}
 <output role="status">{% if not host %}방장의 게임 시작을 기다리는 중{% endif %}</output>
 </div>
 {% endif %}
+{% if hunt_open and hunt_eligible %}<p role="status">보물찾기 진행 중 · 탐색할 타겟을 선택하세요.</p>{% endif %}
 {% if ranking %}
 <section class="leaderboard" aria-labelledby="room-ranking-title">
     <h2 id="room-ranking-title" class="leaderboard-heading">방 랭킹</h2>
@@ -111,5 +112,5 @@
     <div class="actions"><button type="button" id="map-locate" class="secondary">내 위치 확인</button><button type="button" id="map-confirm">이 위치로 만들기</button><button type="button" class="secondary" id="map-close">닫기</button></div>
 </dialog>
 <script defer src="{% static 'missions/mission-map.js' %}"></script>
-<script defer src="{% static 'missions/portal.js' %}?v=hunt-lobby"></script>
+<script defer src="{% static 'missions/portal.js' %}?v=hunt-start-2"></script>
 {% endblock %}

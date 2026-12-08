@@ -128,10 +128,20 @@ def room_page(request, room_id):
             card["pose"] = pose
             card["bearing_label"] = bearing_label(pose["heading"])
         cards.append(card)
+    hunt_cards = [c for c in cards if c["treasure_available"] and c["verification_open"]]
+    if request.method == "POST":
+        if not host:
+            raise PermissionDenied
+        if room.closed or not hunt_cards or request.POST.get("action") != "start-hunt":
+            raise Http404
+        Room.objects.filter(pk=room.pk, closed=False).update(hunt_day=timezone.localdate())
+        if len(hunt_cards) == 1:
+            return redirect("mission-treasure", room.pk, hunt_cards[0]["id"], "radar")
+        return redirect("mission-room", room.pk)
     return render(request, "missions/room.html", {
         "room": room, "host": host, "missions": cards,
         "hunt_open": room.hunt_day == timezone.localdate(),
-        "hunt_eligible": any(c["treasure_available"] and c["verification_open"] for c in cards),
+        "hunt_eligible": bool(hunt_cards),
         "ranking": room_ranking(room) if room.kind != Room.Kind.PERSONAL else [],
         "published_count": sum(m["target_id"] is not None for m in cards),
         "completed_count": sum(m["completed"] for m in cards),
