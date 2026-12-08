@@ -65,6 +65,7 @@ class ObjectVerification:
         self.low_light_matches = 0
         self.last_frame = None
         self.last_segmentation = None
+        self.on_region = None
         self.last_geometry = None
         self.last_reference_index = None
         self.last_direct = False
@@ -88,6 +89,8 @@ class ObjectVerification:
         Guide = self.Guide
         if prepared is None:
             segmentation = (self.segmenter or segment)(image,getattr(self,'region',DEFAULT_REGION),prior=self.segmentation)
+            if self.on_region is not None:
+                self.on_region(segmentation.bbox if segmentation.valid else None)
             frame = describe_object(image,segmentation,extra_limit=1100)
         else:
             frame,segmentation = prepared

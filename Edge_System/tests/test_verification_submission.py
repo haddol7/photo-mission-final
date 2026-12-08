@@ -99,6 +99,24 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(packet["ready"])
         self.assertFalse(self.conn.ready_decisions)
 
+    async def test_preview_coordinates_cannot_submit_and_expire_on_mode_change(self):
+        now = asyncio.get_running_loop().time()
+        box = (.2, .1, .5, .7)
+        self.conn.send_observation(0, 41, now-.2, box)
+        packet = self.conn.send.call_args.args[0]
+        self.assertEqual((packet["type"], packet["source_frame_id"], packet["object_region"]),
+                         ("observation", 41, box))
+        self.assertGreater(packet["ttl_ms"], 4000)
+        self.assertNotIn("ready", packet)
+        self.assertFalse(self.conn.ready_decisions)
+        self.conn.send_observation(0, 42, now, None)
+        self.assertIsNone(self.conn.send.call_args.args[0]["object_region"])
+        self.conn.change_capture_mode("selected", (.2, .2, .5, .5))
+        self.conn.send.reset_mock()
+        self.conn.send_observation(0, 43, now, box)
+        self.conn.send_observation(1, 44, now-5, box)
+        self.conn.send.assert_not_called()
+
     async def test_failed_send_discards_the_prepared_token(self):
         self.conn.send.return_value = False
         packet, _ = self.issue()

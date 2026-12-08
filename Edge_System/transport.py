@@ -2,6 +2,7 @@
 
 import asyncio
 from copy import deepcopy
+from functools import partial
 import json
 import logging
 import os
@@ -26,6 +27,7 @@ MAX_SESSION_SECONDS = 125
 OFFER_TIMEOUT_SECONDS = 25
 MAX_FRAME_AGE = 2.0
 VERIFICATION_RESULT_TTL = 3.0  # From frame arrival through evidence preparation and submission.
+OUTLINE_HOLD_MS = 4500  # Display time after a fresh localization, independent of approval.
 CONTROL_CHANNEL = "mission"
 
 
@@ -428,6 +430,15 @@ class CaptureConnection:
                 self.candidate_region = box
         return replace(guide, object_region=getattr(capture, "observed_region", None))
 
+    def send_observation(self, revision, frame_id, arrived, region):
+        age = asyncio.get_running_loop().time() - arrived
+        if (age >= MAX_FRAME_AGE or revision != self.mode_revision or self.finished.is_set()
+                or self.remote_ended.is_set() or self.lost.is_set()):
+            return
+        sent = self.send(dict(type="observation", session_id=self.session_id, source_frame_id=frame_id,
+                              object_region=region, ttl_ms=OUTLINE_HOLD_MS))
+        self.trace("outline", frame=frame_id, emitted=sent, box=region, age_ms=round(age*1000))
+
     def timeout_outcome(self):
         progress = self.progress
         analysis = progress.last_analysis
@@ -482,6 +493,11 @@ class CaptureConnection:
                 self.guide(Guide("hold", "새 영상이 도착하면 안내를 계속합니다."), 0, now)
             elif video is not None and video[0] != previous_frame and now >= next_sample:
                 previous_frame = video[0]
+                if self.purpose == "verify":
+                    lane = getattr(self.capture, "primary", self.capture)
+                    if hasattr(lane, "on_region"):
+                        lane.on_region = partial(loop.call_soon_threadsafe, self.send_observation,
+                                                 revision, previous_frame, video[1])
                 self.trace("analysis_start", frame=previous_frame, received=self.frame_count,
                            age_ms=round((now - video[1]) * 1000), mode=self.search_mode)
                 result = await asyncio.to_thread(self.analyze, video)

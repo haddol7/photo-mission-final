@@ -24,6 +24,7 @@ final class CaptureScreen implements AutoCloseable {
     private static final long MIN_GUIDE_DISPLAY_MS = 1_800L;
     private static final long GUIDE_SWITCH_MS = 350L;
     private static final long GUIDE_SILENCE_MS = 4_500L;
+    private static final long OUTLINE_SILENCE_MS = 4_500L;
     private final MainActivity activity;
     private final MissionApi api;
     private final Executor network;
@@ -44,6 +45,7 @@ final class CaptureScreen implements AutoCloseable {
     private volatile boolean closed;
     private String session = "";
     private long guideSeq = -1;
+    private long lastOutlineFrame = -1;
     private String shownGuide = "", candidateGuide = "";
     private long shownGuideSince, candidateGuideSince;
     private boolean answering;
@@ -55,6 +57,7 @@ final class CaptureScreen implements AutoCloseable {
     private boolean stored;
     private final Runnable expireGuide = this::expireEvidence;
     private final Runnable expireDisplay = this::expireDisplay;
+    private final Runnable expireOutline = this::hideOutline;
     private final Runnable connectTimeout = () -> failed("영상 분석 장치에 연결하지 못했습니다. 연결 설정을 확인해 주세요.");
     private final Runnable captureTimeout = () -> failed("촬영 시간이 지났습니다. 같은 미션에서 다시 촬영해 주세요.");
     private final Runnable storeTimeout = this::unconfirmed;
@@ -267,6 +270,10 @@ final class CaptureScreen implements AutoCloseable {
             if (!settling) targets.receive(message);
             return;
         }
+        if ("observation".equals(type)) {
+            if (!registering && !settling && targets.capturing()) showObservation(message);
+            return;
+        }
         if ("framing".equals(type)) {
             if (!settling && targets.capturing() && guideSeq <= 0) {
                 status.setText(message.optString("reason"));
@@ -297,6 +304,8 @@ final class CaptureScreen implements AutoCloseable {
     private void resetGuide() {
         progress.setVisibility(View.GONE);
         expireEvidence();
+        hideOutline();
+        main.removeCallbacks(expireOutline);
         finish.setVisibility(View.GONE);
         main.removeCallbacks(expireDisplay);
         shownGuide = candidateGuide = "";
@@ -306,12 +315,25 @@ final class CaptureScreen implements AutoCloseable {
     private void expireEvidence() {
         main.removeCallbacks(expireGuide);
         ready = false;
-        preview.overlay.observedObject(null);
+        if (registering) hideOutline();
         finish.setEnabled(false);
     }
 
+    private void hideOutline() {
+        preview.overlay.observedObject(null);
+    }
+
     private void showObservation(JSONObject message) {
-        boolean fresh = message.optLong("source_frame_id") > 0;
+        long frame = message.optLong("source_frame_id");
+        boolean fresh = frame > 0;
+        if (!registering) {
+            if (!fresh || frame <= lastOutlineFrame) return;
+            lastOutlineFrame = frame;
+            main.removeCallbacks(expireOutline);
+            long ttl = "observation".equals(message.optString("type"))
+                    ? message.optLong("ttl_ms", OUTLINE_SILENCE_MS) : OUTLINE_SILENCE_MS;
+            main.postDelayed(expireOutline, Math.max(1L, Math.min(OUTLINE_SILENCE_MS, ttl)));
+        }
         preview.overlay.observedObject(fresh ? CapturePreview.readBox(message.optJSONArray("object_region"), true) : null);
         int count = message.optInt("captured_views", -1);
         int goal = message.optInt("required_views", 0);
@@ -323,7 +345,11 @@ final class CaptureScreen implements AutoCloseable {
 
     private void expireDisplay() {
         if (closed || settling || !targets.capturing()) return;
-        resetGuide();
+        if (registering) resetGuide();
+        else {
+            shownGuide = candidateGuide = "";
+            preview.overlay.direction("");
+        }
         status.setText("영상을 기다리고 있어요. 타겟을 화면에 유지하세요.");
     }
 

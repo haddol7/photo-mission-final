@@ -24,21 +24,35 @@ const motion = {
 const MIN_GUIDE_DISPLAY_MS = 1800;
 const GUIDE_SWITCH_MS = 350;
 const GUIDE_SILENCE_MS = 4500;
+const OUTLINE_SILENCE_MS = 4500;
 let current = null;
+let outlineTimer;
 function clearObservation(resetProgress = false) {
+    clearTimeout(outlineTimer);
     if (objectOutline) objectOutline.hidden = true;
     if (resetProgress && progress) progress.hidden = true;
 }
 
-function showObservation(msg) {
+function showObservation(run, msg) {
+    if (!(msg.source_frame_id > 0)) {
+        if (registering) clearObservation();
+        return;
+    }
+    if (!registering) {
+        if (msg.source_frame_id <= (run.lastOutlineFrame || 0)) return;
+        run.lastOutlineFrame = msg.source_frame_id;
+    }
     clearObservation();
-    if (!(msg.source_frame_id > 0)) return;
     const box = msg.object_region;
     if (Array.isArray(box) && box.length === 4 && box.every(Number.isFinite)) {
         const [x, y, w, h] = box;
         if (x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 1.0001 && y+h <= 1.0001) {
             Object.assign(objectOutline.style, {left:x*100+"%", top:y*100+"%", width:w*100+"%", height:h*100+"%"});
             objectOutline.hidden = false;
+            if (!registering) {
+                const ttl = msg.type === "observation" ? msg.ttl_ms : OUTLINE_SILENCE_MS;
+                outlineTimer = setTimeout(clearObservation, Math.max(1, Math.min(OUTLINE_SILENCE_MS, ttl)));
+            }
         }
     }
     const {captured_views: count, required_views: goal} = msg;
@@ -170,6 +184,8 @@ function guidance(run, event) {
         }
     } else if (msg.type === "candidates" && !run.submitted) {
         aim.candidates(msg);
+    } else if (msg.type === "observation" && !registering && !run.submitted && aim.canFinish()) {
+        showObservation(run, msg);
     } else if (msg.type === "framing" && !run.submitted && !run.seq) {
         statusLine.textContent = msg.reason;
     } else if (msg.type === "guide" && !run.submitted && msg.seq > run.seq) {
@@ -180,15 +196,17 @@ function guidance(run, event) {
             submitCapture(run, msg);
             return;
         }
-        showObservation(msg);
+        showObservation(run, msg);
         renderGuidance(run, msg);
         if (finish) finish.hidden = finish.disabled = !msg.ready;
-        clearTimeout(run.guideTimer);
-        run.guideTimer = setTimeout(() => {
-            if (current !== run || run.submitted) return;
-            clearObservation();
-            if (finish) finish.disabled = true;
-        }, lifetime);
+        if (registering) {
+            clearTimeout(run.guideTimer);
+            run.guideTimer = setTimeout(() => {
+                if (current !== run || run.submitted) return;
+                clearObservation();
+                if (finish) finish.disabled = true;
+            }, lifetime);
+        }
     }
 }
 

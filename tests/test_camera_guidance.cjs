@@ -74,7 +74,7 @@ test("verification marks the current observed object and submits a valid decisio
     camera.guide(1,{object_region:[.2,.1,.5,.7]});
     assert.equal(outline.hidden,false);
     assert.equal(outline.style.left,"20%");
-    camera.at(2001);
+    camera.at(4501);
     assert.equal(outline.hidden,true);
     camera.guide(2,{ready:true,source_frame_id:0});
     camera.guide(3,{ready:true,session_id:"other-session"});
@@ -82,4 +82,25 @@ test("verification marks the current observed object and submits a valid decisio
     camera.guide(4,{ready:true,source_frame_id:77});
     camera.guide(5,{ready:true,source_frame_id:78});
     assert.deepEqual(camera.sent,[{type:"finish",guide_seq:4,source_frame_id:77}]);
+});
+
+test("verification outline follows observations independently of late and expired decisions", () => {
+    const camera = cameraFixture("verify");
+    const outline = camera.element("#observed-object");
+    const box = [.2,.1,.5,.7];
+    camera.guide(1,{type:"observation",source_frame_id:1,object_region:box,ttl_ms:4200});
+    camera.at(2100);
+    camera.guide(2,{source_frame_id:1,ttl_ms:500,object_region:box});
+    camera.at(2800);
+    assert.equal(outline.hidden,false);
+    camera.guide(3,{source_frame_id:0});
+    assert.equal(outline.hidden,false);
+    camera.guide(4,{type:"observation",source_frame_id:2,object_region:[.3,.1,.5,.7],ttl_ms:4000});
+    camera.guide(5,{source_frame_id:1,object_region:null});
+    camera.at(4300);
+    assert.equal(outline.style.left,"30%");
+    assert.equal(outline.hidden,false);
+    camera.guide(6,{type:"observation",source_frame_id:3,object_region:null});
+    assert.equal(outline.hidden,true);
+    assert.deepEqual(camera.sent,[]);
 });
