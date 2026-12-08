@@ -108,12 +108,15 @@ class Editor(APIView):
 
 def radar_hint(pose, point):
     target = pose["object"]
-    distance = Geodesic.WGS84.Inverse(point["latitude"], point["longitude"],
-                                      target["latitude"], target["longitude"])["s12"]
+    path = Geodesic.WGS84.Inverse(point["latitude"], point["longitude"],
+                                  target["latitude"], target["longitude"])
+    distance = path["s12"]
     # Strength follows the actual pin. Within ordinary GPS jitter, do not
     # require a participant to hit a single coordinate to reach full strength.
     proximity = max(0, min(1, (150 - distance) / 142))
-    return {"proximity": proximity, "bearing": pose["heading"] % 360}
+    # Inside the full-strength zone GPS bearing is unstable. Guide the final shot there.
+    bearing = pose["heading"] if proximity == 1 else path["azi1"]
+    return {"proximity": proximity, "bearing": bearing % 360}
 
 
 class RoomHunt(APIView):

@@ -301,20 +301,22 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(self.outsider_client.get(lobby).status_code, 404)
         self.assertEqual(self.client.post(lobby).json(), {"open": True})
         at_camera = self.member_client.post(radar, sample, format="json").json()
-        self.assertEqual(at_camera["bearing"], 359)
+        self.assertAlmostEqual(at_camera["bearing"], 38.5, delta=1)
         self.assertGreater(at_camera["proximity"], .9)
         self.assertLess(at_camera["proximity"], 1)
         at_object = self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json()
         self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0, "rank": 1, "players": 1})
-        # Standing north of the pin, GPS points back south. During capture
-        # the radar should still ask for the enrolled northward camera angle.
-        nearby = {**sample, "latitude": 37.5003, "longitude": 127.0001}
+        nearby = {**sample, "latitude": 37.50015, "longitude": 127.0001}
         self.assertEqual(post(radar, nearby).json()["bearing"], 359)
         distant = {**nearby, "latitude": 37.5011}
         far_hint = post(radar, distant).json()
-        self.assertEqual(far_hint["bearing"], 359)
+        self.assertAlmostEqual(far_hint["bearing"], 180)
         self.assertLess(far_hint["proximity"], at_camera["proximity"])
-        self.assertEqual(post(radar, {**sample, "latitude": 37}).json(), {"proximity": 0, "bearing": 359, "rank": 2, "players": 2})
+        for longitude, bearing in [(126.9995, 90), (127.0007, 270)]:
+            hint = post(radar, {**sample, "latitude": 37.5001, "longitude": longitude}).json()
+            self.assertAlmostEqual(hint["bearing"], bearing, delta=.01)
+        outside = post(radar, {**sample, "latitude": 37}).json()
+        self.assertEqual((outside["proximity"], outside["rank"], outside["players"]), (0, 2, 2))
         cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
         self.assertNotIn("pose", self.member_client.get(cards).json()[0])

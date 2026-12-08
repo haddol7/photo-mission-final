@@ -19,7 +19,7 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
         setInterval(callback) { tick = callback; return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
         L: {latLng: () => ({distanceTo: () => 0})},
         huntIO: {config: {mode: "radar"}, image: async () => "shape", fix: async () => ({latitude: 37, longitude: 127}),
-            hint: async () => ({proximity: 0.95, bearing: 0, rank: 2, players: 3}), headings: async callback => { direction = callback; },
+            hint: async () => ({proximity: 1, bearing: 0, rank: 2, players: 3}), headings: async callback => { direction = callback; },
             stop() {}, leave(toCamera) { capture = toCamera; }},
     };
     vm.runInNewContext(readFileSync(require.resolve("../Service_System/missions/static/missions/treasure/hunt.js"), "utf8"), context);

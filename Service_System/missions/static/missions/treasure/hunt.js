@@ -232,7 +232,7 @@
             const valid=active && Number.isFinite(angle) && hint && Date.now()<expires && Date.now()-headingAt<15000;
             const alignment=valid?Math.max(0,Math.cos((angle-hint.bearing)*Math.PI/180)):0;
             const value=valid?Math.round(100*hint.proximity*alignment**2):0;
-            const near=valid && hint.proximity>=.8;
+            const near=valid && hint.proximity===1;
             if(!near)locked=false;
             if(!near || value<75)lockStart=null;
             else if(lockStart===null)lockStart=performance.now();
@@ -240,7 +240,7 @@
             if(held>=2000)locked=true;
             q("#lock-progress").value=locked?2000:held;
             q("#hunt-capture").disabled=!locked;
-            const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":valid?"신호가 강해지는 방향을 찾으세요.":"위치와 방향 확인 중";
+            const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":near?"도착했어요. 등록된 촬영 방향에 맞춰 주세요.":valid?"레이더가 가리키는 쪽으로 이동하세요.":"위치와 방향 확인 중";
             if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
             score.textContent=valid?String(value):"—";meter.value=value;
             q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
