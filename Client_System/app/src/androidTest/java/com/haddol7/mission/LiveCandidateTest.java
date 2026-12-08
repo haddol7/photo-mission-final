@@ -272,10 +272,11 @@ public class LiveCandidateTest {
                 owner.post("rooms/" + room.getLong("id") + "/missions/", MainActivity.object("name", "미공개 목표", "gps_enabled", false));
                 click("초대 코드로 참여");
                 fillFirstField("0000000000");
-                clickButton("참여하기");
+                clickButton("초대장 보기");
                 awaitWidget(node -> node.isEditable() && node.getError() != null, "Rejected invite stays editable with an error");
                 fillFirstField(roomName + " 초대 코드 " + room.getString("invite_code"));
-                clickButton("참여하기");
+                clickButton("초대장 보기");
+                clickButton("방에 참여하기");
                 await(Pattern.compile("새로고침"), 8);
                 snapshot("member-wait");
                 click("새로고침");
@@ -364,10 +365,22 @@ public class LiveCandidateTest {
         try {
             click("초대 코드로 참여");
             fillFirstField(invite);
-            clickButton("참여하기");
+            clickButton("초대장 보기");
+            clickButton("방에 참여하기");
             await(Pattern.compile("참여 현황"), 10);
             JSONObject room = api.list("rooms/").getJSONObject(0);
-            JSONObject mission = api.list("rooms/" + room.getLong("id") + "/missions/").getJSONObject(0);
+            org.json.JSONArray missions = api.list("rooms/" + room.getLong("id") + "/missions/");
+            String requestedId = args.getString("localPublishedMission", "");
+            JSONObject mission = missions.getJSONObject(0);
+            if (!requestedId.isEmpty()) {
+                for (int i = 0; i < missions.length(); i++) {
+                    if (requestedId.equals(missions.getJSONObject(i).getString("id"))) {
+                        mission = missions.getJSONObject(i);
+                        break;
+                    }
+                }
+                assertEquals(requestedId, mission.getString("id"));
+            }
             assertEquals("active", mission.getString("status"));
             assertNotNull(api.image(mission.getString("reference_image_url")));
             click(mission.getString("name"));
@@ -375,6 +388,9 @@ public class LiveCandidateTest {
             snapshot("member-active");
             click("미션 촬영하기");
             await(Pattern.compile("목표 사진 보기"), 10);
+            if ("yes".equals(args.getString("localLivePreview"))) {
+                await(Pattern.compile("후보 찾기"), 60);
+            }
             snapshot("member-camera");
             click("닫기");
             await(Pattern.compile("미션 촬영하기"), 10);

@@ -67,24 +67,42 @@ final class CaptureScreen implements AutoCloseable {
         this.complete = complete;
 
         LinearLayout layout = activity.page();
-        activity.top(layout, closeup ? "가까운 부위 등록" : (registering ? "목표 등록" : "미션 인증"), "닫기", back);
-        TextView title = activity.label(mission.optString("name"), 18, MainActivity.INK);
-        layout.addView(title);
-        if (!registering && !mission.isNull("reference_image_url")) {
-            layout.addView(activity.button("목표 사진 보기", false, () -> {
-                LinearLayout photo = new LinearLayout(activity);
-                photo.setOrientation(LinearLayout.VERTICAL);
-                activity.referencePhoto(photo, mission);
-                new android.app.AlertDialog.Builder(activity).setTitle("찾을 물체").setView(photo)
-                        .setPositiveButton("촬영 계속", null).show();
-            }));
-        }
-
+        activity.top(layout, closeup ? "가까운 부위 등록" : (registering ? "타겟 등록하기" : "미션 인증"), "닫기", back);
+        LinearLayout subject = new LinearLayout(activity);
+        subject.setGravity(Gravity.CENTER_VERTICAL);
+        subject.setPadding(activity.dp(16), activity.dp(4), activity.dp(16), activity.dp(4));
+        TextView title = activity.label(mission.optString("name"), 17, MainActivity.INK);
+        title.setPadding(0, activity.dp(8), activity.dp(8), activity.dp(8));
+        subject.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        layout.addView(subject);
         FrameLayout cameraPane = new FrameLayout(activity);
         preview = new CapturePreview(activity);
         cameraPane.addView(preview, new FrameLayout.LayoutParams(-1, -1));
+        if (!registering && !mission.isNull("reference_image_url")) {
+            LinearLayout inset = new LinearLayout(activity);
+            inset.setOrientation(LinearLayout.VERTICAL);
+            inset.setBackgroundColor(MainActivity.INK);
+            inset.setPadding(activity.dp(2), activity.dp(2), activity.dp(2), activity.dp(2));
+            inset.addView(activity.thumbnailView(mission), new LinearLayout.LayoutParams(-1, activity.dp(48)));
+            TextView caption = activity.label("기준 사진", 12, android.graphics.Color.WHITE);
+            caption.setGravity(Gravity.CENTER);
+            inset.addView(caption);
+            inset.setContentDescription("목표 사진 보기");
+            inset.setFocusable(true);
+            inset.setOnClickListener(v -> {
+                LinearLayout photo = new LinearLayout(activity);
+                photo.setOrientation(LinearLayout.VERTICAL);
+                activity.referencePhoto(photo, mission);
+                new android.app.AlertDialog.Builder(activity).setTitle("찾을 타겟").setView(photo)
+                        .setPositiveButton("촬영 계속", null).show();
+            });
+            FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(activity.dp(76), -2, Gravity.TOP | Gravity.END);
+            position.topMargin = position.rightMargin = activity.dp(8);
+            cameraPane.addView(inset, position);
+        }
+
         progress = activity.label("", 14, android.graphics.Color.WHITE);
-        progress.setBackgroundColor(0xe6142921);
+        progress.setBackgroundColor(0xeb18292f);
         progress.setPadding(activity.dp(8), activity.dp(4), activity.dp(8), activity.dp(4));
         progress.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         progress.setVisibility(View.GONE);
@@ -93,21 +111,25 @@ final class CaptureScreen implements AutoCloseable {
         progressParams.bottomMargin = activity.dp(8);
         cameraPane.addView(progress, progressParams);
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, 0, 1f);
-        previewParams.topMargin = activity.dp(12);
         layout.addView(cameraPane, previewParams);
 
-        status = activity.label("카메라와 분석 장치를 연결하고 있습니다.", 14, MainActivity.MUTED);
+        LinearLayout controls = new LinearLayout(activity);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.setBackgroundColor(MainActivity.INK);
+        controls.setPadding(activity.dp(16), activity.dp(6), activity.dp(16), activity.dp(8));
+        layout.addView(controls);
+        status = activity.label("카메라와 분석 장치를 연결하고 있습니다.", 16, android.graphics.Color.WHITE);
         status.setGravity(Gravity.CENTER_VERTICAL);
         status.setMinHeight(activity.dp(48));
         camera = new LiveCamera(preview.renderer, listener);
-        targets = new CaptureTargets(activity, layout, cameraPane, preview.overlay, status, main, camera::send, this::resetGuide);
-        layout.addView(status);
+        targets = new CaptureTargets(activity, controls, cameraPane, preview.overlay, status, main, camera::send, this::resetGuide);
+        controls.addView(status);
         finish = activity.button(registering ? "등록 완료" : "인증 요청", true, this::finishCapture);
         finish.setEnabled(false);
-        layout.addView(finish);
+        controls.addView(finish);
         records = activity.button("촬영 기록 보기", false, openRecords);
         records.setVisibility(android.view.View.GONE);
-        layout.addView(records);
+        controls.addView(records);
     }
 
     void start(String iceUrl, String iceUsername, String iceCredential) {
@@ -132,7 +154,7 @@ final class CaptureScreen implements AutoCloseable {
                 targets.connected();
                 status.setText(registering
                         ? (closeup ? "볼트나 접합부처럼 구별되는 부분을 가까이에서 담아 주세요."
-                                   : "목표 물체의 전체 모습을 사각형 안에 맞춰 주세요.")
+                                   : "타겟의 전체 모습을 사각형 안에 맞춰 주세요.")
                         : "등록 사진과 같은 부분을 사각형 안에 맞춰 주세요.");
                 finish.setEnabled(targets.capturing() && (ready || !registering));
                 if (!registering && !ready) finish.setText("현재 장면으로 판정 요청");
@@ -306,7 +328,7 @@ final class CaptureScreen implements AutoCloseable {
             case "up": return "카메라를 위로 이동해 주세요.";
             case "down": return "카메라를 아래로 이동해 주세요.";
             case "closer": return "구별되는 부분이 크게 보이도록 가까이 이동해 주세요.";
-            default: return ready ? "필요한 촬영 장면을 모았습니다." : "목표를 사각형 안에 맞춰 주세요.";
+            default: return ready ? "필요한 촬영 장면을 모았습니다." : "타겟을 사각형 안에 맞춰 주세요.";
         }
     }
 
@@ -344,7 +366,7 @@ final class CaptureScreen implements AutoCloseable {
         preview.overlay.direction("");
         preview.overlay.observedObject(null);
         progress.setVisibility(View.GONE);
-        status.setText(registering ? "목표물 등록을 요청했어요. 서버 저장을 확인하고 있어요."
+        status.setText(registering ? "타겟 등록을 요청했어요. 서버 저장을 확인하고 있어요."
                 : "판정을 요청했어요. 결과가 나올 때까지 이 화면에서 기다려 주세요.");
     }
 

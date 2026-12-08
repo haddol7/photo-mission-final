@@ -26,7 +26,7 @@ final class CapturePreview extends FrameLayout {
 
     CapturePreview(Context context) {
         super(context);
-        setBackgroundColor(Color.rgb(23, 43, 39));
+        setBackgroundColor(MainActivity.INK);
         renderer = new SurfaceViewRenderer(context);
         overlay = new Overlay(context);
         addView(renderer, new LayoutParams(-1, -1, Gravity.CENTER));
@@ -90,7 +90,7 @@ final class CapturePreview extends FrameLayout {
             if (raw == null) return null;
             int id = raw.optInt("id", -1);
             RectF box = readBox(raw.optJSONArray("box"), false);
-            return id < 0 || box == null ? null : new Choice(id, box, raw.optString("label", "물체"), raw.optBoolean("recommended"));
+            return id < 0 || box == null ? null : new Choice(id, box, raw.optString("label", "타겟"), raw.optBoolean("recommended"));
         }
     }
 
@@ -127,7 +127,7 @@ final class CapturePreview extends FrameLayout {
             if (!manual) dragging = false;
             this.frame = frame;
             this.choices = choices;
-            setContentDescription(highlighted ? "선택한 물체 촬영 영역" : manual ? "직접 지정할 촬영 영역" :
+            setContentDescription(highlighted ? "선택한 타겟 촬영 영역" : manual ? "직접 지정할 촬영 영역" :
                     region != null ? "중앙 촬영 영역" : "후보 촬영 영역");
             invalidate();
         }
@@ -182,7 +182,7 @@ final class CapturePreview extends FrameLayout {
         @Override protected void onDraw(Canvas canvas) {
             int w = getWidth(), h = getHeight();
             if (!hasVideo || w == 0 || h == 0) return;
-            if (observedObject != null) drawBox(canvas, observedObject, 0xff65f4c1, "분석 중인 물체");
+            if (observedObject != null) drawBox(canvas, observedObject, 0xff65f4c1, "분석 중인 타겟");
             else if (region != null) drawBox(canvas, region, Color.WHITE, highlighted ? "선택 영역" : "");
             if (dragging) drawBox(canvas, manualRegion(startX, startY, endX, endY), Color.WHITE, "");
             for (Choice c : choices) drawBox(canvas, c.box, c.recommended ? 0xff5de7bc : 0xffffdb68, String.valueOf(c.id));
@@ -195,14 +195,16 @@ final class CapturePreview extends FrameLayout {
                 case "closer": arrow = "가까이"; break;
                 default: return;
             }
-            float size = Math.min(w, h) * .18f;
+            float size = Math.min(w, h) * .13f;
+            float x = "left".equals(direction) ? w*.10f : "right".equals(direction) ? w*.90f : w*.50f;
+            float y = "up".equals(direction) ? h*.12f : "down".equals(direction) ? h*.88f : h*.50f;
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(Color.argb(190, 12, 57, 48));
-            canvas.drawCircle(w/2f, h/2f, size*.67f, paint);
+            canvas.drawCircle(x, y, size*.67f, paint);
             paint.setColor(Color.WHITE);
             paint.setTextSize("closer".equals(direction) ? size*.31f : size);
             paint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(arrow, w/2f, h/2f - (paint.ascent()+paint.descent()) / 2f, paint);
+            canvas.drawText(arrow, x, y - (paint.ascent()+paint.descent()) / 2f, paint);
         }
 
         private void drawBox(Canvas canvas, RectF box, int color, String label) {

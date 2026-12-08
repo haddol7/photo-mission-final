@@ -8,9 +8,12 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
@@ -39,14 +42,17 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public final class MainActivity extends Activity {
-    static final int INK = Color.rgb(24, 45, 39);
-    static final int MUTED = Color.rgb(75, 99, 88);
-    private static final int GREEN = Color.rgb(23, 94, 82);
-    private static final int PAGE = Color.rgb(247, 248, 244);
-    private static final int TINT = Color.rgb(226, 237, 230);
+    static final int INK = 0xff21201e;
+    static final int MUTED = 0xff655f5a;
+    private static final int PAGE = 0xfffaf8f5;
+    private static final int LINE = 0xffded9d1;
+    private static final int ACCENT = 0xffbc3915;
+    private static final int[][] BUTTON_STATES = {
+            {android.R.attr.state_selected}, {-android.R.attr.state_enabled}, {}};
     private static final int REQUEST_CAMERA = 12;
     private static final int REQUEST_LOCATION = 13;
     private final ExecutorService network = Executors.newSingleThreadExecutor();
+    private final ExecutorService thumbnails = Executors.newFixedThreadPool(2);
     private LoginStore login;
     private MissionApi api;
     private String username = "";
@@ -61,7 +67,7 @@ public final class MainActivity extends Activity {
     private CaptureScreen capture;
     private HuntScreen hunt;
     private Consumer<String> captureBack;
-    private int pageVersion;
+    private volatile int pageVersion;
     private boolean busy;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -93,12 +99,12 @@ public final class MainActivity extends Activity {
         LinearLayout root = page();
         top(root, getString(R.string.app_name), "연결 설정", this::editIce);
         LinearLayout body = body(root);
-        TextView intro = label("로그인", 24, INK);
-        bold(intro);
-        body.addView(intro);
+        heading(body, "로그인");
         EditText user = input(body, "사용자 이름", "", InputType.TYPE_CLASS_TEXT);
         EditText password = input(body, "비밀번호", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        body.addView(button("로그인", true, () -> authenticate("login", login.endpoint(), value(user), password.getText().toString())));
+        LinearLayout.LayoutParams submit = new LinearLayout.LayoutParams(-1, -2);
+        submit.topMargin = dp(12);
+        body.addView(button("로그인", true, () -> authenticate("login", login.endpoint(), value(user), password.getText().toString())), submit);
         body.addView(button("회원가입", false, () -> authenticate("register", login.endpoint(), value(user), password.getText().toString())));
     }
 
@@ -183,7 +189,7 @@ public final class MainActivity extends Activity {
     private void rooms() {
         back = this::finish;
         LinearLayout root = page();
-        top(root, "사진 미션", "계정", this::account);
+        top(root, "눈도장", "계정", this::account);
         LinearLayout body = body(root);
         heading(body, "내 미션방");
         boolean memberApp = "member".equals(BuildConfig.FLAVOR);
@@ -195,7 +201,7 @@ public final class MainActivity extends Activity {
         request(() -> api.list("rooms/"), rooms -> {
             body.removeView(progress);
             if (rooms.length() == 0) small(body, memberApp
-                    ? "방장이 보낸 초대 코드로 참여하세요." : "방을 만든 뒤 첫 미션의 목표물을 촬영하세요.");
+                    ? "방장이 보낸 초대 코드로 참여하세요." : "방을 만든 뒤 첫 미션의 타겟을 촬영하세요.");
             for (int i = 0; i < rooms.length(); i++) {
                 JSONObject room = rooms.optJSONObject(i);
                 if (room == null) continue;
@@ -235,7 +241,7 @@ public final class MainActivity extends Activity {
     private void joinRoom() {
         LinearLayout form = dialogBody();
         EditText code = input(form, "초대 코드", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
-        roomDialog("초대 코드로 참여", "참여하기", form, code, "rooms/join/", () -> {
+        roomDialog("초대 코드로 참여", "초대장 보기", form, code, "rooms/invitation/", () -> {
             String invite = value(code);
             if (invite.isEmpty() || invite.length() > 180) {
                 code.setError("방장이 보낸 10자리 코드나 초대 메시지를 입력하세요.");
@@ -260,7 +266,8 @@ public final class MainActivity extends Activity {
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
             request(() -> api.post(route, payload), joined -> {
                 dialog.dismiss();
-                room(joined);
+                if ("rooms/invitation/".equals(route)) invitation(joined, payload);
+                else room(joined);
             }, error -> {
                 if (api == null) { dialog.dismiss(); return; }
                 confirm.setEnabled(true);
@@ -272,6 +279,32 @@ public final class MainActivity extends Activity {
                         ? "이 코드로 참여할 수 있는 방이 없어요. 코드를 다시 확인하세요." : errorMessage(error));
             }, false);
         });
+    }
+
+    private void invitation(JSONObject data, JSONObject invite) {
+        back = this::rooms;
+        LinearLayout root = page();
+        top(root, "눈도장", "뒤로", back);
+        LinearLayout body = body(root);
+        JSONArray targets = data.optJSONArray("targets");
+        LinearLayout strip = new LinearLayout(this);
+        for (int i = 0; targets != null && i < targets.length(); i++) {
+            JSONObject item = targets.optJSONObject(i);
+            if (item == null || item.isNull("jpeg")) continue;
+            byte[] jpeg = android.util.Base64.decode(item.optString("jpeg"), android.util.Base64.DEFAULT);
+            ImageView photo = new ImageView(this);
+            photo.setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length));
+            photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            photo.setContentDescription(item.optString("title"));
+            if (i == 0) body.addView(photo, new LinearLayout.LayoutParams(-1, dp(216)));
+            else strip.addView(photo, new LinearLayout.LayoutParams(0, dp(80), 1));
+        }
+        TextView title = label(data.optString("name"), 34, INK);
+        bold(title);
+        body.addView(title);
+        small(body, data.optString("host") + "님의 초대 · 미션 " + data.optInt("count") + "개");
+        body.addView(strip);
+        root.addView(button("방에 참여하기", true, () -> call(() -> api.post("rooms/join/", invite), this::room)));
     }
 
     private boolean canInvite(JSONObject room) {
@@ -298,6 +331,17 @@ public final class MainActivity extends Activity {
         room(room, "");
     }
 
+    private void roomActions(LinearLayout actions, JSONObject room, boolean inviteFirst) {
+        actions.removeAllViews();
+        Runnable create = () -> createMission(room);
+        Runnable invite = () -> inviteTeam(room);
+        actions.addView(button(inviteFirst ? "팀원 초대" : "타겟 등록하기", true, inviteFirst ? invite : create));
+        if (canInvite(room)) {
+            actionRow(actions, inviteFirst ? "타겟 등록하기" : "팀원 초대", inviteFirst ? create : invite,
+                    "참여 현황", () -> progress(room));
+        }
+    }
+
     private void room(JSONObject room, String notice) {
         back = this::rooms;
         LinearLayout root = page();
@@ -305,45 +349,57 @@ public final class MainActivity extends Activity {
         LinearLayout body = body(root);
         if (!notice.isEmpty()) small(body, notice);
         small(body, kind(room.optString("kind")) + " / " + (host(room) ? "방장" : "팀원"));
-        if (host(room) && !room.optBoolean("closed")) body.addView(button("미션 만들기", true, () -> createMission(room)));
-        if (canInvite(room)) {
-            actionRow(body, "팀원 초대", () -> inviteTeam(room), "참여 현황", () -> progress(room));
-        } else if (!"personal".equals(room.optString("kind"))) {
-            body.addView(button("참여 현황", false, () -> progress(room)));
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.VERTICAL);
+        boolean manage = host(room) && !room.optBoolean("closed");
+        if (manage) {
+            body.addView(actions);
+            roomActions(actions, room, false);
         }
-        heading(body, "미션");
+        TextView targetHeading = label("타겟", 25, INK);
+        bold(targetHeading);
+        targetHeading.setPadding(0, dp(12), 0, dp(8));
+        body.addView(targetHeading);
         TextView loading = small(body, "미션을 불러오는 중입니다.");
         String route = "rooms/" + room.optString("id") + "/missions/";
         request(() -> api.list(route), missions -> {
             body.removeView(loading);
             if (missions.length() == 0) {
                 small(body, room.optBoolean("closed") ? "등록된 미션이 없어요." : host(room)
-                        ? "미션을 만들고 목표물을 촬영하면 인증을 시작할 수 있어요."
-                        : "방장이 목표물을 등록하면 여기에 미션이 표시돼요.");
+                        ? "미션을 만들고 타겟을 촬영하면 인증을 시작할 수 있어요."
+                        : "방장이 타겟을 등록하면 여기에 미션이 표시돼요.");
                 if (!host(room) && !room.optBoolean("closed")) body.addView(button("새로고침", false, () -> room(room)));
             }
-            if ("game".equals(room.optString("kind"))) {
-                int published = 0, completed = 0;
-                for (int i = 0; i < missions.length(); i++) {
-                    JSONObject item = missions.optJSONObject(i);
-                    if (item == null || "draft".equals(item.optString("status"))) continue;
-                    published++;
-                    if (item.optBoolean("completed")) completed++;
-                }
-                if (published > 0) small(body, "내 진행도   " + completed + " / " + published + "개 완료");
-            }
+            int published = 0, completed = 0;
+            boolean active = false;
             for (int i = 0; i < missions.length(); i++) {
                 JSONObject mission = missions.optJSONObject(i);
                 if (mission == null) continue;
+                if (!"draft".equals(mission.optString("status"))) published++;
+                if (mission.optBoolean("completed")) completed++;
+                active |= "active".equals(mission.optString("status"));
                 String details = missionStatus(mission.optString("status"));
                 if (mission.optBoolean("completed")) details += " / 내 인증 완료";
                 if (mission.optBoolean("gps_enabled")) details += " / 위치 확인";
                 if (mission.optInt("pending_reviews") > 0) details += " / 확인 대기 " + mission.optInt("pending_reviews") + "건";
-                card(body, mission.optString("name"), details,
-                        () -> mission(room, mission));
+                boolean featured = i == 0;
+                ImageView thumb = mission.isNull("reference_image_url") ? null : thumbnailView(mission);
+                if (featured && thumb != null) {
+                    body.addView(thumb, new LinearLayout.LayoutParams(-1, dp(194)));
+                    thumb.setOnClickListener(v -> mission(room, mission));
+                }
+                card(body, mission.optString("name"), details, () -> mission(room, mission), featured ? null : thumb);
+                if (featured && "active".equals(mission.optString("status")))
+                    body.addView(button(mission.optString("name") + " 촬영하기", true, () -> openCapture(room, mission, false)));
             }
+            targetHeading.setText("타겟   " + completed + " / " + published);
+            if (manage && active && canInvite(room)) roomActions(actions, room, true);
+            if (!manage && !"personal".equals(room.optString("kind")))
+                body.addView(button("참여 현황", false, () -> progress(room)));
         }, problem -> {
             loading.setText(errorMessage(problem));
+            if (!manage && !"personal".equals(room.optString("kind")))
+                body.addView(button("참여 현황", false, () -> progress(room)));
             body.addView(button("다시 불러오기", false, () -> room(room)));
         }, false);
     }
@@ -351,10 +407,10 @@ public final class MainActivity extends Activity {
     private void createMission(JSONObject room) {
         back = () -> room(room);
         LinearLayout root = page();
-        top(root, "미션 만들기", "뒤로", back);
+        top(root, "타겟 등록하기", "뒤로", back);
         LinearLayout form = body(root);
-        EditText title = input(form, "미션 이름", "", InputType.TYPE_CLASS_TEXT);
-        EditText condition = input(form, "촬영 안내 (선택)", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        EditText title = input(form, "타겟 이름", "", InputType.TYPE_CLASS_TEXT);
+        EditText condition = input(form, "설명 (선택)", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         CheckBox gps = new CheckBox(this);
         gps.setText("인증할 때 거리 제한 적용");
         form.addView(gps);
@@ -368,10 +424,10 @@ public final class MainActivity extends Activity {
         geo.addView(browserLocation);
         small(geo, "브라우저는 모의 위치를 확인할 수 없어요. 체크를 끄면 Android 앱에서만 인증할 수 있어요.");
         geo.setVisibility(View.GONE);
-        Button submit = button("미션 만들기", true, () -> {
+        Button submit = button("타겟 등록하기", true, () -> {
             String name = value(title);
             if (name.isEmpty()) {
-                title.setError("미션 이름을 입력해 주세요.");
+                title.setError("타겟 이름을 입력해 주세요.");
                 return;
             }
             String route = "rooms/" + room.optString("id") + "/missions/";
@@ -411,7 +467,7 @@ public final class MainActivity extends Activity {
             locationPermissionAction = null;
             locationPermissionDeniedAction = null;
             geo.setVisibility(checked ? View.VISIBLE : View.GONE);
-            submit.setText(checked ? "지도에서 위치 확인" : "미션 만들기");
+            submit.setText(checked ? "지도에서 위치 확인" : "타겟 등록하기");
         });
     }
 
@@ -424,36 +480,37 @@ public final class MainActivity extends Activity {
     private void mission(JSONObject room, JSONObject mission) {
         back = () -> room(room);
         LinearLayout root = page();
-        top(root, mission.optString("name"), "뒤로", back);
+        top(root, room.optString("name"), "뒤로", back);
         LinearLayout body = body(root);
         String state = mission.optString("status");
         boolean draft = "draft".equals(state);
-        heading(body, mission.optBoolean("completed") && "active".equals(state) ? "내 인증 완료" : missionStatus(state));
+        heading(body, mission.optString("name"));
+        String availability = mission.optBoolean("completed") && "active".equals(state) ? "내 인증 완료" : missionStatus(state);
+        String location = mission.optBoolean("gps_enabled") ? gpsLabel(mission)
+                + " / 허용 반경 " + mission.optInt("radius_m", 50) + " m" : "위치 확인 꺼짐";
+        small(body, availability + "   /   " + location);
         String condition = mission.optString("condition");
+        if (!mission.isNull("reference_image_url")) {
+            referencePhoto(body, mission);
+        }
         if (!condition.isEmpty()) small(body, condition);
-        small(body, mission.optBoolean("gps_enabled") ? gpsLabel(mission)
-                + " / 허용 반경 " + mission.optInt("radius_m", 50) + " m" : "위치 확인 꺼짐");
         JSONObject center = mission.optJSONObject("map_center");
         if (mission.optBoolean("gps_enabled") && center != null)
             body.addView(button("미션 위치 지도", false, () -> MissionMap.show(this, center.optDouble("latitude"),
                     center.optDouble("longitude"), mission.optInt("radius_m", 50), null)));
-        if (!mission.isNull("reference_image_url")) {
-            heading(body, "찾을 물체");
-            referencePhoto(body, mission);
-        }
         if ("active".equals(state)) {
             body.addView(button("미션 촬영하기", true, () -> openCapture(room, mission, false)));
             int target = mission.optInt("target_id");
-            if (target > 0 && host(room)) body.addView(button("물체 위치 등록 · 수정", false,
+            if (target > 0 && host(room)) body.addView(button("타겟 위치 등록 · 수정", false,
                     () -> openHunt(room, mission, target, true)));
             if (target > 0 && mission.optBoolean("treasure_available")) body.addView(button("보물찾기 레이더", true,
                     () -> openHunt(room, mission, target, false)));
         }
         if (host(room) && !"closed".equals(state)) {
-            if (draft) small(body, "목표물을 여러 각도에서 촬영하면 미션이 열려요.");
-            body.addView(button(draft ? "목표 촬영하기" : "목표물 다시 등록", draft, () -> new AlertDialog.Builder(this)
+            if (draft) small(body, "타겟을 여러 각도에서 촬영하면 미션이 열려요.");
+            body.addView(button(draft ? "타겟 촬영하기" : "타겟 다시 등록", draft, () -> new AlertDialog.Builder(this)
                     .setTitle("어느 부분을 촬영할까요?")
-                    .setItems(new String[]{"물체 전체", "가까운 부위"}, (dialog, which) ->
+                    .setItems(new String[]{"타겟 전체", "가까운 부위"}, (dialog, which) ->
                             openCapture(room, mission, true, which == 1))
                     .show()));
             if (!draft && canInvite(room)) body.addView(button("팀원 초대", false, () -> inviteTeam(room)));
@@ -611,11 +668,33 @@ public final class MainActivity extends Activity {
         }, false);
     }
 
+    ImageView thumbnailView(JSONObject mission) {
+        ImageView view = new ImageView(this);
+        view.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        view.setBackgroundColor(LINE);
+        view.setContentDescription(mission.optString("name") + " 기준 사진");
+        MissionApi current = api;
+        int version = pageVersion;
+        thumbnails.execute(() -> {
+            if (version != pageVersion) return;
+            try {
+                android.graphics.Bitmap photo = current.image(mission.getString("reference_image_url") + "?size=thumb");
+                runOnUiThread(() -> { if (version == pageVersion && !isDestroyed()) view.setImageBitmap(photo); });
+            } catch (Exception error) {
+                runOnUiThread(() -> view.setVisibility(View.GONE));
+            }
+        });
+        return view;
+    }
+
     void referencePhoto(LinearLayout body, JSONObject mission) {
         ImageView view = new ImageView(this);
         view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        view.setBackgroundColor(INK);
         view.setContentDescription("방장이 등록한 목표 사진");
-        body.addView(view, new LinearLayout.LayoutParams(-1, dp(154)));
+        LinearLayout.LayoutParams frame = new LinearLayout.LayoutParams(-1, dp(190));
+        frame.bottomMargin = dp(6);
+        body.addView(view, frame);
         MissionApi current = api;
         String url = mission.optString("reference_image_url");
         int version = pageVersion;
@@ -780,7 +859,7 @@ public final class MainActivity extends Activity {
     private void showResultDetails(LinearLayout body, JSONObject outcome) {
         JSONObject object = outcome.optJSONObject("object_result");
         JSONObject location = outcome.optJSONObject("location_result");
-        String objectReason = showCondition(body, "물체 판정", object);
+        String objectReason = showCondition(body, "타겟 판정", object);
         String locationReason = "";
         if (location != null && !"not_required".equals(location.optString("status"))) {
             locationReason = showCondition(body, "위치 조건", location);
@@ -853,6 +932,7 @@ public final class MainActivity extends Activity {
         exitCapture();
         if (locationTask != null) locationTask.close();
         network.shutdown();
+        thumbnails.shutdownNow();
         super.onDestroy();
     }
 
@@ -904,16 +984,19 @@ public final class MainActivity extends Activity {
             locationTask.close();
             locationTask = null;
         }
+        LinearLayout window = new LinearLayout(this);
+        window.setBackgroundColor(PAGE);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setBackgroundColor(PAGE);
-        layout.setOnApplyWindowInsetsListener((view, insets) -> {
-            layout.setPadding(dp(16) + insets.getSystemWindowInsetLeft(), dp(8) + insets.getSystemWindowInsetTop(),
-                    dp(16) + insets.getSystemWindowInsetRight(), dp(10) + insets.getSystemWindowInsetBottom());
+        window.addView(layout, new LinearLayout.LayoutParams(-1, -1));
+        window.setOnApplyWindowInsetsListener((view, insets) -> {
+            window.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             return insets;
         });
-        setContentView(layout);
-        layout.requestApplyInsets();
+        setContentView(window);
+        window.requestApplyInsets();
         return layout;
     }
 
@@ -923,7 +1006,7 @@ public final class MainActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(8), 0, dp(12));
+        content.setPadding(dp(20), dp(14), dp(20), dp(20));
         scroll.addView(content);
         return content;
     }
@@ -938,10 +1021,28 @@ public final class MainActivity extends Activity {
     void top(LinearLayout root, String title, String action, Runnable navigation) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView heading = label(title, 24, INK);
+        row.setBackgroundColor(PAGE);
+        row.setPadding(dp(20), dp(6), dp(12), dp(6));
+        row.setMinimumHeight(dp(58));
+        ImageView mark = new ImageView(this);
+        mark.setImageResource(R.drawable.ic_viewfinder);
+        mark.setColorFilter(ACCENT);
+        mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams markSize = new LinearLayout.LayoutParams(dp(23), dp(23));
+        markSize.rightMargin = dp(10);
+        row.addView(mark, markSize);
+        TextView heading = label(title, 23, INK);
+        heading.setPadding(0, 0, dp(8), 0);
         bold(heading);
         row.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(button(action, false, navigation));
+        Button utility = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        utility.setText(action);
+        utility.setTextColor(INK);
+        utility.setAllCaps(false);
+        utility.setMinHeight(dp(48));
+        utility.setMinWidth(dp(48));
+        utility.setOnClickListener(v -> navigation.run());
+        row.addView(utility);
         root.addView(row, new LinearLayout.LayoutParams(-1, -2));
     }
 
@@ -960,11 +1061,18 @@ public final class MainActivity extends Activity {
         button.setMinimumHeight(dp(48));
         button.setAllCaps(false);
         button.setText(text);
-        button.setTextSize(14);
-        button.setTextColor(emphasized ? Color.WHITE : GREEN);
-        button.setBackgroundTintList(new android.content.res.ColorStateList(
-                new int[][]{new int[]{-android.R.attr.state_enabled}, new int[]{}},
-                new int[]{Color.rgb(146, 164, 157), emphasized ? GREEN : TINT}));
+        button.setTextSize(15);
+        button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        button.setLetterSpacing(0f);
+        button.setStateListAnimator(null);
+        button.setTextColor(new ColorStateList(BUTTON_STATES, new int[]{Color.WHITE, 0xff606b6e, emphasized ? Color.WHITE : INK}));
+        GradientDrawable surface = new GradientDrawable();
+        surface.setColor(new ColorStateList(BUTTON_STATES, new int[]{INK, 0xffe4e7e6, emphasized ? ACCENT : Color.WHITE}));
+        surface.setStroke(dp(1), emphasized ? Color.TRANSPARENT : LINE);
+        surface.setCornerRadius(dp(7));
+        RippleDrawable ripple = new RippleDrawable(ColorStateList.valueOf(0x2918292f), surface, null);
+        button.setBackground(new InsetDrawable(ripple, 0, dp(3), 0, dp(3)));
+        button.setPadding(dp(12), dp(6), dp(12), dp(6));
         button.setOnClickListener(view -> click.run());
         return button;
     }
@@ -978,9 +1086,10 @@ public final class MainActivity extends Activity {
     }
 
     private void heading(LinearLayout body, String text) {
-        TextView label = label(text, 18, INK);
+        boolean first = body.getChildCount() == 0;
+        TextView label = label(text, first ? 27 : 19, INK);
         bold(label);
-        label.setPadding(0, dp(16), 0, dp(6));
+        label.setPadding(0, dp(first ? 5 : 22), 0, dp(10));
         body.addView(label);
     }
 
@@ -996,41 +1105,61 @@ public final class MainActivity extends Activity {
     }
 
     private void card(LinearLayout body, String title, String details, Runnable click) {
+        card(body, title, details, click, null);
+    }
+
+    private void card(LinearLayout body, String title, String details, Runnable click, ImageView thumb) {
         LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(12), dp(16), dp(12));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.WHITE);
-        bg.setCornerRadius(dp(12));
-        bg.setStroke(dp(1), TINT);
-        card.setBackground(bg);
-        TextView name = label(title, 16, INK);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(2), dp(14), dp(2), dp(14));
+        if (thumb != null) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(72), dp(54));
+            params.setMarginEnd(dp(12));
+            card.addView(thumb, params);
+        }
+        LinearLayout lines = new LinearLayout(this);
+        lines.setOrientation(LinearLayout.VERTICAL);
+        card.addView(lines, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView name = label(title, 17, INK);
         bold(name);
-        card.addView(name);
+        lines.addView(name);
         TextView state = label(details, 13, MUTED);
         state.setPadding(0, dp(3), 0, 0);
-        card.addView(state);
+        lines.addView(state);
         if (click != null) {
+            ImageView disclosure = new ImageView(this);
+            disclosure.setImageResource(R.drawable.ic_row_disclosure);
+            disclosure.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            card.addView(disclosure, new LinearLayout.LayoutParams(dp(20), dp(20)));
+            card.setBackground(new RippleDrawable(ColorStateList.valueOf(0x1618292f), null, null));
             card.setOnClickListener(view -> click.run());
             card.setFocusable(true);
         }
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.bottomMargin = dp(8);
-        body.addView(card, params);
+        body.addView(card);
+        View rule = new View(this);
+        rule.setBackgroundColor(LINE);
+        body.addView(rule, new LinearLayout.LayoutParams(-1, dp(1)));
     }
 
     private EditText input(LinearLayout root, String label, String value, int type) {
-        TextView caption = small(root, label);
+        TextView caption = label(label, 14, INK);
+        caption.setPadding(0, dp(12), 0, dp(4));
+        root.addView(caption);
         EditText field = new EditText(this);
         field.setId(View.generateViewId());
         caption.setLabelFor(field.getId());
         field.setText(value);
-        field.setHint(label);
         field.setSingleLine(true);
         field.setInputType(type);
         field.setTextColor(INK);
         field.setTextSize(16);
         field.setMinHeight(dp(48));
+        field.setPadding(dp(12), dp(8), dp(12), dp(8));
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Color.WHITE);
+        background.setCornerRadius(dp(6));
+        background.setStroke(dp(1), new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{INK, LINE}));
+        field.setBackground(background);
         root.addView(field, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, -2));
         return field;
     }
@@ -1065,13 +1194,13 @@ public final class MainActivity extends Activity {
         switch (code) {
             case "active": return "참여 가능";
             case "closed": return "종료";
-            default: return "목표 등록 전";
+            default: return "타겟 등록 전";
         }
     }
 
     private static String status(String code) {
         switch (code) {
-            case "registered": return "목표 등록 완료";
+            case "registered": return "타겟 등록 완료";
             case "approved": return "인증 완료";
             case "rejected": return "인증 조건 불일치";
             case "review": return "방장 확인 대기";

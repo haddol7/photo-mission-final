@@ -1,11 +1,11 @@
 <resources>
     <style name="MissionTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:colorAccent">#175E52</item>
+        <item name="android:colorAccent">#BC3915</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#F7F8F4</item>
-        <item name="android:navigationBarColor">#F7F8F4</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:windowBackground">#F7F8F4</item>
+        <item name="android:statusBarColor">#FAF8F5</item>
+        <item name="android:navigationBarColor">#21201E</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#FAF8F5</item>
     </style>
 </resources>

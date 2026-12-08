@@ -15,7 +15,7 @@ android {
         require(service.isEmpty() || service.matches(Regex("https://[A-Za-z0-9.-]+(:[0-9]+)?/?")))
         buildConfigField("String", "SERVICE_URL", "\"" + service + "\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resValue("string", "app_name", "사진 미션")
+        resValue("string", "app_name", "눈도장")
     }
 
     flavorDimensions += "installation"
@@ -24,12 +24,12 @@ android {
         create("host") {
             dimension = "installation"
             applicationIdSuffix = ".host"
-            resValue("string", "app_name", "사진 미션 팀장")
+            resValue("string", "app_name", "눈도장 방장")
         }
         create("member") {
             dimension = "installation"
             applicationIdSuffix = ".member"
-            resValue("string", "app_name", "사진 미션 팀원")
+            resValue("string", "app_name", "눈도장 팀원")
         }
     }
 

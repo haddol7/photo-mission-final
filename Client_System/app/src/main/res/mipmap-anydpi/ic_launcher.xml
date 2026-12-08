@@ -1,0 +1,11 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="10dp" />
+            <size android:width="48dp" android:height="48dp" />
+            <solid android:color="@color/mission_icon_background" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_viewfinder" android:gravity="center"
+        android:width="30dp" android:height="30dp" />
+</layer-list>

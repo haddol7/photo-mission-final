@@ -53,11 +53,13 @@ final class CaptureTargets implements CapturePreview.Touch {
         search = activity.button("후보 찾기", false, this::search);
         manual = activity.button("직접 지정", false, this::startManual);
         center = activity.button("중앙 촬영", false, this::center);
-        for (Button button : new Button[]{search, manual, center}) {
+        for (Button button : new Button[]{center, search, manual}) {
             button.setMinWidth(0);
             button.setMinimumWidth(0);
             button.setPadding(0, 0, 0, 0);
-            row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+            if (button != center) params.setMarginStart(activity.dp(6));
+            row.addView(button, params);
         }
         layout.addView(row);
         scroll = new HorizontalScrollView(activity);
@@ -83,7 +85,7 @@ final class CaptureTargets implements CapturePreview.Touch {
     }
 
     private void search() {
-        command(MainActivity.object("type", "search", "enabled", true), Mode.ENTER_SEARCH, "화면에서 물체 후보를 찾고 있습니다.");
+        command(MainActivity.object("type", "search", "enabled", true), Mode.ENTER_SEARCH, "화면에서 타겟 후보를 찾고 있습니다.");
     }
 
     private void center() {
@@ -97,7 +99,7 @@ final class CaptureTargets implements CapturePreview.Touch {
         region = null;
         clearChoices();
         render();
-        status.setText("물체를 누르거나 물체 주위를 드래그해 주세요.");
+        status.setText("타겟를 누르거나 타겟 주위를 드래그해 주세요.");
     }
 
     @Override public void manual(RectF box) {
@@ -159,16 +161,16 @@ final class CaptureTargets implements CapturePreview.Touch {
                 region = null;
                 render();
                 main.postDelayed(expire, ttl);
-                status.setText(reason.isEmpty() ? (choices.isEmpty() ? "물체를 찾는 중입니다. 직접 영역을 지정할 수도 있습니다." : "촬영할 물체를 선택해 주세요.") : reason);
+                status.setText(reason.isEmpty() ? (choices.isEmpty() ? "타겟를 찾는 중입니다. 직접 영역을 지정할 수도 있습니다." : "촬영할 타겟를 선택해 주세요.") : reason);
                 break;
             case "selected":
                 if (mode != Mode.WAIT_CHOICE && mode != Mode.WAIT_ROI) return;
                 RectF selected = CapturePreview.readBox(data.optJSONArray("region"), true);
                 if (selected == null) return;
-                apply(Mode.SELECTED, selected, reason.isEmpty() ? "선택한 물체를 촬영해 주세요." : reason);
+                apply(Mode.SELECTED, selected, reason.isEmpty() ? "선택한 타겟를 촬영해 주세요." : reason);
                 break;
             case "center":
-                if (mode == Mode.WAIT_CENTER) apply(Mode.CENTER, CapturePreview.center(), reason.isEmpty() ? "목표 물체를 중앙에 맞춰 주세요." : reason);
+                if (mode == Mode.WAIT_CENTER) apply(Mode.CENTER, CapturePreview.center(), reason.isEmpty() ? "타겟를 중앙에 맞춰 주세요." : reason);
                 break;
             case "unavailable":
                 if (mode != Mode.ENTER_SEARCH && mode != Mode.SEARCH && mode != Mode.WAIT_CHOICE) return;
@@ -210,6 +212,9 @@ final class CaptureTargets implements CapturePreview.Touch {
 
     private void render() {
         boolean edit = connected && !locked && !waiting();
+        center.setSelected(connected && !locked && mode == Mode.CENTER);
+        search.setSelected(connected && !locked && mode == Mode.SEARCH);
+        manual.setSelected(connected && !locked && mode == Mode.MANUAL);
         search.setEnabled(edit && mode != Mode.SEARCH);
         manual.setEnabled(edit && mode != Mode.MANUAL);
         center.setEnabled(edit && mode != Mode.CENTER);
