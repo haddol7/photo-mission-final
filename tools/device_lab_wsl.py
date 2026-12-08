@@ -173,10 +173,16 @@ def start(role):
                 # --insecure enables staticfiles with DEBUG=False. It does not change TLS.
                 options.append('--insecure')
                 private_file('origin', origin)
-                # Optional workstation-only settings live outside the submission tree.
-                overrides = ROOT.parent / '.local' / 'wifi-debug-login'
-                if (overrides / 'wifi_debug_settings.py').is_file():
-                    config.update(PYTHONPATH=str(overrides), DJANGO_SETTINGS_MODULE='wifi_debug_settings')
+                tailnet_file = ROOT.parent / '.local' / 'lab-tailnet-host'
+                if tailnet_file.is_file():
+                    host = tailnet_file.read_text().strip()
+                    if not host.endswith('.ts.net') or not all(
+                        part and part.replace('-', '').isascii() and part.replace('-', '').isalnum()
+                        for part in host.split('.')
+                    ):
+                        raise ValueError('유효한 Tailscale 호스트 이름을 입력하세요.')
+                    config['DJANGO_ALLOWED_HOSTS'] += ',' + host
+                    config['DJANGO_CSRF_TRUSTED_ORIGINS'] += ',https://' + host
             run(sys.executable, 'manage.py', 'migrate', '--noinput', cwd=directory,
                 env=dict(os.environ, **config))
             launch(role, [sys.executable, '-u', 'manage.py', 'runserver',
