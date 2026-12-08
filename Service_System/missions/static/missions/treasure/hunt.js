@@ -225,7 +225,7 @@
         q(".shape").onclick=()=>{dialog.querySelector("img").src=img.src;dialog.showModal();};
         dialog.querySelector("button").onclick=()=>dialog.close();
         let active=false,epoch=0,angle=null,hint=null,expires=0,timer,refresh,sound=false,audio,lastBeep=0;
-        let lastPoint=null, lastQuery=0;
+        let stopLocation=null;
         let lockStart=null, locked=false, headingAt=0;
         const score=q("#score"),meter=q("meter"),activate=q("#activate");
         const dot=q("#treasure-dot");
@@ -267,29 +267,52 @@
             try{
                 const fix=await io.fix();
                 if(run!==epoch)return;
-                const moved=lastPoint ? L.latLng(ll(lastPoint)).distanceTo(ll(fix)) : Infinity;
-                if(!hint || moved>=3 || Date.now()-lastQuery>=8000){
-                    const next=await io.hint(fix);
-                    if(run!==epoch)return;
-                    hint=next;lastPoint=fix;lastQuery=Date.now();
-                }
+                const next=await io.hint(fix);
+                if(run!==epoch)return;
+                hint=next;
                 expires=Date.now()+20000;
                 tell(angle===null?"휴대폰을 세워 방향 센서를 확인해 주세요.":"");
             }catch(e){if(run!==epoch)return;hint=null;tell(e.message);}
-            if(run===epoch){paint();refresh=setTimeout(()=>update(run),4000);}
+            if(run===epoch){paint();refresh=setTimeout(()=>update(run),1000);}
+        }
+        function trackLocation(run){
+            if(!io.watchFix){update(run);return;}
+            let latest=null, sending=false, generation=0;
+            function failed(error){
+                if(run!==epoch)return;
+                generation++;latest=null;hint=null;tell(error.message);paint();
+            }
+            stopLocation=io.watchFix(async fix=>{
+                if(run!==epoch)return;
+                latest=fix;
+                if(sending)return;
+                sending=true;
+                while(latest && run===epoch){
+                    const point=latest, version=generation;
+                    latest=null;
+                    try{
+                        const next=await io.hint(point);
+                        if(run!==epoch || version!==generation)continue;
+                        hint=next;expires=Date.now()+20000;tell("");paint();
+                    }catch(error){
+                        if(run===epoch && version===generation){hint=null;tell(error.message);paint();}
+                    }
+                }
+                sending=false;
+            },failed);
         }
         function stop(){
-            active=false;epoch++;clearInterval(timer);clearTimeout(refresh);io.stop();angle=null;hint=null;lastPoint=null;
+            active=false;epoch++;clearInterval(timer);clearTimeout(refresh);stopLocation?.();stopLocation=null;io.stop();angle=null;hint=null;
             sound=false;q(".sound").setAttribute("aria-pressed","false");if(audio){audio.close().catch(()=>{});audio=null;}
             paint();activate.textContent="탐색 시작";
         }
         activate.onclick=async()=>{
             if(active){stop();return;}
             active=true;const run=++epoch;activate.textContent="탐색 중지";paint();
+            timer=setInterval(paint,180);
+            try{trackLocation(run);}catch(e){stop();tell(e.message);return;}
             try{await io.headings(a=>{if(active && run===epoch){angle=Number.isFinite(a)?a:null;headingAt=Date.now();if(angle!==null && hint)tell("");paint();}});}
-            catch(e){if(run===epoch){stop();tell(e.message);}return;}
-            if(run!==epoch)return;
-            timer=setInterval(paint,180);update(run);
+            catch(e){if(run===epoch)tell(e.message);}
         };
         q(".sound").onclick=async()=>{
             if(!active){tell("레이더를 먼저 켜세요.");return;}

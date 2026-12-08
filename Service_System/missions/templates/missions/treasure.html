@@ -3,10 +3,10 @@
 {% block content %}
 {% csrf_token %}
 <link rel="stylesheet" href="{% static 'missions/treasure/leaflet/leaflet.css' %}">
-<link rel="stylesheet" href="{% static 'missions/treasure/hunt.css' %}?v=hunt-score-2">
+<link rel="stylesheet" href="{% static 'missions/treasure/hunt.css' %}?v=hunt-track-3">
 <div id="hunt" data-mode="{{ mode }}" data-mission="{{ mission.pk }}" data-target="{{ mission.target_id }}" data-name="{{ mission.title }}" data-room="{% if back_to_settings %}{% url 'mission-settings' room.pk mission.pk %}?step=location{% else %}{% url 'mission-room' room.pk %}{% endif %}" data-capture="{% url 'mission-camera' room.pk mission.pk 'verify' %}?hunt=1" data-photo="{% if mission.photo_id %}{% url 'image-file' mission.photo_id %}?size=thumb{% endif %}"{% if mode == 'edit' %} data-settings="{% url 'mission-settings' room.pk mission.pk %}{% if back_to_settings %}?step=location{% endif %}"{% if back_to_settings %} data-from-settings="true"{% endif %}{% endif %}></div>
 <script defer src="{% static 'missions/treasure/leaflet/leaflet.js' %}"></script>
 <script defer src="{% static 'missions/portal.js' %}"></script>
-<script defer src="{% static 'missions/treasure/transport.js' %}"></script>
-<script defer src="{% static 'missions/treasure/hunt.js' %}?v=hunt-score-2"></script>
+<script defer src="{% static 'missions/treasure/transport.js' %}?v=hunt-track-3"></script>
+<script defer src="{% static 'missions/treasure/hunt.js' %}?v=hunt-track-3"></script>
 {% endblock %}

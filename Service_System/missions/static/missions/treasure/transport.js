@@ -28,6 +28,20 @@ const huntIO = (() => {
     }
     return {
         config, target,
+        watchFix: native ? null : (receive, fail) => {
+            if(!navigator.geolocation)throw new Error("이 기기에서 위치를 확인할 수 없어요.");
+            const gps=navigator.geolocation;
+            const id=gps.watchPosition(position=>{
+                const {latitude,longitude,accuracy}=position.coords;
+                if(!(accuracy>0 && accuracy<=30) || Date.now()-position.timestamp>30000){
+                    fail(new Error("위치 오차가 커요. 실외에서 다시 확인하세요."));
+                    return;
+                }
+                receive({latitude,longitude});
+            },error=>fail(new Error(error.code===1?"위치 접근을 허용해 주세요.":"GPS 신호를 기다리고 있어요.")),
+            {enableHighAccuracy:true,maximumAge:0,timeout:15000});
+            return ()=>gps.clearWatch(id);
+        },
         read: () => native ? nativeRequest("read") : missionAPI(prefix+"treasure/"),
         save: data => native ? nativeRequest("save",data) : missionAPI(prefix+"treasure/",data),
         hint: point => native ? nativeRequest("hint",{...point,target_id:target}) : missionAPI(prefix+"radar/",{...point,target_id:target}),
