@@ -43,6 +43,9 @@ def room_data(room, user):
 def mission_cards(room, user):
     photos = Attempt.objects.filter(session__mission_id=OuterRef("pk"), verdict=Attempt.Verdict.REGISTERED)
     cards = room.missions.annotate(
+        target_id=Subquery(TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number").values("pk")[:1]),
+        treasure_available=Subquery(TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number").annotate(
+            available=Q(treasure_pose__isnull=False)).values("available")[:1]),
         photo_id=Subquery(photos.order_by("-created_at", "-pk").values("pk")[:1]),
         is_completed=Exists(Completion.objects.filter(mission_id=OuterRef("pk"), user=user)),
         is_registered=Exists(TargetVersion.objects.filter(mission_id=OuterRef("pk"))),
@@ -62,6 +65,7 @@ def mission_data(mission, user):
     photo_id = mission.photo_id
     return {
         "id": mission.pk, "name": mission.title, "condition": mission.condition,
+        "target_id": mission.target_id, "treasure_available": bool(mission.treasure_available),
         "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
         "radius_m": mission.radius_m, "completed": mission.is_completed,
         "map_center": {"latitude": mission.latitude, "longitude": mission.longitude}
@@ -98,6 +102,8 @@ def capture_data(request, session, *, include_conditions=True):
     if session.state == CaptureSession.State.COMPLETED:
         outcome = attempt_data(request, session.attempt, include_conditions=include_conditions)
         response.update(status=outcome["status"], reason=outcome["reason"], image_url=outcome["image_url"])
+        if include_conditions and outcome["status"] == Attempt.Verdict.REGISTERED:
+            response["target_id"] = session.target_id
         if include_conditions:
             response.update(object_result=outcome["object_result"], location_result=outcome["location_result"],
                             record_url=reverse("record-detail", args=[outcome["id"]]))

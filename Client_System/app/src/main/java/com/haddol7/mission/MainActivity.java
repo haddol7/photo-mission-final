@@ -59,6 +59,7 @@ public final class MainActivity extends Activity {
     private Runnable locationPermissionDeniedAction;
     private CurrentLocation locationTask;
     private CaptureScreen capture;
+    private HuntScreen hunt;
     private Consumer<String> captureBack;
     private int pageVersion;
     private boolean busy;
@@ -355,7 +356,7 @@ public final class MainActivity extends Activity {
         EditText title = input(form, "미션 이름", "", InputType.TYPE_CLASS_TEXT);
         EditText condition = input(form, "촬영 안내 (선택)", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         CheckBox gps = new CheckBox(this);
-        gps.setText("촬영 위치도 확인");
+        gps.setText("인증할 때 거리 제한 적용");
         form.addView(gps);
         LinearLayout geo = new LinearLayout(this);
         geo.setOrientation(LinearLayout.VERTICAL);
@@ -442,6 +443,11 @@ public final class MainActivity extends Activity {
         }
         if ("active".equals(state)) {
             body.addView(button("미션 촬영하기", true, () -> openCapture(room, mission, false)));
+            int target = mission.optInt("target_id");
+            if (target > 0 && host(room)) body.addView(button("물체 위치 등록 · 수정", false,
+                    () -> openHunt(room, mission, target, true)));
+            if (target > 0 && mission.optBoolean("treasure_available")) body.addView(button("보물찾기 레이더", true,
+                    () -> openHunt(room, mission, target, false)));
         }
         if (host(room) && !"closed".equals(state)) {
             if (draft) small(body, "목표물을 여러 각도에서 촬영하면 미션이 열려요.");
@@ -718,6 +724,7 @@ public final class MainActivity extends Activity {
 
     private void startCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, Location location) {
         if (capture != null) return;
+        if (hunt != null) { hunt.close(); hunt = null; }
         captureBack = notice -> room(room, notice);
         back = () -> {
             CaptureScreen current = capture;
@@ -750,6 +757,12 @@ public final class MainActivity extends Activity {
         LinearLayout body = body(root);
         heading(body, status(code));
         if (registering && "registered".equals(code)) {
+            if (!outcome.isNull("image_url")) {
+                try { mission.put("reference_image_url", outcome.getString("image_url")); }
+                catch (JSONException ignored) { /* The registration remains available in the room. */ }
+            }
+            if (outcome.optInt("target_id") > 0) body.addView(button("다음 · 위치 등록 또는 건너뛰기", true,
+                    () -> openHunt(room, mission, outcome.optInt("target_id"), true)));
             if (canInvite(room)) {
                 small(body, "팀원이 초대 코드로 들어와 이 미션을 촬영할 수 있어요.");
                 body.addView(button("팀원 초대", true, () -> inviteTeam(room)));
@@ -791,8 +804,36 @@ public final class MainActivity extends Activity {
         if (current != null) current.close();
     }
 
+    private void openHunt(JSONObject room, JSONObject mission, int target, boolean edit) {
+        LinearLayout layout = page();
+        hunt = new HuntScreen(this, api, network, mission, target, edit, takePhoto -> {
+            if (takePhoto) {
+                openCapture(room, mission, false);
+            } else room(room);
+        });
+        layout.addView(hunt.view, new LinearLayout.LayoutParams(-1, -1));
+        back = () -> { if (hunt != null) hunt.back(); };
+    }
+
+    void huntFix(Consumer<Location> success, Consumer<String> failure) {
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            int page = pageVersion;
+            locationPermissionAction = () -> { if (page == pageVersion) huntFix(success, failure); };
+            locationPermissionDeniedAction = () -> failure.accept("위치 권한이 꺼져 있어요. 설정에서 정확한 위치를 허용하세요.");
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQUEST_LOCATION);
+            return;
+        }
+        if (locationTask != null) { failure.accept("위치를 측정 중이에요."); return; }
+        locationTask = new CurrentLocation(this, 30, (fix, problem) -> {
+            locationTask = null;
+            if (fix == null) failure.accept(problem); else success.accept(fix);
+        });
+        locationTask.start();
+    }
+
     @Override protected void onStop() {
         super.onStop();
+        if (hunt != null) hunt.pause();
         if (locationTask != null) {
             locationTask.close();
             locationTask = null;
@@ -808,6 +849,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (hunt != null) { hunt.close(); hunt = null; }
         exitCapture();
         if (locationTask != null) locationTask.close();
         network.shutdown();
@@ -855,6 +897,7 @@ public final class MainActivity extends Activity {
     }
 
     LinearLayout page() {
+        if (hunt != null) { hunt.close(); hunt = null; }
         pageVersion++;
         busy = false;
         if (locationTask != null) {

@@ -1,0 +1,36 @@
+#hunt{box-sizing:border-box;max-width:500px;margin:0 auto;padding:14px 17px 22px;background:#faf8f5;color:#23211e;font:15px/1.45 system-ui,sans-serif}
+#hunt [hidden]{display:none!important}
+#hunt h1{font-size:25px;line-height:1.2;margin:16px 0}
+#hunt .hunt-top,#hunt .points,#hunt .tools,#hunt .angle{display:flex;align-items:center;gap:8px}
+#hunt .hunt-top strong{color:#ae3516}
+#hunt button:not(.leaflet-control){font:inherit;border:0;border-radius:6px;background:#bc3915;color:white;font-weight:650;padding:10px 14px;min-height:42px;cursor:pointer}
+#hunt button:focus-visible{outline:3px solid #2378a3}
+#hunt button.quiet,#hunt .points button{background:#fff;color:#35302c;border:1px solid #c4bab1}
+#hunt .points button[aria-pressed=true]{background:#352e29;color:white}
+#hunt .points button:before{content:"";display:inline-block;width:10px;height:10px;background:#e56736;margin-right:6px;transform:rotate(45deg)}
+#hunt .points button+button:before{border-radius:50%;background:#328be2}
+#hunt #stage>button{display:block;width:100%;margin:8px 0}
+#hunt button:disabled{opacity:.55;cursor:default}
+#hunt .hunt-map{height:clamp(230px,39vh,350px);position:relative;isolation:isolate;background:#e6e5e1;border-radius:6px;overflow:hidden}
+#hunt .hunt-map img.leaflet-tile{border:0;padding:0;max-width:none}
+#hunt .hunt-marker{background:transparent;border:0}
+#hunt .hunt-marker span{display:block;position:absolute;left:50%;top:50%;width:15px;height:15px;background:#196bb1;border:2px solid white;box-shadow:0 0 0 1px #285071;border-radius:50%;transform:translate(-50%,-50%)}
+#hunt .hunt-marker.object span{background:#bc3915;border-radius:50% 50% 50% 0;width:20px;height:20px;top:12px;transform:translateX(-50%) rotate(-45deg);box-shadow:0 0 0 1px #743216}
+#hunt .angle{flex-wrap:wrap;justify-content:space-between;font-weight:700;padding:12px 0 6px}
+#hunt .angle input{width:100%;accent-color:#236aa1}
+#hunt .reference{max-width:100%;max-height:260px}
+#hunt p{margin:9px 0}
+#hunt .step{color:#6f6258}
+#hunt.hunting{background:#0a1811;border-radius:18px;color:#e5faed;position:relative;min-height:420px}
+#hunt.hunting .hunt-top strong{color:#8ee9ad}
+#hunt.hunting aside{display:grid;justify-items:end;gap:6px;float:right;margin-top:-46px;position:relative;z-index:1}
+#hunt.hunting .shape,#hunt.hunting .sound{background:#183325;color:#def8e8;border:1px solid #375a44;display:grid;place-items:center}
+#hunt.hunting .shape img{height:38px;max-width:52px;object-fit:contain}
+#hunt.hunting .sound{width:42px}
+#hunt.hunting .sound[aria-pressed=true]{color:#7affac;background:#265834}
+#hunt.hunting .dial{clear:both;aspect-ratio:1;width:min(78%,290px);border:1px solid #548969;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(from var(--sweep,0deg),#48f18259,transparent 55deg),repeating-radial-gradient(circle closest-side,transparent 0 23%,#468d6266 23.2% 24%,transparent 24.2% 25%),linear-gradient(90deg,transparent 49.7%,#345d43 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#345d43 50%,transparent 50.3%)}
+#hunt.hunting .dial strong{font:750 66px/1 Consolas,monospace;color:#8df4ad;text-shadow:0 0 16px #69ff9780}
+#hunt.hunting meter{display:block;width:80%;height:14px;margin:12px auto;accent-color:#57ef91}
+#hunt.hunting #activate{background:#7ef29e;color:#0b2714}
+#hunt dialog{background:#17291d;color:white;border:1px solid #44634c;border-radius:12px}
+#hunt dialog img{display:block;margin:18px auto;width:140px;max-height:200px;object-fit:contain;image-rendering:auto}

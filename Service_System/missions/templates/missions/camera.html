@@ -22,6 +22,7 @@
 {% if registering %}<label>촬영 범위<select id="framing"><option value="auto">물체 전체</option><option value="detail">특징적인 부분 가까이</option></select></label>{% elif mission.photo_id %}<img class="reference" src="{% url 'image-file' mission.photo_id %}" alt="등록한 기준 물체">{% endif %}
 <p id="status" role="status">{% if registering %}기준으로 쓸 물체를 비추세요. 여러 개 보이면 촬영 중에 하나를 고를 수 있습니다.{% else %}등록된 물체를 비춘 뒤 화면에 나오는 화살표를 따라 촬영하세요.{% endif %}</p>
 <fieldset id="aim" hidden><legend>촬영할 물체</legend><div class="actions"><button type="button" id="center" class="secondary" aria-pressed="true">중앙 조준</button><button type="button" id="search" class="secondary" aria-pressed="false">후보 찾기</button><button type="button" id="draw" class="secondary" aria-pressed="false">직접 영역 지정</button></div><p id="aim-status" role="status"></p><div class="actions" id="choices" aria-label="검출된 물체 목록"></div></fieldset>
+            {% if registering %}<a id="location-next" class="action-link" href="{% url 'mission-treasure' room.pk mission.id 'edit' %}" hidden>다음 · 위치 등록 또는 건너뛰기</a>{% endif %}
 <button id="start" disabled>카메라 켜고 시작</button><button id="finish" hidden disabled>{% if registering %}등록 완료{% else %}판정 요청{% endif %}</button>
 <button id="cancel" class="secondary" hidden>촬영 취소</button>
 {% if registering and room.kind != 'personal' %}<a id="invite-next" class="action-link" href="{% url 'mission-room' room.pk %}#invite" hidden>팀원 초대하기</a>{% endif %}

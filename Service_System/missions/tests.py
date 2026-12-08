@@ -179,6 +179,65 @@ class MissionFlowTests(APITestCase):
             payload["target"] = SimpleUploadedFile("target.npz", npz_fixture())
         return self.edge.post(PREFIX + f"edge/sessions/{session}/result/", payload, format="multipart")
 
+    def test_treasure_edit_skip_stale_and_new_target(self):
+        mission = self.mission()
+        base = PREFIX + f"missions/{mission}/"
+        edit = base + "treasure/"
+        self.assertEqual(self.client.get(edit).status_code, 409)
+        attempt = self.register_target(mission)
+        session = Attempt.objects.get(pk=attempt).session
+        target = self.client.get(PREFIX + f"sessions/{session.pk}/").json()["target_id"]
+        pose = {"camera": {"latitude": 37.5, "longitude": 127.0},
+                "object": {"latitude": 37.5001, "longitude": 127.0001}, "heading": 359}
+        record = {"target_id": target, "revision": 0, "pose": pose}
+        self.assertEqual(self.client.get(edit).json()["capture_position"], None)
+        self.assertEqual(self.member_client.get(edit).status_code, 403)
+        self.assertEqual(self.member_client.post(edit, record, format="json").status_code, 403)
+        sample = {"target_id": target, **pose["camera"]}
+        def post(path, data):
+            return self.client.post(path, data, format="json")
+        for bad_pose in [{**pose, "heading": 360}, {**pose, "object": {}}, {**pose, "heading": "NaN"},
+                         {**pose, "camera": {"latitude": 98, "longitude": 127}}]:
+            self.assertEqual(post(edit, {**record, "pose": bad_pose}).status_code, 400)
+        self.assertEqual(post(edit, record).json()["revision"], 1)
+        self.assertEqual(post(edit, record).json()["revision"], 1)
+        self.assertEqual(post(edit, {**record, "pose": None}).status_code, 409)
+        radar = base + "radar/"
+        self.assertEqual(self.member_client.post(radar, [], format="json").status_code, 400)
+        self.assertEqual(self.outsider_client.post(radar, sample, format="json").status_code, 404)
+        at_camera = self.member_client.post(radar, sample, format="json").json()
+        self.assertEqual(at_camera["bearing"], 359)
+        self.assertGreater(at_camera["proximity"], .9)
+        self.assertLess(at_camera["proximity"], 1)
+        at_object = self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json()
+        self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0})
+        self.assertEqual(post(radar, {**sample, "latitude": 37}).json()["proximity"], 0)
+        cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
+        self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
+        self.assertEqual(post(edit, {**record, "revision": 1, "pose": None}).json()["pose"], None)
+        self.assertEqual(self.member_client.post(radar, sample, format="json").status_code, 409)
+        self.assertEqual(self.member_client.get(cards).json()[0]["status"], "active")
+        self.assertEqual(post(edit, {**record, "revision": 2}).status_code, 200)
+        self.register_target(mission)
+        self.assertFalse(self.member_client.get(cards).json()[0]["treasure_available"])
+        self.assertEqual(post(edit, record).status_code, 409)
+        self.assertEqual(post(radar, sample).status_code, 409)
+
+    def test_treasure_is_independent_of_gps_verification_and_closed_rooms(self):
+        fix = dict(GPS_FIX)
+        mission = self.mission(gps_enabled=True, **fix)
+        self.register_target(mission, **fix)
+        base = PREFIX + f"missions/{mission}/"
+        data = self.client.get(base+"treasure/").json()
+        self.assertEqual(data["capture_position"], {"latitude": fix["latitude"], "longitude": fix["longitude"]})
+        pose = {"camera": {"latitude": 40, "longitude": 130}, "object": data["capture_position"], "heading": 0}
+        self.client.post(base+"treasure/", {**data, "pose": pose}, format="json")
+        m = Mission.objects.get(pk=mission)
+        self.assertEqual((m.latitude, m.longitude, m.gps_enabled), (fix["latitude"], fix["longitude"], True))
+        self.client.post(base+"close/", {}, format="json")
+        self.assertEqual(self.client.get(base+"treasure/").status_code, 409)
+        self.assertEqual(self.member_client.post(base+"radar/", pose["camera"], format="json").status_code, 409)
+
     def register_target(self, mission, **location):
         session = self.session(self.client, mission, "register", **location)
         self.answer(session)

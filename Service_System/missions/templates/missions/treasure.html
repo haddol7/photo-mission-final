@@ -1,0 +1,12 @@
+{% extends 'missions/base.html' %}{% load static %}
+{% block title %}{% if mode == 'edit' %}물체 위치 등록{% else %}보물찾기{% endif %} · 눈도장{% endblock %}
+{% block content %}
+{% csrf_token %}
+<link rel="stylesheet" href="{% static 'missions/treasure/leaflet/leaflet.css' %}">
+<link rel="stylesheet" href="{% static 'missions/treasure/hunt.css' %}">
+<div id="hunt" data-mode="{{ mode }}" data-mission="{{ mission.pk }}" data-target="{{ mission.target_id }}" data-name="{{ mission.title }}" data-room="{% url 'mission-room' room.pk %}" data-capture="{% url 'mission-camera' room.pk mission.pk 'verify' %}" data-photo="{% if mission.photo_id %}{% url 'image-file' mission.photo_id %}?size=thumb{% endif %}"></div>
+<script defer src="{% static 'missions/treasure/leaflet/leaflet.js' %}"></script>
+<script defer src="{% static 'missions/portal.js' %}"></script>
+<script defer src="{% static 'missions/treasure/transport.js' %}"></script>
+<script defer src="{% static 'missions/treasure/hunt.js' %}"></script>
+{% endblock %}

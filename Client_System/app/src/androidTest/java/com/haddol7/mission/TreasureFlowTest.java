@@ -1,0 +1,82 @@
+package com.haddol7.mission;
+
+import android.app.Instrumentation;
+import android.content.Intent;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.json.JSONObject;
+import org.junit.Test;
+import static org.junit.Assert.*;
+import static org.junit.Assume.assumeTrue;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.Scanner;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** Opt-in integration against the disposable loopback Django fixture. */
+public class TreasureFlowTest {
+    private final Instrumentation runner=InstrumentationRegistry.getInstrumentation();
+    private final ExecutorService network=Executors.newSingleThreadExecutor();
+    private HuntScreen screen;
+    private MainActivity activity;
+    private final AtomicReference<Boolean> left=new AtomicReference<>();
+
+    private String js(String code)throws Exception {
+        CountDownLatch ready=new CountDownLatch(1);
+        AtomicReference<String> value=new AtomicReference<>();
+        runner.runOnMainSync(()->screen.view.evaluateJavascript(code,v->{value.set(v);ready.countDown();}));
+        assertTrue(ready.await(5,TimeUnit.SECONDS));
+        return value.get();
+    }
+    private void until(String code)throws Exception{
+        for(int i=0;i<100;i++){if("true".equals(js(code)))return;Thread.sleep(100);}
+        fail("Timed out: "+code+" status="+js("document.querySelector('#hunt-message')?.textContent"));
+    }
+    private void open(MissionApi api,JSONObject mission,int target,boolean editor){
+        runner.runOnMainSync(()->{
+            if(screen!=null)screen.close();
+            screen=new HuntScreen(activity,api,network,mission,target,editor,left::set);
+            activity.setContentView(screen.view);
+        });
+    }
+    @Test public void mapAndRadarUseTheSameRegisteredTarget()throws Exception{
+        assumeTrue("Requires disposable server and fixture", "true".equals(InstrumentationRegistry.getArguments().getString("huntFixture")));
+        File input=new File(runner.getTargetContext().getCacheDir(),"hunt-fixture.json");
+        JSONObject fixture;
+        try(Scanner scanner=new Scanner(new FileInputStream(input),"UTF-8")){fixture=new JSONObject(scanner.useDelimiter("\\A").next());}
+        String base="http://127.0.0.1:18981";
+        MissionApi host=new MissionApi(base,fixture.getJSONObject("host").getString("token"));
+        MissionApi member=new MissionApi(base,fixture.getJSONObject("member").getString("token"));
+        int missionId=fixture.getInt("mission"),target=fixture.getInt("target");
+        JSONObject mission=host.list("rooms/"+fixture.getInt("room")+"/missions/").getJSONObject(0);
+        String route="missions/"+missionId+"/treasure/";
+        activity=(MainActivity)runner.startActivitySync(new Intent(runner.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            open(host,mission,target,true);
+            until("!!document.querySelector('#angle')");
+            // First exercise skip, then restore a known camera/viewpoint for both devices.
+            js("document.querySelector('#skip').click()");until("!!document.querySelector('.result')");
+            assertTrue(host.get(route).isNull("pose"));
+            js("window.huntBack()");until("!!document.querySelector('#angle')");
+            js("const map=document.querySelector('.hunt-map');function tapAt(x,y){const r=map.getBoundingClientRect();map.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width*x,clientY:r.top+r.height*y}));}tapAt(.65,.35);document.querySelector('[data-point=camera]').click();tapAt(.4,.65);const s=document.querySelector('#angle');s.value=78;s.dispatchEvent(new Event('input'));");
+            until("!document.querySelector('#save').disabled");
+            js("window.huntBack();document.querySelector('#next').click();document.querySelector('#save').click()");
+            until("document.querySelector('.result')?.textContent.includes('78°')");
+            JSONObject pose=host.get(route).getJSONObject("pose");
+            assertEquals(78,pose.getInt("heading"));
+            assertTrue(member.list("rooms/"+fixture.getInt("room")+"/missions/").getJSONObject(0).getBoolean("treasure_available"));
+            open(member,mission,target,false);
+            until("!!document.querySelector('#activate') && document.querySelector('.shape img').naturalWidth>0");
+            // Simulate only the phone readings; all hints and saves use authenticated HTTP.
+            js("huntIO.fix=async()=>("+pose.getJSONObject("object")+");huntIO.headings=async(cb)=>{window.testHeading=cb;cb(78)};document.querySelector('#activate').click()");
+            until("document.querySelector('#score')?.textContent==='100'");
+            js("window.testHeading(258)");until("document.querySelector('#score').textContent==='0'");
+            js("document.querySelector('#camera').click()");
+            for(int i=0;i<40 && left.get()==null;i++)Thread.sleep(50);
+            assertEquals(Boolean.TRUE,left.get());
+        }finally{
+            runner.runOnMainSync(()->{if(screen!=null)screen.close();activity.finish();});
+            network.shutdownNow();
+        }
+    }
+}

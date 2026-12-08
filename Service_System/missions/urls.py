@@ -1,9 +1,12 @@
 from django.urls import path
 
-from . import api, web
+from . import api, treasure, web
 
 
 urlpatterns = [
+    path("missions/<int:mission_id>/treasure/", treasure.Editor.as_view()),
+    path("missions/<int:mission_id>/radar/", treasure.Radar.as_view()),
+    path("missions/<int:mission_id>/silhouette/", treasure.Silhouette.as_view(), name="treasure-silhouette"),
     path("auth/register/", api.Register.as_view()),
     path("auth/browser-register/", web.BrowserRegister.as_view(), name="browser-signup"),
     path("auth/login/", api.Login.as_view()),

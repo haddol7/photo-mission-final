@@ -227,6 +227,13 @@ async function capture(run) {
                 inviteNext.hidden = false;
                 start.hidden = true;
             }
+            if (registering && state.status === "registered" && state.target_id) {
+                const next = document.querySelector("#location-next");
+                const url = new URL(next.href);
+                url.searchParams.set("target", state.target_id);
+                next.href = url.href;
+                next.hidden = false;
+            }
             return;
         }
         if (state.answer && !pc.remoteDescription) await pc.setRemoteDescription(state.answer);
@@ -238,6 +245,7 @@ async function capture(run) {
 
 start.onclick = async () => {
     if (current) return;
+    if (registering) document.querySelector("#location-next").hidden = true;
     const run = {seq:0, submitted:false};
     current = run;
     if (savedTarget) {

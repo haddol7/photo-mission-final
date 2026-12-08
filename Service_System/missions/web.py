@@ -7,6 +7,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
 from rest_framework.exceptions import APIException
@@ -72,6 +73,16 @@ def mission_records(request, room_id, mission_id):
         "room": room, "mission": mission, "pending": pending,
         "page": Paginator(records, 20).get_page(request.GET.get("page")),
     })
+
+
+@never_cache
+@login_required
+def treasure_page(request, room_id, mission_id, mode):
+    room = get_object_or_404(member_rooms(request.user), pk=room_id, closed=False)
+    mission = get_object_or_404(mission_cards(room, request.user), pk=mission_id, closed=False, is_registered=True)
+    if mode == "edit" and room.owner_id != request.user.pk or mode == "radar" and not mission.treasure_available or mode not in ("edit", "radar"):
+        raise Http404
+    return render(request, "missions/treasure.html", {"room": room, "mission": mission, "mode": mode})
 
 
 @login_required

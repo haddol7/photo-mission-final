@@ -37,6 +37,7 @@ android {
         buildConfig = true
         resValues = true
     }
+    sourceSets.getByName("main").assets.srcDir("../../Service_System/missions/static/missions/treasure")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

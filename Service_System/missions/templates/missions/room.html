@@ -9,7 +9,7 @@
 <details class="panel mission-editor" {% if not missions %}open{% endif %}><summary>{% if not missions %}첫 {% endif %}미션 만들기</summary><form method="post" action="/api/v1/rooms/{{ room.pk }}/missions/" data-action="mission" data-room="{{ room.pk }}">{% csrf_token %}
 <label>미션 이름<input name="name" maxlength="120" required placeholder="예: 공원 입구 표지판 찾기"></label>
 <label>촬영 안내 <small>(선택)</small><input name="condition" maxlength="500" placeholder="예: 표지판의 글자가 보이게 촬영"></label>
-<label><input type="checkbox" name="gps_enabled"> 촬영 위치도 확인</label>
+<label><input type="checkbox" name="gps_enabled"> 인증할 때 거리 제한 적용</label>
 <label hidden>인증 반경 (m)<input type="number" name="radius_m" value="50" min="10" max="500"></label>
 <label hidden><input type="checkbox" name="allow_browser_location" checked> 웹에서도 위치 인증 허용 <small>모의 위치를 확인하려면 체크를 끄세요. 이 경우 Android 앱에서만 촬영할 수 있습니다.</small></label>
 <button disabled>미션 만들고 물체 촬영</button><output role="status"></output></form></details>
@@ -32,6 +32,8 @@
 {% elif m.status == 'draft' %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'register' %}">물체 촬영하고 등록</a>
 {% elif m.status == 'active' and not m.completed %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'verify' %}">촬영해서 인증</a>
 {% elif m.status == 'active' %}<a href="{% url 'mission-camera' room.pk m.id 'verify' %}">다시 인증하기</a>{% endif %}
+                {% if m.status == 'active' %}{% if host %}<a class="sub-link" href="{% url 'mission-treasure' room.pk m.id 'edit' %}">물체 위치 등록 · 수정</a>{% endif %}
+                {% if m.treasure_available %}<a class="action-link" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 레이더</a>{% endif %}{% endif %}
 <div class="record-links"><a href="{% url 'mission-records' room.pk m.id %}">미션 촬영 기록</a>{% if m.pending_reviews %}<a href="{% url 'mission-records' room.pk m.id %}?pending_review=1">방장 확인 대기 {{ m.pending_reviews }}건</a>{% endif %}</div>
 {% if m.status != 'closed' and host %}<details><summary>미션 관리</summary>
 {% if m.status == 'active' %}{% if not m.gps_enabled or m.allow_browser_location %}<a class="back" href="{% url 'mission-camera' room.pk m.id 'register' %}">물체 다시 등록</a>{% endif %}{% endif %}
