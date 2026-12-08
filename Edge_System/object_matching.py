@@ -88,37 +88,39 @@ def describe_object(image, segmentation, limit=380, extra_limit=None):
     keypoints, desc = detector.detectAndCompute(normalized, local_mask)
     if desc is None:
         features = Features(empty.points, empty.descriptors, region)
-    else:
-        ranked = sorted(range(len(keypoints)), key=lambda i: -keypoints[i].response)
-        # Reserve a share of the fixed feature budget for each object-relative
-        # cell. A repeated high-contrast grille must not displace all the weak
-        # but distinctive landmarks on the rest of the selected object.
-        groups = [[] for _ in range(9)]
+        return ObjectFrame(image, gray, features, mask, features if extra_limit is not None else None)
+    ranked = sorted(range(len(keypoints)), key=lambda i: -keypoints[i].response)
+    coords = np.asarray([((x0 + kp.pt[0] * crop.shape[1] / shape[0]) / cols,
+                          (y0 + kp.pt[1] * crop.shape[0] / shape[1]) / rows)
+                         for kp in keypoints])
+    # Use the same cell quotas for both budgets, sharing one native SIFT pass.
+    cells = np.clip((coords - (xx, yy)) / (ww, hh) * 3, 0, 2).astype(int)
+    groups = [[] for _ in range(9)]
+    for index in ranked:
+        col, row = cells[index]
+        groups[row * 3 + col].append(index)
+
+    def select_features(budget):
+        selected = {index for group in groups for index in group[:budget // 9]}
         for index in ranked:
-            px = x0 + keypoints[index].pt[0] * crop.shape[1] / shape[0]
-            py = y0 + keypoints[index].pt[1] * crop.shape[0] / shape[1]
-            col = int(np.clip((px / cols - xx) / ww * 3, 0, 2))
-            row = int(np.clip((py / rows - yy) / hh * 3, 0, 2))
-            groups[row * 3 + col].append(index)
-        selected = {index for group in groups for index in group[:limit // 9]}
-        for index in ranked:
-            if len(selected) >= limit:
+            if len(selected) >= budget:
                 break
             selected.add(index)
         order = [index for index in ranked if index in selected]
-        points = np.asarray([((x0 + keypoints[i].pt[0] * crop.shape[1] / shape[0]) / cols,
-                              (y0 + keypoints[i].pt[1] * crop.shape[0] / shape[1]) / rows)
-                             for i in order], np.float32)
+        points = coords[order].astype(np.float32)
         descriptors = desc[order].astype(np.float32)
         descriptors = np.sqrt(descriptors / np.maximum(descriptors.sum(axis=1,keepdims=True),1e-12)) * 255.
         # Quantize identically before and after artifact serialization.
         descriptors = np.rint(descriptors).clip(0,255).astype(np.float32)
-        features = Features(points, descriptors, region)
+        return Features(points, descriptors, region)
+
+    features = select_features(limit)
     frame = ObjectFrame(image, gray, features, mask)
     if extra_limit is not None:
         # Preserve the coarse descriptor competition exactly. The richer view
         # is auxiliary evidence from the same RGB/mask, not a second capture.
-        frame.extra_features = describe_object(image,segmentation,limit=extra_limit).features
+        frame.extra_features = (features if features.count == len(ranked) and extra_limit >= len(ranked)
+                                else select_features(extra_limit))
     return frame
 
 
@@ -184,8 +186,8 @@ def project_object_region(region, matrix):
     return (*map(float, lo), *map(float, hi-lo))
 
 
-def compare_object_plane(reference, observed):
-    start, end = correspondences(reference, observed)
+def compare_object_plane(reference, observed, pairs=None):
+    start, end = correspondences(reference, observed) if pairs is None else pairs
     if len(start) < 8:
         return Match(pairs=len(start))
     tolerance = max(.0015, min(.006, max(observed.region[2:]) * .014))
@@ -207,10 +209,10 @@ def compare_object_plane(reference, observed):
 
 
 def compare_objects(reference,observed):
-    plane = compare_object_plane(reference,observed)
+    start,end = correspondences(reference,observed)
+    plane = compare_object_plane(reference,observed,(start,end))
     if plane.confirmed:
         return plane
-    start,end = correspondences(reference,observed)
     if len(start)<20:
         return plane
     fundamental,mask = cv2.findFundamentalMat(start,end,cv2.FM_RANSAC,.0025,.995,3500)
