@@ -98,6 +98,8 @@ class CaptureConnection:
         self.detected_selection = False
         self.candidate_region = None
         self.frame_count = 0
+        self.diagnostics = False
+        self.next_receive_log = 0.
         self.seq = 0
         self.last_guide = None
         self.last_guidance = 0
@@ -147,6 +149,9 @@ class CaptureConnection:
                             self.submitted_decision = decision[2]
                         else:
                             self.submitted_decision = self.expired_decision()
+                        self.trace("submit", seq=seq if type(seq) is int else None,
+                                   frame=frame if type(frame) is int else None,
+                                   status=self.submitted_decision.status)
                     self.finished.set()
             elif kind == "search" and type(data.get("enabled")) is bool:
                 if data["enabled"]:
@@ -240,13 +245,22 @@ class CaptureConnection:
                 box['recommended'] = box['id'] == recommended
             self.candidate_message(reason="등록 모습과 일치하는 후보입니다. 해당 타겟를 선택해 가까이 촬영해 주세요.")
 
+    def trace(self, event, **fields):
+        if self.diagnostics:
+            log.info("session=%s capture_diag=%s %s", self.session_id, event,
+                     json.dumps(fields, ensure_ascii=False, separators=(",", ":")))
+
     async def receive(self, track):
         loop = asyncio.get_running_loop()
         try:
             while True:
                 frame = await track.recv()
                 self.frame_count += 1
-                self.latest_frame = self.frame_count, loop.time(), frame
+                now = loop.time()
+                self.latest_frame = self.frame_count, now, frame
+                if self.diagnostics and now >= self.next_receive_log:
+                    self.trace("receive", frame=self.frame_count, width=frame.width, height=frame.height)
+                    self.next_receive_log = now + 1.
                 if (not self.framing_sent and self.last_guide is None
                         and self.channel is not None and self.channel.readyState == "open"):
                     gray = frame.reformat(width=64, height=48, format="gray").to_ndarray()
@@ -459,6 +473,8 @@ class CaptureConnection:
                 if video and video[0] != previous_frame and now >= next_sample and now - video[1] < MAX_FRAME_AGE:
                     previous_frame = video[0]
                     await self.find_candidates(video, revision)
+                    self.trace("candidate_search", frame=previous_frame,
+                               ms=round((loop.time()-now)*1000), received=self.frame_count)
                     next_sample = now + .35
                 await asyncio.sleep(.04)
                 continue
@@ -466,8 +482,21 @@ class CaptureConnection:
                 self.guide(Guide("hold", "새 영상이 도착하면 안내를 계속합니다."), 0, now)
             elif video is not None and video[0] != previous_frame and now >= next_sample:
                 previous_frame = video[0]
+                self.trace("analysis_start", frame=previous_frame, received=self.frame_count,
+                           age_ms=round((now - video[1]) * 1000), mode=self.search_mode)
                 result = await asyncio.to_thread(self.analyze, video)
                 display_at = loop.time()
+                if self.diagnostics:
+                    lanes = {}
+                    for name in ("primary", "secondary"):
+                        lane = getattr(self.capture, name, None)
+                        if lane is not None:
+                            lanes[name] = dict(matches=lane.matches, current=lane.currently_matched,
+                                               spatial=lane.spatial,
+                                               match=lane.match_metrics[-1] if lane.match_metrics else None)
+                    self.trace("analysis_end", frame=previous_frame, received=self.frame_count,
+                               ms=round((display_at-now)*1000), age_ms=round((display_at-video[1])*1000),
+                               ready=result.ready, box=result.object_region, reason=result.reason, lanes=lanes)
                 if revision == self.mode_revision and not self.remote_ended.is_set():
                     age = display_at - video[1]
                     self.progress.analyzed_frames += 1
@@ -477,7 +506,12 @@ class CaptureConnection:
                     if self.purpose == "verify":
                         if age >= VERIFICATION_RESULT_TTL:
                             self.progress.stale_analysis_guides += 1
+                        previous_guide = self.progress.last_sent_guide
                         self.verification_guide(result, video, display_at)
+                        self.trace("guide", frame=previous_frame,
+                                   emitted=self.progress.last_sent_guide is not previous_guide,
+                                   approval_token=self.seq in self.ready_decisions,
+                                   age_ms=round((loop.time()-video[1])*1000))
                     elif age <= MAX_FRAME_AGE:
                         self.guide(result, previous_frame, display_at)
                     else:
@@ -518,6 +552,7 @@ class CaptureConnection:
                 outcome = Outcome("failed", "분석을 시작하거나 완료할 수 없습니다.")
             if outcome is None:
                 return
+            self.trace("outcome", status=outcome.status, reason=outcome.reason)
             try:
                 response = await self.publisher.publish(self.session_id, outcome)
             except ApiError as error:
@@ -528,6 +563,7 @@ class CaptureConnection:
                     "reason": "서비스 저장을 기다리는 중입니다." if error.retryable else "결과를 저장하지 못했습니다.",
                 })
                 return
+            self.trace("published", status=response["status"])
             self.send({
                 "type": "result", "session_id": self.session_id,
                 "status": response["status"], "reason": response.get("reason", outcome.reason),
@@ -537,6 +573,9 @@ class CaptureConnection:
         except (TimeoutError, ValueError, ApiError) as error:
             log.warning("session=%s negotiation failed: %s", self.session_id, type(error).__name__)
         finally:
+            self.trace("end", received=self.frame_count, analyzed=self.progress.analyzed_frames,
+                       stale=self.progress.stale_analysis_guides, finished=self.finished.is_set(),
+                       connection_lost=self.lost.is_set())
             tasks = [task for task in (monitor, self.receive_task) if task is not None]
             for task in tasks:
                 task.cancel()

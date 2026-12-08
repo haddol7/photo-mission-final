@@ -37,6 +37,7 @@ async def worker():
     api = MissionAPI.from_environment()
     location = os.environ.get("EDGE_STATE_DIR") or Path.home() / ".local/state/photo_mission_edge"
     publisher = Publisher(api, location)
+    diagnostic_flag = Path(location) / "capture-diagnostics"
     configuration = rtc_configuration()
     active = {}
     remaining_delay = api.delay
@@ -61,6 +62,7 @@ async def worker():
                             if session_id in active:
                                 continue
                             capture = CaptureConnection(api, publisher, entry, configuration)
+                            capture.diagnostics = capture.purpose == "verify" and diagnostic_flag.is_file()
                         except (KeyError, ValueError, TypeError):
                             log.warning("Ignored an invalid capture invitation")
                             continue
