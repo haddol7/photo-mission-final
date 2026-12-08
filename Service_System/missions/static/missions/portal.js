@@ -1,4 +1,25 @@
 "use strict";
+const huntLobby = document.getElementById("hunt-lobby");
+if (huntLobby) {
+    const route = "rooms/" + huntLobby.dataset.room + "/hunt/";
+    const start = huntLobby.querySelector("button");
+    function openHunt() {
+        document.querySelectorAll("[data-hunt-entry]").forEach(link => link.style.removeProperty("display"));
+        huntLobby.remove();
+    }
+    if (start) start.onclick = async () => {
+        start.disabled = true;
+        try { await missionAPI(route, {}); openHunt(); }
+        catch (error) { huntLobby.querySelector("output").textContent = error.message; start.disabled = false; }
+    };
+    async function checkLobby() {
+        if (!huntLobby.isConnected) return;
+        try { if (!document.hidden && (await missionAPI(route)).open) { openHunt(); return; } }
+        catch { /* Retry while this room is open. */ }
+        setTimeout(checkLobby, 8000);
+    }
+    setTimeout(checkLobby, 8000);
+}
 async function missionAPI(route, data, {keepalive = false} = {}) {
     const options = {headers: {Accept: "application/json"}, keepalive};
     if (data !== undefined) {

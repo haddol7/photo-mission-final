@@ -372,9 +372,23 @@ public final class MainActivity extends Activity {
             }
             int published = 0, completed = 0;
             boolean active = false;
+            boolean huntLobbyShown = false;
             for (int i = 0; i < missions.length(); i++) {
                 JSONObject mission = missions.optJSONObject(i);
                 if (mission == null) continue;
+                if (mission.optBoolean("treasure_available") && mission.optBoolean("verification_open")) {
+                    int target = mission.optInt("target_id");
+                    if (mission.optBoolean("hunt_open")) {
+                        body.addView(button(mission.optString("name") + " 보물찾기", true,
+                                () -> openHunt(room, mission, target, false)));
+                    } else if (!huntLobbyShown) {
+                        huntLobbyShown = true;
+                        String routeHunt = "rooms/" + room.optInt("id") + "/hunt/";
+                        if (manage) body.addView(button("보물찾기 시작", true,
+                                () -> call(() -> api.post(routeHunt, new JSONObject()), state -> room(room))));
+                        else waitForHunt(small(body, "방장의 게임 시작을 기다리는 중"), routeHunt, room);
+                    }
+                }
                 if (!"draft".equals(mission.optString("status"))) published++;
                 if (mission.optBoolean("completed")) completed++;
                 active |= "active".equals(mission.optString("status"));
@@ -477,6 +491,16 @@ public final class MainActivity extends Activity {
         return mission.optBoolean("allow_browser_location") ? "GPS 적용 (앱, 웹)" : "GPS 적용 (Android 전용)";
     }
 
+    private void waitForHunt(View anchor, String route, JSONObject room) {
+        anchor.postDelayed(() -> {
+            if (!anchor.isAttachedToWindow()) return;
+            request(() -> api.get(route), state -> {
+                if (state.optBoolean("open")) room(room);
+                else waitForHunt(anchor, route, room);
+            }, problem -> waitForHunt(anchor, route, room), false);
+        }, 8000);
+    }
+
     private void mission(JSONObject room, JSONObject mission) {
         back = () -> room(room);
         LinearLayout root = page();
@@ -503,8 +527,10 @@ public final class MainActivity extends Activity {
             int target = mission.optInt("target_id");
             if (target > 0 && host(room)) body.addView(button("타겟 위치 등록 · 수정", false,
                     () -> openHunt(room, mission, target, true)));
-            if (target > 0 && mission.optBoolean("treasure_available") && mission.optBoolean("verification_open", true)) body.addView(button("보물찾기 게임", true,
+            if (target > 0 && mission.optBoolean("hunt_open")) body.addView(button("보물찾기 게임", true,
                     () -> openHunt(room, mission, target, false)));
+            else if (!host(room) && mission.optBoolean("treasure_available") && mission.optBoolean("verification_open"))
+                waitForHunt(small(body, "방장의 게임 시작을 기다리는 중"), "rooms/" + room.optInt("id") + "/hunt/", room);
         }
         if (host(room) && !"closed".equals(state)) {
             if (draft) small(body, "타겟을 여러 각도에서 촬영하면 미션이 열려요.");

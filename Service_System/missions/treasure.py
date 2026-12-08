@@ -5,6 +5,8 @@ from io import BytesIO
 from zipfile import BadZipFile, ZipFile
 
 from django.db import transaction
+from django.db.models import OuterRef, Subquery, Q
+from django.utils import timezone
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from geographiclib.geodesic import Geodesic
@@ -14,7 +16,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Mission, TargetVersion
+from .models import Attempt, HuntPlayer, Mission, Room, TargetVersion
 from .security import require_host
 from .services import Conflict
 
@@ -56,7 +58,7 @@ def active_target(request, mission_id, host=False):
                                 pk=mission_id, room__memberships__user=request.user)
     if host:
         require_host(request.user, mission.room)
-    if mission.closed or mission.room.closed:
+    if mission.closed or mission.removed_at or mission.room.closed:
         raise Conflict("종료된 미션입니다.")
     target = mission.targets.defer("artifact").order_by("-number").first()
     if target is None:
@@ -114,6 +116,33 @@ def radar_hint(pose, point):
     return {"proximity": proximity, "bearing": pose["heading"] % 360}
 
 
+class RoomHunt(APIView):
+    def room(self, request, room_id):
+        return get_object_or_404(Room, pk=room_id, memberships__user=request.user, closed=False)
+
+    def get(self, request, room_id):
+        return Response({"open": self.room(request, room_id).hunt_day == timezone.localdate()})
+
+    def post(self, request, room_id):
+        room = self.room(request, room_id)
+        require_host(request.user, room)
+        Room.objects.filter(pk=room.pk).update(hunt_day=timezone.localdate())
+        return Response({"open": True})
+
+
+def hunt_standing(target, user, day, proximity):
+    player, _ = HuntPlayer.objects.update_or_create(target=target, user=user, day=day,
+                                                     defaults={"proximity": proximity})
+    approved = Attempt.objects.filter(
+        session__target=target, session__user=OuterRef("user"), session__purpose="verify",
+        session__created_at__gte=OuterRef("joined_at"),
+    ).filter(Q(review_verdict="approved") | Q(review_verdict="", verdict="approved")).order_by("created_at")
+    entries = HuntPlayer.objects.filter(target=target, day=day).annotate(
+        found=Subquery(approved.values("created_at")[:1])).values_list("pk", "found", "proximity")
+    scores = {pk: (0, found) if found else (1, -near) for pk, found, near in entries}
+    return {"rank": 1 + sum(score < scores[player.pk] for score in scores.values()), "players": len(scores)}
+
+
 class Radar(APIView):
     def post(self, request, mission_id):
         target = active_target(request, mission_id)
@@ -121,7 +150,11 @@ class Radar(APIView):
         form.is_valid(raise_exception=True)
         if target.treasure_pose is None or form.validated_data["target_id"] != target.pk:
             raise Conflict("보물 위치가 없거나 기준 타겟가 변경됐어요.")
-        return Response(radar_hint(target.treasure_pose, form.validated_data))
+        today = timezone.localdate()
+        if target.mission.room.hunt_day != today or not target.mission.runs_on(today):
+            raise Conflict("방장이 오늘 보물찾기를 시작하면 참여할 수 있어요.")
+        hint = radar_hint(target.treasure_pose, form.validated_data)
+        return Response({**hint, **hunt_standing(target, request.user, today, hint["proximity"])})
 
 
 def silhouette_png(artifact):

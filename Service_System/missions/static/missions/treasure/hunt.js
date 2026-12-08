@@ -206,10 +206,10 @@
         panel("radar","보물찾기",`
             <aside><button class="shape" aria-label="찾을 타겟 확대"><img alt="찾을 타겟"><small>찾을 타겟</small></button>
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
-            <div class="radar-field"><div class="dial"><strong id="score">—</strong></div></div>
+            <div class="radar-field"><div class="dial"><strong id="score">—</strong><span id="hunt-rank" aria-label="내 순위"></span></div></div>
             <div class="radar-actions"><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
             <div class="hunt-lock"><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
-            <button id="activate">게임 시작</button><button class="quiet" id="hunt-capture" disabled>보물 촬영하기</button></div>
+            <button id="activate">탐색 시작</button><button class="quiet" id="hunt-capture" disabled>보물 촬영하기</button></div>
             <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
         document.documentElement.classList.add("radar-screen");
         const mast=document.createElement("div");
@@ -243,6 +243,7 @@
             const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":valid?"신호가 강해지는 방향을 찾으세요.":"위치와 방향 확인 중";
             if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
             score.textContent=valid?String(value):"—";meter.value=value;
+            q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
             if(sound && audio && value>0 && performance.now()-lastBeep>1200-value*9){
                 lastBeep=performance.now();
@@ -256,7 +257,7 @@
                 const fix=await io.fix();
                 if(run!==epoch)return;
                 const moved=lastPoint ? L.latLng(ll(lastPoint)).distanceTo(ll(fix)) : Infinity;
-                if(!hint || moved>=3 || Date.now()-lastQuery>=60000){
+                if(!hint || moved>=3 || Date.now()-lastQuery>=8000){
                     const next=await io.hint(fix);
                     if(run!==epoch)return;
                     hint=next;lastPoint=fix;lastQuery=Date.now();
@@ -267,9 +268,9 @@
             if(run===epoch){paint();refresh=setTimeout(()=>update(run),4000);}
         }
         function stop(){
-            active=false;epoch++;clearInterval(timer);clearTimeout(refresh);io.stop();angle=null;hint=null;
+            active=false;epoch++;clearInterval(timer);clearTimeout(refresh);io.stop();angle=null;hint=null;lastPoint=null;
             sound=false;q(".sound").setAttribute("aria-pressed","false");if(audio){audio.close().catch(()=>{});audio=null;}
-            paint();activate.textContent="게임 시작";
+            paint();activate.textContent="탐색 시작";
         }
         activate.onclick=async()=>{
             if(active){stop();return;}

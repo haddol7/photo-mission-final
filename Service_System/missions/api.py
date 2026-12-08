@@ -86,6 +86,7 @@ def mission_data(mission, user):
     return {
         "id": mission.pk, "name": mission.title, "condition": mission.condition,
         "target_id": mission.target_id, "treasure_available": bool(mission.treasure_available),
+        "hunt_open": mission.room.hunt_day == today and upcoming == today and bool(mission.treasure_available),
         "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
         "verification_open": upcoming == today,
         "schedule_label": mission.schedule_label,

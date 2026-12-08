@@ -130,6 +130,8 @@ def room_page(request, room_id):
         cards.append(card)
     return render(request, "missions/room.html", {
         "room": room, "host": host, "missions": cards,
+        "hunt_open": room.hunt_day == timezone.localdate(),
+        "hunt_eligible": any(c["treasure_available"] and c["verification_open"] for c in cards),
         "ranking": room_ranking(room) if room.kind != Room.Kind.PERSONAL else [],
         "published_count": sum(m["target_id"] is not None for m in cards),
         "completed_count": sum(m["completed"] for m in cards),
@@ -172,6 +174,8 @@ def treasure_page(request, room_id, mission_id, mode):
     if mode == "edit" and room.owner_id != request.user.pk or mode == "radar" and not mission.treasure_available or mode not in ("edit", "radar"):
         raise Http404
     back_to_settings = mode == "edit" and request.GET.get("from") == "mission"
+    if mode == "radar" and (room.hunt_day != timezone.localdate() or not mission.runs_on(timezone.localdate())):
+        return redirect("mission-room", room_id)
     return render(request, "missions/treasure.html", {
         "room": room, "mission": mission, "mode": mode, "back_to_settings": back_to_settings,
     })

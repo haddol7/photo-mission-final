@@ -12,6 +12,7 @@ def invite_code():
 
 
 class Room(models.Model):
+    hunt_day = models.DateField(null=True, blank=True)
     class Kind(models.TextChoices):
         PERSONAL = "personal", "개인"
         GAME = "game", "게임"
@@ -115,6 +116,17 @@ class TargetVersion(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["mission", "number"], name="unique_target_version")]
+
+
+class HuntPlayer(models.Model):
+    target = models.ForeignKey(TargetVersion, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    day = models.DateField()
+    joined_at = models.DateTimeField(auto_now_add=True)
+    proximity = models.FloatField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["target", "day", "user"], name="unique_daily_hunter")]
 
 
 class CaptureSession(models.Model):

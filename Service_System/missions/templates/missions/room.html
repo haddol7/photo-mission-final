@@ -5,6 +5,12 @@
 <h1 class="bar-title room-bar-title"><span class="room-bar-name">{{ room.name }}</span>{% include 'missions/room_role.html' with room_host=host only %}{% if room.closed %}<small>종료</small>{% endif %}</h1>
 {% endblock %}
 {% block content %}
+{% if hunt_eligible and not room.closed and not hunt_open %}
+<div id="hunt-lobby" data-room="{{ room.pk }}">
+{% if host %}<button type="button" class="button" id="start-room-hunt">보물찾기 시작</button>{% endif %}
+<output role="status">{% if not host %}방장의 게임 시작을 기다리는 중{% endif %}</output>
+</div>
+{% endif %}
 {% if ranking %}
 <section class="leaderboard" aria-labelledby="room-ranking-title">
     <h2 id="room-ranking-title" class="leaderboard-heading">방 랭킹</h2>
@@ -59,7 +65,7 @@
             {% if m.status != 'closed' %}
             <div class="mission-actions">
                 {% if m.status == 'active' and m.treasure_available and m.verification_open %}
-                <a class="button{% if host and m.browser_capture and m.verification_open %} secondary{% endif %}" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 게임</a>
+                <a class="button{% if host and m.browser_capture %} secondary{% endif %}" data-hunt-entry {% if not hunt_open %}style="display:none"{% endif %} href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 게임</a>
                 {% endif %}
                 {% if not m.browser_capture and m.status == 'draft' or not m.browser_capture and m.verification_open %}
                 <p class="hint">이 미션은 Android 앱에서 촬영하세요.</p>
@@ -105,5 +111,5 @@
     <div class="actions"><button type="button" id="map-locate" class="secondary">내 위치 확인</button><button type="button" id="map-confirm">이 위치로 만들기</button><button type="button" class="secondary" id="map-close">닫기</button></div>
 </dialog>
 <script defer src="{% static 'missions/mission-map.js' %}"></script>
-<script defer src="{% static 'missions/portal.js' %}?v=room-rank"></script>
+<script defer src="{% static 'missions/portal.js' %}?v=hunt-lobby"></script>
 {% endblock %}

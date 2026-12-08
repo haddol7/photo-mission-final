@@ -295,12 +295,17 @@ class MissionFlowTests(APITestCase):
         radar = base + "radar/"
         self.assertEqual(self.member_client.post(radar, [], format="json").status_code, 400)
         self.assertEqual(self.outsider_client.post(radar, sample, format="json").status_code, 404)
+        lobby = PREFIX + f'rooms/{self.room["id"]}/hunt/'
+        self.assertEqual(self.member_client.post(radar, sample, format="json").status_code, 409)
+        self.assertEqual(self.member_client.post(lobby).status_code, 403)
+        self.assertEqual(self.outsider_client.get(lobby).status_code, 404)
+        self.assertEqual(self.client.post(lobby).json(), {"open": True})
         at_camera = self.member_client.post(radar, sample, format="json").json()
         self.assertEqual(at_camera["bearing"], 359)
         self.assertGreater(at_camera["proximity"], .9)
         self.assertLess(at_camera["proximity"], 1)
         at_object = self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json()
-        self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0})
+        self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0, "rank": 1, "players": 1})
         # Standing north of the pin, GPS points back south. During capture
         # the radar should still ask for the enrolled northward camera angle.
         nearby = {**sample, "latitude": 37.5003, "longitude": 127.0001}
@@ -309,7 +314,7 @@ class MissionFlowTests(APITestCase):
         far_hint = post(radar, distant).json()
         self.assertEqual(far_hint["bearing"], 359)
         self.assertLess(far_hint["proximity"], at_camera["proximity"])
-        self.assertEqual(post(radar, {**sample, "latitude": 37}).json(), {"proximity": 0, "bearing": 359})
+        self.assertEqual(post(radar, {**sample, "latitude": 37}).json(), {"proximity": 0, "bearing": 359, "rank": 2, "players": 2})
         cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
         self.assertNotIn("pose", self.member_client.get(cards).json()[0])
@@ -336,7 +341,11 @@ class MissionFlowTests(APITestCase):
         self.assertContains(browser.get(room_url), named_pose["place_name"])
         browser.force_login(self.participant)
         self.assertNotContains(browser.get(room_url), named_pose["place_name"])
-        self.assertEqual(self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json(), at_object)
+        self.assertEqual(self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json(), {**at_object, "players": 2})
+        session = self.session(self.client, mission, "verify")
+        self.answer(session)
+        self.result(session, "approved")
+        self.assertEqual(self.member_client.post(radar, sample, format="json").json()["rank"], 2)
         self.register_target(mission)
         self.assertFalse(self.member_client.get(cards).json()[0]["treasure_available"])
         self.assertEqual(post(edit, record).status_code, 409)

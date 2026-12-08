@@ -4,6 +4,7 @@ from . import api, treasure, web
 
 
 urlpatterns = [
+    path("rooms/<int:room_id>/hunt/", treasure.RoomHunt.as_view()),
     path("missions/<int:mission_id>/treasure/", treasure.Editor.as_view()),
     path("missions/<int:mission_id>/radar/", treasure.Radar.as_view()),
     path("missions/<int:mission_id>/silhouette/", treasure.Silhouette.as_view(), name="treasure-silhouette"),
