@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 MAX_SESSION_SECONDS = 125
 OFFER_TIMEOUT_SECONDS = 25
 MAX_FRAME_AGE = 2.0
+VERIFICATION_RESULT_TTL = 3.0  # From frame arrival through evidence preparation and submission.
 CONTROL_CHANNEL = "mission"
 
 
@@ -313,7 +314,7 @@ class CaptureConnection:
 
     def verification_guide(self, result, video, now):
         frame_id, arrived, frame = video
-        expires = arrived + MAX_FRAME_AGE
+        expires = arrived + VERIFICATION_RESULT_TTL
         if result.ready and now < expires:
             started = monotonic()
             outcome = self.prepare_verification(frame)
@@ -473,12 +474,14 @@ class CaptureConnection:
                     self.progress.last_analysis = {
                         **asdict(result), "source_frame_id": previous_frame, "frame_age_ms": round(age * 1000),
                     }
-                    if age > MAX_FRAME_AGE:
-                        self.progress.stale_analysis_guides += 1
                     if self.purpose == "verify":
+                        if age >= VERIFICATION_RESULT_TTL:
+                            self.progress.stale_analysis_guides += 1
                         self.verification_guide(result, video, display_at)
                     elif age <= MAX_FRAME_AGE:
                         self.guide(result, previous_frame, display_at)
+                    else:
+                        self.progress.stale_analysis_guides += 1
                 next_sample = now + 0.22
             elif self.latest_frame is None and now - start > 3:
                 self.guide(Guide("hold", "카메라 영상 연결을 기다리는 중입니다."), 0, now)

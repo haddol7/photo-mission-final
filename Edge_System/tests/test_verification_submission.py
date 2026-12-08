@@ -12,7 +12,7 @@ from aiortc import RTCConfiguration
 from av import VideoFrame
 
 from capture import Guide, Outcome
-from transport import CaptureConnection, MAX_FRAME_AGE
+from transport import CaptureConnection, VERIFICATION_RESULT_TTL
 
 
 class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
@@ -81,9 +81,22 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_snapshot_that_expires_during_preparation_requests_a_new_frame(self):
         with patch('transport.monotonic', side_effect=[100., 100.8]):
-            packet, _ = self.issue(age=1.5)
+            packet, _ = self.issue(age=2.5)
         self.assertFalse(packet['ready'])
         self.assertEqual(packet['source_frame_id'], 0)
+        self.assertFalse(self.conn.ready_decisions)
+
+    async def test_coffee_result_can_be_submitted_after_2160_ms(self):
+        with patch('transport.monotonic', side_effect=[100., 100.01]):
+            packet, video = self.issue(age=2.16)
+        self.assertTrue(packet["ready"])
+        self.assertAlmostEqual(packet["ttl_ms"], 830, delta=1)
+        self.submit(packet["seq"], video[0])
+        self.assertEqual((await self.conn.capture_result()).status, "approved")
+
+    async def test_three_second_old_result_is_expired(self):
+        packet, _ = self.issue(age=3.)
+        self.assertFalse(packet["ready"])
         self.assertFalse(self.conn.ready_decisions)
 
     async def test_failed_send_discards_the_prepared_token(self):
@@ -95,7 +108,7 @@ class VerificationSubmissionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_clicked_ready_frame_is_saved_even_when_newer_video_arrives(self):
         packet, video = self.issue()
-        self.assertLess(packet["ttl_ms"], MAX_FRAME_AGE * 1000)
+        self.assertLess(packet["ttl_ms"], VERIFICATION_RESULT_TTL * 1000)
         self.submit(packet["seq"], video[0])
         self.conn.latest_frame = (68, video[1]+.08, None)
         result = await self.conn.capture_result()
