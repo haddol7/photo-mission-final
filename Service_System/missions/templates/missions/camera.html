@@ -57,6 +57,6 @@
 {% if not registering and mission.photo_id %}<dialog id="reference-dialog" aria-label="방장이 등록한 기준 사진"><img src="{% url 'image-file' mission.photo_id %}" alt="{{ mission.title }} 기준 사진"><form method="dialog"><button>닫기</button></form></dialog>{% endif %}
 <script defer src="{% static 'missions/portal.js' %}"></script>
 <script defer src="{% static 'missions/camera-aim.js' %}?v=live-capture"></script>
-<script defer src="{% static 'missions/camera.js' %}?v=live-outline-2"></script>
+<script defer src="{% static 'missions/camera.js' %}?v=verify-guidance-3"></script>
 {% endif %}
 {% endblock %}

@@ -84,6 +84,17 @@ test("verification marks the current observed object and submits a valid decisio
     assert.deepEqual(camera.sent,[{type:"finish",guide_seq:4,source_frame_id:77}]);
 });
 
+test("verification removes the old movement arrow on the first hold message", () => {
+    const camera = cameraFixture("verify");
+    camera.guide(1,{direction:"right",reason:"오른쪽으로 움직여 주세요."});
+    assert.equal(camera.element("#guide").hidden,false);
+    camera.at(800);
+    camera.guide(2,{direction:"hold",reason:"등록 사진과 같은 면을 비춰 주세요."});
+    assert.equal(camera.element("#guide").hidden,true);
+    assert.equal(camera.element("#status").textContent,"등록 사진과 같은 면을 비춰 주세요.");
+    assert.deepEqual(camera.sent,[]);
+});
+
 test("verification outline follows observations independently of late and expired decisions", () => {
     const camera = cameraFixture("verify");
     const outline = camera.element("#observed-object");

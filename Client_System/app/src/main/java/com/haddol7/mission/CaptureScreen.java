@@ -381,7 +381,8 @@ final class CaptureScreen implements AutoCloseable {
                 candidateGuide = key;
                 candidateGuideSince = now;
             }
-            if (shownGuide.isEmpty() || actionable || (now - shownGuideSince >= MIN_GUIDE_DISPLAY_MS
+            boolean stopMoving = !registering && "hold".equals(direction) && !shownGuide.startsWith("hold:");
+            if (shownGuide.isEmpty() || actionable || stopMoving || (now - shownGuideSince >= MIN_GUIDE_DISPLAY_MS
                     && now - candidateGuideSince >= GUIDE_SWITCH_MS)) {
                 shownGuide = key;
                 shownGuideSince = now;

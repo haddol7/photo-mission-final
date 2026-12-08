@@ -114,7 +114,8 @@ function renderGuidance(run, msg) {
         run.candidateGuide = null;
     } else {
         if (run.candidateGuide?.key !== key) run.candidateGuide = {key, since:now};
-        if (!run.shownGuide || msg.ready || (now - run.shownGuide.since >= MIN_GUIDE_DISPLAY_MS &&
+        const stopMoving = !registering && msg.direction === "hold" && !guide.hidden;
+        if (!run.shownGuide || msg.ready || stopMoving || (now - run.shownGuide.since >= MIN_GUIDE_DISPLAY_MS &&
                 now - run.candidateGuide.since >= GUIDE_SWITCH_MS)) {
             run.shownGuide = {key, since:now};
             statusLine.textContent = instruction;
