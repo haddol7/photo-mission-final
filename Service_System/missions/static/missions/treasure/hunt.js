@@ -13,7 +13,8 @@
     const tell=text=>{message.textContent=text;};
     function back(){
         if(busy)return;
-        if(screen==="done") editor();
+        if(screen==="settings-map") schedulePage();
+        else if(screen==="done") editor();
         else if(screen==="edit" && !io.config.fromSettings) registered();
         else {cleanup();io.leave();}
     }
@@ -86,7 +87,7 @@
             }
             if(editable){
                 q("#heading-value").textContent=pose.heading===null?"방향 선택":north(pose.heading);
-                if(!embedded)q("#save").disabled=busy || !pose.object || !pose.camera || pose.heading===null;
+                if(!embedded && screen!=="settings-map")q("#save").disabled=busy || !pose.object || !pose.camera || pose.heading===null;
             }
         }
         if(editable){
@@ -199,7 +200,7 @@
             revision=data.revision;
             if(data.pose) pose=data.pose;
             else if(data.capture_position)pose.camera=data.capture_position;
-            editor();
+            if(io.config.mode==="settings")schedulePage();else editor();
         }catch(e){tell(e.message);}
     }
     function radar(){
@@ -335,5 +336,60 @@
         cleanup=()=>{stop();document.removeEventListener("visibilitychange",hidden);};
         window.huntPause=()=>{if(active)stop();};
     }
-    if(embedded)missionEditor();else if(io.config.mode==="edit")initEditor();else radar();
+    const schedule={kind:io.config.scheduleKind||"any",date:io.config.scheduleStart||"",description:io.config.condition||""};
+    let radius=io.config.radius||50, poseEdited=false;
+    function schedulePage(){
+        panel("schedule","일자 설정",`<div class="schedule-native"><label>인증 일정<select id="recurrence">
+            <option value="any">날짜 제한 없음</option><option value="once">특정 날짜</option>
+            <option value="daily">매일</option><option value="weekly">매주</option><option value="monthly">매달</option>
+            </select></label><label>기준일<input id="day" type="date"></label></div>
+            <section class="schedule-calendar" aria-label="인증 일정 달력" hidden>
+            <div class="calendar-modes" role="group" aria-label="반복 방식"></div>
+            <div class="calendar-month"><button data-month="-1" aria-label="이전 달">‹</button><h3 id="calendar-month"></h3>
+            <button data-month="1" aria-label="다음 달">›</button></div>
+            <div class="calendar-week" aria-hidden="true">${[..."일월화수목금토"].map(d=>"<span>"+d+"</span>").join("")}</div>
+            <div class="calendar-days"></div><p class="calendar-choice" role="status"></p></section>
+            <label>설명<textarea id="description" maxlength="500"></textarea></label><button id="next">다음 · 위치 설정</button>`);
+        const kind=q("#recurrence"),day=q("#day"),description=q("#description");
+        kind.value=schedule.kind; day.value=schedule.date;description.value=schedule.description;
+        q(".schedule-calendar").dataset.today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
+        initMissionCalendar(stage);
+        q("#next").onclick=()=>{
+            if(kind.value!=="any" && !day.value){tell("달력에서 기준일을 선택하세요.");return;}
+            Object.assign(schedule,{kind:kind.value,date:day.value,description:description.value});
+            settingsMap();
+        };
+    }
+    function settingsMap(){
+        panel("settings-map","위치 설정",poseControls+`<label>인증 반경 (m)<input id="radius" type="number" min="10" max="500"></label>
+            <button id="save">미션 저장</button><button class="quiet" id="skip">위치 건너뛰기</button>
+            <dialog><p>위치 설정을 건너뛸까요?</p><button id="confirm">건너뛰기</button><button id="cancel">취소</button></dialog>`);
+        const field=q("#radius");field.value=radius;
+        const drawing=mountMap(true,()=>{poseEdited=true;},()=>{
+            const center=pose.object||io.config.center;
+            return center && radius>=10 && radius<=500?{center,radius}:null;
+        });
+        bindPoseControls(drawing,()=>{poseEdited=true;});
+        field.oninput=()=>{radius=Number(field.value);drawing.redraw();};drawing.fitRange();
+        async function save(skip){
+            if(busy)return;
+            if(!skip && (!field.reportValidity() || !radius)){tell("반경은 10~500 m로 입력하세요.");return;}
+            if(!skip && (poseEdited || !io.config.center) && (!pose.object || !pose.camera || pose.heading===null)){
+                tell("타겟 핀, 촬영 위치, 촬영 방향을 지정하세요.");return;
+            }
+            busy=true;stage.inert=true;
+            try{
+                const data={condition:schedule.description,schedule_kind:schedule.kind,
+                    schedule_start:schedule.kind==="any"?"":schedule.date,target_id:io.target,pose_revision:revision,
+                    location_action:skip?"skip":"save"};
+                if(!skip){data.radius_m=radius;if(poseEdited || pose.object)data.pose_payload={pose};}
+                await io.saveSettings(data);io.leave();
+            }catch(e){tell(e.message);}finally{busy=false;stage.inert=false;}
+        }
+        q("#save").onclick=()=>save(false);
+        q("#skip").onclick=()=>q("dialog").showModal();
+        q("#cancel").onclick=()=>q("dialog").close();
+        q("#confirm").onclick=()=>{q("dialog").close();save(true);};
+    }
+    if(embedded)missionEditor();else if(["edit","settings"].includes(io.config.mode))initEditor();else radar();
 })();

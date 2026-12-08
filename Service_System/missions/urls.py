@@ -4,6 +4,10 @@ from . import api, treasure, web
 
 
 urlpatterns = [
+    path("dashboard/", web.Dashboard.as_view()),
+    path("rooms/<int:room_id>/ranking/", web.Ranking.as_view()),
+    path("rooms/<int:room_id>/missions/<int:mission_id>/settings/", web.AppMissionSettings.as_view()),
+    path("rooms/<int:room_id>/missions/<int:mission_id>/<slug:purpose>/relay/", web.AppCaptureRelay.as_view()),
     path("rooms/<int:room_id>/hunt/", treasure.RoomHunt.as_view()),
     path("missions/<int:mission_id>/treasure/", treasure.Editor.as_view()),
     path("missions/<int:mission_id>/radar/", treasure.Radar.as_view()),

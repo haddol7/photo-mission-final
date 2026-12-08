@@ -2,6 +2,7 @@ from base64 import b64encode
 from io import BytesIO
 
 from PIL import Image, ImageOps
+from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Exists, OuterRef, Q, Subquery
@@ -89,7 +90,9 @@ def mission_data(mission, user):
         "hunt_open": mission.room.hunt_day == today and upcoming == today and bool(mission.treasure_available),
         "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
         "verification_open": upcoming == today,
+        "has_capture_relay": bool(getattr(settings, "LAB_TURN_URL", "")),
         "schedule_label": mission.schedule_label,
+        "schedule_kind": mission.schedule_kind, "schedule_start": mission.schedule_start,
         "days_until": days_until,
         "radius_m": mission.radius_m,
         "completed": mission.is_completed if mission.schedule_kind == Mission.Schedule.ANY else mission.completed_today,
@@ -251,8 +254,15 @@ class JoinRoom(APIView):
 class RoomMissions(APIView):
     def get(self, request, room_id):
         room = get_object_or_404(member_rooms(request.user), pk=room_id)
-        missions = mission_cards(room, request.user)
-        return Response([mission_data(mission, request.user) for mission in missions])
+        missions = mission_cards(room, request.user, include_pose=room.owner_id == request.user.pk)
+        cards = []
+        for mission in missions:
+            card = mission_data(mission, request.user)
+            pose = getattr(mission, "registered_pose", None)
+            if pose:
+                card.update(place_name=pose.get("place_name", ""), camera_heading=pose["heading"])
+            cards.append(card)
+        return Response(cards)
 
     def post(self, request, room_id):
         room = get_object_or_404(member_rooms(request.user), pk=room_id)

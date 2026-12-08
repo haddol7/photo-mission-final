@@ -17,7 +17,8 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.views import APIView
 from rest_framework.response import Response
 
 from .api import Register, mission_card_fields, mission_cards, mission_data, room_progress
@@ -41,6 +42,10 @@ class BrowserRegister(Register):
 @never_cache
 @login_required
 def image_blog(request):
+    return render(request, "missions/records.html", dashboard(request.user))
+
+
+def dashboard(user):
     targets = TargetVersion.objects.filter(
         mission__room_id=OuterRef("pk"), mission__removed_at__isnull=True,
     ).order_by().values("mission__room_id")
@@ -49,26 +54,42 @@ def image_blog(request):
     completed_users = approved_today.order_by().values("session__mission__room_id").annotate(
         total=Count("session__user_id", distinct=True),
     )
-    rooms = member_rooms(request.user).annotate(
+    rooms = member_rooms(user).annotate(
         registered_count=Coalesce(Subquery(targets.annotate(total=Count("mission_id", distinct=True)).values("total")), 0),
         member_count=Coalesce(Subquery(members.annotate(total=Count("pk")).values("total")), 0),
         completed_today_count=Coalesce(Subquery(completed_users.values("total")), 0),
-        viewer_completed_today=Exists(approved_today.filter(session__user=request.user)),
+        viewer_completed_today=Exists(approved_today.filter(session__user=user)),
     ).order_by("-created_at", "-pk")
-    joined_rooms = member_rooms(request.user).filter(closed=False).values("pk")
+    joined_rooms = member_rooms(user).filter(closed=False).values("pk")
     listing = Mission.objects.filter(
         room_id__in=joined_rooms, closed=False, removed_at__isnull=True,
     ).select_related("room").order_by("-created_at", "-pk")
     missions = []
-    for mission in mission_card_fields(listing, request.user).filter(is_registered=True):
-        card = mission_data(mission, request.user)
+    for mission in mission_card_fields(listing, user).filter(is_registered=True):
+        card = mission_data(mission, user)
         card.update(room_name=mission.room.name, room_id=mission.room_id)
         missions.append(card)
     missions.sort(key=lambda card: (
         card["completed"], not card["verification_open"],
         card["days_until"] if card["days_until"] is not None else float("inf"),
     ))
-    return render(request, "missions/records.html", {"rooms": rooms, "missions": missions})
+    return {"rooms": rooms, "missions": missions}
+
+
+class Dashboard(APIView):
+    def get(self, request):
+        from .api import room_data
+        data = dashboard(request.user)
+        rooms = [{**room_data(room, request.user), "registered_count": room.registered_count,
+                  "member_count": room.member_count, "completed_today_count": room.completed_today_count,
+                  "viewer_completed_today": room.viewer_completed_today} for room in data["rooms"]]
+        return Response({"rooms": rooms, "missions": data["missions"]})
+
+
+class Ranking(APIView):
+    def get(self, request, room_id):
+        room = get_object_or_404(member_rooms(request.user), pk=room_id)
+        return Response(room_ranking(room))
 
 
 @never_cache
@@ -297,6 +318,23 @@ def mission_settings(request, room_id, mission_id):
     })
 
 
+class AppMissionSettings(APIView):
+    def post(self, request, room_id, mission_id):
+        room = get_object_or_404(member_rooms(request.user), pk=room_id, closed=False)
+        if room.owner_id != request.user.pk:
+            raise PermissionDenied
+        schedule = MissionScheduleForm(request.data)
+        location = MissionLocationForm(request.data)
+        # The native client submits both steps together without a browser session draft.
+        del location.fields["draft_token"]
+        location.fields["location_action"].required = True
+        if not schedule.is_valid():
+            raise ValidationError(dict(schedule.errors))
+        if not location.is_valid() or not save_mission_settings(room, mission_id, location, schedule.cleaned_data):
+            raise ValidationError(dict(location.errors))
+        return Response(status=204)
+
+
 @transaction.atomic
 def save_mission_settings(room, mission_id, form, draft):
     mission = get_object_or_404(Mission.objects.select_for_update(), pk=mission_id, room=room,
@@ -347,16 +385,29 @@ def save_mission_settings(room, mission_id, form, draft):
     return True
 
 
+def capture_target(user, room_id, mission_id, purpose):
+    room = get_object_or_404(member_rooms(user), pk=room_id, closed=False)
+    cards = mission_cards(room, user).filter(closed=False)
+    if purpose == CaptureSession.Purpose.VERIFY:
+        cards = cards.filter(is_registered=True)
+    elif purpose != CaptureSession.Purpose.REGISTER or room.owner_id != user.pk:
+        raise Http404
+    return room, get_object_or_404(cards, pk=mission_id)
+
+
+class AppCaptureRelay(APIView):
+    def get(self, request, room_id, mission_id, purpose):
+        _, mission = capture_target(request.user, room_id, mission_id, purpose)
+        url = getattr(settings, "LAB_TURN_URL", "")
+        if not url or (purpose == "verify" and not mission.runs_on(timezone.localdate())):
+            raise Http404
+        return Response(relay_server(url, settings.LAB_TURN_SECRET, request.user.pk))
+
+
 @never_cache
 @login_required
 def camera_page(request, room_id, mission_id, purpose):
-    room = get_object_or_404(member_rooms(request.user), pk=room_id, closed=False)
-    cards = mission_cards(room, request.user).filter(closed=False)
-    if purpose == CaptureSession.Purpose.VERIFY:
-        cards = cards.filter(is_registered=True)
-    elif purpose != CaptureSession.Purpose.REGISTER or room.owner_id != request.user.pk:
-        raise Http404
-    mission = get_object_or_404(cards, pk=mission_id)
+    room, mission = capture_target(request.user, room_id, mission_id, purpose)
     if purpose == CaptureSession.Purpose.VERIFY and not mission.runs_on(timezone.localdate()):
         return render(request, "missions/mission_unavailable.html", {"room": room, "mission": mission}, status=409)
     relay_url = getattr(settings, "LAB_TURN_URL", "")

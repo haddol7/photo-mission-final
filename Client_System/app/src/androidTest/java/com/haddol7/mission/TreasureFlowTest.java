@@ -33,10 +33,13 @@ public class TreasureFlowTest {
         fail("Timed out: "+code+" status="+js("document.querySelector('#hunt-message')?.textContent"));
     }
     private void open(MissionApi api,JSONObject mission,int target,boolean editor){
+        open(api,mission,target,editor,0);
+    }
+    private void open(MissionApi api,JSONObject mission,int target,boolean editor,int settingsRoom){
         runner.runOnMainSync(()->{
             if(screen!=null)screen.close();
             android.widget.LinearLayout page=activity.page();
-            screen=new HuntScreen(activity,api,network,mission,target,editor,left::set);
+            screen=new HuntScreen(activity,api,network,mission,target,editor,settingsRoom,left::set);
             page.addView(screen.view,new android.widget.LinearLayout.LayoutParams(-1,-1));
         });
     }
@@ -66,9 +69,22 @@ public class TreasureFlowTest {
             JSONObject pose=host.get(route).getJSONObject("pose");
             assertEquals(78,pose.getInt("heading"));
             assertTrue(member.list("rooms/"+fixture.getInt("room")+"/missions/").getJSONObject(0).getBoolean("treasure_available"));
+            int room=fixture.getInt("room");
+            open(host,mission,target,true,room);
+            until("!!document.querySelector('.calendar-day')");
+            js("document.querySelector('[data-kind=daily]').click();document.querySelector('.calendar-day').click();document.querySelector('#next').click()");
+            until("!!document.querySelector('#radius')");
+            js("document.querySelector('#radius').value=65;document.querySelector('#radius').dispatchEvent(new Event('input'));document.querySelector('#save').click()");
+            for(int i=0;i<80 && left.get()==null;i++)Thread.sleep(100);
+            assertEquals(Boolean.FALSE,left.getAndSet(null));
+            JSONObject card=member.list("rooms/"+room+"/missions/").getJSONObject(0);
+            assertEquals("daily",card.getString("schedule_kind"));
+            assertEquals(65,card.getInt("radius_m"));
+            assertTrue(card.getBoolean("gps_enabled"));
+            host.post("rooms/"+room+"/hunt/",new JSONObject());
             open(member,mission,target,false);
             until("!!document.querySelector('#activate') && document.querySelector('.shape img').naturalWidth>0");
-            until("(()=>{const r=document.querySelector('#hunt').getBoundingClientRect();return r.top===0 && r.left===0 && Math.abs(r.height-innerHeight)<=1 && Math.abs(r.width-innerWidth)<=1 && document.querySelector('#camera').getBoundingClientRect().bottom<=innerHeight+1})()");
+            until("(()=>{const r=document.querySelector('#hunt').getBoundingClientRect();return r.top===0 && r.left===0 && Math.abs(r.height-innerHeight)<=1 && Math.abs(r.width-innerWidth)<=1 && document.querySelector('#hunt-capture').getBoundingClientRect().bottom<=innerHeight+1})()");
             if(android.os.Build.VERSION.SDK_INT>=30){
                 runner.runOnMainSync(()->{
                     android.view.WindowInsets insets=screen.view.getRootWindowInsets();
@@ -78,11 +94,23 @@ public class TreasureFlowTest {
             }
             // Simulate only the phone readings; all hints and saves use authenticated HTTP.
             js("huntIO.fix=async()=>("+pose.getJSONObject("object")+");huntIO.headings=async(cb)=>{window.testHeading=cb;cb(78)};document.querySelector('#activate').click()");
-            until("document.querySelector('#score')?.textContent==='100'");
-            js("window.testHeading(258)");until("document.querySelector('#score').textContent==='0'");
-            js("document.querySelector('#camera').click()");
+            until("document.querySelector('#score')?.textContent==='100점'");
+            js("window.testHeading(258)");until("document.querySelector('#score').textContent==='0점'");
+            js("window.testHeading(78)");until("!document.querySelector('#hunt-capture').disabled");
+            js("document.querySelector('#hunt-capture').click()");
             for(int i=0;i<40 && left.get()==null;i++)Thread.sleep(50);
             assertEquals(Boolean.TRUE,left.get());
+            left.set(null);
+            open(host,card,target,true,room);
+            until("!!document.querySelector('.calendar-day')");
+            js("document.querySelector('#next').click();window.huntBack()");
+            until("document.querySelector('[data-kind=daily]')?.getAttribute('aria-pressed')==='true'");
+            js("document.querySelector('#next').click();document.querySelector('#skip').click();document.querySelector('#cancel').click()");
+            assertTrue(host.get(route).has("pose") && !host.get(route).isNull("pose"));
+            js("document.querySelector('#skip').click();document.querySelector('#confirm').click()");
+            for(int i=0;i<80 && left.get()==null;i++)Thread.sleep(100);
+            assertEquals(Boolean.FALSE,left.get());
+            assertTrue(host.get(route).isNull("pose"));
         }finally{
             runner.runOnMainSync(()->{if(screen!=null)screen.close();activity.finish();});
             network.shutdownNow();

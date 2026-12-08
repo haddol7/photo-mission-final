@@ -30,7 +30,7 @@ import java.util.function.Consumer;
 final class HuntScreen implements SensorEventListener {
     private static final String ORIGIN = "https://mission-ui.invalid/";
     private static final Set<String> FILES = new java.util.HashSet<>(java.util.Arrays.asList(
-            "index.html", "hunt.css", "transport.js", "hunt.js", "leaflet/leaflet.js", "leaflet/leaflet.css"));
+            "index.html", "hunt.css", "transport.js", "mission-calendar.js", "hunt.js", "leaflet/leaflet.js", "leaflet/leaflet.css"));
     final WebView view;
     private final MainActivity activity;
     private final MissionApi api;
@@ -49,10 +49,21 @@ final class HuntScreen implements SensorEventListener {
     @SuppressLint("SetJavaScriptEnabled")
     HuntScreen(MainActivity activity, MissionApi api, ExecutorService network, JSONObject mission,
                int target, boolean editor, Consumer<Boolean> leave) {
+        this(activity, api, network, mission, target, editor, 0, leave);
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    HuntScreen(MainActivity activity, MissionApi api, ExecutorService network, JSONObject mission,
+               int target, boolean editor, int settingsRoom, Consumer<Boolean> leave) {
         this.activity=activity; this.api=api; this.network=network; this.target=target; this.editor=editor; this.leave=leave;
         this.prefix="missions/"+mission.optInt("id")+"/";
         photo=mission.optString("reference_image_url", "");
-        config=MainActivity.object("mission",mission.optInt("id"),"target",target,"mode",editor?"edit":"radar","name",mission.optString("name")).toString();
+        String mode = settingsRoom > 0 ? "settings" : editor ? "edit" : "radar";
+        config=MainActivity.object("mission",mission.optInt("id"),"target",target,"mode",mode,"name",mission.optString("name"),
+                "scheduleKind",mission.optString("schedule_kind","any"),"scheduleStart",mission.opt("schedule_start"),
+                "condition",mission.optString("condition"),"radius",mission.optInt("radius_m",50),
+                "center",mission.opt("map_center")).toString();
+        settingsRoute=settingsRoom>0?"rooms/"+settingsRoom+"/"+prefix+"settings/":null;
         sensors=(SensorManager)activity.getSystemService(Context.SENSOR_SERVICE);
         view=new WebView(activity);
         view.getSettings().setJavaScriptEnabled(true);
@@ -110,6 +121,7 @@ final class HuntScreen implements SensorEventListener {
         String value=data==null?"null":data instanceof String?JSONObject.quote((String)data):data.toString();
         activity.runOnUiThread(()->script("window.huntReply?.("+id+","+value+","+JSONObject.quote(error==null?"":error)+")"));
     }
+    private final String settingsRoute;
     private class Bridge {
         @JavascriptInterface public String config(){return config;}
         @JavascriptInterface public void leave(boolean camera){activity.runOnUiThread(()->{if(!closed)leave.accept(camera&&!editor);});}
@@ -118,10 +130,11 @@ final class HuntScreen implements SensorEventListener {
             activity.runOnUiThread(()->{
                 if(closed)return;
                 if("fix".equals(operation)){
-                    activity.huntFix(fix->{
+                    double accuracyLimit=editor?30:Double.MAX_VALUE;
+                    activity.huntFix(accuracyLimit,fix->{
                         declination=new GeomagneticField((float)fix.getLatitude(),(float)fix.getLongitude(),(float)fix.getAltitude(),System.currentTimeMillis()).getDeclination();
                         JSONObject data=new JSONObject();
-                        try{CurrentLocation.putFix(data,fix,30);reply(id,data,null);}
+                        try{CurrentLocation.putFix(data,fix,accuracyLimit);reply(id,data,null);}
                         catch(Exception e){reply(id,null,MainActivity.errorMessage(e));}
                     },reason->reply(id,null,reason));
                 }else if("compass".equals(operation)){
@@ -135,6 +148,7 @@ final class HuntScreen implements SensorEventListener {
                         switch(operation){
                             case "read": if(editor){reply(id,api.get(prefix+"treasure/"),null);return;}break;
                             case "save": if(editor){reply(id,api.post(prefix+"treasure/",data),null);return;}break;
+                            case "settings": if(settingsRoute!=null){reply(id,api.post(settingsRoute,data),null);return;}break;
                             case "hint": if(!editor){reply(id,api.post(prefix+"radar/",data),null);return;}break;
                             case "photo": case "silhouette":
                                 String url="photo".equals(operation)?photo:("/api/v1/"+prefix+"silhouette/?target="+target);

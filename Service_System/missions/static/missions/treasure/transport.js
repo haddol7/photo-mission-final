@@ -28,6 +28,7 @@ const huntIO = (() => {
     }
     return {
         config, target,
+        saveSettings: data => nativeRequest("settings",data),
         watchFix: native ? null : (receive, fail) => {
             if(!navigator.geolocation)throw new Error("이 기기에서 위치를 확인할 수 없어요.");
             const gps=navigator.geolocation;
@@ -72,7 +73,7 @@ const huntIO = (() => {
         },
         async fix() {
             const p=native ? await nativeRequest("fix") : await currentPosition();
-            if (!(p.accuracy_m>0 && p.accuracy_m<=30) || p.location_age_ms>30000) throw new Error("위치 오차가 커요. 실외에서 다시 확인하세요.");
+            if (!(p.accuracy_m>0) || (config.mode!=="radar" && p.accuracy_m>30) || p.location_age_ms>30000) throw new Error("위치 오차가 커요. 실외에서 다시 확인하세요.");
             const point={latitude:p.latitude,longitude:p.longitude};
             if(config.mode==="radar")return {...point,accuracy_m:p.accuracy_m,measured_at:Date.now()-p.location_age_ms};
             return point;

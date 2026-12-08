@@ -269,6 +269,36 @@ class MissionFlowTests(APITestCase):
         with patch("django.utils.timezone.localdate", return_value=date(2026, 12, 10)):
             self.assertContains(browser.get(room_url), "D-Day")
 
+    def test_app_settings_share_schedule_location_and_room_permissions(self):
+        mission = self.mission()
+        self.register_target(mission)
+        room = self.room["id"]
+        path = PREFIX + f"rooms/{room}/missions/{mission}/settings/"
+        missions = PREFIX + f"rooms/{room}/missions/"
+        card = self.client.get(missions).json()[0]
+        pose = {"object": {"latitude": 37, "longitude": 127},
+                "camera": {"latitude": 37.0001, "longitude": 127}, "heading": 120}
+        change = {"target_id": card["target_id"], "pose_revision": 0, "location_action": "save",
+                  "radius_m": 65, "pose_payload": {"pose": pose}, "condition": "정문",
+                  "schedule_kind": "weekly", "schedule_start": "2026-12-08"}
+        self.assertEqual(self.member_client.post(path, change, format="json").status_code, 403)
+        self.assertEqual(self.client.post(path, change, format="json").status_code, 204)
+        self.assertEqual(self.client.post(path, change, format="json").status_code, 400)
+        skip = {**change, "location_action": "skip", "pose_revision": 1}
+        self.assertEqual(self.client.post(path, {**skip, "schedule_start": ""}, format="json").status_code, 400)
+        self.assertTrue(self.client.get(missions).json()[0]["gps_enabled"])
+        self.assertEqual(self.client.post(path, skip, format="json").status_code, 204)
+        dashboard = self.member_client.get(PREFIX + "dashboard/").json()
+        self.assertFalse(dashboard["missions"][0]["gps_enabled"])
+        self.assertEqual(dashboard["missions"][0]["schedule_kind"], "weekly")
+        self.assertEqual(dashboard["rooms"][0]["registered_count"], 1)
+        self.assertEqual(dashboard["rooms"][0]["member_count"], 2)
+        self.assertEqual(len(self.client.get(PREFIX + f"rooms/{room}/ranking/").json()), 2)
+        relay = PREFIX + f"rooms/{room}/missions/{mission}/register/relay/"
+        with override_settings(LAB_TURN_URL="turn:localhost:3480", LAB_TURN_SECRET="test"):
+            self.assertEqual(self.client.get(relay).json()["urls"], "turn:localhost:3480")
+            self.assertEqual(self.member_client.get(relay).status_code, 404)
+
     def test_treasure_edit_skip_stale_and_new_target(self):
         mission = self.mission()
         base = PREFIX + f"missions/{mission}/"

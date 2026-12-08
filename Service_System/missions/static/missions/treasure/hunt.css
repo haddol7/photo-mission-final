@@ -20,6 +20,12 @@
 #hunt .angle input{width:100%;accent-color:#236aa1}
 #hunt .place-name{display:block;margin-top:14px;font-weight:650}
 #hunt .place-name small{font-weight:400}
+#hunt .calendar-modes,#hunt .calendar-month{display:flex;justify-content:space-between;gap:4px;align-items:center;flex-wrap:wrap}
+#hunt .calendar-week,#hunt .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}
+#hunt .schedule-calendar button{padding:5px;color:#302c29;background:#f0ece6}
+#hunt .schedule-calendar .calendar-run{background:#fae4d6}
+#hunt .schedule-calendar button[aria-pressed=true]{background:#bc3915;color:white}
+#hunt #description,#hunt #radius{display:block;box-sizing:border-box;width:100%;font:inherit;padding:.65rem;margin:.4rem 0}
 #hunt .place-name input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #c4bab1;border-radius:6px;background:#fff;color:#23211e;font:inherit;font-weight:400}
 #hunt.mission-map-editor{max-width:none;padding:0;margin:0;background:transparent}
 #hunt.mission-map-editor .hunt-map{height:clamp(255px,37vh,390px)}
