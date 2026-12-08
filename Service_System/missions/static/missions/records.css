@@ -247,7 +247,6 @@ button.text-button:hover { background: none; color: var(--ink); }
 .record-links { gap: 0 14px; }
 .invitation { color: #f7faf7; background: var(--ink); padding: 20px; border-radius: 7px; scroll-margin-top: 12px; }
 .invitation h2 { font-size: 1.15rem; }
-.invitation p { color: #d1dad9; font-size: .92rem; margin-top: 6px; }
 .invitation code { display: block; color: #ffb098; user-select: all; overflow-wrap: anywhere; margin: 18px 0; font: 600 1.5rem/1.2 ui-monospace, Consolas, monospace; }
 .invitation .secondary { border-color: #96a5a5; background: transparent; color: white; min-height: 44px; }
 .invitation .secondary:hover { background: #31474c; border-color: #d6dedb; }

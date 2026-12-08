@@ -92,7 +92,7 @@
     <aside class="organize-room{% if not missions %} first-mission{% endif %}" aria-label="방 관리">
         <a class="button" href="{% url 'mission-target-new' room.pk %}">타겟 등록하기</a>
         {% if room.kind != 'personal' %}<section class="invitation" id="invite">
-            <h2>팀원 초대</h2><p>팀원에게 이 코드를 보내세요.</p>
+            <h2>팀원 초대</h2>
             <code>{{ room.invite_code }}</code><button type="button" class="secondary" id="copy-invite" data-code="{{ room.invite_code }}">초대 코드 복사</button><output id="copy-status" role="status"></output>
         </section>{% endif %}
     </aside>
