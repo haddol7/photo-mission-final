@@ -72,6 +72,7 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        appFont = Typeface.createFromAsset(getAssets(), "fonts/PretendardVariable.ttf");
         login = new LoginStore(this);
         try {
             JSONObject relay = new JSONObject(login.readSecret("relay"));
@@ -93,18 +94,30 @@ public final class MainActivity extends Activity {
         signIn();
     }
 
+    private Typeface appFont;
+
     private void signIn() {
         back = this::finish;
         LinearLayout root = page();
-        top(root, getString(R.string.app_name), "연결 설정", this::editIce);
-        LinearLayout body = body(root);
+        top(root, "눈도장", "연결 설정", this::editIce);
+        LinearLayout body = panel(body(root), Color.WHITE);
+        View stripe = new View(this);
+        stripe.setBackgroundColor(INK);
+        body.addView(stripe, new LinearLayout.LayoutParams(-1, dp(3)));
         heading(body, "로그인");
         EditText user = input(body, "ID", "", InputType.TYPE_CLASS_TEXT);
         EditText password = input(body, "비밀번호", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         LinearLayout.LayoutParams submit = new LinearLayout.LayoutParams(-1, -2);
         submit.topMargin = dp(12);
         body.addView(button("로그인", true, () -> authenticate("login", login.endpoint(), value(user), password.getText().toString())), submit);
-        body.addView(button("회원가입", false, () -> authenticate("register", login.endpoint(), value(user), password.getText().toString())));
+        LinearLayout signup = new LinearLayout(this);
+        signup.setOrientation(LinearLayout.VERTICAL);
+        body.addView(button("새 계정 만들기", false, () -> signup.setVisibility(signup.getVisibility() == View.GONE ? View.VISIBLE : View.GONE)));
+        EditText newId = input(signup, "ID", "", InputType.TYPE_CLASS_TEXT);
+        EditText newPassword = input(signup, "비밀번호", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        signup.addView(button("가입하고 시작하기", true, () -> authenticate("register", login.endpoint(), value(newId), newPassword.getText().toString())));
+        signup.setVisibility(View.GONE);
+        body.addView(signup);
     }
 
     private void authenticate(String action, String endpoint, String account, String password) {
@@ -134,8 +147,9 @@ public final class MainActivity extends Activity {
 
     private void account() {
         new AlertDialog.Builder(this).setTitle(username)
-                .setItems(new String[]{"영상 연결 설정", "로그아웃"}, (dialog, which) -> {
-                    if (which == 0) editIce();
+                .setItems(new String[]{"촬영 기록", "영상 연결 설정", "로그아웃"}, (dialog, which) -> {
+                    if (which == 0) images();
+                    else if (which == 1) editIce();
                     else logout();
                 }).show();
     }
@@ -191,10 +205,12 @@ public final class MainActivity extends Activity {
         top(root, "눈도장", "계정", this::account);
         LinearLayout body = body(root);
         boolean memberApp = "member".equals(BuildConfig.FLAVOR);
-        body.addView(button(memberApp ? "초대 코드로 참여" : "방 만들기", true,
-                memberApp ? this::joinRoom : this::createRoom));
-        actionRow(body, memberApp ? "방 만들기" : "초대 코드로 참여",
-                memberApp ? this::createRoom : this::joinRoom, "촬영 기록", this::images);
+        LinearLayout roomButtons = new LinearLayout(this);
+        body.addView(roomButtons);
+        LinearLayout.LayoutParams first = new LinearLayout.LayoutParams(0,-2,1);
+        first.rightMargin = dp(8);
+        roomButtons.addView(button("초대 코드로 참여", true, this::joinRoom), first);
+        roomButtons.addView(button("방 만들기", false, this::createRoom), new LinearLayout.LayoutParams(0,-2,1));
         TextView progress = small(body, "목록을 불러오는 중입니다.");
         request(() -> api.get("dashboard/"), dashboard -> {
             JSONArray rooms = dashboard.optJSONArray("rooms");
@@ -205,11 +221,34 @@ public final class MainActivity extends Activity {
                 byId.put(room.optInt("id"), room);
             }
             heading(body, "내 미션");
+            LinearLayout gridRow = null;
+            if (missions.length() == 0) small(body, "참여 중인 방에 등록된 미션이 없어요.");
             for (int i=0; i<missions.length(); i++) {
-                JSONObject m=missions.optJSONObject(i), r=byId.get(m.optInt("room_id"));
-                if(r!=null) card(body,m.optString("name"),r.optString("name")+" · "+scheduleSummary(m),
-                        () -> mission(r,m),m.isNull("reference_image_url")?null:thumbnailView(m));
+                JSONObject m = missions.optJSONObject(i);
+                JSONObject r = byId.get(m.optInt("room_id"));
+                if (r == null) continue;
+                if (gridRow == null || gridRow.getChildCount() == 2) {
+                    gridRow = new LinearLayout(this);
+                    gridRow.setBaselineAligned(false);
+                    body.addView(gridRow);
+                }
+                LinearLayout tile = panel(gridRow, Color.WHITE);
+                LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0,-2,1);
+                size.setMargins(dp(2),dp(4),dp(2),dp(4));
+                tile.setLayoutParams(size);
+                tile.setPadding(dp(8),dp(8),dp(8),dp(8));
+                if (!m.isNull("reference_image_url"))
+                    tile.addView(thumbnailView(m),new LinearLayout.LayoutParams(-1,dp(94)));
+                small(tile,r.optString("name"));
+                TextView name = label(m.optString("name"),18,INK);
+                bold(name);
+                tile.addView(name);
+                small(tile,scheduleSummary(m));
+                tile.setOnClickListener(v -> mission(r,m));
+                tile.setFocusable(true);
             }
+            if (gridRow != null && gridRow.getChildCount() == 1)
+                gridRow.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));
             heading(body, "참여 중인 방");
             body.removeView(progress);
             if (rooms.length() == 0) small(body, memberApp
@@ -217,10 +256,18 @@ public final class MainActivity extends Activity {
             for (int i = 0; i < rooms.length(); i++) {
                 JSONObject room = rooms.optJSONObject(i);
                 if (room == null) continue;
-                View roomCard = card(body, (host(room) ? "♛ " : "") + room.optString("name"),
-                        "등록 미션 " + room.optInt("registered_count") + "   참여 인원 " + room.optInt("member_count")
-                        + "   오늘 완료 " + room.optInt("completed_today_count"), () -> room(room), null);
-                roomCard.setBackgroundColor(room.optBoolean("viewer_completed_today") ? 0xffe4f4e8 : 0xffeeeeec);
+                LinearLayout tile = panel(body, room.optBoolean("viewer_completed_today") ? 0xffe4f4e8 : 0xffeeefed);
+                TextView title = label(room.optString("name") + (host(room) ? "   ♛" : ""), 18, INK);
+                bold(title);
+                tile.addView(title);
+                divider(tile);
+                LinearLayout stats = new LinearLayout(this);
+                tile.addView(stats);
+                stat(stats, "등록 미션", room.optInt("registered_count")+"개");
+                stat(stats, "참여 인원", room.optInt("member_count")+"명");
+                stat(stats, "오늘 완료", room.optInt("completed_today_count")+"명");
+                tile.setOnClickListener(v -> room(room));
+                tile.setFocusable(true);
             }
         }, problem -> {
             progress.setText(errorMessage(problem));
@@ -347,19 +394,19 @@ public final class MainActivity extends Activity {
     private void room(JSONObject room, String notice) {
         back = this::rooms;
         LinearLayout root = page();
-        top(root, room.optString("name"), "목록", this::rooms);
+        top(root, room.optString("name") + (host(room) ? "  ♛" : ""), "목록", this::rooms);
         LinearLayout body = body(root);
         if (!notice.isEmpty()) small(body, notice);
         if (!"personal".equals(room.optString("kind"))) {
-            LinearLayout ranking = new LinearLayout(this);
-            ranking.setOrientation(LinearLayout.VERTICAL);
-            body.addView(ranking);
+            LinearLayout ranking = panel(body, Color.WHITE);
             heading(ranking,"방 랭킹");
+            rankingRow(ranking,"순위","참여자","완료",false);
             request(() -> api.list("rooms/"+room.optInt("id")+"/ranking/"), rows -> {
                 for(int i=0;i<rows.length();i++){
                     JSONObject row=rows.optJSONObject(i);
-                    small(ranking,(row.isNull("rank")?"—":row.optInt("rank")+"위")+"    "
-                            +row.optString("user__username")+"    "+row.optInt("score")+"개");
+                    String player = row.optString("user__username");
+                    rankingRow(ranking,row.isNull("rank") ? "—" : row.optString("rank"),player,
+                            row.optInt("score")+"개",username.equals(player));
                 }
             }, e -> small(ranking,errorMessage(e)),false);
         }
@@ -367,7 +414,6 @@ public final class MainActivity extends Activity {
         actions.setOrientation(LinearLayout.VERTICAL);
         boolean manage = host(room) && !room.optBoolean("closed");
         if (manage) {
-            body.addView(actions);
             roomActions(actions, room, false);
         }
         TextView targetHeading = label("타겟", 25, INK);
@@ -421,17 +467,17 @@ public final class MainActivity extends Activity {
                 if (mission.optBoolean("completed")) details += " / 내 인증 완료";
                 if (mission.optBoolean("gps_enabled")) details += " / 위치 확인";
                 if (mission.optInt("pending_reviews") > 0) details += " / 확인 대기 " + mission.optInt("pending_reviews") + "건";
-                boolean featured = i == 0;
+                LinearLayout tile = panel(body, Color.WHITE);
                 ImageView thumb = mission.isNull("reference_image_url") ? null : thumbnailView(mission);
-                if (featured && thumb != null) {
-                    body.addView(thumb, new LinearLayout.LayoutParams(-1, dp(194)));
-                    thumb.setOnClickListener(v -> mission(room, mission));
-                }
-                card(body, mission.optString("name"), details, () -> mission(room, mission), featured ? null : thumb);
-                if (featured && mission.optBoolean("verification_open"))
-                    body.addView(button(mission.optString("name") + " 촬영하기", true, () -> openCapture(room, mission, false)));
+                card(tile, mission.optString("name"), details, () -> mission(room, mission), thumb);
+                if (mission.optBoolean("verification_open"))
+                    tile.addView(button(mission.optBoolean("completed") ? "다시 인증하기" : "촬영 인증", true, () -> openCapture(room, mission, false)));
+                if (manage && "active".equals(mission.optString("status")))
+                    tile.addView(button("미션 설정", false, () -> openSettings(room, mission)));
+
             }
             targetHeading.setText("타겟   " + completed + " / " + published);
+            if (manage) body.addView(actions);
             if (manage && active && canInvite(room)) roomActions(actions, room, true);
             if (!manage && !"personal".equals(room.optString("kind")))
                 body.addView(button("참여 현황", false, () -> progress(room)));
@@ -1066,13 +1112,21 @@ public final class MainActivity extends Activity {
         row.setBackgroundColor(PAGE);
         row.setPadding(dp(20), dp(6), dp(12), dp(6));
         row.setMinimumHeight(dp(58));
-        ImageView mark = new ImageView(this);
-        mark.setImageResource(R.drawable.ic_viewfinder);
-        mark.setColorFilter(ACCENT);
-        mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams markSize = new LinearLayout.LayoutParams(dp(23), dp(23));
-        markSize.rightMargin = dp(10);
-        row.addView(mark, markSize);
+        boolean brand = action.equals("계정") || action.equals("연결 설정");
+        if (brand) {
+            ImageView mark = new ImageView(this);
+            mark.setImageResource(R.drawable.ic_paw_stamp);
+            mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams markSize = new LinearLayout.LayoutParams(dp(30), dp(30));
+            markSize.rightMargin = dp(10);
+            row.addView(mark, markSize);
+        } else {
+            TextView arrow = label("‹", 32, INK);
+            arrow.setGravity(Gravity.CENTER);
+            arrow.setContentDescription(action);
+            arrow.setOnClickListener(v -> navigation.run());
+            row.addView(arrow,new LinearLayout.LayoutParams(dp(44), dp(48)));
+        }
         TextView heading = label(title, 23, INK);
         heading.setPadding(0, 0, dp(8), 0);
         bold(heading);
@@ -1084,8 +1138,54 @@ public final class MainActivity extends Activity {
         utility.setMinHeight(dp(48));
         utility.setMinWidth(dp(48));
         utility.setOnClickListener(v -> navigation.run());
-        row.addView(utility);
+        if (brand) row.addView(utility);
         root.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        View rule = new View(this);
+        rule.setBackgroundColor(LINE);
+        root.addView(rule, new LinearLayout.LayoutParams(-1,dp(1)));
+    }
+
+    private LinearLayout panel(LinearLayout parent, int color) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable surface = new GradientDrawable();
+        surface.setColor(color);
+        surface.setCornerRadius(dp(12));
+        surface.setStroke(dp(1), LINE);
+        box.setBackground(surface);
+        box.setPadding(dp(16),dp(14),dp(16),dp(14));
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1,-2);
+        size.topMargin = dp(10);
+        parent.addView(box,size);
+        return box;
+    }
+
+    private void divider(LinearLayout parent) {
+        View line = new View(this);
+        line.setBackgroundColor(LINE);
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1,dp(1));
+        size.setMargins(0,dp(10),0,dp(8));
+        parent.addView(line,size);
+    }
+
+    private void stat(LinearLayout row,String caption,String number) {
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        row.addView(column,new LinearLayout.LayoutParams(0,-2,1));
+        column.addView(label(caption,12,MUTED));
+        TextView value = label(number,17,INK);
+        bold(value);
+        column.addView(value);
+    }
+
+    private void rankingRow(LinearLayout table,String rank,String name,String score,boolean mine) {
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(dp(8),dp(7),dp(8),dp(7));
+        if (mine) row.setBackgroundColor(0xfffff4eb);
+        row.addView(label(rank,14,MUTED),new LinearLayout.LayoutParams(dp(46),-2));
+        row.addView(label(name,15,INK),new LinearLayout.LayoutParams(0,-2,1));
+        row.addView(label(score,14,INK));
+        table.addView(row);
     }
 
     private void actionRow(LinearLayout root, String first, Runnable one, String second, Runnable two) {
@@ -1104,7 +1204,7 @@ public final class MainActivity extends Activity {
         button.setAllCaps(false);
         button.setText(text);
         button.setTextSize(15);
-        button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        button.setTypeface(appFont, Typeface.BOLD);
         button.setLetterSpacing(0f);
         button.setStateListAnimator(null);
         button.setTextColor(new ColorStateList(BUTTON_STATES, new int[]{Color.WHITE, 0xff606b6e, emphasized ? Color.WHITE : INK}));
@@ -1121,6 +1221,7 @@ public final class MainActivity extends Activity {
 
     TextView label(String value, int size, int color) {
         TextView label = new TextView(this);
+        label.setTypeface(appFont);
         label.setText(value);
         label.setTextSize(size);
         label.setTextColor(color);
@@ -1143,7 +1244,7 @@ public final class MainActivity extends Activity {
     }
 
     private void bold(TextView text) {
-        text.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        text.setTypeface(appFont, Typeface.BOLD);
     }
 
     private void card(LinearLayout body, String title, String details, Runnable click) {
@@ -1194,6 +1295,7 @@ public final class MainActivity extends Activity {
         field.setText(value);
         field.setSingleLine(true);
         field.setInputType(type);
+        field.setTypeface(appFont);
         field.setTextColor(INK);
         field.setTextSize(16);
         field.setMinHeight(dp(48));

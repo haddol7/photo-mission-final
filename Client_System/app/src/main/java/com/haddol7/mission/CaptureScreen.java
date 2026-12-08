@@ -74,10 +74,13 @@ final class CaptureScreen implements AutoCloseable {
         this.complete = complete;
 
         LinearLayout layout = activity.page();
-        activity.top(layout, mission.optString("name", registering ? "타겟 등록" : "미션 인증"), "닫기", back);
         FrameLayout cameraPane = new FrameLayout(activity);
         preview = new CapturePreview(activity);
         cameraPane.addView(preview, new FrameLayout.LayoutParams(-1, -1));
+        Button close = activity.button("‹  닫기", false, back);
+        FrameLayout.LayoutParams closeSize = new FrameLayout.LayoutParams(-2,-2,Gravity.TOP | Gravity.START);
+        closeSize.setMargins(activity.dp(8),activity.dp(4),0,0);
+        cameraPane.addView(close,closeSize);
         if (!registering && !mission.isNull("reference_image_url")) {
             LinearLayout inset = new LinearLayout(activity);
             inset.setOrientation(LinearLayout.VERTICAL);
@@ -108,7 +111,7 @@ final class CaptureScreen implements AutoCloseable {
         progress.setVisibility(View.GONE);
         FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
         progressParams.setMarginStart(activity.dp(8));
-        progressParams.topMargin = activity.dp(8);
+        progressParams.topMargin = activity.dp(60);
         cameraPane.addView(progress, progressParams);
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, 0, 1f);
         layout.addView(cameraPane, previewParams);
