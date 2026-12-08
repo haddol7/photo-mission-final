@@ -116,7 +116,7 @@ def radar_hint(pose, point):
     proximity = max(0, min(1, (150 - distance) / 142))
     # Inside the full-strength zone GPS bearing is unstable. Guide the final shot there.
     bearing = pose["heading"] if proximity == 1 else path["azi1"]
-    return {"proximity": proximity, "bearing": bearing % 360}
+    return {"proximity": proximity, "bearing": bearing % 360, "distance_m": distance}
 
 
 class RoomHunt(APIView):

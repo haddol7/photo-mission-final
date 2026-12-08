@@ -207,7 +207,7 @@
             <aside><button class="shape" aria-label="찾을 타겟 확대"><img alt="찾을 타겟"><small>찾을 타겟</small></button>
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
             <div class="radar-field"><div class="dial"><span id="treasure-dot" role="img" aria-label="보물 위치" hidden></span></div></div>
-            <div class="radar-actions"><div class="radar-readout"><strong id="score" aria-label="신호 강도">—</strong><span id="hunt-rank" aria-label="내 순위"></span></div><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
+            <div class="radar-actions"><div class="radar-readout"><span>방향 <strong id="score">—</strong></span><span>남은 거리 <strong id="distance">—</strong></span><span id="hunt-rank" aria-label="내 순위"></span></div><meter min="0" max="100" value="0" aria-label="방향 점수"></meter>
             <div class="hunt-lock"><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
             <button id="activate">탐색 시작</button><button class="quiet" id="hunt-capture" disabled>보물 촬영하기</button></div>
             <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
@@ -230,9 +230,10 @@
         const score=q("#score"),meter=q("meter"),activate=q("#activate");
         const dot=q("#treasure-dot");
         function paint(){
-            const valid=active && Number.isFinite(angle) && hint && Date.now()<expires && Date.now()-headingAt<15000;
-            const alignment=valid?Math.max(0,Math.cos((angle-hint.bearing)*Math.PI/180)):0;
-            const value=valid?Math.round(100*hint.proximity*alignment**2):0;
+            const hasFix=active && hint && Date.now()<expires;
+            const valid=hasFix && Number.isFinite(angle) && Date.now()-headingAt<15000;
+            const error=valid?Math.abs((angle-hint.bearing+540)%360-180):180;
+            const value=error<=30?100:Math.floor(100*(180-error)/150);
             const near=valid && hint.proximity===1;
             if(!near)locked=false;
             if(!near || value<75)lockStart=null;
@@ -243,7 +244,8 @@
             q("#hunt-capture").disabled=!locked;
             const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":near?"도착했어요. 등록된 촬영 방향에 맞춰 주세요.":valid?"레이더가 가리키는 쪽으로 이동하세요.":"위치와 방향 확인 중";
             if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
-            score.textContent=valid?String(value):"—";meter.value=value;
+            score.textContent=valid?value+"점":"—";meter.value=value;
+            q("#distance").textContent=hasFix && Number.isFinite(hint.distance_m)?Math.round(hint.distance_m)+" m":"—";
             q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
             dot.hidden=!valid;
@@ -253,10 +255,11 @@
                 dot.style.left=(50+radius*Math.sin(radians))+"%";
                 dot.style.top=(50-radius*Math.cos(radians))+"%";
             }
-            if(sound && audio && value>0 && performance.now()-lastBeep>1200-value*9){
+            const signal=valid?value*hint.proximity:0;
+            if(sound && audio && signal>0 && performance.now()-lastBeep>1200-signal*9){
                 lastBeep=performance.now();
                 const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
-                osc.frequency.value=420+3*value;gain.gain.setValueAtTime(.05,t);gain.gain.exponentialRampToValueAtTime(.001,t+.07);
+                osc.frequency.value=420+3*signal;gain.gain.setValueAtTime(.05,t);gain.gain.exponentialRampToValueAtTime(.001,t+.07);
                 osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+.08);
             }
         }

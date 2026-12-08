@@ -49,8 +49,8 @@
 #hunt.hunting .sound{width:42px}
 #hunt.hunting .sound[aria-pressed=true]{color:#7affac;background:#265834}
 #hunt.hunting .dial{box-sizing:border-box;aspect-ratio:1;width:min(82vmin,100%);width:min(100cqw,100cqh);border:1px solid #548969;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from var(--sweep,0deg),#48f18259,transparent 55deg),repeating-radial-gradient(circle closest-side,transparent 0 23%,#468d6266 23.2% 24%,transparent 24.2% 25%),linear-gradient(90deg,transparent 49.7%,#345d43 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#345d43 50%,transparent 50.3%)}
-#hunt .radar-readout{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:.7rem}
-#hunt #score{font:750 clamp(24px,5vmin,48px)/1 Consolas,monospace;color:#8df4ad}
+#hunt .radar-readout{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.3rem 1rem;font-size:.85rem}
+#hunt .radar-readout strong{white-space:nowrap;font:750 clamp(20px,4vmin,36px)/1.1 Consolas,monospace;color:#8df4ad}
 #hunt #treasure-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#dcffe4;box-shadow:0 0 0 3px #48e87a88,0 0 13px #73ff9d;transform:translate(-50%,-50%);pointer-events:none}
 #hunt.hunting meter{grid-column:1/-1;width:100%;height:14px;accent-color:#57ef91}
 #hunt.hunting .shape small{color:inherit}

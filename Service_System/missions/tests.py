@@ -305,12 +305,13 @@ class MissionFlowTests(APITestCase):
         self.assertGreater(at_camera["proximity"], .9)
         self.assertLess(at_camera["proximity"], 1)
         at_object = self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json()
-        self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0, "rank": 1, "players": 1})
+        self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0, "distance_m": 0, "rank": 1, "players": 1})
         nearby = {**sample, "latitude": 37.50015, "longitude": 127.0001}
         self.assertEqual(post(radar, nearby).json()["bearing"], 359)
         distant = {**nearby, "latitude": 37.5011}
         far_hint = post(radar, distant).json()
         self.assertAlmostEqual(far_hint["bearing"], 180)
+        self.assertAlmostEqual(far_hint["distance_m"], 111, delta=1)
         self.assertLess(far_hint["proximity"], at_camera["proximity"])
         for longitude, bearing in [(126.9995, 90), (127.0007, 270)]:
             hint = post(radar, {**sample, "latitude": 37.5001, "longitude": longitude}).json()
