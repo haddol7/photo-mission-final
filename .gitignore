@@ -12,3 +12,7 @@ build/
 local.properties
 *.jks
 *.keystore
+
+# Office lock files
+~$*.pptx
+~$*.xlsx
