@@ -113,10 +113,14 @@ def radar_hint(pose, point):
     # Strength follows the actual pin. Within ordinary GPS jitter, do not
     # require a participant to hit a single coordinate to reach full strength.
     proximity = max(0, min(1, (150 - obj["s12"]) / 142))
-    # Interpolate on the circle to avoid a jump through south around true north.
-    weight = max(0, 1 - camera["s12"] / 20)
-    if obj["s12"] < 1:
-        weight = 1
+    # The client can lock the treasure at proximity >= .8. Throughout that
+    # zone, or within GPS uncertainty of the camera, use the recorded heading.
+    if proximity >= .8 or camera["s12"] <= 30:
+        return {"proximity": proximity, "bearing": pose["heading"] % 360}
+    # Ease into that heading over the last 20 m of the approach.
+    near_object_m = 150 - .8 * 142
+    remaining = min(camera["s12"] - 30, obj["s12"] - near_object_m)
+    weight = max(0, 1 - remaining / 20)
     approach = obj["azi1"]
     turn = (pose["heading"] - approach + 180) % 360 - 180
     return {"proximity": proximity, "bearing": (approach + turn * weight) % 360}

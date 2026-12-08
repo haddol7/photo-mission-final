@@ -301,6 +301,12 @@ class MissionFlowTests(APITestCase):
         self.assertLess(at_camera["proximity"], 1)
         at_object = self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json()
         self.assertEqual(at_object, {"proximity": 1.0, "bearing": 359.0})
+        # Standing north of the pin, GPS points back south. During capture
+        # the radar should still ask for the enrolled northward camera angle.
+        nearby = {**sample, "latitude": 37.5003, "longitude": 127.0001}
+        self.assertEqual(post(radar, nearby).json()["bearing"], 359)
+        distant = {**nearby, "latitude": 37.5011}
+        self.assertAlmostEqual(post(radar, distant).json()["bearing"], 180)
         self.assertEqual(post(radar, {**sample, "latitude": 37}).json()["proximity"], 0)
         cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
