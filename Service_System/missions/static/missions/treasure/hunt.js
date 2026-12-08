@@ -208,7 +208,8 @@
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
             <div class="radar-field"><div class="dial"><strong id="score">—</strong></div></div>
             <div class="radar-actions"><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
-            <button id="activate">레이더 켜기</button><button class="quiet" id="camera">보물 촬영하기</button></div>
+            <div class="hunt-lock"><span id="hunt-task" role="status">신호를 따라 보물을 찾아 촬영하세요.</span><progress id="lock-progress" max="2000" value="0" aria-label="보물 포착"></progress></div>
+            <button id="activate">게임 시작</button><button class="quiet" id="camera" disabled>보물 촬영하기</button></div>
             <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
         document.documentElement.classList.add("radar-screen");
         const mast=document.createElement("div");
@@ -225,11 +226,22 @@
         dialog.querySelector("button").onclick=()=>dialog.close();
         let active=false,epoch=0,angle=null,hint=null,expires=0,timer,refresh,sound=false,audio,lastBeep=0;
         let lastPoint=null, lastQuery=0;
+        let lockStart=null, locked=false, headingAt=0;
         const score=q("#score"),meter=q("meter"),activate=q("#activate");
         function paint(){
-            const valid=Number.isFinite(angle) && hint && Date.now()<expires;
+            const valid=active && Number.isFinite(angle) && hint && Date.now()<expires && Date.now()-headingAt<15000;
             const alignment=valid?Math.max(0,Math.cos((angle-hint.bearing)*Math.PI/180)):0;
             const value=valid?Math.round(100*hint.proximity*alignment**2):0;
+            const near=valid && hint.proximity>=.8;
+            if(!near)locked=false;
+            if(!near || value<75)lockStart=null;
+            else if(lockStart===null)lockStart=performance.now();
+            const held=lockStart===null?0:performance.now()-lockStart;
+            if(held>=2000)locked=true;
+            q("#lock-progress").value=locked?2000:held;
+            q("#camera").disabled=!locked;
+            const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":valid?"신호가 강해지는 방향을 찾으세요.":"위치와 방향 확인 중";
+            if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
             score.textContent=valid?String(value):"—";meter.value=value;
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
             if(sound && audio && value>0 && performance.now()-lastBeep>1200-value*9){
@@ -252,17 +264,17 @@
                 expires=Date.now()+20000;
                 tell(angle===null?"휴대폰을 세워 방향 센서를 확인해 주세요.":"");
             }catch(e){if(run!==epoch)return;hint=null;tell(e.message);}
-            if(run===epoch){paint();refresh=setTimeout(()=>update(run),10000);}
+            if(run===epoch){paint();refresh=setTimeout(()=>update(run),4000);}
         }
         function stop(){
             active=false;epoch++;clearInterval(timer);clearTimeout(refresh);io.stop();angle=null;hint=null;
             sound=false;q(".sound").setAttribute("aria-pressed","false");if(audio){audio.close().catch(()=>{});audio=null;}
-            paint();activate.textContent="레이더 켜기";
+            paint();activate.textContent="게임 시작";
         }
         activate.onclick=async()=>{
             if(active){stop();return;}
-            active=true;const run=++epoch;activate.textContent="레이더 끄기";
-            try{await io.headings(a=>{if(active){angle=Number.isFinite(a)?a:null;if(angle!==null && hint)tell("");paint();}});}
+            active=true;const run=++epoch;activate.textContent="탐색 중지";paint();
+            try{await io.headings(a=>{if(active && run===epoch){angle=Number.isFinite(a)?a:null;headingAt=Date.now();if(angle!==null && hint)tell("");paint();}});}
             catch(e){if(run===epoch){stop();tell(e.message);}return;}
             if(run!==epoch)return;
             timer=setInterval(paint,180);update(run);
@@ -273,7 +285,7 @@
                 sound=!sound;q(".sound").setAttribute("aria-pressed",String(sound));}
             catch{tell("이 기기에서는 소리를 켤 수 없어요.");}
         };
-        q("#camera").onclick=()=>{stop();io.leave(true);};
+        q("#camera").onclick=()=>{paint();if(locked){stop();io.leave(true);}};
         const hidden=()=>{if(document.hidden && active)stop();};
         document.addEventListener("visibilitychange",hidden);
         cleanup=()=>{stop();document.removeEventListener("visibilitychange",hidden);};

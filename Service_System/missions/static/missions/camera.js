@@ -15,7 +15,7 @@ const objectOutline = document.querySelector("#observed-object");
 const progress = document.querySelector("#capture-progress");
 const savedTarget = document.querySelector("#saved-target");
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-const labels = {registered:"타겟 등록 완료", approved:"인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
+const labels = {registered:"타겟 등록 완료", approved:camera.dataset.hunt === "1" ? "보물 발견!" : "인증 완료", rejected:"인증 조건 불일치", retry:"다시 촬영", review:"방장 확인 대기", failed:"촬영 종료"};
 const motion = {
     left:["←", "왼쪽으로 천천히 이동하세요."], right:["→", "오른쪽으로 천천히 이동하세요."],
     up:["↑", "카메라를 조금 높이세요."], down:["↓", "카메라를 조금 낮추세요."],

@@ -1,0 +1,47 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
+const vm = require("node:vm");
+
+test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () => {
+    const nodes = new Map();
+    function element(key) {
+        if (!nodes.has(key)) nodes.set(key, {
+            querySelector: element, prepend() {}, append() {}, setAttribute() {},
+            classList: {toggle() {}, add() {}}, style: {setProperty() {}}, decode: async () => {},
+        });
+        return nodes.get(key);
+    }
+    let time = 1000, tick, direction, capture = false;
+    const context = {
+        document: {getElementById: element, createElement: element, documentElement: element("html"), addEventListener() {}},
+        window: {addEventListener() {}}, Date: {now: () => time}, performance: {now: () => time},
+        setInterval(callback) { tick = callback; return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
+        L: {latLng: () => ({distanceTo: () => 0})},
+        huntIO: {config: {mode: "radar"}, image: async () => "shape", fix: async () => ({latitude: 37, longitude: 127}),
+            hint: async () => ({proximity: 0.95, bearing: 0}), headings: async callback => { direction = callback; },
+            stop() {}, leave(toCamera) { capture = toCamera; }},
+    };
+    vm.runInNewContext(readFileSync(require.resolve("../Service_System/missions/static/missions/treasure/hunt.js"), "utf8"), context);
+    const start = element("#activate"), camera = element("#camera");
+    async function play() { await start.onclick(); await new Promise(setImmediate); }
+    await play();
+    camera.onclick();
+    assert.equal(capture, false);
+    direction(0);
+    time += 1500; tick();
+    assert.equal(camera.disabled, true);
+    direction(90);
+    assert.equal(element("#lock-progress").value, 0);
+    direction(0);
+    time += 2000; tick();
+    assert.equal(camera.disabled, false);
+    time += 16000; tick();
+    assert.equal(camera.disabled, true);
+    await start.onclick();
+    await play();
+    direction(0);
+    time += 2000; tick();
+    camera.onclick();
+    assert.equal(capture, true);
+});

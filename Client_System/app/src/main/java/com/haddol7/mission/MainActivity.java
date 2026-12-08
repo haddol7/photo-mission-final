@@ -503,7 +503,7 @@ public final class MainActivity extends Activity {
             int target = mission.optInt("target_id");
             if (target > 0 && host(room)) body.addView(button("타겟 위치 등록 · 수정", false,
                     () -> openHunt(room, mission, target, true)));
-            if (target > 0 && mission.optBoolean("treasure_available")) body.addView(button("보물찾기 레이더", true,
+            if (target > 0 && mission.optBoolean("treasure_available") && mission.optBoolean("verification_open", true)) body.addView(button("보물찾기 게임", true,
                     () -> openHunt(room, mission, target, false)));
         }
         if (host(room) && !"closed".equals(state)) {
@@ -719,12 +719,16 @@ public final class MainActivity extends Activity {
     }
 
     private void openCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup) {
+        openCapture(room, mission, registering, closeup, false);
+    }
+
+    private void openCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, boolean treasure) {
         Runnable ready = () -> {
             if (mission.optBoolean("gps_enabled")) {
                 withLocation(Math.min(30, mission.optInt("radius_m", 50)),
-                        location -> startCapture(room, mission, registering, closeup, location));
+                        location -> startCapture(room, mission, registering, closeup, location, treasure));
             } else {
-                startCapture(room, mission, registering, closeup, null);
+                startCapture(room, mission, registering, closeup, null, treasure);
             }
         };
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -801,7 +805,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void startCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, Location location) {
+    private void startCapture(JSONObject room, JSONObject mission, boolean registering, boolean closeup, Location location, boolean treasure) {
         if (capture != null) return;
         if (hunt != null) { hunt.close(); hunt = null; }
         captureBack = notice -> room(room, notice);
@@ -818,7 +822,7 @@ public final class MainActivity extends Activity {
         capture = new CaptureScreen(this, api, network, mission, registering, closeup, location,
                 outcome -> {
                     exitCapture();
-                    result(room, mission, registering, closeup, outcome);
+                    result(room, mission, registering, closeup, outcome, treasure);
                 }, back, () -> { exitCapture(); images(); });
         String usbKey = iceUrl.isEmpty() ? login.usbRelayKey(api.endpoint()) : "";
         if (usbKey.isEmpty()) {
@@ -828,13 +832,13 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void result(JSONObject room, JSONObject mission, boolean registering, boolean closeup, JSONObject outcome) {
+    private void result(JSONObject room, JSONObject mission, boolean registering, boolean closeup, JSONObject outcome, boolean treasure) {
         String code = outcome.optString("status");
         back = () -> room(room);
         LinearLayout root = page();
         top(root, mission.optString("name"), "미션 목록", back);
         LinearLayout body = body(root);
-        heading(body, status(code));
+        heading(body, treasure && "approved".equals(code) ? "보물 발견!" : status(code));
         if (registering && "registered".equals(code)) {
             if (!outcome.isNull("image_url")) {
                 try { mission.put("reference_image_url", outcome.getString("image_url")); }
@@ -851,7 +855,7 @@ public final class MainActivity extends Activity {
         }
         showResultDetails(body, outcome);
         if ("retry".equals(code) || "failed".equals(code) || "rejected".equals(code) || "expired".equals(code) || "cancelled".equals(code)) {
-            body.addView(button("다시 촬영하기", true, () -> openCapture(room, mission, registering, closeup)));
+            body.addView(button("다시 촬영하기", true, () -> openCapture(room, mission, registering, closeup, treasure)));
         }
         evidence(body, outcome);
     }
@@ -887,7 +891,7 @@ public final class MainActivity extends Activity {
         LinearLayout layout = page();
         hunt = new HuntScreen(this, api, network, mission, target, edit, takePhoto -> {
             if (takePhoto) {
-                openCapture(room, mission, false);
+                openCapture(room, mission, false, false, true);
             } else room(room);
         });
         layout.addView(hunt.view, new LinearLayout.LayoutParams(-1, -1));

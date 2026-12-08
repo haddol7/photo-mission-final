@@ -58,15 +58,15 @@
             {% endif %}
             {% if m.status != 'closed' %}
             <div class="mission-actions">
-                {% if m.status == 'active' and m.treasure_available %}
-                <a class="button{% if host and m.browser_capture and m.verification_open %} secondary{% endif %}" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 레이더</a>
+                {% if m.status == 'active' and m.treasure_available and m.verification_open %}
+                <a class="button{% if host and m.browser_capture and m.verification_open %} secondary{% endif %}" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 게임</a>
                 {% endif %}
                 {% if not m.browser_capture and m.status == 'draft' or not m.browser_capture and m.verification_open %}
                 <p class="hint">이 미션은 Android 앱에서 촬영하세요.</p>
                 {% elif m.status == 'draft' and host %}
                 <a class="button" href="{% url 'mission-camera' room.pk m.id 'register' %}">타겟 촬영하고 등록</a>
                 {% elif m.verification_open %}
-                <a class="button{% if not host and m.treasure_available %} secondary{% endif %}" href="{% url 'mission-camera' room.pk m.id 'verify' %}">{% if m.completed %}다시 인증하기{% else %}촬영 인증{% endif %}</a>
+                <a class="button{% if not host and m.treasure_available and m.verification_open %} secondary{% endif %}" href="{% url 'mission-camera' room.pk m.id 'verify' %}">{% if m.completed %}다시 인증하기{% else %}촬영 인증{% endif %}</a>
                 {% endif %}
             </div>
             {% endif %}

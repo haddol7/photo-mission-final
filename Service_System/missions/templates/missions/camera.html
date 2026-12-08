@@ -6,7 +6,7 @@
 {% if mission.gps_enabled and not mission.allow_browser_location %}
 <p class="empty-state">이 미션은 방장이 Android 위치 확인을 지정했어요. 앱에서 촬영해 주세요.</p>
 {% else %}
-<section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}"{% if local_wifi_relay %} data-local-relay="1"{% endif %}>
+<section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-hunt="{% if request.GET.hunt == '1' %}1{% endif %}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}"{% if local_wifi_relay %} data-local-relay="1"{% endif %}>
 {% csrf_token %}
 <div class="camera-layout">
     <div class="preview">
@@ -57,6 +57,6 @@
 {% if not registering and mission.photo_id %}<dialog id="reference-dialog" aria-label="방장이 등록한 기준 사진"><img src="{% url 'image-file' mission.photo_id %}" alt="{{ mission.title }} 기준 사진"><form method="dialog"><button>닫기</button></form></dialog>{% endif %}
 <script defer src="{% static 'missions/portal.js' %}"></script>
 <script defer src="{% static 'missions/camera-aim.js' %}?v=live-capture"></script>
-<script defer src="{% static 'missions/camera.js' %}?v=verify-guidance-3"></script>
+<script defer src="{% static 'missions/camera.js' %}?v=hunt-result-1"></script>
 {% endif %}
 {% endblock %}

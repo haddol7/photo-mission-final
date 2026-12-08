@@ -59,5 +59,8 @@
     #hunt.hunting .radar-actions{align-self:center;grid-template-columns:1fr}
 }
 #hunt.hunting #activate{background:#7ef29e;color:#0b2714}
+#hunt .hunt-lock{grid-column:1/-1;display:grid;gap:.4rem;text-align:center;color:#d7ffe4}
+#hunt .hunt-lock progress{width:100%;height:6px;accent-color:#79f59e}
+#hunt #camera:disabled{opacity:.45}
 #hunt dialog{background:#17291d;color:white;border:1px solid #44634c;border-radius:12px}
 #hunt dialog img{display:block;margin:18px auto;width:140px;max-height:200px;object-fit:contain;image-rendering:auto}

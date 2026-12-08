@@ -316,7 +316,7 @@ class MissionFlowTests(APITestCase):
         self.assertContains(host_room, "미션 삭제")
         browser.force_login(self.participant)
         member_room = browser.get(room_url)
-        self.assertContains(member_room, "보물찾기 레이더")
+        self.assertContains(member_room, "보물찾기 게임")
         self.assertNotContains(member_room, "37.50010, 127.00010")
         self.assertNotContains(member_room, "미션 삭제")
         self.assertEqual(post(edit, {**record, "revision": 1, "pose": None}).json()["pose"], None)
