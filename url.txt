@@ -1,2 +1,4 @@
 서비스 URL: https://daejinha.pythonanywhere.com/
 소스코드 Git URL: https://github.com/haddol7/photo-mission-final
+채점용 아이디: 5671_guest
+채점용 비밀번호: 과제 제출물에 별도로 첨부한 url.txt 참조
