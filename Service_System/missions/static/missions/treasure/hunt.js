@@ -233,11 +233,14 @@
             const hasFix=active && hint && Date.now()<expires;
             const valid=hasFix && Number.isFinite(angle) && Date.now()-headingAt<15000;
             const error=valid?Math.abs((angle-hint.bearing+540)%360-180):180;
-            const value=error<=30?100:Math.floor(100*(180-error)/150);
+            const directionScore=error<=30?100:Math.floor(100*(180-error)/150);
+            const withinAccuracy=hasFix && Number.isFinite(hint.accuracy_m) && hint.accuracy_m>0
+                && Number.isFinite(hint.distance_m) && hint.distance_m<=hint.accuracy_m;
+            const value=withinAccuracy?100:directionScore;
             const coarse=hasFix && hint.accuracy_m>30;
             const near=valid && !coarse && hint.proximity===1;
             if(!near)locked=false;
-            if(!near || value<75)lockStart=null;
+            if(!near || directionScore<75)lockStart=null;
             else if(lockStart===null)lockStart=performance.now();
             const held=lockStart===null?0:performance.now()-lockStart;
             if(held>=2000)locked=true;
@@ -245,10 +248,10 @@
             q("#hunt-capture").disabled=!locked;
             const task=!active?"신호를 따라 보물을 찾아 촬영하세요.":locked?"보물 포착! 실루엣과 같은 타겟을 촬영하세요.":held>0?"그 방향을 유지하세요.":near?"도착했어요. 등록된 촬영 방향에 맞춰 주세요.":valid?"레이더가 가리키는 쪽으로 이동하세요.":"위치와 방향 확인 중";
             if(q("#hunt-task").textContent!==task)q("#hunt-task").textContent=task;
-            score.textContent=valid?value+"점":"—";meter.value=value;
+            score.textContent=valid || withinAccuracy?value+"점":"—";meter.value=value;
             q("#distance").textContent=active && Number.isFinite(hint?.distance_m)?Math.round(hint.distance_m)+" m":"—";
             q("#gps-quality").textContent=hasFix && hint.accuracy_m
-                ? "GPS 오차 약 "+Math.ceil(hint.accuracy_m)+" m"+(coarse?" · 정확한 위치 대기 중":"")
+                ? "GPS 오차 약 "+Math.ceil(hint.accuracy_m)+" m"+(withinAccuracy?" · 보물이 오차 범위 안에 있어요":"")+(coarse?" · 정확한 위치 대기 중":"")
                 :active && hint && !hasFix?"마지막 측정 · 새 위치 대기 중":active && !hasFix?"GPS 위치 갱신 대기 중":"";
             q("#hunt-rank").textContent=active && hint?.rank ? hint.rank+"위 / "+hint.players+"명" : "";
             q(".dial").style.setProperty("--sweep",valid?((hint.bearing-angle+360)%360)+"deg":"0deg");
@@ -273,8 +276,8 @@
                 if(run!==epoch)return;
                 const next=await io.hint(fix);
                 if(run!==epoch)return;
-                hint=next;
-                expires=Date.now()+20000;
+                hint={...next,accuracy_m:fix.accuracy_m};
+                expires=(fix.measured_at??Date.now())+20000;
                 tell(angle===null?"휴대폰을 세워 방향 센서를 확인해 주세요.":"");
             }catch(e){if(run!==epoch)return;hint=null;tell(e.message);}
             if(run===epoch){paint();refresh=setTimeout(()=>update(run),1000);}

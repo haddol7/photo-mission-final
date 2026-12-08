@@ -31,6 +31,15 @@ test("탐색 신호 유지, 방향 이탈, 재시작, 촬영 진입", async () =
     const dot = element("#treasure-dot");
     assert.equal(dot.hidden, true);
     assert.equal(element("#distance").textContent, "79 m");
+    distance=10;
+    await gps({latitude:37,longitude:127,accuracy_m:10});
+    assert.equal(element("#score").textContent,"100점");
+    direction(180);
+    assert.equal(element("#score").textContent,"100점");
+    assert.equal(element("#distance").textContent,"10 m");
+    distance=10.01;
+    await gps({latitude:37,longitude:127,accuracy_m:10});
+    assert.equal(element("#score").textContent,"0점");
     distance=77.3;
     await gps({latitude:37.000017,longitude:127});
     assert.equal(element("#distance").textContent, "77 m");
