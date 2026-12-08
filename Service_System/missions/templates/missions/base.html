@@ -3,21 +3,36 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}사진 미션{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'missions/records.css' %}">
+    <meta name="theme-color" content="#faf8f5">
+    <title>{% block title %}눈도장{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'missions/records.css' %}?v=target-register">
+    {% if request.user.is_authenticated %}
+    <script>
+        // A browser can restore the old document without asking Django.
+        window.addEventListener("pagehide", (event) => {
+            if (event.persisted) document.documentElement.style.visibility = "hidden";
+        });
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) window.location.reload();
+        });
+    </script>
+    {% endif %}
 </head>
 <body>
+    <a class="skip-link" href="#main-content">본문으로 이동</a>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="{% url 'image-blog' %}">사진 미션</a>
+            {% block toolbar %}
+            <a class="brand" href="{% url 'image-blog' %}"><span class="camera-mark" aria-hidden="true"></span>눈도장</a>
             {% if request.user.is_authenticated %}
                 <div class="account">
                     <span>{{ request.user.username }}</span>
-                    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="secondary" type="submit">로그아웃</button></form>
+                    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">로그아웃</button></form>
                 </div>
             {% endif %}
+            {% endblock %}
         </div>
     </header>
-    <main class="content">{% block content %}{% endblock %}</main>
+    <main id="main-content" class="content">{% block content %}{% endblock %}</main>
 </body>
 </html>

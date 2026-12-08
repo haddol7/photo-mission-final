@@ -9,7 +9,7 @@ const guide = document.querySelector("#guide");
 const statusLine = document.querySelector("#status");
 const results = document.querySelector("#results");
 const missionRecordsUrl = results.href;
-const inviteNext = document.querySelector("#invite-next");
+const scheduleNext = document.querySelector("#schedule-next");
 const registering = camera.dataset.purpose === "register";
 const objectOutline = document.querySelector("#observed-object");
 const progress = document.querySelector("#capture-progress");
@@ -108,7 +108,7 @@ function awaitResult(run) {
     cancel.hidden = finish.hidden = true;
     results.href = missionRecordsUrl;
     results.hidden = true;
-    statusLine.textContent = registering ? "목표물 등록을 요청했습니다. 서버 저장을 확인하고 있어요." : "판정을 요청했습니다. 결과가 나올 때까지 이 화면을 열어 두세요.";
+    statusLine.textContent = registering ? "타겟 등록을 요청했습니다. 서버 저장을 확인하고 있어요." : "판정을 요청했습니다. 결과가 나올 때까지 이 화면을 열어 두세요.";
 }
 
 function guidance(run, event) {
@@ -127,8 +127,8 @@ function guidance(run, event) {
     } else if (msg.type === "candidates" && !run.submitted) {
         aim.candidates(msg);
         if (msg.source_frame_id > 0 && ["search","selected","center","unavailable"].includes(msg.mode))
-            statusLine.textContent = msg.mode === "search" ? "영상에서 물체를 찾고 있습니다." :
-                msg.mode === "selected" ? "선택한 영역에서 물체를 촬영하고 있습니다." : "화면 중앙에서 물체를 촬영하고 있습니다.";
+            statusLine.textContent = msg.mode === "search" ? "영상에서 타겟를 찾고 있습니다." :
+                msg.mode === "selected" ? "선택한 영역에서 타겟를 촬영하고 있습니다." : "화면 중앙에서 타겟를 촬영하고 있습니다.";
         if (allowManualDecision(run)) finish.disabled=false;
     } else if (msg.type === "framing" && !run.submitted && !run.seq) {
         statusLine.textContent = msg.reason;
@@ -142,6 +142,7 @@ function guidance(run, event) {
         showObservation(msg);
         statusLine.textContent = msg.reason;
         guide.textContent = arrows[msg.direction] || "";
+        guide.dataset.direction = msg.direction;
         finish.disabled = !aim.canFinish() || (registering && !msg.ready);
         clearTimeout(run.guideTimer);
         run.guideTimer = setTimeout(() => {
@@ -184,7 +185,7 @@ async function capture(run) {
         if (current !== run) return;
         run.connected = true;
         aim.open();
-        statusLine.textContent = "영상이 연결됐습니다. 물체를 중앙에 맞춰 주세요.";
+        statusLine.textContent = "영상이 연결됐습니다. 타겟를 중앙에 맞춰 주세요.";
     };
     await pc.setLocalDescription(await pc.createOffer());
     const iceDeadline = Date.now() + 10000;
@@ -211,10 +212,15 @@ async function capture(run) {
         const state = await missionAPI("sessions/" + id + "/");
         if (current !== run) return;
         if (Object.hasOwn(labels, state.status)) {
-            end(run, [labels[state.status], state.reason].filter(Boolean).join(" · "));
+            end(run, [labels[state.status], state.reason].filter(Boolean).join(". "));
             if (state.record_url) results.href = state.record_url;
             results.hidden = !state.record_url && !state.image_url;
-            if (savedTarget && state.status === "registered" && state.image_url) {
+            start.textContent = "다시 촬영";
+            if (state.status === "approved" && !results.hidden) {
+                results.classList.add("action-link");
+                start.classList.add("secondary");
+            }
+            if (savedTarget && state.image_url && (!registering || state.status === "registered")) {
                 const photo = savedTarget.querySelector("img");
                 photo.onload = () => {
                     if (current) return;
@@ -223,16 +229,12 @@ async function capture(run) {
                 };
                 photo.src = new URL(state.image_url, location.href).pathname;
             }
-            if (state.status === "registered" && inviteNext) {
-                inviteNext.hidden = false;
-                start.hidden = true;
-            }
-            if (registering && state.status === "registered" && state.target_id) {
-                const next = document.querySelector("#location-next");
-                const url = new URL(next.href);
+            if (scheduleNext && state.status === "registered" && state.target_id) {
+                const url = new URL(scheduleNext.href);
                 url.searchParams.set("target", state.target_id);
-                next.href = url.href;
-                next.hidden = false;
+                scheduleNext.href = url.href;
+                scheduleNext.hidden = false;
+                start.hidden = true;
             }
             return;
         }
@@ -245,18 +247,21 @@ async function capture(run) {
 
 start.onclick = async () => {
     if (current) return;
-    if (registering) document.querySelector("#location-next").hidden = true;
+    if (scheduleNext) scheduleNext.hidden = true;
     const run = {seq:0, submitted:false};
     current = run;
+    start.textContent = "카메라 켜고 시작";
+    start.classList.remove("secondary");
+    results.classList.remove("action-link");
     if (savedTarget) {
         savedTarget.hidden = true;
         const photo = savedTarget.querySelector("img");
         photo.onload = null;
         photo.removeAttribute("src");
     }
+    cameraCover.hidden = false;
     if (relayFields) relayFields.disabled=true;
     start.hidden = results.hidden = true;
-    if (inviteNext) inviteNext.hidden = true;
     cancel.hidden = finish.hidden = false;
     finish.disabled = true;
     statusLine.textContent = "브라우저의 카메라 사용을 허용해 주세요.";

@@ -1,23 +1,24 @@
 "use strict";
 (() => {
     const root=document.getElementById("hunt"), io=huntIO;
+    const embedded=io.config.mode==="mission";
     const q=selector=>root.querySelector(selector);
     const point=p=>({latitude:p.lat,longitude:p.lng});
     const ll=p=>[p.latitude,p.longitude];
     const north=a=>["북","북동","동","남동","남","남서","서","북서"][Math.round(a/45)%8]+" "+Math.round(a)+"°";
     const escapeHeading=a=>Math.round((a+360)%360)%360;
-    root.innerHTML='<header class="hunt-top"><button class="quiet" id="back">‹ 뒤로</button><strong>눈도장</strong></header><h1></h1><div id="stage"></div><p id="hunt-message" role="status"></p>';
+    if(!embedded)root.innerHTML='<header class="hunt-top"><button class="quiet" id="back">‹ 뒤로</button><strong>눈도장</strong></header><h1></h1><div id="stage"></div><p id="hunt-message" role="status"></p>';
     const stage=q("#stage"), message=q("#hunt-message");
     let screen, busy=false, cleanup=()=>{};
     const tell=text=>{message.textContent=text;};
     function back(){
         if(busy)return;
         if(screen==="done") editor();
-        else if(screen==="edit") registered();
+        else if(screen==="edit" && !io.config.fromSettings) registered();
         else {cleanup();io.leave();}
     }
     window.huntBack=back;
-    q("#back").onclick=back;
+    if(!embedded)q("#back").onclick=back;
     window.addEventListener("pagehide",()=>cleanup());
     function panel(name,title,markup) {
         cleanup();cleanup=()=>{};screen=name;tell("");q("h1").textContent=title;stage.innerHTML=markup;
@@ -25,7 +26,7 @@
     }
     let revision=0, pose={object:null,camera:null,heading:null}, saved=false, view=null;
     function registered(){
-        panel("object","물체 등록 완료",'<p class="name"></p><img class="reference" alt="등록한 물체"><button id="next">다음 · 위치 등록</button><button class="quiet" id="room">미션으로 돌아가기</button>');
+        panel("object","타겟 등록 완료",'<p class="name"></p><img class="reference" alt="등록한 타겟"><button id="next">다음 · 위치 등록</button><button class="quiet" id="room">미션으로 돌아가기</button>');
         q(".name").textContent=io.config.name;
         const img=q(".reference");io.image("photo").then(url=>{if(url)img.src=url;else img.hidden=true;}).catch(()=>img.hidden=true);
         q("#next").onclick=editor;q("#room").onclick=()=>io.leave();
@@ -33,28 +34,39 @@
     function pinIcon(type) {
         return L.divIcon({className:"hunt-marker "+type,html:"<span></span>",iconSize:[32,40],iconAnchor:type==="object"?[16,35]:[16,20]});
     }
-    function mountMap(editable) {
+    function mountMap(editable, changed=()=>{}, previewRange=null) {
         const map=L.map(q(".hunt-map"),{maxZoom:19,minZoom:2,worldCopyJump:true});
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+        const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+            referrerPolicy:"strict-origin-when-cross-origin",
             attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+        const tileStatus=q(".tile-status");
+        if(tileStatus){
+            tiles.on("loading",()=>{tileStatus.hidden=true;});
+            tiles.on("tileerror",()=>{tileStatus.hidden=false;});
+        }
         const points=[pose.camera,pose.object].filter(Boolean).map(ll);
+        if(!points.length && previewRange?.())points.push(ll(previewRange().center));
         if(editable && view)map.setView(view.center,view.zoom);
         else if(points.length===2 && !L.latLng(points[0]).equals(points[1]))map.fitBounds(points,{padding:[32,32],maxZoom:18});
         else map.setView(points[0]||[36.4,127.8],points.length?18:7);
         const markers={},fan=L.polygon([],{color:"#196ab0",fillColor:"#258cea",fillOpacity:.28,weight:1,interactive:false}).addTo(map);
+        const circle=previewRange && L.circle([0,0],{color:"#247456",fillOpacity:.14,weight:2,interactive:false});
         let mode="object";
         function select(key){
             mode=key;root.querySelectorAll("[data-point]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.point===key)));
         }
         function redraw(){
             for(const key of ["camera","object"]){
-                if(!pose[key])continue;
+                if(!pose[key]){
+                    if(markers[key]){markers[key].remove();delete markers[key];}
+                    continue;
+                }
                 if(!markers[key]){
-                    const marker=L.marker(ll(pose[key]),{draggable:editable,icon:pinIcon(key),title:key==="camera"?"촬영 당시 내 위치":"물체 위치"}).addTo(map);
+                    const marker=L.marker(ll(pose[key]),{draggable:editable,icon:pinIcon(key),title:key==="camera"?"촬영 당시 내 위치":"타겟 위치"}).addTo(map);
                     markers[key]=marker;
                     if(editable){
                         marker.on("dragstart",()=>select(key));
-                        marker.on("drag",()=>{pose[key]=point(marker.getLatLng().wrap());redraw();});
+                        marker.on("drag",()=>{pose[key]=point(marker.getLatLng().wrap());changed();redraw();});
                     }
                 }
                 markers[key].setLatLng(ll(pose[key]));
@@ -66,44 +78,101 @@
                     wedge.push(map.layerPointToLatLng(origin.add([70*Math.sin(a),-70*Math.cos(a)])));
                 }
                 fan.setLatLngs(wedge);
+            }else fan.setLatLngs([]);
+            if(circle){
+                const range=previewRange();
+                if(range) circle.setLatLng(ll(range.center)).setRadius(range.radius).addTo(map);
+                else circle.remove();
             }
             if(editable){
                 q("#heading-value").textContent=pose.heading===null?"방향 선택":north(pose.heading);
-                q("#save").disabled=busy || !pose.object || !pose.camera || pose.heading===null;
+                if(!embedded)q("#save").disabled=busy || !pose.object || !pose.camera || pose.heading===null;
             }
         }
         if(editable){
             root.querySelectorAll("[data-point]").forEach(b=>b.onclick=()=>select(b.dataset.point));
-            map.on("click",e=>{pose[mode]=point(e.latlng.wrap());redraw();});
+            map.on("click",e=>{pose[mode]=point(e.latlng.wrap());changed();redraw();});
             select(pose.object && !pose.camera?"camera":"object");
         }
         map.on("zoomend",redraw);
         redraw();
         cleanup=()=>{view={center:map.getCenter(),zoom:map.getZoom()};io.stop();map.remove();};
-        return {map,redraw};
+        function fitRange(){
+            if(circle && map.hasLayer(circle))map.fitBounds(circle.getBounds(),{padding:[20,20],maxZoom:18});
+        }
+        return {map,redraw,fitRange};
     }
-    function editor(){
-        panel("edit","위치 등록",'<p class="step">2 / 2 · 선택</p><div class="points"><button data-point="object">물체 핀</button><button data-point="camera">촬영 당시 내 위치</button></div><p>위치를 선택한 뒤 지도를 누르세요. 핀을 끌어 미세 조정할 수 있어요.</p><div class="hunt-map"></div><button id="locate" class="quiet">내 현재 위치 가져오기</button><label class="angle">카메라 방향 <output id="heading-value"></output><input id="angle" type="range" min="0" max="359" step="1"></label><div class="tools"><button class="quiet" id="north">북쪽 0°</button><button class="quiet" id="compass">휴대폰 방향 읽기</button></div><button id="save">위치와 방향 저장</button><button class="quiet" id="skip">건너뛰고 완료</button>');
-        const {map,redraw}=mountMap(true);
+    const poseControls=`
+            <div class="points"><button type="button" data-point="object">타겟 핀</button><button type="button" data-point="camera">촬영 위치</button></div>
+            <p>수정할 위치를 고른 뒤 지도를 누르거나 핀을 끌어 옮기세요.</p>
+            <div class="hunt-map" aria-label="타겟 핀과 촬영 위치 지도" role="region"></div>
+            <p class="tile-status" role="status" hidden>배경 지도를 불러오지 못했어요. 저장된 핀과 방향은 지도 영역에서 볼 수 있어요.</p>
+            <button type="button" id="locate" class="quiet">내 현재 위치 가져오기</button>
+            <label class="place-name">장소 이름 <small>(선택)</small><input id="place-name" type="text" maxlength="100" placeholder="예: 서천동 주민센터 입구"></label>
+            <div class="angle"><label for="angle">카메라 방향</label><output id="heading-value" for="angle"></output><input id="angle" type="range" min="0" max="359" step="1"></div>
+            <div class="tools"><button type="button" class="quiet" id="north">북쪽 0°</button><button type="button" class="quiet" id="compass">휴대폰 방향 읽기</button></div>
+        `;
+    function bindPoseControls({map,redraw}, changed=()=>{}){
+        const placeName=q("#place-name");
+        placeName.value=pose.place_name??"";
+        placeName.oninput=()=>{pose.place_name=placeName.value;changed();};
         const slider=q("#angle");
         slider.value=pose.heading??0;
-        function setAngle(a){pose.heading=escapeHeading(a);slider.value=pose.heading;redraw();}
+        function setAngle(a){pose.heading=escapeHeading(a);slider.value=pose.heading;changed();redraw();}
         slider.oninput=()=>setAngle(Number(slider.value));q("#north").onclick=()=>setAngle(0);
         q("#locate").onclick=async event=>{
             const btn=event.currentTarget;btn.disabled=true;
-            try{const fix=await io.fix();if(!btn.isConnected)return;pose.camera=fix;map.setView(ll(fix),18);redraw();tell("");}
+            try{const fix=await io.fix();if(!btn.isConnected)return;pose.camera=fix;changed();map.setView(ll(fix),18);redraw();tell("");}
             catch(e){if(btn.isConnected)tell(e.message);}finally{btn.disabled=false;}
         };
         q("#compass").onclick=async event=>{
-            const btn=event.currentTarget;btn.disabled=true;tell("휴대폰을 세워 물체를 향해 주세요.");
+            const btn=event.currentTarget;btn.disabled=true;tell("휴대폰을 세워 타겟를 향해 주세요.");
             let timer;
             const end=()=>{clearTimeout(timer);btn.disabled=false;io.stop();};
             timer=setTimeout(()=>{if(btn.isConnected && btn.disabled){end();tell("방향을 읽지 못했어요. 슬라이더로 지정하세요.");}},8000);
             try{await io.headings(a=>{if(btn.isConnected && Number.isFinite(a)){end();setAngle(a);tell("");}});}
             catch(e){if(btn.isConnected){end();tell(e.message);}}
         };
+    }
+    function editor(){
+        panel("edit","위치 등록",'<p class="step">2 / 2 · 선택</p>'+poseControls+
+            '<button id="save">위치와 방향 저장</button><button class="quiet" id="skip">건너뛰고 완료</button>');
+        bindPoseControls(mountMap(true));
         q("#save").onclick=()=>finish(true);
         q("#skip").onclick=()=>finish(false);
+    }
+    function missionEditor(){
+        const initial=JSON.parse(document.getElementById("mission-map-data").textContent);
+        const form=root.closest("form"), payload=form.elements.pose_payload;
+        const radius=form.elements.radius_m;
+        if(initial.pose)pose=initial.pose;
+        else if(initial.capture_position)pose.camera=initial.capture_position;
+        stage.innerHTML=poseControls;
+        stage.append(document.getElementById("verification-controls"));
+        let edited=false;
+        const changed=()=>{edited=true;tell("");};
+        const drawing=mountMap(true,changed,()=>{
+            const center=pose.object || (!edited && !payload.value ? initial.verification_center : null);
+            const meters=Number(radius.value);
+            return center && meters>=10 && meters<=500 ? {center,radius:meters} : null;
+        });
+        bindPoseControls(drawing,changed);
+        drawing.fitRange();
+        radius.addEventListener("input",drawing.redraw);
+        radius.addEventListener("change",drawing.fitRange);
+        const skipDialog=form.querySelector("#skip-location-dialog");
+        form.querySelector("#skip-location").onclick=()=>skipDialog.showModal();
+        form.querySelector("#cancel-skip-location").onclick=()=>skipDialog.close();
+        form.addEventListener("submit",event=>{
+            if(event.submitter?.value==="skip" || !edited)return;
+            if(!pose.object || !pose.camera || pose.heading===null){
+                event.preventDefault();
+                tell("타겟 핀, 촬영 위치, 촬영 방향을 모두 설정하거나 건너뛰어 주세요.");
+                message.scrollIntoView({block:"nearest"});
+                return;
+            }
+            payload.value=JSON.stringify({pose});
+        });
     }
     async function finish(include){
         if(busy)return;
@@ -111,10 +180,14 @@
         try {
             const result=await io.save({target_id:io.target,revision,pose:include?pose:null});
             revision=result.revision;saved=include;
-            panel("done","등록 완료",'<p class="result"></p>'+(saved?'<div class="hunt-map"></div>':'')+'<button id="room">미션으로 돌아가기</button>');
-            q(".result").textContent=saved?"물체 핀과 촬영 위치, "+north(pose.heading)+" 방향을 저장했어요.":"물체만 등록했어요.";
+            if(result.pose)pose=result.pose;
+            panel("done","등록 완료",'<p class="result"></p>'+(saved?'<div class="hunt-map"></div>':'')+
+                (io.config.settings?'<a class="action-link" id="settings">'+(io.config.fromSettings?"위치 설정으로 돌아가기":"미션 설정")+'</a>':'')+
+                (io.config.fromSettings?'':'<button class="quiet" id="room">미션으로 돌아가기</button>'));
+            if(io.config.settings)q("#settings").href=io.config.settings;
+            q(".result").textContent=saved?"타겟 핀과 촬영 위치, "+north(pose.heading)+" 방향을 저장했어요.":"타겟만 등록했어요.";
             if(saved)mountMap(false);
-            q("#room").onclick=()=>io.leave();
+            if(q("#room"))q("#room").onclick=()=>io.leave();
         }catch(e){tell(e.message);}finally{busy=false;stage.inert=false;}
     }
     async function initEditor(){
@@ -122,7 +195,7 @@
         try {
             const data=await io.read();
             if(data.target_id!==io.target || (!window.HuntNative && new URLSearchParams(location.search).has("target") && Number(new URLSearchParams(location.search).get("target"))!==io.target))
-                throw new Error("물체가 다시 등록됐어요. 미션에서 위치 등록을 다시 여세요.");
+                throw new Error("타겟가 다시 등록됐어요. 미션에서 위치 등록을 다시 여세요.");
             revision=data.revision;
             if(data.pose) pose=data.pose;
             else if(data.capture_position)pose.camera=data.capture_position;
@@ -131,12 +204,12 @@
     }
     function radar(){
         panel("radar","보물찾기",`
-            <aside><button class="shape" aria-label="찾을 물체 확대"><img alt="찾을 물체"><small>찾을 물체</small></button>
+            <aside><button class="shape" aria-label="찾을 타겟 확대"><img alt="찾을 타겟"><small>찾을 타겟</small></button>
             <button class="sound" aria-label="레이더 소리" aria-pressed="false">♩</button></aside>
             <div class="radar-field"><div class="dial"><strong id="score">—</strong></div></div>
             <div class="radar-actions"><meter min="0" max="100" value="0" aria-label="레이더 강도"></meter>
             <button id="activate">레이더 켜기</button><button class="quiet" id="camera">보물 촬영하기</button></div>
-            <dialog><img alt="등록한 물체 확대"><button>닫기</button></dialog>`);
+            <dialog><img alt="등록한 타겟 확대"><button>닫기</button></dialog>`);
         document.documentElement.classList.add("radar-screen");
         const mast=document.createElement("div");
         mast.className="radar-heading";
@@ -206,5 +279,5 @@
         cleanup=()=>{stop();document.removeEventListener("visibilitychange",hidden);};
         window.huntPause=()=>{if(active)stop();};
     }
-    if(io.config.mode==="edit")initEditor();else radar();
+    if(embedded)missionEditor();else if(io.config.mode==="edit")initEditor();else radar();
 })();

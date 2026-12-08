@@ -1,0 +1,26 @@
+{% extends 'missions/base.html' %}
+{% block title %}촬영 기록 · 눈도장{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>촬영 기록</h1></header>
+{% if page %}
+<div class="record-grid">
+    {% for record in page %}
+    <article class="record-card"><a href="{% url 'record-detail' record.pk %}">
+        <img src="{% url 'image-file' record.pk %}" alt="{{ record.session.mission.title }} 대표 사진" loading="lazy">
+        <div class="card-copy">
+            <span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span>
+            <h2>{{ record.session.mission.title }}</h2>
+            <p class="metadata">{{ record.session.user.username }} <time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:'m.d H:i' }}</time></p>
+        </div>
+    </a></article>
+    {% endfor %}
+</div>
+{% if page.has_other_pages %}
+    <nav class="pagination" aria-label="촬영 기록 페이지">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">이전</a>{% endif %}
+        <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}">다음</a>{% endif %}
+    </nav>
+{% endif %}
+{% else %}<p class="empty-records">등록하거나 인증한 사진이 여기에 모여요.</p>{% endif %}
+{% endblock %}

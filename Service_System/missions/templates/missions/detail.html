@@ -1,16 +1,17 @@
 {% extends 'missions/base.html' %}
-{% block title %}{{ record.session.mission.title }} · 사진 미션{% endblock %}
+{% block title %}{{ record.session.mission.title }} · 눈도장{% endblock %}
 {% block content %}
-<a class="back" href="{{ return_url }}">‹ {% if from_pending %}방장 확인 대기{% else %}미션 촬영 기록{% endif %}</a>
-<h1>{{ record.session.mission.title }}</h1>
+<a class="back" href="{{ return_url }}">{% if from_pending %}방장 확인 대기{% else %}미션 촬영 기록{% endif %}</a>
+<header class="page-heading"><h1>{{ record.session.mission.title }}</h1></header>
 <article class="record-detail">
     {% if record.image_size %}<img class="detail-image" src="{% url 'image-file' record.pk %}" alt="미션의 대표 사진">{% endif %}
+    <div class="detail-body">
     <dl class="facts">
+        <dt>미션 결과</dt><dd><span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span></dd>
         <dt>방</dt><dd>{{ record.session.mission.room.name }}</dd>
         <dt>계정</dt><dd>{{ record.session.user.username }}</dd>
         <dt>기록 시각</dt><dd>{{ record.created_at|date:'Y.m.d H:i:s' }}</dd>
-        <dt>미션 결과</dt><dd><span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span></dd>
-        {% if record.object_verdict %}<dt>물체 판정</dt><dd>{{ record.object_result_label }}{% if record.object_reason %}<br>{{ record.object_reason }}{% endif %}</dd>{% endif %}
+        {% if record.object_verdict %}<dt>타겟 판정</dt><dd>{{ record.object_result_label }}{% if record.object_reason %}<br>{{ record.object_reason }}{% endif %}</dd>{% endif %}
         {% if record.location_status and record.location_status != 'not_required' %}<dt>위치 조건</dt><dd>{{ record.get_location_status_display }}{% if record.location_reason %}<br>{{ record.location_reason }}{% endif %}</dd>{% endif %}
         {% if record.reason and record.reason != record.object_reason and record.reason != record.location_reason %}<dt>결과 사유</dt><dd>{{ record.reason }}</dd>{% endif %}
         {% if record.reviewed_at %}<dt>방장 확인 결과</dt><dd>{{ record.effective_reason }}</dd>{% endif %}
@@ -27,5 +28,6 @@
         </div>
     </form>
     {% endif %}
+    </div>
 </article>
 {% endblock %}

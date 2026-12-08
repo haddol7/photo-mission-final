@@ -47,14 +47,14 @@ function cameraAim(video, send, clearGuide) {
         }
     }
     byId("search").onclick = () => {
-        change("waiting", "화면에서 물체 후보를 찾고 있습니다.");
+        change("waiting", "화면에서 타겟 후보를 찾고 있습니다.");
         if (!send({type:"search", enabled:true})) display("center", "촬영 연결을 확인해 주세요.");
     };
     byId("center").onclick = () => {
         change("returning", "중앙 촬영으로 전환하고 있습니다.");
         if (!send({type:"search", enabled:false})) display("center", "촬영 연결을 확인해 주세요.");
     };
-    byId("draw").onclick = () => change("draw", "물체를 한 번 누르거나 물체 둘레를 드래그하세요.");
+    byId("draw").onclick = () => change("draw", "타겟를 한 번 누르거나 타겟 둘레를 드래그하세요.");
     function point(ev) {
         const bounds = picture.getBoundingClientRect();
         return [clamp((ev.clientX-bounds.left)/bounds.width,0,1), clamp((ev.clientY-bounds.top)/bounds.height,0,1)];
@@ -79,7 +79,7 @@ function cameraAim(video, send, clearGuide) {
         let [x,y,w,h]=rectangle(drag,at);
         drag=null;
         if (w<0.03 && h<0.03) { w=h=0.34; x=clamp(at[0]-w/2,0,1-w); y=clamp(at[1]-h/2,0,1-h); }
-        if (w<0.15 || h<0.15) { region.hidden=true; note.textContent="조금 더 넓게 지정하거나 물체를 한 번 누르세요."; return; }
+        if (w<0.15 || h<0.15) { region.hidden=true; note.textContent="조금 더 넓게 지정하거나 타겟를 한 번 누르세요."; return; }
         if (send({type:"roi",x,y,w,h})) change("selecting","지정한 영역을 확인하고 있습니다.");
     });
     function candidateButton(css, parent, id) {
@@ -102,7 +102,7 @@ function cameraAim(video, send, clearGuide) {
         if (["search","unavailable"].includes(message.mode) && !["waiting","search","choosing"].includes(mode)) return;
         if (message.mode==="search" && mode==="choosing" && message.code!=="stale_selection") return;
         if (message.mode!=="search") {
-            change(message.mode==="unavailable"?"center":message.mode, message.reason || (message.mode==="selected" ? "선택한 물체를 촬영하세요." : "물체를 중앙에 맞춰 주세요."));
+            change(message.mode==="unavailable"?"center":message.mode, message.reason || (message.mode==="selected" ? "선택한 타겟를 촬영하세요." : "타겟를 중앙에 맞춰 주세요."));
             if (message.mode==="selected" && Array.isArray(message.region) && message.region.length===4) {
                 region.hidden=false; place(region,...message.region);
             }
@@ -132,7 +132,7 @@ function cameraAim(video, send, clearGuide) {
         }
         for(const [id,p] of buttons) if(!fresh.has(id)){p.overlay.remove();p.item.remove();buttons.delete(id);}
         region.hidden=true;
-        display("search",message.reason || (buttons.size ? "촬영할 물체를 선택하세요." : "후보가 보이지 않으면 직접 영역을 지정하세요."));
+        display("search",message.reason || (buttons.size ? "촬영할 타겟를 선택하세요." : "후보가 보이지 않으면 직접 영역을 지정하세요."));
         const ttl=clamp(Number(message.ttl_ms)||2000,1,2000);
         expires=performance.now()+ttl;
         clearTimeout(timer);
@@ -142,7 +142,7 @@ function cameraAim(video, send, clearGuide) {
         candidates,
         canFinish:()=>mode==="center" || mode==="selected",
         open(){controls.hidden=false;layout();},
-        reset(){frameId=-1;change("center","물체를 중앙에 맞추거나 후보를 선택하세요.");controls.hidden=picture.hidden=true;},
+        reset(){frameId=-1;change("center","타겟를 중앙에 맞추거나 후보를 선택하세요.");controls.hidden=picture.hidden=true;},
         lock(){clearTimeout(commandTimer);removeBoxes();controls.hidden=true;}
     };
 }

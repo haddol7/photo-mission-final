@@ -1,0 +1,13 @@
+{% extends 'missions/base.html' %}{% load static %}
+{% block title %}타겟 등록하기 · 눈도장{% endblock %}
+{% block toolbar %}<a class="section-back" href="{% url 'mission-room' room.pk %}" aria-label="방으로 돌아가기">‹</a><h1 class="bar-title">타겟 등록하기</h1>{% endblock %}
+{% block content %}
+<section class="standalone-form" aria-label="타겟 등록">
+    <form method="post" action="/api/v1/rooms/{{ room.pk }}/missions/" data-action="register-object" data-room="{{ room.pk }}">{% csrf_token %}
+        <label>타겟 이름<input name="name" maxlength="120" required placeholder="예: 공원 입구 표지판"></label>
+        <label>설명 <small>(선택)</small><input name="condition" maxlength="500" placeholder="예: 정문 오른쪽에 있는 초록색 표지판"></label>
+        <button>타겟 촬영하기</button><output role="status"></output>
+    </form>
+</section>
+<script defer src="{% static 'missions/portal.js' %}?v=room-rank"></script>
+{% endblock %}

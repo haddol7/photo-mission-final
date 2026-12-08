@@ -1,5 +1,7 @@
-from datetime import timedelta
+import json
+from datetime import date, timedelta
 from io import BytesIO
+from unittest.mock import patch
 from zipfile import ZipFile, ZipInfo
 
 from django.contrib.auth import get_user_model
@@ -44,6 +46,21 @@ def npz_fixture():
 
 
 class GeofenceBoundaryTests(SimpleTestCase):
+    def test_mission_schedule_recurrence(self):
+        first = date(2026, 1, 31)
+        cases = {
+            Mission.Schedule.ANY: (True, True, True, True, True),
+            Mission.Schedule.ONCE: (False, True, False, False, False),
+            Mission.Schedule.DAILY: (False, True, True, True, True),
+            Mission.Schedule.WEEKLY: (False, True, True, True, False),
+            Mission.Schedule.MONTHLY: (False, True, False, False, True),
+        }
+        for kind, expected in cases.items():
+            mission = Mission(schedule_kind=kind, schedule_start=first)
+            days = (date(2026, 1, 24), first, date(2026, 2, 7), date(2026, 2, 28), date(2026, 3, 31))
+            with self.subTest(kind=kind):
+                self.assertEqual(tuple(mission.runs_on(day) for day in days), expected)
+
     def test_wgs84_boundary_stress(self):
         centers = (
             (37.5665, 126.9780), (0.0, 32.58), (89.99, -15.0),
@@ -103,7 +120,12 @@ class MissionFlowTests(APITestCase):
         browser.force_login(self.host)
         self.assertContains(browser.get("/"), self.room["name"])
         room_url = f'/rooms/{self.room["id"]}/'
-        self.assertContains(browser.get(room_url), "미션 만들기")
+        register_url = reverse("mission-target-new", args=[self.room["id"]])
+        room_page = browser.get(room_url)
+        self.assertContains(room_page, "타겟 등록하기")
+        self.assertNotContains(room_page, 'data-action="register-object"')
+        self.assertContains(browser.get(register_url), "타겟 이름")
+        self.assertNotContains(browser.get(room_url), "인증할 때 거리 제한 적용")
         fix = {k: v for k, v in GPS_FIX.items() if k != "location_mocked"}
         data = {"name": "PC 위치 미션", "gps_enabled": True, "allow_browser_location": True, **fix}
         url = PREFIX + f'rooms/{self.room["id"]}/missions/'
@@ -125,7 +147,8 @@ class MissionFlowTests(APITestCase):
         self.assertIs(next(m for m in cards if m["id"] == strict)["allow_browser_location"], False)
         self.assertEqual(browser.post(PREFIX + f"missions/{strict}/sessions/", capture, format="json", **csrf).status_code, 409)
         browser.force_login(self.participant)
-        self.assertNotContains(browser.get(room_url), "미션 만들기")
+        self.assertNotContains(browser.get(room_url), "타겟 등록하기")
+        self.assertEqual(browser.get(register_url).status_code, 403)
         self.assertEqual(browser.get(camera).status_code, 404)
         self.assertEqual(browser.get(f"{room_url}{mission}/verify/").status_code, 404)
         self.answer(session_id)
@@ -179,6 +202,14 @@ class MissionFlowTests(APITestCase):
             payload["target"] = SimpleUploadedFile("target.npz", npz_fixture())
         return self.edge.post(PREFIX + f"edge/sessions/{session}/result/", payload, format="multipart")
 
+    def register_target(self, mission, **location):
+        session = self.session(self.client, mission, "register", **location)
+        self.answer(session)
+        outcome = self.result(session, "registered")
+        self.assertEqual(outcome.status_code, 200, outcome.content)
+        self.assertEqual(outcome.json()["status"], "registered", outcome.content)
+        return outcome.json()["id"]
+
     def test_treasure_edit_skip_stale_and_new_target(self):
         mission = self.mission()
         base = PREFIX + f"missions/{mission}/"
@@ -214,14 +245,152 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(post(radar, {**sample, "latitude": 37}).json()["proximity"], 0)
         cards = PREFIX + f'rooms/{self.room["id"]}/missions/'
         self.assertTrue(self.member_client.get(cards).json()[0]["treasure_available"])
+        self.assertNotIn("pose", self.member_client.get(cards).json()[0])
+        room_url = reverse("mission-room", args=[self.room["id"]])
+        browser = APIClient()
+        browser.force_login(self.host)
+        host_room = browser.get(room_url)
+        self.assertContains(host_room, "지도에 핀 저장됨")
+        self.assertNotContains(host_room, "37.50010, 127.00010")
+        self.assertContains(host_room, "북 359°")
+        self.assertContains(host_room, "타겟 다시 등록")
+        self.assertContains(host_room, "미션 삭제")
+        browser.force_login(self.participant)
+        member_room = browser.get(room_url)
+        self.assertContains(member_room, "보물찾기 레이더")
+        self.assertNotContains(member_room, "37.50010, 127.00010")
+        self.assertNotContains(member_room, "미션 삭제")
         self.assertEqual(post(edit, {**record, "revision": 1, "pose": None}).json()["pose"], None)
         self.assertEqual(self.member_client.post(radar, sample, format="json").status_code, 409)
         self.assertEqual(self.member_client.get(cards).json()[0]["status"], "active")
-        self.assertEqual(post(edit, {**record, "revision": 2}).status_code, 200)
+        named_pose = {**pose, "place_name": "서천동 주민센터 입구"}
+        self.assertEqual(post(edit, {**record, "revision": 2, "pose": named_pose}).json()["pose"], named_pose)
+        browser.force_login(self.host)
+        self.assertContains(browser.get(room_url), named_pose["place_name"])
+        browser.force_login(self.participant)
+        self.assertNotContains(browser.get(room_url), named_pose["place_name"])
+        self.assertEqual(self.member_client.post(radar, {**sample, **pose["object"]}, format="json").json(), at_object)
         self.register_target(mission)
         self.assertFalse(self.member_client.get(cards).json()[0]["treasure_available"])
         self.assertEqual(post(edit, record).status_code, 409)
         self.assertEqual(post(radar, sample).status_code, 409)
+
+    def test_create_room_screen_only_asks_for_a_name(self):
+        browser = APIClient()
+        browser.force_login(self.host)
+        page = browser.get(reverse("mission-room-new"))
+        self.assertContains(page, "방 이름")
+        self.assertNotContains(page, "방 종류")
+        self.assertNotContains(page, "초대 코드로 참여")
+        self.assertNotContains(page, self.room["name"])
+        room = browser.post(PREFIX + "rooms/", {"name": "새 방"}, format="json")
+        self.assertEqual(room.status_code, 201)
+        self.assertTrue(room.json()["invite_code"])
+
+    def test_room_rank_deduplicates_missions_and_archiving_preserves_record_and_score(self):
+        mission = self.mission()
+        photo = self.register_target(mission)
+        for actor in (self.member_client, self.member_client, self.client):
+            session = self.session(actor, mission, "verify")
+            self.answer(session)
+            self.assertEqual(self.result(session, "approved").status_code, 200)
+        browser = APIClient()
+        browser.force_login(self.host)
+        room_id = self.room["id"]
+        url = reverse("mission-room", args=[room_id])
+        board = browser.get(url)
+        self.assertContains(board, "방 랭킹")
+        self.assertNotContains(board, "참여 현황 보기")
+        self.assertEqual([(m["score"], m["rank"]) for m in board.context["ranking"]], [(1, 1), (1, 1)])
+        outsider = APIClient()
+        outsider.force_login(self.outsider)
+        self.assertEqual(outsider.get(url).status_code, 404)
+
+        remove = PREFIX + f"missions/{mission}/remove/"
+        self.assertEqual(self.member_client.post(remove).status_code, 403)
+        self.assertEqual(self.outsider_client.post(remove).status_code, 404)
+        self.assertEqual(self.client.post(remove).status_code, 204)
+        archived = Mission.objects.get(pk=mission)
+        self.assertTrue(archived.closed)
+        self.assertIsNotNone(archived.removed_at)
+        self.assertEqual(self.client.post(remove).status_code, 204)
+        board = browser.get(url)
+        self.assertNotContains(board, "안내판 5671")
+        self.assertEqual([m["score"] for m in board.context["ranking"]], [1, 1])
+        self.assertContains(browser.get(reverse("mission-records", args=[room_id, mission])), "타겟 등록")
+        self.assertEqual(browser.get(reverse("image-file", args=[photo])).status_code, 200)
+
+    def test_registered_object_settings_apply_distance_from_object_pin(self):
+        mission = self.mission()
+        url = reverse("mission-settings", args=[self.room["id"], mission])
+        browser = APIClient()
+        browser.force_login(self.host)
+        self.assertEqual(browser.get(url).status_code, 404)
+        self.register_target(mission)
+        location_url = url + "?step=location"
+        self.assertRedirects(browser.get(location_url), url)
+        self.assertNotContains(browser.get(url), "인증 반경")
+        self.assertContains(browser.post(url, {"schedule_kind": "weekly"}), "미션 날짜를 선택")
+        today = timezone.localdate()
+        self.assertRedirects(browser.post(url, {"schedule_kind": "weekly", "schedule_start": today.isoformat(),
+                                                "condition": "설명 수정"}), location_url)
+        self.assertEqual(Mission.objects.get(pk=mission).schedule_kind, Mission.Schedule.ANY)
+        location_page = browser.get(location_url)
+        self.assertContains(location_page, "인증 반경")
+        self.assertNotContains(location_page, "기준일")
+        self.assertNotContains(location_page, "웹에서도 위치 인증 허용")
+        edit = PREFIX + f"missions/{mission}/treasure/"
+        target = self.client.get(edit).json()["target_id"]
+        data = {"target_id": target, "pose_revision": 0, "draft_token": location_page.context["form"]["draft_token"].value(),
+                "location_action": "save", "radius_m": 50}
+        self.assertContains(browser.post(location_url, data), "지도에서 타겟 위치를 먼저 설정")
+        pose = {"object": {"latitude": 37.5, "longitude": 127.1},
+                "camera": {"latitude": 37.6, "longitude": 127.2}, "heading": 64}
+        saved = self.client.post(edit, {"target_id": target, "revision": 0, "pose": pose}, format="json")
+        self.assertEqual(saved.status_code, 200)
+        self.assertContains(browser.post(location_url, data), "타겟 또는 위치가 바뀌었어요")
+        data["pose_revision"] = 1
+        browser.force_login(self.participant)
+        self.assertEqual(browser.get(url).status_code, 403)
+        self.assertEqual(browser.post(location_url, data).status_code, 403)
+        browser.force_login(self.host)
+        # Start a new draft after switching accounts and therefore sessions.
+        browser.post(url, {"schedule_kind": "weekly", "schedule_start": today.isoformat(), "condition": "설명 수정"})
+        data["draft_token"] = browser.get(location_url).context["form"]["draft_token"].value()
+        edited_pose = {**pose, "heading": 85, "place_name": "도서관 앞"}
+        data["pose_payload"] = json.dumps({"pose": edited_pose})
+        invalid = browser.post(location_url, {**data, "radius_m": 501})
+        self.assertIn("radius_m", invalid.context["form"].errors)
+        self.assertEqual(self.client.get(edit).json()["pose"], pose)
+        self.assertEqual(Mission.objects.get(pk=mission).schedule_kind, Mission.Schedule.ANY)
+        self.assertEqual(browser.post(location_url, data).status_code, 302)
+        self.assertEqual(self.client.get(edit).json()["pose"], edited_pose)
+        self.assertEqual(self.client.get(edit).json()["revision"], 2)
+        configured = Mission.objects.get(pk=mission)
+        self.assertEqual((configured.latitude, configured.longitude), (37.5, 127.1))
+        self.assertEqual(configured.condition, "설명 수정")
+        self.assertEqual(configured.schedule_start, today)
+        self.assertTrue(configured.allow_browser_location)
+        capture_url = reverse("mission-camera", args=[self.room["id"], mission, "verify"])
+        with patch("django.utils.timezone.localdate", return_value=today + timedelta(days=1)):
+            self.assertEqual(browser.get(capture_url).status_code, 409)
+            self.assertEqual(self.member_client.post(PREFIX + f"missions/{mission}/sessions/", {
+                "purpose": "verify", "offer": OFFER,
+            }, format="json").status_code, 409)
+        for latitude, expected in ((37.6, "rejected"), (37.5, "approved")):
+            session = self.session(self.member_client, mission, "verify", **{**GPS_FIX, "latitude": latitude})
+            self.answer(session)
+            self.assertEqual(self.result(session, "approved").json()["status"], expected)
+        browser.post(url, {"schedule_kind": "any"})
+        data["draft_token"] = browser.get(location_url).context["form"]["draft_token"].value()
+        self.assertEqual(browser.post(location_url, {
+            "target_id": target, "pose_revision": 2, "draft_token": data["draft_token"],
+            "location_action": "skip", "radius_m": 999, "pose_payload": "{",
+        }).status_code, 302)
+        configured.refresh_from_db()
+        self.assertFalse(configured.gps_enabled)
+        self.assertIsNone(configured.latitude)
+        self.assertIsNone(self.client.get(edit).json()["pose"])
 
     def test_treasure_is_independent_of_gps_verification_and_closed_rooms(self):
         fix = dict(GPS_FIX)
@@ -238,13 +407,21 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(self.client.get(base+"treasure/").status_code, 409)
         self.assertEqual(self.member_client.post(base+"radar/", pose["camera"], format="json").status_code, 409)
 
-    def register_target(self, mission, **location):
-        session = self.session(self.client, mission, "register", **location)
-        self.answer(session)
-        outcome = self.result(session, "registered")
-        self.assertEqual(outcome.status_code, 200, outcome.content)
-        self.assertEqual(outcome.json()["status"], "registered", outcome.content)
-        return outcome.json()["id"]
+    def test_invitation_previews_only_registered_targets_without_joining(self):
+        url = PREFIX + "rooms/invitation/"
+        payload = {"invite_code": self.room["invite_code"]}
+        self.mission()
+        registered = self.register_target(self.mission())
+        response = self.outsider_client.post(url, payload, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["count"], 1)
+        self.assertTrue(response.json()["targets"][0]["jpeg"])
+        self.assertFalse(Membership.objects.filter(user=self.outsider).exists())
+        private_photo = reverse("image-file", args=[registered]) + "?size=thumb"
+        self.assertEqual(self.outsider_client.get(private_photo).status_code, 404)
+        self.assertEqual(self.member_client.get(private_photo).status_code, 200)
+        Room.objects.filter(pk=self.room["id"]).update(closed=True)
+        self.assertEqual(self.outsider_client.post(url, payload, format="json").status_code, 404)
 
     def test_join_from_shared_message_and_reopen_existing_room(self):
         code = self.room["invite_code"].upper()
@@ -528,12 +705,63 @@ class MissionFlowTests(APITestCase):
         mission = self.mission()
         attempt_id = self.register_target(mission)
         client = APIClient()
-        self.assertEqual(client.get("/").status_code, 302)
+        self.assertEqual(client.get(reverse("photo-records")).status_code, 302)
         client.force_login(self.host)
-        response = client.get("/")
+        response = client.get(reverse("photo-records"))
         self.assertContains(response, "안내판 5671")
         self.assertContains(response, f"/api/v1/images/{attempt_id}/file/")
         self.assertContains(client.get(f"/records/{attempt_id}/"), "목표 등록 완료")
+
+    def test_room_cards_count_registered_missions_members_and_distinct_daily_completions(self):
+        first, second = self.mission(), self.mission()
+        self.mission()  # A draft does not count as a registered object.
+        self.register_target(first)
+        self.register_target(first)
+        self.register_target(second)
+        for mission in (first, second):
+            session = self.session(self.member_client, mission, "verify")
+            self.answer(session)
+            self.assertEqual(self.result(session, "approved").status_code, 200)
+        session = self.session(self.client, first, "verify")
+        self.answer(session)
+        prior = self.result(session, "approved")
+        self.assertEqual(prior.status_code, 200)
+        yesterday = timezone.now() - timedelta(days=1)
+        Attempt.objects.filter(pk=prior.json()["id"]).update(created_at=yesterday)
+        Completion.objects.filter(user=self.host).update(created_at=yesterday)
+        private_room = Room.objects.create(name="다른 사람의 방", owner=self.outsider)
+        Membership.objects.create(room=private_room, user=self.outsider)
+        empty_room = Room.objects.create(name="빈 방", owner=self.host)
+        Membership.objects.create(room=empty_room, user=self.host)
+
+        browser = APIClient()
+        browser.force_login(self.host)
+        home = browser.get(reverse("image-blog"))
+        self.assertContains(home, "등록 타겟")
+        self.assertContains(home, "오늘 완료")
+        self.assertContains(home, 'aria-label="방장"')
+        self.assertContains(home, 'aria-label="내 미션 오늘 미완료"')
+        self.assertNotContains(home, 'aria-label="내 미션 오늘 완료"')
+        self.assertNotContains(home, "등록하거나 인증한 사진이 여기에 모여요.")
+        stats = {
+            room.pk: (room.registered_count, room.member_count, room.completed_today_count)
+            for room in home.context["rooms"]
+        }
+        self.assertEqual(stats, {self.room["id"]: (2, 2, 1), empty_room.pk: (0, 1, 0)})
+        browser.force_login(self.participant)
+        home = browser.get(reverse("image-blog"))
+        self.assertContains(home, 'aria-label="팀원"')
+        self.assertContains(home, 'aria-label="내 미션 오늘 완료"')
+        self.assertNotContains(home, 'aria-label="내 미션 오늘 미완료"')
+
+        repeat = self.session(self.client, first, "verify")
+        self.answer(repeat)
+        self.assertEqual(self.result(repeat, "approved").status_code, 200)
+        browser.force_login(self.host)
+        home = browser.get(reverse("image-blog"))
+        room = next(room for room in home.context["rooms"] if room.pk == self.room["id"])
+        self.assertEqual(room.completed_today_count, 2)
+        self.assertTrue(room.viewer_completed_today)
 
     def test_browser_signup_creates_a_session_with_csrf_and_without_an_android_key(self):
         browser = APIClient(enforce_csrf_checks=True)
@@ -548,6 +776,32 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(created.json(), {"username": signup["username"]})
         self.assertEqual(browser.get(PREFIX + "auth/me/").json()["username"], signup["username"])
         self.assertFalse(Token.objects.filter(user__username=signup["username"]).exists())
+
+    def test_signed_out_browser_cannot_revisit_private_pages(self):
+        mission = self.mission()
+        photo = self.register_target(mission)
+        room = self.room["id"]
+        urls = [
+            reverse("image-blog"),
+            reverse("mission-room", args=[room]),
+            reverse("mission-progress", args=[room]),
+            reverse("mission-records", args=[room, mission]),
+            reverse("mission-camera", args=[room, mission, "register"]),
+            reverse("record-detail", args=[photo]),
+        ]
+        browser = APIClient()
+        browser.force_login(self.host)
+        for url in urls:
+            with self.subTest(url=url):
+                response = browser.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("no-store", response.headers["Cache-Control"])
+
+        login = reverse("login")
+        self.assertRedirects(browser.post(reverse("logout")), login, fetch_redirect_response=False)
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertRedirects(browser.get(url), f"{login}?next={url}", fetch_redirect_response=False)
 
     def test_web_progress_and_attempts_follow_membership_and_capture_permissions(self):
         mission = self.mission()

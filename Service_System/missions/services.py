@@ -1,8 +1,9 @@
 import hashlib
 import json
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from PIL import Image, UnidentifiedImageError
@@ -23,6 +24,16 @@ def mission_status(mission):
     return "active" if mission.targets.exists() else "draft"
 
 
+def approved_attempts_on(day):
+    start = timezone.make_aware(datetime.combine(day, time.min))
+    end = timezone.make_aware(datetime.combine(day + timedelta(days=1), time.min))
+    return Attempt.objects.filter(
+        Q(verdict=Attempt.Verdict.APPROVED, review_verdict="", created_at__gte=start, created_at__lt=end)
+        | Q(review_verdict=Attempt.Verdict.APPROVED, reviewed_at__gte=start, reviewed_at__lt=end),
+        session__purpose=CaptureSession.Purpose.VERIFY,
+    )
+
+
 def ensure_live(session):
     if session.state == CaptureSession.State.CANCELLED or session.expires_at <= timezone.now():
         raise Conflict("촬영 세션이 종료됐습니다.")
@@ -41,12 +52,14 @@ def start_session(user, mission_id, data):
     if mission.gps_enabled and data.get("browser_location") and not mission.allow_browser_location:
         raise Conflict("이 미션은 안드로이드 앱에서 위치를 확인해야 합니다.")
     if purpose == CaptureSession.Purpose.REGISTER and mission.room.owner_id != user.pk:
-        raise PermissionDenied("방장만 목표를 등록할 수 있습니다.")
+        raise PermissionDenied("방장만 타겟을 등록할 수 있습니다.")
     target = None
     if purpose == CaptureSession.Purpose.VERIFY:
+        if not mission.runs_on(timezone.localdate()):
+            raise Conflict("오늘은 이 미션의 인증일이 아니에요.")
         target = mission.targets.defer("artifact").order_by("-number").first()
         if target is None:
-            raise Conflict("방장이 목표를 등록한 뒤 촬영할 수 있습니다.")
+            raise Conflict("방장이 타겟을 등록한 뒤 촬영할 수 있습니다.")
     running = CaptureSession.objects.filter(
         user=user, mission=mission, purpose=purpose, expires_at__gt=timezone.now(),
         state__in=(CaptureSession.State.CREATED, CaptureSession.State.PROCESSING),
@@ -155,7 +168,7 @@ def save_result(session_id, status, reason, image, artifact, metrics):
     if status in {Attempt.Verdict.REGISTERED, Attempt.Verdict.APPROVED, Attempt.Verdict.REVIEW} and not image:
         raise ValidationError({"image": "결과를 확인할 대표 사진이 필요합니다."})
     if (status == Attempt.Verdict.REGISTERED) != bool(artifact):
-        raise ValidationError({"target": "목표 등록이 완료된 경우에만 목표 자료가 필요합니다."})
+        raise ValidationError({"target": "타겟 등록 결과에만 기준 자료를 첨부할 수 있습니다."})
     verification = session.purpose == CaptureSession.Purpose.VERIFY
     object_verdict, object_reason = (status, reason) if verification else ("", "")
     location_status, location_reason = Attempt.LocationStatus.NOT_REQUIRED, ""
@@ -196,6 +209,8 @@ def review_attempt(user, attempt_id, approved, reason):
     mission = attempt.session.mission
     if mission.room.owner_id != user.pk:
         raise PermissionDenied("방장만 결과를 확인할 수 있습니다.")
+    if mission.removed_at is not None:
+        raise Conflict("삭제된 미션의 인증은 변경할 수 없습니다.")
     verdict = Attempt.Verdict.APPROVED if approved else Attempt.Verdict.REJECTED
     if attempt.reviewed_at:
         if attempt.review_verdict != verdict or attempt.review_reason != reason:

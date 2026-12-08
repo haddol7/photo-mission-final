@@ -1,40 +1,66 @@
 {% extends 'missions/base.html' %}{% load static %}
-{% block title %}{{ mission.title }} 촬영 · 사진 미션{% endblock %}
+{% block title %}{{ mission.title }} 촬영 · 눈도장{% endblock %}
+{% block toolbar %}<a class="section-back" href="{% url 'mission-room' room.pk %}" aria-label="{{ room.name }} 돌아가기">‹</a>
+<strong class="bar-title">{% if registering %}타겟 등록{% else %}미션 인증{% endif %}</strong>{% endblock %}
 {% block content %}
-<a class="back" href="{% url 'mission-room' room.pk %}">‹ {{ room.name }}</a>
-<p class="eyeline">{% if registering %}방장 / 목표 등록{% else %}미션 인증{% endif %}</p><h1>{{ mission.title }}</h1>
-{% if mission.condition %}<p>{{ mission.condition }}</p>{% endif %}
+<header class="page-heading capture-heading">
+    <h1>{{ mission.title }}</h1>
+    {% if mission.condition %}<p>{{ mission.condition }}</p>{% endif %}
+</header>
 {% if mission.gps_enabled and not mission.allow_browser_location %}
-<p class="panel">이 미션은 방장이 안드로이드 위치 확인을 지정했습니다. 앱에서 촬영해 주세요.</p>
+<p class="empty-state">이 미션은 방장이 Android 위치 확인을 지정했어요. 앱에서 촬영해 주세요.</p>
 {% else %}
 <section id="camera" data-mission="{{ mission.pk }}" data-purpose="{{ purpose }}" data-gps="{{ mission.gps_enabled|yesno:'1,0' }}"{% if local_wifi_relay %} data-local-relay="1"{% endif %}>
 {% csrf_token %}
-<div class="camera-layout"><div class="preview"><video playsinline muted autoplay></video><span class="camera-standby" id="camera-cover">카메라 꺼짐</span>
-<div id="picture" hidden>
-<span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div>
-{% if registering %}<div id="observed-object" hidden><span>분석 중인 물체</span></div>{% endif %}
-<b id="guide" aria-hidden="true"></b></div>
-{% if registering %}<span id="capture-progress" role="status" hidden></span>
-<figure id="saved-target" hidden><img alt="이번에 등록한 기준 물체"><figcaption>저장된 기준 사진</figcaption></figure>{% endif %}
+<div class="camera-layout">
+    <div class="preview">
+        <video playsinline muted autoplay></video>
+        {% if not registering and mission.photo_id %}
+        <figure class="reference-cover" id="camera-cover">
+            <img src="{% url 'image-file' mission.photo_id %}" alt="방장이 등록한 기준 타겟">
+            <figcaption>찾을 타겟</figcaption>
+        </figure>
+        {% else %}
+        <span class="camera-standby" id="camera-cover"><span class="standby-frame" aria-hidden="true"></span>카메라 꺼짐</span>
+        {% endif %}
+        <div id="picture" hidden>
+            <span class="reticle"></span><div id="boxes"></div><div id="region" hidden></div>
+            {% if registering %}<div id="observed-object" hidden><span>분석 중인 타겟</span></div>{% endif %}
+            <b id="guide" aria-hidden="true"></b>
+        </div>
+        {% if registering %}<span id="capture-progress" role="status" hidden></span>{% endif %}
+        {% if not registering and mission.photo_id %}
+        <button type="button" class="reference-inset" id="show-reference" aria-label="기준 사진 확대"><img src="{% url 'image-file' mission.photo_id %}?size=thumb" alt=""><span>기준 사진</span></button>
+        {% endif %}
+        <figure id="saved-target" hidden><img alt="{% if registering %}이번에 등록한 기준 타겟{% else %}이번 인증에 제출한 촬영 사진{% endif %}"><figcaption>{% if registering %}저장된 기준 사진{% else %}이번에 제출한 사진{% endif %}</figcaption></figure>
+    </div>
+    <div class="camera-controls">
+        <h2>{% if registering %}기준 타겟 촬영{% else %}등록 타겟 인증{% endif %}</h2>
+        <p id="status" role="status">{% if registering %}타겟 전체를 화면에 담으세요. 조금씩 다른 각도에서 촬영하면 돼요.{% else %}사진 속 타겟를 찾으면 카메라를 켜세요.{% endif %}</p>
+        {% if registering %}<label class="framing-label">촬영 범위<select id="framing"><option value="auto">타겟 전체</option><option value="detail">특징적인 부분 가까이</option></select></label>{% endif %}
+        <div class="capture-actions">
+            {% if registering %}<a id="schedule-next" class="action-link" href="{% url 'mission-settings' room.pk mission.id %}" hidden>다음: 미션 일자 설정</a>{% endif %}
+            <button id="start" disabled>카메라 켜고 시작</button>
+            <button id="finish" hidden disabled>{% if registering %}등록 완료{% else %}판정 요청{% endif %}</button>
+            <button id="cancel" class="secondary" hidden>촬영 취소</button>
+            <a id="results" href="{% url 'mission-records' room.pk mission.pk %}" hidden>촬영 기록 보기</a>
+        </div>
+        <fieldset id="aim" hidden><legend>촬영할 타겟</legend>
+            <div class="actions"><button type="button" id="center" class="secondary" aria-pressed="true">중앙 조준</button><button type="button" id="search" class="secondary" aria-pressed="false">후보 찾기</button><button type="button" id="draw" class="secondary" aria-pressed="false">직접 영역 지정</button></div>
+            <p id="aim-status" role="status"></p><div class="actions" id="choices" aria-label="검출된 타겟 목록"></div>
+        </fieldset>
+        {% if not local_wifi_relay %}<details id="relay"><summary>영상 중계 서버 설정</summary><fieldset id="relay-fields"><legend>외부 네트워크 연결</legend>
+            <label>TURN 주소<input id="turn-url" autocomplete="off" placeholder="turns:relay.example.org:5349"></label>
+            <label>중계 사용자 이름<input id="turn-user" autocomplete="off"></label>
+            <label>중계 비밀번호<input id="turn-password" type="password" autocomplete="off"></label>
+            <small>분석 PC에 직접 연결할 수 없을 때 입력하세요.</small>
+        </fieldset></details>{% endif %}
+    </div>
 </div>
-<div class="panel camera-controls">
-<h2>{% if registering %}기준 물체 촬영{% else %}등록 물체 인증{% endif %}</h2>
-{% if registering %}<label>촬영 범위<select id="framing"><option value="auto">물체 전체</option><option value="detail">특징적인 부분 가까이</option></select></label>{% elif mission.photo_id %}<img class="reference" src="{% url 'image-file' mission.photo_id %}" alt="등록한 기준 물체">{% endif %}
-<p id="status" role="status">{% if registering %}기준으로 쓸 물체를 비추세요. 여러 개 보이면 촬영 중에 하나를 고를 수 있습니다.{% else %}등록된 물체를 비춘 뒤 화면에 나오는 화살표를 따라 촬영하세요.{% endif %}</p>
-<fieldset id="aim" hidden><legend>촬영할 물체</legend><div class="actions"><button type="button" id="center" class="secondary" aria-pressed="true">중앙 조준</button><button type="button" id="search" class="secondary" aria-pressed="false">후보 찾기</button><button type="button" id="draw" class="secondary" aria-pressed="false">직접 영역 지정</button></div><p id="aim-status" role="status"></p><div class="actions" id="choices" aria-label="검출된 물체 목록"></div></fieldset>
-            {% if registering %}<a id="location-next" class="action-link" href="{% url 'mission-treasure' room.pk mission.id 'edit' %}" hidden>다음 · 위치 등록 또는 건너뛰기</a>{% endif %}
-<button id="start" disabled>카메라 켜고 시작</button><button id="finish" hidden disabled>{% if registering %}등록 완료{% else %}판정 요청{% endif %}</button>
-<button id="cancel" class="secondary" hidden>촬영 취소</button>
-{% if registering and room.kind != 'personal' %}<a id="invite-next" class="action-link" href="{% url 'mission-room' room.pk %}#invite" hidden>팀원 초대하기</a>{% endif %}
-<a id="results" href="{% url 'mission-records' room.pk mission.pk %}" hidden>촬영 기록 보기</a>
-{% if not local_wifi_relay %}<details id="relay"><summary>영상 중계 서버 설정</summary><fieldset id="relay-fields"><legend>외부 네트워크 연결</legend>
-<label>TURN 주소<input id="turn-url" autocomplete="off" placeholder="turns:relay.example.org:5349"></label>
-<label>중계 사용자 이름<input id="turn-user" autocomplete="off"></label>
-<label>중계 비밀번호<input id="turn-password" type="password" autocomplete="off"></label>
-<small>분석 PC에 직접 연결할 수 없을 때 입력하세요.</small></fieldset></details>{% endif %}
-</div></div></section>
+</section>
+{% if not registering and mission.photo_id %}<dialog id="reference-dialog" aria-label="방장이 등록한 기준 사진"><img src="{% url 'image-file' mission.photo_id %}" alt="{{ mission.title }} 기준 사진"><form method="dialog"><button>닫기</button></form></dialog>{% endif %}
 <script defer src="{% static 'missions/portal.js' %}"></script>
-<script defer src="{% static 'missions/camera-aim.js' %}"></script>
-<script defer src="{% static 'missions/camera.js' %}"></script>
+<script defer src="{% static 'missions/camera-aim.js' %}?v=target-register"></script>
+<script defer src="{% static 'missions/camera.js' %}?v=target-register"></script>
 {% endif %}
 {% endblock %}

@@ -1,10 +1,10 @@
 {% extends 'missions/base.html' %}
 {% block title %}참여 현황 · {{ room.name }}{% endblock %}
 {% block content %}
-<a class="back" href="{% url 'mission-room' room.pk %}">‹ {{ room.name }}</a>
-<h1>참여 현황</h1>
+<a class="back" href="{% url 'mission-room' room.pk %}">{{ room.name }}</a>
+<header class="page-heading"><h1>참여 현황</h1></header>
 {% regroup rows by username as members %}
-<div class="room-grid">{% for member in members %}<section class="panel"><h2>{{ member.grouper }}</h2>
+<div class="progress-grid">{% for member in members %}<section class="progress-group"><h2>{{ member.grouper }}</h2>
 <ul class="progress-list">{% for row in member.list %}<li>{{ row.mission_name }} <span class="state {% if row.completed %}state-approved{% endif %}">{% if row.completed %}완료{% else %}미완료{% endif %}</span></li>{% endfor %}</ul>
-</section>{% empty %}<p>목표물을 등록하면 참여자별 인증 현황이 표시됩니다.</p>{% endfor %}</div>
+</section>{% empty %}<p>타겟을 등록하면 참여자별 인증 현황이 표시됩니다.</p>{% endfor %}</div>
 {% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'missions/base.html' %}{% load static %}
+{% block title %}미션 설정 · 눈도장{% endblock %}
+{% block toolbar %}<a class="section-back" href="{% if location_step %}{{ schedule_url }}{% else %}{% url 'mission-room' room.pk %}#mission-{{ mission.pk }}{% endif %}" aria-label="{% if location_step %}일정 단계로 돌아가기{% else %}방으로 돌아가기{% endif %}">‹</a><h1 class="bar-title">미션 설정</h1>{% endblock %}
+{% block content %}
+<section class="standalone-form" aria-labelledby="settings-target">
+    <ol class="mission-steps" aria-label="미션 설정 단계">
+        <li{% if not location_step %} aria-current="step"{% endif %}>1. 일자 설정</li>
+        <li{% if location_step %} aria-current="step"{% endif %}>2. 위치 설정</li>
+    </ol>
+    <h2 id="settings-target">{% if location_step %}위치 설정{% else %}일자 설정{% endif %}</h2>
+    <p class="hint settings-object">{{ mission.title }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% if location_step %}
+        {{ form.target_id }}{{ form.pose_revision }}{{ form.draft_token }}{{ form.pose_payload }}
+        {{ form.target_id.errors }}{{ form.pose_revision.errors }}{{ form.draft_token.errors }}{{ form.pose_payload.errors }}
+        <div id="hunt" class="mission-map-editor" data-mode="mission" data-mission="{{ mission.pk }}" data-target="{{ form.target_id.value }}">
+            <div id="stage"></div>
+            <p id="hunt-message" role="status"></p>
+        </div>
+        <div id="verification-controls">
+            <div class="distance-options">
+                <label for="{{ form.radius_m.id_for_label }}">{{ form.radius_m.label }}</label>
+                {{ form.radius_m }}{{ form.radius_m.errors }}
+            </div>
+        </div>
+        {{ editor|json_script:"mission-map-data" }}
+        {{ form.location_action.errors }}
+        <div class="mission-location-actions">
+            <button type="submit" name="location_action" value="save">미션 저장</button>
+            <button type="button" class="secondary" id="skip-location">건너뛰기</button>
+        </div>
+        <dialog id="skip-location-dialog" aria-labelledby="skip-location-title">
+            <h2 id="skip-location-title">위치 설정을 건너뛸까요?</h2>
+            <p>기존 지도 위치와 방향이 있으면 지워지고, 이 미션은 타겟만 확인해요.</p>
+            <div class="mission-location-actions">
+                <button type="button" class="secondary" id="cancel-skip-location" autofocus>계속 설정</button>
+                <button type="submit" name="location_action" value="skip" formnovalidate>위치 없이 저장</button>
+            </div>
+        </dialog>
+        {% else %}
+        <div class="schedule-native">
+            <label for="{{ form.schedule_kind.id_for_label }}">인증 일정</label>
+            {{ form.schedule_kind }}
+            <label for="{{ form.schedule_start.id_for_label }}">기준일</label>
+            {{ form.schedule_start }}
+        </div>
+        <section class="schedule-calendar" data-today="{{ calendar_today }}" aria-label="인증 일정 달력" hidden>
+            <div class="calendar-modes" role="group" aria-label="반복 방식"></div>
+            <div class="calendar-month">
+                <button type="button" class="secondary" data-month="-1" aria-label="이전 달">‹</button>
+                <h3 id="calendar-month" aria-live="polite"></h3>
+                <button type="button" class="secondary" data-month="1" aria-label="다음 달">›</button>
+            </div>
+            <div class="calendar-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="calendar-days" role="group" aria-labelledby="calendar-month"></div>
+            <p class="calendar-choice" role="status"></p>
+        </section>
+        {{ form.schedule_kind.errors }}{{ form.schedule_start.errors }}
+        <label for="{{ form.condition.id_for_label }}">설명</label>
+        {{ form.condition }}{{ form.condition.errors }}
+        <button>다음: 위치 설정</button>
+        {% endif %}
+    </form>
+</section>
+{% if location_step %}
+<link rel="stylesheet" href="{% static 'missions/treasure/leaflet/leaflet.css' %}">
+<link rel="stylesheet" href="{% static 'missions/treasure/hunt.css' %}?v=required-radius">
+<script defer src="{% static 'missions/treasure/leaflet/leaflet.js' %}"></script>
+<script defer src="{% static 'missions/portal.js' %}?v=object-first"></script>
+<script defer src="{% static 'missions/treasure/transport.js' %}"></script>
+<script defer src="{% static 'missions/treasure/hunt.js' %}?v=target-register"></script>
+{% else %}
+<script defer src="{% static 'missions/mission-calendar.js' %}"></script>
+{% endif %}
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends 'missions/base.html' %}{% load static %}
-{% block title %}로그인 · 사진 미션{% endblock %}
+{% block title %}로그인 · 눈도장{% endblock %}
 {% block content %}
 <section class="login">
     <h1>로그인</h1>
@@ -20,6 +20,7 @@
             <button>가입하고 시작하기</button><output role="status"></output>
         </form>
     </details>
+    {% block login_extras %}{% endblock %}
 </section>
 <script defer src="{% static 'missions/portal.js' %}"></script>
 {% endblock %}

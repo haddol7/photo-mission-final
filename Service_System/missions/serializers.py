@@ -28,7 +28,7 @@ class Registration(Credentials):
 
 class RoomInput(serializers.Serializer):
     name = serializers.CharField(max_length=100)
-    kind = serializers.ChoiceField(choices=Room.Kind.values)
+    kind = serializers.ChoiceField(choices=Room.Kind.values, default=Room.Kind.GAME)
 
 
 class JoinInput(serializers.Serializer):

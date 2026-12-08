@@ -33,6 +33,7 @@ class Pose(serializers.Serializer):
     object = Point()
     camera = Point()
     heading = serializers.FloatField(min_value=0, max_value=359.999999)
+    place_name = serializers.CharField(max_length=100, required=False, allow_blank=True)
 
     def validate_heading(self, value):
         if not math.isfinite(value):
@@ -59,7 +60,7 @@ def active_target(request, mission_id, host=False):
         raise Conflict("종료된 미션입니다.")
     target = mission.targets.defer("artifact").order_by("-number").first()
     if target is None:
-        raise Conflict("물체를 먼저 등록하세요.")
+        raise Conflict("타겟를 먼저 등록하세요.")
     return target
 
 
@@ -67,12 +68,29 @@ def editor_data(target):
     return {"target_id": target.pk, "revision": target.pose_revision, "pose": target.treasure_pose}
 
 
+def capture_position(target):
+    registration = target.capturesession_set.filter(
+        purpose="register", latitude__isnull=False, longitude__isnull=False,
+    ).values("latitude", "longitude").first()
+    return registration
+
+
+def update_pose(target, revision, pose):
+    if target.treasure_pose == pose:
+        return
+    changed = TargetVersion.objects.filter(pk=target.pk, pose_revision=revision).update(
+        treasure_pose=pose, pose_revision=revision + 1,
+    )
+    if not changed:
+        raise Conflict("다른 화면에서 위치가 변경됐어요. 미션을 다시 여세요.")
+    target.treasure_pose = pose
+    target.pose_revision = revision + 1
+
+
 class Editor(APIView):
     def get(self, request, mission_id):
         target = active_target(request, mission_id, True)
-        registration = target.capturesession_set.filter(purpose="register").values("latitude", "longitude").first()
-        origin = registration if registration and registration["latitude"] is not None else None
-        return Response({**editor_data(target), "capture_position": origin})
+        return Response({**editor_data(target), "capture_position": capture_position(target)})
 
     @transaction.atomic
     def post(self, request, mission_id):
@@ -81,13 +99,8 @@ class Editor(APIView):
         form.is_valid(raise_exception=True)
         data = form.validated_data
         if target.pk != data["target_id"]:
-            raise Conflict("기준 물체가 바뀌었어요. 미션을 다시 여세요.")
-        if target.treasure_pose != data["pose"]:
-            changed = TargetVersion.objects.filter(pk=target.pk, pose_revision=data["revision"]).update(
-                treasure_pose=data["pose"], pose_revision=target.pose_revision+1)
-            if not changed:
-                raise Conflict("다른 화면에서 위치가 변경됐어요. 미션을 다시 여세요.")
-            target.refresh_from_db(fields=["treasure_pose", "pose_revision"])
+            raise Conflict("기준 타겟가 바뀌었어요. 미션을 다시 여세요.")
+        update_pose(target, data["revision"], data["pose"])
         return Response(editor_data(target))
 
 
@@ -115,7 +128,7 @@ class Radar(APIView):
         form = RadarFix(data=request.data)
         form.is_valid(raise_exception=True)
         if target.treasure_pose is None or form.validated_data["target_id"] != target.pk:
-            raise Conflict("보물 위치가 없거나 기준 물체가 변경됐어요.")
+            raise Conflict("보물 위치가 없거나 기준 타겟가 변경됐어요.")
         return Response(radar_hint(target.treasure_pose, form.validated_data))
 
 

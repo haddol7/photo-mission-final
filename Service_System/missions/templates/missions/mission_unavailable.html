@@ -1,0 +1,9 @@
+{% extends 'missions/base.html' %}
+{% block title %}인증 일정 · 눈도장{% endblock %}
+{% block content %}
+<section class="standalone-form">
+    <h1>오늘은 인증일이 아니에요</h1>
+    <p>{{ mission.title }} · {{ mission.schedule_label }}</p>
+    <a class="sub-link" href="{% url 'mission-room' room.pk %}#mission-{{ mission.pk }}">미션으로 돌아가기</a>
+</section>
+{% endblock %}

@@ -36,10 +36,20 @@ class Membership(models.Model):
 
 
 class Mission(models.Model):
+    class Schedule(models.TextChoices):
+        ANY = "any", "날짜 제한 없음"
+        ONCE = "once", "특정 날짜"
+        DAILY = "daily", "매일"
+        WEEKLY = "weekly", "매주"
+        MONTHLY = "monthly", "매달"
+
     allow_browser_location = models.BooleanField(default=False, db_default=False)
     room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="missions")
     title = models.CharField(max_length=120)
     condition = models.CharField(max_length=500, blank=True)
+    schedule_kind = models.CharField(max_length=7, choices=Schedule, default=Schedule.ANY, db_default=Schedule.ANY)
+    schedule_start = models.DateField(null=True, blank=True)
+    removed_at = models.DateTimeField(null=True, blank=True)
     gps_enabled = models.BooleanField(default=False)
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
@@ -50,6 +60,35 @@ class Mission(models.Model):
 
     def __str__(self):
         return self.title
+
+    def runs_on(self, day):
+        if self.schedule_kind == self.Schedule.ANY:
+            return True
+        first = self.schedule_start
+        if first is None or day < first:
+            return False
+        if self.schedule_kind == self.Schedule.ONCE:
+            return day == first
+        if self.schedule_kind == self.Schedule.WEEKLY:
+            return day.weekday() == first.weekday()
+        if self.schedule_kind == self.Schedule.MONTHLY:
+            return day.day == first.day
+        return self.schedule_kind == self.Schedule.DAILY
+
+    @property
+    def schedule_label(self):
+        first = self.schedule_start
+        if self.schedule_kind == self.Schedule.ANY or first is None:
+            return ""
+        date_label = first.strftime("%Y.%m.%d")
+        if self.schedule_kind == self.Schedule.ONCE:
+            return date_label
+        if self.schedule_kind == self.Schedule.WEEKLY:
+            weekday = ("월", "화", "수", "목", "금", "토", "일")[first.weekday()]
+            return f"매주 {weekday}요일 ({date_label}부터)"
+        if self.schedule_kind == self.Schedule.MONTHLY:
+            return f"매달 {first.day}일 ({date_label}부터)"
+        return f"매일 ({date_label}부터)"
 
 
 class TargetVersion(models.Model):
@@ -145,8 +184,8 @@ class Attempt(models.Model):
     @property
     def object_result_label(self):
         return {
-            self.Verdict.APPROVED: "물체 및 실물 근거 확인",
-            self.Verdict.REJECTED: "물체 불일치",
+            self.Verdict.APPROVED: "타겟 및 실물 근거 확인",
+            self.Verdict.REJECTED: "타겟 불일치",
             self.Verdict.REVIEW: "영상 근거 확인 필요",
             self.Verdict.RETRY: "추가 촬영 필요",
             self.Verdict.FAILED: "영상 처리 실패",

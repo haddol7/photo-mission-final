@@ -36,21 +36,12 @@ async function currentPosition() {
 }
 
 for (const form of document.querySelectorAll("form[data-action]")) {
-    const gps = form.elements.gps_enabled;
-    if (gps) {
-        const submit=form.querySelector("button");
-        gps.onchange = () => {
-            for (const name of ["radius_m", "allow_browser_location"]) form.elements[name].parentElement.hidden = !gps.checked;
-            submit.textContent=gps.checked?"지도에서 위치 확인":"미션 만들고 물체 촬영";
-        };
-        gps.onchange();submit.disabled=false;
-    }
     form.addEventListener("submit", async event => {
         event.preventDefault();
         const button = form.querySelector("button");
         const status = form.querySelector("output");
         if (button.disabled) return;
-        if (form.dataset.action === "close" && !window.confirm("이 미션의 등록과 인증을 종료할까요?")) return;
+        if (form.dataset.action === "remove-mission" && !window.confirm("이 미션을 삭제할까요? 기존 촬영 기록은 보관됩니다.")) return;
         button.disabled = true;
         status.textContent = "처리 중…";
         try {
@@ -58,34 +49,20 @@ for (const form of document.querySelectorAll("form[data-action]")) {
                 await missionAPI("auth/browser-register/", {username: form.elements.username.value, password: form.elements.password.value});
                 form.reset();
                 location.assign("/");
-            } else if (form.dataset.action === "close") {
-                await missionAPI("missions/" + form.dataset.mission + "/close/", {});
+            } else if (form.dataset.action === "remove-mission") {
+                await missionAPI("missions/" + form.dataset.mission + "/remove/", {});
                 location.reload();
-            } else if (form.dataset.action === "mission") {
-                const data = {name: form.elements.name.value, condition: form.elements.condition.value, gps_enabled: gps.checked};
-                if (gps.checked) {
-                    status.textContent = "현재 기준 위치를 측정하고 있습니다.";
-                    const fix=await currentPosition(),measuredAt=Date.now(),radius=Number(form.elements.radius_m.value);
-                    if (!gps.checked) throw new Error("GPS 설정이 변경되었습니다. 다시 시도해 주세요.");
-                    const confirmed=await missionMap.show(fix,radius,true);
-                    if (!confirmed) { status.textContent="";button.disabled=false;return; }
-                    fix.location_age_ms+=Math.max(0,Date.now()-measuredAt);
-                    if(fix.location_age_ms>30000)throw new Error("측정한 지 30초가 지났습니다. 기준 위치를 다시 확인하세요.");
-                    Object.assign(data, fix, {radius_m: radius, allow_browser_location: form.elements.allow_browser_location.checked});
-                }
+            } else if (form.dataset.action === "register-object") {
+                const data = {name: form.elements.name.value, condition: form.elements.condition.value};
                 const mission = await missionAPI("rooms/" + form.dataset.room + "/missions/", data);
-                const roomPath = "/rooms/" + form.dataset.room + "/";
-                if (mission.gps_enabled && !mission.allow_browser_location) {
-                    history.replaceState(null, "", roomPath + "#mission-" + mission.id);
-                    location.reload();
-                } else {
-                    location.assign(roomPath + mission.id + "/register/");
-                }
-            } else {
-                const join = form.dataset.action === "join";
-                const room = await missionAPI(join ? "rooms/join/" : "rooms/", join
-                    ? {invite_code: form.elements.invite_code.value.trim()}
-                    : {name: form.elements.name.value, kind: form.elements.kind.value});
+                location.assign("/rooms/" + form.dataset.room + "/" + mission.id + "/register/");
+            } else if (form.dataset.action === "join") {
+                const invite = {invite_code: form.elements.invite_code.value.trim()};
+                showInvitation(await missionAPI("rooms/invitation/", invite), invite);
+                status.textContent = "";
+                button.disabled = false;
+            } else if (form.dataset.action === "create-room") {
+                const room = await missionAPI("rooms/", {name: form.elements.name.value});
                 location.assign("/rooms/" + room.id + "/");
             }
         } catch (error) {
@@ -95,18 +72,49 @@ for (const form of document.querySelectorAll("form[data-action]")) {
     });
 }
 
-const share = document.querySelector("#share-room");
-if (share && !navigator.share && navigator.clipboard) share.textContent = "초대 코드 복사";
-if(share)share.onclick=async()=>{
-    const output=document.querySelector("#share-status"), code=share.dataset.code;
-    try {
-        if(navigator.share) {
-            await navigator.share({title:share.dataset.room,text:share.dataset.room+" 사진 미션 초대 코드 "+code});
-            output.textContent="공유했습니다.";
-        } else {
-            await navigator.clipboard.writeText(code);output.textContent="초대 코드를 복사했습니다.";
-        }
-    } catch(error){
-        output.textContent=error.name==="AbortError"?"":"초대 코드를 직접 복사하세요. "+code;
+function showInvitation(preview, invite) {
+    const dialog = document.getElementById("invite-preview");
+    const photos = dialog.querySelector("#invite-photos");
+    photos.replaceChildren();
+    for (const target of preview.targets) {
+        if (!target.jpeg) continue;
+        const img = document.createElement("img");
+        img.src = "data:image/jpeg;base64," + target.jpeg;
+        img.alt = target.title;
+        photos.append(img);
     }
-};
+    dialog.querySelector("#invited-name").textContent = preview.name;
+    dialog.querySelector("#invited-by").textContent = preview.host + "님의 초대 · 미션 " + preview.count + "개";
+    const confirm = dialog.querySelector("#join-confirm"), back = dialog.querySelector("#join-back");
+    const message = dialog.querySelector("output");
+    confirm.disabled = back.disabled = false;
+    message.textContent = "";
+    back.onclick = () => dialog.close();
+    dialog.oncancel = event => { if (confirm.disabled) event.preventDefault(); };
+    confirm.onclick = async () => {
+        confirm.disabled = back.disabled = true;
+        try {
+            const room = await missionAPI("rooms/join/", invite);
+            location.assign("/rooms/" + room.id + "/");
+        } catch (error) {
+            message.textContent = error.message;
+            confirm.disabled = back.disabled = false;
+        }
+    };
+    dialog.showModal();
+}
+
+const referenceButton = document.getElementById("show-reference");
+if (referenceButton) referenceButton.onclick = () => document.getElementById("reference-dialog").showModal();
+const copyInvite = document.getElementById("copy-invite");
+if (copyInvite) {
+    const status = document.getElementById("copy-status");
+    copyInvite.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(copyInvite.dataset.code);
+            status.textContent = "초대 코드를 복사했어요.";
+        } catch {
+            status.textContent = "자동으로 복사할 수 없어요. 위 코드를 직접 복사해 주세요.";
+        }
+    });
+}

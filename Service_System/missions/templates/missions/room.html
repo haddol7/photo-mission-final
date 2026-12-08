@@ -1,50 +1,104 @@
 {% extends 'missions/base.html' %}{% load static %}
-{% block title %}{{ room.name }} · 사진 미션{% endblock %}
+{% block title %}{{ room.name }} · 눈도장{% endblock %}
+{% block toolbar %}
+<a class="section-back" href="{% url 'image-blog' %}" aria-label="내 미션방으로 돌아가기">‹</a><h1 class="bar-title">{{ room.name }}</h1>
+{% endblock %}
 {% block content %}
-<a class="back" href="/">‹ 내 미션방</a>
-<header class="room-heading"><div><p class="eyeline">{{ room.get_kind_display }} / {% if host %}방장{% else %}팀원{% endif %}{% if room.closed %} / 종료{% endif %}</p><h1>{{ room.name }}</h1></div>
-{% if room.kind != 'personal' %}<a class="back" href="{% url 'mission-progress' room.pk %}">참여 현황 보기</a>{% endif %}</header>
-{% if host and not room.closed %}
-<div class="organize-room">
-<details class="panel mission-editor" {% if not missions %}open{% endif %}><summary>{% if not missions %}첫 {% endif %}미션 만들기</summary><form method="post" action="/api/v1/rooms/{{ room.pk }}/missions/" data-action="mission" data-room="{{ room.pk }}">{% csrf_token %}
-<label>미션 이름<input name="name" maxlength="120" required placeholder="예: 공원 입구 표지판 찾기"></label>
-<label>촬영 안내 <small>(선택)</small><input name="condition" maxlength="500" placeholder="예: 표지판의 글자가 보이게 촬영"></label>
-<label><input type="checkbox" name="gps_enabled"> 인증할 때 거리 제한 적용</label>
-<label hidden>인증 반경 (m)<input type="number" name="radius_m" value="50" min="10" max="500"></label>
-<label hidden><input type="checkbox" name="allow_browser_location" checked> 웹에서도 위치 인증 허용 <small>모의 위치를 확인하려면 체크를 끄세요. 이 경우 Android 앱에서만 촬영할 수 있습니다.</small></label>
-<button disabled>미션 만들고 물체 촬영</button><output role="status"></output></form></details>
-{% if room.kind != 'personal' %}<section class="panel invitation" id="invite">
-<h2>팀원 초대</h2>
-<p>팀원은 내 미션방에서 이 코드를 입력하면 됩니다.</p>
-<div class="actions"><code>{{ room.invite_code }}</code><button class="secondary" id="share-room" data-room="{{ room.name }}" data-code="{{ room.invite_code }}">초대 코드 공유</button></div><output id="share-status" role="status"></output>
-</section>{% endif %}
-</div>
+<header class="page-heading room-heading">
+    <div class="context-line"><span>{% if host %}방장{% else %}팀원{% endif %}</span>{% if room.closed %}<span>종료</span>{% endif %}</div>
+</header>
+{% if ranking %}
+<section class="leaderboard" aria-labelledby="room-ranking-title">
+    <div class="leaderboard-heading"><h2 id="room-ranking-title">방 랭킹</h2><span>누적 미션 완료</span></div>
+    <table aria-labelledby="room-ranking-title">
+        <thead><tr><th scope="col">순위</th><th scope="col">참여자</th><th scope="col">완료</th></tr></thead>
+        <tbody>
+        {% for member in ranking %}
+            <tr{% if member.user_id == user.pk %} class="viewer-rank"{% endif %}>
+                <td>{% if member.rank %}<span class="rank-number">{{ member.rank }}</span>{% else %}<span role="img" aria-label="순위 없음">—</span>{% endif %}</td>
+                <th scope="row">{{ member.user__username }}{% if member.user_id == user.pk %}<span class="rank-self" role="img" aria-label="나"></span>{% endif %}</th>
+                <td>{{ member.score }}<small>개</small></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
 {% endif %}
-{% if missions or not host or room.closed %}
-<h2 class="section-title">미션</h2><div class="room-grid">
-{% for m in missions %}<article class="panel mission-card" id="mission-{{ m.id }}">
-{% if m.reference_image_url %}<img class="reference" src="{{ m.reference_image_url }}" alt="{{ m.name }} 기준 사진">{% endif %}
-<p class="eyeline">{% if m.status == 'closed' %}종료{% elif m.status == 'draft' %}물체 등록 전{% elif m.completed %}인증 완료{% else %}인증 가능{% endif %}{% if m.gps_enabled %} / 위치 인증 {{ m.radius_m }}m{% endif %}</p>
-<h3>{{ m.name }}</h3>{% if m.condition %}<p>{{ m.condition }}</p>{% endif %}
-{% if m.map_center %}<p><button type="button" class="secondary view-map" data-lat="{{ m.map_center.latitude|stringformat:'f' }}" data-lon="{{ m.map_center.longitude|stringformat:'f' }}" data-radius="{{ m.radius_m }}">기준 위치와 내 거리 보기</button></p>{% endif %}
-{% if m.status == 'draft' and not host %}<p class="hint">방장이 물체를 등록하면 인증할 수 있습니다.</p>
-{% elif m.status != 'closed' and m.gps_enabled and not m.allow_browser_location %}<p class="hint">이 미션은 Android 앱에서 촬영하세요.</p>
-{% elif m.status == 'draft' %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'register' %}">물체 촬영하고 등록</a>
-{% elif m.status == 'active' and not m.completed %}<a class="action-link" href="{% url 'mission-camera' room.pk m.id 'verify' %}">촬영해서 인증</a>
-{% elif m.status == 'active' %}<a href="{% url 'mission-camera' room.pk m.id 'verify' %}">다시 인증하기</a>{% endif %}
-                {% if m.status == 'active' %}{% if host %}<a class="sub-link" href="{% url 'mission-treasure' room.pk m.id 'edit' %}">물체 위치 등록 · 수정</a>{% endif %}
-                {% if m.treasure_available %}<a class="action-link" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 레이더</a>{% endif %}{% endif %}
-<div class="record-links"><a href="{% url 'mission-records' room.pk m.id %}">미션 촬영 기록</a>{% if m.pending_reviews %}<a href="{% url 'mission-records' room.pk m.id %}?pending_review=1">방장 확인 대기 {{ m.pending_reviews }}건</a>{% endif %}</div>
-{% if m.status != 'closed' and host %}<details><summary>미션 관리</summary>
-{% if m.status == 'active' %}{% if not m.gps_enabled or m.allow_browser_location %}<a class="back" href="{% url 'mission-camera' room.pk m.id 'register' %}">물체 다시 등록</a>{% endif %}{% endif %}
-<form method="post" action="/api/v1/missions/{{ m.id }}/close/" data-action="close" data-mission="{{ m.id }}">{% csrf_token %}<button class="secondary">미션 종료</button><output role="status"></output></form></details>{% endif %}
-</article>{% empty %}<p class="empty-state">{% if room.closed %}이 방에는 등록된 미션이 없습니다.{% else %}방장이 첫 미션을 준비하고 있습니다. 물체를 등록하면 여기서 인증할 수 있습니다.{% endif %}</p>{% endfor %}
-</div>{% endif %}<a class="back" href="/#records">전체 촬영 기록 보기</a>
+<div class="room-workspace{% if host and not room.closed %} with-tools{% endif %}">
+    {% if missions or not host or room.closed %}
+    <section class="mission-list" aria-label="미션 목록">
+        {% if missions %}<h2 class="find-heading">타겟 <small aria-label="완료한 미션과 전체 미션">{{ completed_count }} / {{ published_count }}</small></h2>{% endif %}
+        {% for m in missions %}
+        <article class="mission-card" id="mission-{{ m.id }}" aria-labelledby="mission-title-{{ m.id }}">
+            <div class="mission-overview">
+                {% if m.reference_image_url %}
+                <a class="target-photo" href="{{ m.reference_image_url }}" aria-label="{{ m.name }} 기준 사진 크게 보기">
+                    <img src="{{ m.reference_image_url }}" alt="" width="128" height="96" loading="lazy">
+                </a>
+                {% endif %}
+                <div class="mission-copy">
+                    <div class="context-line"><span class="state {% if m.completed %}state-approved{% elif m.status == 'draft' %}state-review{% endif %}">{% if m.status == 'closed' %}종료{% elif m.status == 'draft' %}타겟 등록 전{% elif not m.verification_open %}오늘은 인증일 아님{% elif m.completed %}인증 완료{% else %}인증 가능{% endif %}</span>{% if m.gps_enabled %}<span>위치 인증 {{ m.radius_m }}m</span>{% endif %}</div>
+                    <h2 id="mission-title-{{ m.id }}">{{ m.name }}</h2>
+                    {% if m.status == 'active' %}<p class="mission-schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>{{ m.schedule_label|default:"상시 인증" }}</p>{% endif %}
+                    {% if m.condition %}<p class="mission-description">{{ m.condition|truncatechars:100 }}</p>{% endif %}
+                </div>
+            </div>
+            {% if host and m.target_id and m.status == 'active' %}
+            <a class="mission-map-link" href="{% url 'mission-treasure' room.pk m.id 'edit' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
+                <span>{% if m.pose %}{{ m.pose.place_name|default:"지도에 핀 저장됨" }}{% else %}위치와 방향 등록{% endif %}</span>
+                {% if m.pose %}<span class="map-bearing">{{ m.bearing_label }}</span>{% endif %}
+                <span class="go" aria-hidden="true"></span>
+            </a>
+            {% endif %}
+            {% if m.status != 'closed' %}
+            <div class="mission-actions">
+                {% if m.status == 'active' and m.treasure_available %}
+                <a class="button{% if host and m.browser_capture and m.verification_open %} secondary{% endif %}" href="{% url 'mission-treasure' room.pk m.id 'radar' %}">보물찾기 레이더</a>
+                {% endif %}
+                {% if not m.browser_capture and m.status == 'draft' or not m.browser_capture and m.verification_open %}
+                <p class="hint">이 미션은 Android 앱에서 촬영하세요.</p>
+                {% elif m.status == 'draft' and host %}
+                <a class="button" href="{% url 'mission-camera' room.pk m.id 'register' %}">타겟 촬영하고 등록</a>
+                {% elif m.verification_open %}
+                <a class="button{% if not host and m.treasure_available %} secondary{% endif %}" href="{% url 'mission-camera' room.pk m.id 'verify' %}">{% if m.completed %}다시 인증하기{% else %}촬영 인증{% endif %}</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="mission-footer">
+                <a class="button secondary" href="{% url 'mission-records' room.pk m.id %}">촬영 기록</a>
+                {% if m.pending_reviews %}<a class="button secondary" href="{% url 'mission-records' room.pk m.id %}?pending_review=1">확인 대기 {{ m.pending_reviews }}건</a>{% endif %}
+                {% if m.map_center %}<button type="button" class="button secondary view-map" data-lat="{{ m.map_center.latitude|stringformat:'f' }}" data-lon="{{ m.map_center.longitude|stringformat:'f' }}" data-radius="{{ m.radius_m }}">인증 범위</button>{% endif %}
+                {% if host and not room.closed %}
+                    {% if m.status == 'active' %}<a class="button secondary" href="{% url 'mission-settings' room.pk m.id %}">미션 설정</a>{% endif %}
+                    {% if m.status == 'active' and m.browser_capture %}
+                    <a class="button secondary" href="{% url 'mission-camera' room.pk m.id 'register' %}">타겟 다시 등록</a>
+                    {% endif %}
+                    <form class="mission-remove-form" method="post" action="/api/v1/missions/{{ m.id }}/remove/" data-action="remove-mission" data-mission="{{ m.id }}">{% csrf_token %}
+                        <button type="submit" class="button mission-remove">미션 삭제</button><output role="status"></output>
+                    </form>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}<p class="empty-state">{% if room.closed %}이 방에는 등록된 미션이 없어요.{% else %}방장이 첫 미션을 준비하고 있어요. 타겟가 등록되면 여기서 촬영할 수 있어요.{% endif %}</p>{% endfor %}
+    </section>
+    {% endif %}
+    {% if host and not room.closed %}
+    <aside class="organize-room{% if not missions %} first-mission{% endif %}" aria-label="방 관리">
+        <a class="button" href="{% url 'mission-target-new' room.pk %}">타겟 등록하기</a>
+        {% if room.kind != 'personal' %}<section class="invitation" id="invite">
+            <h2>팀원 초대</h2><p>팀원에게 이 코드를 보내세요.</p>
+            <code>{{ room.invite_code }}</code><button type="button" class="secondary" id="copy-invite" data-code="{{ room.invite_code }}">초대 코드 복사</button><output id="copy-status" role="status"></output>
+        </section>{% endif %}
+    </aside>
+    {% endif %}
+</div>
 <dialog id="mission-map" aria-labelledby="map-title"><h2 id="map-title">미션 위치 확인</h2>
-<div id="map-view" role="img" aria-label="기준 위치와 허용 반경"></div>
-<small><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small>
-<p id="map-center"></p><p id="map-distance" role="status"></p>
-<div class="actions"><button type="button" id="map-locate" class="secondary">내 위치 확인</button><button type="button" id="map-confirm">이 위치로 만들기</button><button type="button" class="secondary" id="map-close">닫기</button></div></dialog>
+    <div id="map-view" role="img" aria-label="기준 위치와 허용 반경"></div>
+    <small><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small>
+    <p id="map-center"></p><p id="map-distance" role="status"></p>
+    <div class="actions"><button type="button" id="map-locate" class="secondary">내 위치 확인</button><button type="button" id="map-confirm">이 위치로 만들기</button><button type="button" class="secondary" id="map-close">닫기</button></div>
+</dialog>
 <script defer src="{% static 'missions/mission-map.js' %}"></script>
-<script defer src="{% static 'missions/portal.js' %}"></script>
+<script defer src="{% static 'missions/portal.js' %}?v=room-rank"></script>
 {% endblock %}

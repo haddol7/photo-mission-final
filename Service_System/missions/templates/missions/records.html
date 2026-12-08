@@ -1,50 +1,58 @@
-{% extends 'missions/base.html' %}
-{% block title %}내 미션방 · 사진 미션{% endblock %}
+{% extends 'missions/base.html' %}{% load static %}
+{% block title %}내 미션방 · 눈도장{% endblock %}
 {% block content %}
-{% load static %}
-<h1>내 미션방</h1>
-<div class="room-actions">
-    <details name="room-action"><summary>방 만들기</summary><form method="post" action="/api/v1/rooms/" data-action="create-room">{% csrf_token %}
-        <label>방 이름<input name="name" maxlength="100" required placeholder="예: 주말 산책 모임"></label>
-        <label>방 종류<select name="kind">{% for value,label in kinds %}<option value="{{ value }}"{% if value == 'game' %} selected{% endif %}>{{ label }}{% if value == 'personal' %} (혼자 참여){% else %} (팀원 초대 가능){% endif %}</option>{% endfor %}</select></label>
-        <button>방 만들기</button><output role="status"></output>
-    </form></details>
-    <details name="room-action"><summary>초대 코드로 참여</summary><form method="post" action="/api/v1/rooms/join/" data-action="join">{% csrf_token %}
-        <label>초대 코드<input name="invite_code" maxlength="180" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-help"></label>
-        <small id="code-help">받은 코드나 초대 메시지를 그대로 붙여 넣으세요.</small>
-        <button>참여하기</button><output role="status"></output>
-    </form></details>
-</div>
-<div class="room-grid">
-{% for room in rooms %}
-    <a class="panel room-link" href="{% url 'mission-room' room.pk %}"><span class="eyeline">{{ room.get_kind_display }} / {% if room.owner_id == user.pk %}방장{% else %}팀원{% endif %}{% if room.closed %} / 종료{% endif %}</span><h2>{{ room.name }}</h2><span>미션 보기 ›</span></a>
-{% empty %}<p class="empty-state">아직 참여한 방이 없습니다.</p>{% endfor %}
-</div>
-<script defer src="{% static 'missions/portal.js' %}"></script>
-<h2 id="records" class="section-title">촬영 기록</h2>
-{% if page %}
-    <div class="record-grid">
-        {% for record in page %}
-        <article class="record-card">
-            <a href="{% url 'record-detail' record.pk %}">
-                <img src="{% url 'image-file' record.pk %}" alt="{{ record.session.mission.title }} 대표 사진" loading="lazy">
-                <div class="card-copy">
-                    <h2>{{ record.session.mission.title }}</h2>
-                    <p class="metadata">{{ record.session.user.username }} <time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:'m.d H:i' }}</time></p>
-                    <span class="state state-{{ record.effective_verdict }}">{% if record.reviewed_at %}{{ record.get_review_verdict_display }}{% else %}{{ record.get_verdict_display }}{% endif %}</span>
+<div class="desk">
+    <section class="room-directory" aria-label="참여 중인 방">
+    {% for room in rooms %}
+        <a class="room-link" href="{% url 'mission-room' room.pk %}">
+            <div class="room-card-heading">
+                <div>
+                    <h2 class="room-name">{{ room.name }}</h2>
+                    {% if room.closed %}<p class="room-info">종료</p>{% endif %}
                 </div>
-            </a>
-        </article>
-        {% endfor %}
-    </div>
-    {% if page.has_other_pages %}
-        <nav class="pagination" aria-label="촬영 기록 페이지">
-            {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">이전</a>{% endif %}
-            <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
-            {% if page.has_next %}<a href="?page={{ page.next_page_number }}">다음</a>{% endif %}
-        </nav>
-    {% endif %}
-{% else %}
-    <p class="empty-state">물체를 등록하거나 미션을 인증하면 촬영 기록이 여기에 남습니다.</p>
-{% endif %}
+                <div class="room-indicators">
+                    {% if room.owner_id == user.pk %}
+                    <span class="room-indicator room-owner" role="img" aria-label="방장" title="방장">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5L3 7z"/></svg>
+                    </span>
+                    {% else %}
+                    <span class="room-indicator room-member" role="img" aria-label="팀원" title="팀원">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.9"/></svg>
+                    </span>
+                    {% endif %}
+                    <span class="room-indicator {% if room.viewer_completed_today %}room-done{% else %}room-pending{% endif %}" role="img" aria-label="{% if room.viewer_completed_today %}내 미션 오늘 완료{% else %}내 미션 오늘 미완료{% endif %}" title="{% if room.viewer_completed_today %}내 미션 오늘 완료{% else %}내 미션 오늘 미완료{% endif %}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/>{% if room.viewer_completed_today %}<path d="m8.5 15 2.5 2.5 4.5-4.5"/>{% else %}<path d="M9 15.5h6"/>{% endif %}</svg>
+                    </span>
+                    <span class="go" aria-hidden="true"></span>
+                </div>
+            </div>
+            <dl class="room-stats">
+                <div><dt>등록 타겟</dt><dd>{{ room.registered_count }}<span>개</span></dd></div>
+                <div><dt>참여 인원</dt><dd>{{ room.member_count }}<span>명</span></dd></div>
+                <div><dt>오늘 완료</dt><dd>{{ room.completed_today_count }}<span>명</span></dd></div>
+            </dl>
+        </a>
+    {% empty %}
+        <div class="empty-state"><h2>아직 참여한 방이 없어요.</h2><p>받은 초대 코드로 참여하거나 직접 방을 만들어 보세요.</p></div>
+    {% endfor %}
+    </section>
+    <aside class="room-actions" aria-label="방 만들기와 참여">
+        <details name="room-action" class="join-room"><summary>초대 코드로 참여</summary>
+            <form method="post" action="/api/v1/rooms/join/" data-action="join">{% csrf_token %}
+                <label>초대 코드<input name="invite_code" maxlength="180" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-help"></label>
+                <small id="code-help">코드나 초대 메시지를 그대로 붙여 넣으세요.</small>
+                <button>초대장 보기</button><output role="status"></output>
+            </form>
+        </details>
+        <a class="button secondary" href="{% url 'mission-room-new' %}">방 만들기</a>
+    </aside>
+</div>
+<dialog id="invite-preview" aria-labelledby="invited-name">
+    <div id="invite-photos"></div>
+    <h2 id="invited-name"></h2><p id="invited-by"></p>
+    <div class="invite-actions"><button type="button" id="join-confirm">방에 참여하기</button>
+    <button type="button" class="secondary" id="join-back">돌아가기</button></div>
+    <output role="status"></output>
+</dialog>
+<script defer src="{% static 'missions/portal.js' %}?v=object-first"></script>
 {% endblock %}

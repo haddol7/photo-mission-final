@@ -1,3 +1,7 @@
+from base64 import b64encode
+from io import BytesIO
+
+from PIL import Image, ImageOps
 from django.contrib.auth import authenticate, get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Exists, OuterRef, Q, Subquery
@@ -40,19 +44,27 @@ def room_data(room, user):
     }
 
 
-def mission_cards(room, user):
+def mission_cards(room, user, *, include_pose=False, include_removed=False):
     photos = Attempt.objects.filter(session__mission_id=OuterRef("pk"), verdict=Attempt.Verdict.REGISTERED)
-    cards = room.missions.annotate(
-        target_id=Subquery(TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number").values("pk")[:1]),
-        treasure_available=Subquery(TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number").annotate(
-            available=Q(treasure_pose__isnull=False)).values("available")[:1]),
+    targets = TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number")
+    cards = room.missions.all()
+    if not include_removed:
+        cards = cards.filter(removed_at__isnull=True)
+    cards = cards.annotate(
+        target_id=Subquery(targets.values("pk")[:1]),
+        treasure_available=Subquery(targets.annotate(available=Q(treasure_pose__isnull=False)).values("available")[:1]),
         photo_id=Subquery(photos.order_by("-created_at", "-pk").values("pk")[:1]),
         is_completed=Exists(Completion.objects.filter(mission_id=OuterRef("pk"), user=user)),
+        completed_today=Exists(services.approved_attempts_on(timezone.localdate()).filter(
+            session__mission_id=OuterRef("pk"), session__user=user,
+        )),
         is_registered=Exists(TargetVersion.objects.filter(mission_id=OuterRef("pk"))),
     )
     if room.owner_id == user.pk:
         cards = cards.annotate(review_count=Count("capturesession__attempt", filter=Q(
             capturesession__attempt__verdict=Attempt.Verdict.REVIEW, capturesession__attempt__reviewed_at__isnull=True)))
+        if include_pose:
+            cards = cards.annotate(registered_pose=Subquery(targets.values("treasure_pose")[:1]))
     else:
         cards = cards.filter(is_registered=True)
     return cards.order_by("-created_at", "-pk")
@@ -67,7 +79,10 @@ def mission_data(mission, user):
         "id": mission.pk, "name": mission.title, "condition": mission.condition,
         "target_id": mission.target_id, "treasure_available": bool(mission.treasure_available),
         "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
-        "radius_m": mission.radius_m, "completed": mission.is_completed,
+        "verification_open": status == "active" and mission.runs_on(timezone.localdate()),
+        "schedule_label": mission.schedule_label,
+        "radius_m": mission.radius_m,
+        "completed": mission.is_completed if mission.schedule_kind == Mission.Schedule.ANY else mission.completed_today,
         "map_center": {"latitude": mission.latitude, "longitude": mission.longitude}
         if mission.gps_enabled and mission.latitude is not None and mission.longitude is not None else None,
         "reference_image_url": reverse("image-file", args=[photo_id]) if photo_id else None,
@@ -177,18 +192,48 @@ class Rooms(APIView):
         return Response(room_data(room, request.user), status=201)
 
 
+def invited_room(request):
+    data = inputs.cleaned(inputs.JoinInput, request.data)
+    room = Room.objects.select_related("owner").exclude(kind=Room.Kind.PERSONAL).filter(
+        invite_code=data["invite_code"], closed=False).first()
+    if room is None:
+        raise NotFound("참여할 수 있는 방을 찾지 못했습니다. 방장에게 초대 코드를 확인해 주세요.")
+    return room
+
+
+def thumbnail(jpeg, size):
+    stream = BytesIO()
+    with Image.open(BytesIO(bytes(jpeg))) as original:
+        image = ImageOps.exif_transpose(original)
+        image.thumbnail(size)
+        image.convert("RGB").save(stream, "JPEG", quality=80)
+    return stream.getvalue()
+
+
+class PreviewInvitation(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "join"
+
+    def post(self, request):
+        room = invited_room(request)
+        cards = mission_cards(room, request.user).filter(is_registered=True, closed=False)
+        samples = list(cards.values("title", "photo_id")[:3])
+        images = dict(Attempt.objects.filter(pk__in=[s["photo_id"] for s in samples])
+                      .values_list("pk", "image"))
+        for sample in samples:
+            photo = images.get(sample.pop("photo_id"))
+            sample["jpeg"] = b64encode(thumbnail(photo, (640, 420))).decode("ascii") if photo else None
+        return Response({"name": room.name, "host": room.owner.get_username(),
+                         "count": cards.count(), "targets": samples}, headers={"Cache-Control": "private, no-store"})
+
+
 class JoinRoom(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "join"
 
     def post(self, request):
-        data = inputs.cleaned(inputs.JoinInput, request.data)
         with transaction.atomic():
-            room = Room.objects.exclude(kind=Room.Kind.PERSONAL).filter(
-                invite_code=data["invite_code"], closed=False,
-            ).first()
-            if room is None:
-                raise NotFound("참여할 수 있는 방을 찾지 못했습니다. 방장에게 초대 코드를 확인해 주세요.")
+            room = invited_room(request)
             Membership.objects.get_or_create(room=room, user=request.user)
         return Response(room_data(room, request.user))
 
@@ -215,12 +260,17 @@ class RoomMissions(APIView):
 
 
 def room_progress(room):
-    mission_ids = list(room.missions.filter(targets__isnull=False).values_list("id", flat=True).distinct())
+    missions = list(room.missions.filter(targets__isnull=False, removed_at__isnull=True)
+                    .values_list("id", "schedule_kind").distinct())
     users = room.memberships.order_by("user__username").values_list("user_id", "user__username")
     completion = set(Completion.objects.filter(mission__room=room).values_list("mission_id", "user_id"))
+    today = set(services.approved_attempts_on(timezone.localdate()).filter(
+        session__mission__room=room,
+    ).values_list("session__mission_id", "session__user_id"))
     return [
-        {"username": username, "mission_id": mission_id, "completed": (mission_id, user_id) in completion}
-        for user_id, username in users for mission_id in mission_ids
+        {"username": username, "mission_id": mission_id,
+         "completed": (mission_id, user_id) in (completion if kind == Mission.Schedule.ANY else today)}
+        for user_id, username in users for mission_id, kind in missions
     ]
 
 
@@ -255,12 +305,23 @@ class Review(APIView):
 
 class CloseMission(APIView):
     def post(self, request, mission_id):
-        mission = get_object_or_404(Mission.objects.select_related("room"), pk=mission_id)
+        mission = get_object_or_404(Mission.objects.select_related("room"), pk=mission_id, removed_at__isnull=True)
         require_host(request.user, mission.room)
         mission.closed = True
         mission.save(update_fields=["closed"])
         mission = mission_cards(mission.room, request.user).get(pk=mission.pk)
         return Response(mission_data(mission, request.user))
+
+
+class RemoveMission(APIView):
+    def post(self, request, mission_id):
+        mission = get_object_or_404(Mission.objects.select_related("room"),
+                                    pk=mission_id, room__memberships__user=request.user)
+        require_host(request.user, mission.room)
+        Mission.objects.filter(pk=mission.pk, removed_at__isnull=True).update(
+            closed=True, removed_at=timezone.now(),
+        )
+        return Response(status=204)
 
 
 class StartCapture(APIView):
@@ -361,4 +422,6 @@ class ImageFile(APIView):
 
     def get(self, request, attempt_id):
         attempt = get_object_or_404(visible_attempts(request.user).filter(image_size__gt=0), pk=attempt_id)
+        if request.query_params.get("size") == "thumb":
+            return binary_response(thumbnail(attempt.image, (480, 360)), "image/jpeg")
         return binary_response(attempt.image, "image/jpeg")
