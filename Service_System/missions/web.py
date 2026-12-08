@@ -20,7 +20,7 @@ from django.views.decorators.http import require_http_methods
 from rest_framework.exceptions import APIException
 from rest_framework.response import Response
 
-from .api import Register, mission_cards, mission_data, room_progress
+from .api import Register, mission_card_fields, mission_cards, mission_data, room_progress
 from .models import Attempt, CaptureSession, Completion, Membership, Mission, Room, TargetVersion
 from .security import member_rooms, visible_attempts
 from .services import Conflict, approved_attempts_on, review_attempt
@@ -55,7 +55,20 @@ def image_blog(request):
         completed_today_count=Coalesce(Subquery(completed_users.values("total")), 0),
         viewer_completed_today=Exists(approved_today.filter(session__user=request.user)),
     ).order_by("-created_at", "-pk")
-    return render(request, "missions/records.html", {"rooms": rooms})
+    joined_rooms = member_rooms(request.user).filter(closed=False).values("pk")
+    listing = Mission.objects.filter(
+        room_id__in=joined_rooms, closed=False, removed_at__isnull=True,
+    ).select_related("room").order_by("-created_at", "-pk")
+    missions = []
+    for mission in mission_card_fields(listing, request.user).filter(is_registered=True):
+        card = mission_data(mission, request.user)
+        card.update(room_name=mission.room.name, room_id=mission.room_id)
+        missions.append(card)
+    missions.sort(key=lambda card: (
+        card["completed"], not card["verification_open"],
+        card["days_until"] if card["days_until"] is not None else float("inf"),
+    ))
+    return render(request, "missions/records.html", {"rooms": rooms, "missions": missions})
 
 
 @never_cache

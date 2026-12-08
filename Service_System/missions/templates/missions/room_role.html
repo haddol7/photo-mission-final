@@ -1,0 +1,9 @@
+{% if room_host %}
+<span class="room-indicator room-owner" role="img" aria-label="방장" title="방장">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5L3 7z"/></svg>
+</span>
+{% else %}
+<span class="room-indicator room-member" role="img" aria-label="팀원" title="팀원">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.9"/></svg>
+</span>
+{% endif %}

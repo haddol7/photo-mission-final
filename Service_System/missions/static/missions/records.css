@@ -40,7 +40,7 @@ small, .hint, .metadata { color: var(--muted); }
 .header-inner { min-height: 64px; display: flex; align-items: center; gap: 36px; }
 .brand, .account button { color: var(--ink); text-decoration: none; }
 .brand { display: inline-flex; gap: 11px; align-items: center; font-size: 1.27rem; font-weight: 750; letter-spacing: -.055em; white-space: nowrap; }
-.camera-mark { display: inline-block; width: 31px; aspect-ratio: 1; background: url("aperture.svg") center/contain no-repeat; }
+.paw-stamp { display: inline-block; width: 32px; aspect-ratio: 1; background: url("paw-stamp.svg") center/contain no-repeat; }
 .standby-frame {
     --corner: 8px;
     --line: 2px;
@@ -111,9 +111,29 @@ summary::marker { color: #5c6b6c; font-size: .78em; }
 .context-line { margin-bottom: 8px; }
 .context-line > span + span { padding-left: 12px; border-left: 1px solid var(--border); }
 .desk, .room-workspace.with-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, 320px); gap: clamp(22px, 4.5vw, 62px); align-items: start; }
+.home-lists { min-width: 0; display: grid; gap: 26px; }
+.home-lists .section-title { margin-bottom: 10px; font-size: 1.25rem; }
+.home-mission-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(162px, 100%), 1fr)); }
+.home-mission-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); text-decoration: none; }
+.home-mission-card:hover { border-color: var(--accent); }
+.home-mission-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: #ede8e1; }
+.home-mission-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-photo-placeholder { width: 38px; fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.home-mission-photo > :is(.mission-countdown, .home-mission-status) { position: absolute; top: 8px; right: 8px; }
+.home-mission-status { display: inline-grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #4b4540; background: #faf8f5; }
+.home-mission-status.is-ready { color: #9b3518; }
+.home-mission-status.is-complete { color: white; background: #226748; }
+.home-mission-status svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.home-mission-copy { display: grid; align-content: start; gap: 3px; padding: 10px 12px 12px; }
+.home-mission-copy h2 { font-size: 1.04rem; }
+.home-mission-copy > span { color: var(--muted); font-size: .82rem; }
+.mission-countdown { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; background: #f9eadc; color: #88370f; font-size: .82rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.mission-countdown.is-today { background: #a53213; color: #fff; }
 .room-directory, .room-actions, .organize-room, .mission-list, .mission-copy { min-width: 0; }
 .room-directory { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
 .room-link { display: grid; align-content: space-between; gap: 16px; padding: clamp(14px, 3vw, 22px); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-decoration: none; }
+.room-link.is-pending { background: #f2f1ef; border-color: #dcd9d4; }
+.room-link.is-complete { background: #e8f3e9; border-color: #bdd4c2; }
 .room-link:hover { border-color: var(--accent); }
 .room-link:hover .room-name, .attempt-row:hover h2, .record-card a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
 .room-card-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding-right: 3px; }
@@ -124,8 +144,6 @@ summary::marker { color: #5c6b6c; font-size: .78em; }
 .room-indicator svg { width: 20px; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .room-owner { color: #8b470e; background: #fff0db; }
 .room-member { color: #305973; background: #eaf3f8; }
-.room-done { color: #fff; background: #226748; }
-.room-pending { color: #655f5a; border-color: #ded9d1; background: #faf8f5; }
 .room-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding-top: 12px; border-top: 1px solid var(--border); }
 .room-stats > div { display: grid; gap: 1px; padding-inline: 10px; }
 .room-stats > div:first-child { padding-left: 0; }
@@ -188,8 +206,6 @@ summary::marker { color: #5c6b6c; font-size: .78em; }
 .sub-link, .record-links a, .text-button { color: var(--muted); font-size: .91rem; font-weight: 550; }
 .text-button { padding: 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
 button.text-button:hover { background: none; color: var(--ink); }
-.room-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.room-heading .button { font-size: .92rem; }
 .first-mission { grid-column: 1/-1; grid-template-columns: minmax(0, 1fr) minmax(255px, 320px); gap: clamp(22px, 4.5vw, 62px); }
 .mission-list { display: grid; max-width: 790px; gap: 14px; }
 .mission-card { display: grid; gap: 14px; padding: clamp(14px, 3vw, 22px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
@@ -215,9 +231,7 @@ button.text-button:hover { background: none; color: var(--ink); }
 .mission-footer .mission-remove:hover:not(:disabled) { background: #891a29; }
 .mission-footer .mission-remove:disabled { opacity: .62; }
 .leaderboard { max-width: 790px; margin-bottom: 20px; padding: 14px clamp(12px,3vw,20px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-.leaderboard-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 9px; }
-.leaderboard-heading h2 { font-size: 1.25rem; }
-.leaderboard-heading > span { color: var(--muted); font-size: .82rem; }
+.leaderboard-heading { margin-bottom: 9px; font-size: 1.25rem; }
 .leaderboard table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-variant-numeric: tabular-nums; }
 .leaderboard th, .leaderboard td { padding: 7px 9px; overflow-wrap: anywhere; }
 .leaderboard thead { color: var(--muted); font-size: .81rem; }
@@ -327,7 +341,6 @@ button.candidate, button.candidate:hover { pointer-events: auto; background: tra
     .record-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; }
     .camera-controls { gap: 12px; }
     .preview { max-height: 55svh; }
-    .room-heading .button { min-height: 44px; }
 }
 @media(max-width:570px) {
     .header-inner { gap: 12px; }
@@ -348,9 +361,11 @@ button.candidate, button.candidate:hover { pointer-events: auto; background: tra
 .section-back { display: grid; place-items: center; width: 44px; height: 48px; font: 2.2rem/1 system-ui; text-decoration: none; }
 .bar-title { flex: 1; font-size: 1.35rem; line-height: 1.25; }
 .header-inner:has(.bar-title) { gap: 8px; }
-.room-heading { align-items: center; margin-bottom: 8px; }
-.room-heading .context-line { margin: 0; }
-.content:has(.room-heading, .capture-heading) { padding-top: 12px; }
+.room-bar-title { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.room-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-bar-title .room-indicator { flex: none; width: 30px; }
+.room-bar-title small { flex: none; color: var(--muted); font-size: .75rem; }
+.content:has(.room-workspace, .capture-heading) { padding-top: 12px; }
 .capture-heading h1 { font-size: clamp(1.1rem, 3vw, 1.65rem); }
 .capture-heading p { font-size: .93rem; }
 .site-header:has(+ .content #camera) { background: #282623; color: white; }

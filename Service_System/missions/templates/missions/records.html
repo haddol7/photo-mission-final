@@ -2,32 +2,59 @@
 {% block title %}내 미션방 · 눈도장{% endblock %}
 {% block content %}
 <div class="desk">
-    <section class="room-directory" aria-label="참여 중인 방">
+    <div class="home-lists">
+    <section aria-labelledby="home-missions">
+        <h1 id="home-missions" class="section-title">내 미션</h1>
+        {% if missions %}
+        <div class="home-mission-grid">
+        {% for m in missions %}
+            <a class="home-mission-card" href="{% url 'mission-room' m.room_id %}#mission-{{ m.id }}">
+                <div class="home-mission-photo">
+                    {% if m.reference_image_url %}
+                    <img src="{{ m.reference_image_url }}?size=thumb" alt="" loading="lazy" width="264" height="176">
+                    {% else %}
+                    <svg class="home-photo-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5"/><circle cx="12" cy="12" r="3"/></svg>
+                    {% endif %}
+                    {% if m.completed %}
+                    <span class="home-mission-status is-complete" role="img" aria-label="인증 완료" title="인증 완료"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg></span>
+                    {% elif m.days_until is not None %}
+                    {% include 'missions/mission_countdown.html' %}
+                    {% elif m.verification_open %}
+                    <span class="home-mission-status is-ready" role="img" aria-label="오늘 인증 가능" title="오늘 인증 가능"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3V7z"/><circle cx="12" cy="13" r="3"/></svg></span>
+                    {% else %}
+                    <span class="home-mission-status" role="img" aria-label="인증 기간 종료" title="인증 기간 종료"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span>
+                    {% endif %}
+                </div>
+                <div class="home-mission-copy">
+                    <small>{{ m.room_name }}</small>
+                    <h2>{{ m.name }}</h2>
+                    <span>{{ m.schedule_label|default:"상시 인증" }}</span>
+                </div>
+            </a>
+        {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">참여 중인 방에 등록된 미션이 없어요.</p>
+        {% endif %}
+    </section>
+    <section aria-labelledby="home-rooms">
+    <h2 id="home-rooms" class="section-title">참여 중인 방</h2>
+    <div class="room-directory">
     {% for room in rooms %}
-        <a class="room-link" href="{% url 'mission-room' room.pk %}">
+        <a class="room-link {% if room.viewer_completed_today %}is-complete{% else %}is-pending{% endif %}" href="{% url 'mission-room' room.pk %}" aria-describedby="room-status-{{ room.pk }}">
+            <span id="room-status-{{ room.pk }}" hidden>{% if room.viewer_completed_today %}오늘 내 미션 완료{% else %}오늘 내 미션 미완료{% endif %}</span>
             <div class="room-card-heading">
                 <div>
                     <h2 class="room-name">{{ room.name }}</h2>
                     {% if room.closed %}<p class="room-info">종료</p>{% endif %}
                 </div>
                 <div class="room-indicators">
-                    {% if room.owner_id == user.pk %}
-                    <span class="room-indicator room-owner" role="img" aria-label="방장" title="방장">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5L3 7z"/></svg>
-                    </span>
-                    {% else %}
-                    <span class="room-indicator room-member" role="img" aria-label="팀원" title="팀원">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.9"/></svg>
-                    </span>
-                    {% endif %}
-                    <span class="room-indicator {% if room.viewer_completed_today %}room-done{% else %}room-pending{% endif %}" role="img" aria-label="{% if room.viewer_completed_today %}내 미션 오늘 완료{% else %}내 미션 오늘 미완료{% endif %}" title="{% if room.viewer_completed_today %}내 미션 오늘 완료{% else %}내 미션 오늘 미완료{% endif %}">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/>{% if room.viewer_completed_today %}<path d="m8.5 15 2.5 2.5 4.5-4.5"/>{% else %}<path d="M9 15.5h6"/>{% endif %}</svg>
-                    </span>
+                    {% if room.owner_id == user.pk %}{% include 'missions/room_role.html' with room_host=True only %}{% endif %}
                     <span class="go" aria-hidden="true"></span>
                 </div>
             </div>
             <dl class="room-stats">
-                <div><dt>등록 타겟</dt><dd>{{ room.registered_count }}<span>개</span></dd></div>
+                <div><dt>등록 미션</dt><dd>{{ room.registered_count }}<span>개</span></dd></div>
                 <div><dt>참여 인원</dt><dd>{{ room.member_count }}<span>명</span></dd></div>
                 <div><dt>오늘 완료</dt><dd>{{ room.completed_today_count }}<span>명</span></dd></div>
             </dl>
@@ -35,7 +62,9 @@
     {% empty %}
         <div class="empty-state"><h2>아직 참여한 방이 없어요.</h2><p>받은 초대 코드로 참여하거나 직접 방을 만들어 보세요.</p></div>
     {% endfor %}
+    </div>
     </section>
+    </div>
     <aside class="room-actions" aria-label="방 만들기와 참여">
         <details name="room-action" class="join-room"><summary>초대 코드로 참여</summary>
             <form method="post" action="/api/v1/rooms/join/" data-action="join">{% csrf_token %}

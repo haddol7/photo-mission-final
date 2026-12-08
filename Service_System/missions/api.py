@@ -44,13 +44,10 @@ def room_data(room, user):
     }
 
 
-def mission_cards(room, user, *, include_pose=False, include_removed=False):
+def mission_card_fields(queryset, user):
     photos = Attempt.objects.filter(session__mission_id=OuterRef("pk"), verdict=Attempt.Verdict.REGISTERED)
     targets = TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number")
-    cards = room.missions.all()
-    if not include_removed:
-        cards = cards.filter(removed_at__isnull=True)
-    cards = cards.annotate(
+    return queryset.annotate(
         target_id=Subquery(targets.values("pk")[:1]),
         treasure_available=Subquery(targets.annotate(available=Q(treasure_pose__isnull=False)).values("available")[:1]),
         photo_id=Subquery(photos.order_by("-created_at", "-pk").values("pk")[:1]),
@@ -60,10 +57,18 @@ def mission_cards(room, user, *, include_pose=False, include_removed=False):
         )),
         is_registered=Exists(TargetVersion.objects.filter(mission_id=OuterRef("pk"))),
     )
+
+
+def mission_cards(room, user, *, include_pose=False, include_removed=False):
+    cards = room.missions.all()
+    if not include_removed:
+        cards = cards.filter(removed_at__isnull=True)
+    cards = mission_card_fields(cards, user)
     if room.owner_id == user.pk:
         cards = cards.annotate(review_count=Count("capturesession__attempt", filter=Q(
             capturesession__attempt__verdict=Attempt.Verdict.REVIEW, capturesession__attempt__reviewed_at__isnull=True)))
         if include_pose:
+            targets = TargetVersion.objects.filter(mission_id=OuterRef("pk")).order_by("-number")
             cards = cards.annotate(registered_pose=Subquery(targets.values("treasure_pose")[:1]))
     else:
         cards = cards.filter(is_registered=True)
@@ -75,12 +80,16 @@ def mission_data(mission, user):
     if mission.closed or mission.room.closed:
         status = "closed"
     photo_id = mission.photo_id
+    today = timezone.localdate()
+    upcoming = mission.next_run_on(today) if status == "active" else None
+    days_until = (upcoming - today).days if upcoming and mission.schedule_kind != Mission.Schedule.ANY else None
     return {
         "id": mission.pk, "name": mission.title, "condition": mission.condition,
         "target_id": mission.target_id, "treasure_available": bool(mission.treasure_available),
         "status": status, "gps_enabled": mission.gps_enabled, "allow_browser_location": mission.allow_browser_location,
-        "verification_open": status == "active" and mission.runs_on(timezone.localdate()),
+        "verification_open": upcoming == today,
         "schedule_label": mission.schedule_label,
+        "days_until": days_until,
         "radius_m": mission.radius_m,
         "completed": mission.is_completed if mission.schedule_kind == Mission.Schedule.ANY else mission.completed_today,
         "map_center": {"latitude": mission.latitude, "longitude": mission.longitude}

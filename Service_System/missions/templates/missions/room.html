@@ -1,15 +1,13 @@
 {% extends 'missions/base.html' %}{% load static %}
 {% block title %}{{ room.name }} · 눈도장{% endblock %}
 {% block toolbar %}
-<a class="section-back" href="{% url 'image-blog' %}" aria-label="내 미션방으로 돌아가기">‹</a><h1 class="bar-title">{{ room.name }}</h1>
+<a class="section-back" href="{% url 'image-blog' %}" aria-label="내 미션방으로 돌아가기">‹</a>
+<h1 class="bar-title room-bar-title"><span class="room-bar-name">{{ room.name }}</span>{% include 'missions/room_role.html' with room_host=host only %}{% if room.closed %}<small>종료</small>{% endif %}</h1>
 {% endblock %}
 {% block content %}
-<header class="page-heading room-heading">
-    <div class="context-line"><span>{% if host %}방장{% else %}팀원{% endif %}</span>{% if room.closed %}<span>종료</span>{% endif %}</div>
-</header>
 {% if ranking %}
 <section class="leaderboard" aria-labelledby="room-ranking-title">
-    <div class="leaderboard-heading"><h2 id="room-ranking-title">방 랭킹</h2><span>누적 미션 완료</span></div>
+    <h2 id="room-ranking-title" class="leaderboard-heading">방 랭킹</h2>
     <table aria-labelledby="room-ranking-title">
         <thead><tr><th scope="col">순위</th><th scope="col">참여자</th><th scope="col">완료</th></tr></thead>
         <tbody>
@@ -37,17 +35,24 @@
                 </a>
                 {% endif %}
                 <div class="mission-copy">
-                    <div class="context-line"><span class="state {% if m.completed %}state-approved{% elif m.status == 'draft' %}state-review{% endif %}">{% if m.status == 'closed' %}종료{% elif m.status == 'draft' %}타겟 등록 전{% elif not m.verification_open %}오늘은 인증일 아님{% elif m.completed %}인증 완료{% else %}인증 가능{% endif %}</span>{% if m.gps_enabled %}<span>위치 인증 {{ m.radius_m }}m</span>{% endif %}</div>
+                    <div class="context-line">
+                        {% if m.completed and m.status == 'active' %}<span class="state state-approved">인증 완료</span>
+                        {% elif m.days_until is not None %}{% include 'missions/mission_countdown.html' %}
+                        {% elif m.status == 'closed' or not m.verification_open and m.status == 'active' %}<span class="state">종료</span>
+                        {% elif m.status == 'draft' %}<span class="state state-review">타겟 등록 전</span>
+                        {% else %}<span class="state">인증 가능</span>{% endif %}
+                        {% if m.gps_enabled %}<span>위치 인증 {{ m.radius_m }}m</span>{% endif %}
+                    </div>
                     <h2 id="mission-title-{{ m.id }}">{{ m.name }}</h2>
                     {% if m.status == 'active' %}<p class="mission-schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>{{ m.schedule_label|default:"상시 인증" }}</p>{% endif %}
                     {% if m.condition %}<p class="mission-description">{{ m.condition|truncatechars:100 }}</p>{% endif %}
                 </div>
             </div>
-            {% if host and m.target_id and m.status == 'active' %}
+            {% if host and m.pose and m.status == 'active' %}
             <a class="mission-map-link" href="{% url 'mission-treasure' room.pk m.id 'edit' %}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
-                <span>{% if m.pose %}{{ m.pose.place_name|default:"지도에 핀 저장됨" }}{% else %}위치와 방향 등록{% endif %}</span>
-                {% if m.pose %}<span class="map-bearing">{{ m.bearing_label }}</span>{% endif %}
+                <span>{{ m.pose.place_name|default:"지도에 핀 저장됨" }}</span>
+                <span class="map-bearing">{{ m.bearing_label }}</span>
                 <span class="go" aria-hidden="true"></span>
             </a>
             {% endif %}

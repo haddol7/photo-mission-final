@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#faf8f5">
     <title>{% block title %}눈도장{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'missions/records.css' %}?v=target-register">
+    <link rel="stylesheet" href="{% static 'missions/records.css' %}?v=paw-home">
     {% if request.user.is_authenticated %}
     <script>
         // A browser can restore the old document without asking Django.
@@ -23,7 +23,7 @@
     <header class="site-header">
         <div class="header-inner">
             {% block toolbar %}
-            <a class="brand" href="{% url 'image-blog' %}"><span class="camera-mark" aria-hidden="true"></span>눈도장</a>
+            <a class="brand" href="{% url 'image-blog' %}"><span class="paw-stamp" aria-hidden="true"></span>눈도장</a>
             {% if request.user.is_authenticated %}
                 <div class="account">
                     <span>{{ request.user.username }}</span>

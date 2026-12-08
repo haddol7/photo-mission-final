@@ -61,6 +61,22 @@ class GeofenceBoundaryTests(SimpleTestCase):
             with self.subTest(kind=kind):
                 self.assertEqual(tuple(mission.runs_on(day) for day in days), expected)
 
+    def test_next_mission_date_respects_start_and_short_months(self):
+        first = date(2026, 1, 31)
+        lookup = date(2026, 2, 1)
+        cases = (
+            (Mission.Schedule.ONCE, None, "2026.01.31"),
+            (Mission.Schedule.DAILY, lookup, "매일"),
+            (Mission.Schedule.WEEKLY, date(2026, 2, 7), "매주 토요일"),
+            (Mission.Schedule.MONTHLY, date(2026, 3, 31), "매달 31일"),
+        )
+        for kind, next_day, label in cases:
+            with self.subTest(kind=kind):
+                mission = Mission(schedule_kind=kind, schedule_start=first)
+                self.assertEqual(mission.next_run_on(date(2026, 1, 30)), first)
+                self.assertEqual(mission.next_run_on(lookup), next_day)
+                self.assertEqual(mission.schedule_label, label)
+
     def test_wgs84_boundary_stress(self):
         centers = (
             (37.5665, 126.9780), (0.0, 32.58), (89.99, -15.0),
@@ -209,6 +225,46 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(outcome.status_code, 200, outcome.content)
         self.assertEqual(outcome.json()["status"], "registered", outcome.content)
         return outcome.json()["id"]
+
+    def test_home_mission_cards_follow_membership_and_show_next_scheduled_date(self):
+        scheduled = self.mission(name="다음 목요일 타겟")
+        self.register_target(scheduled)
+        Mission.objects.filter(pk=scheduled).update(
+            schedule_kind=Mission.Schedule.WEEKLY, schedule_start=date(2026, 12, 10),
+        )
+        self.mission(name="등록 전 타겟")
+        other_room = Room.objects.create(owner=self.host, name="두 번째 방")
+        Membership.objects.create(room=other_room, user=self.host)
+        Membership.objects.create(room=other_room, user=self.participant)
+        other = Mission.objects.create(room=other_room, title="두 번째 방 타겟")
+        self.register_target(other.pk)
+        private_room = Room.objects.create(owner=self.outsider, name="비공개 방")
+        private = Mission.objects.create(room=private_room, title="비공개 타겟")
+        TargetVersion.objects.create(mission=private, number=1, artifact=npz_fixture())
+
+        browser = APIClient()
+        browser.force_login(self.participant)
+        room_url = reverse("mission-room", args=[self.room["id"]])
+        with patch("django.utils.timezone.localdate", return_value=date(2026, 12, 8)):
+            home = browser.get(reverse("image-blog"))
+            self.assertEqual([m["id"] for m in home.context["missions"]], [other.pk, scheduled])
+            self.assertContains(home, f'href="{room_url}#mission-{scheduled}"')
+            self.assertContains(home, '?size=thumb"', count=2)
+            self.assertContains(home, "D-2")
+            self.assertContains(home, "매주 목요일")
+            self.assertContains(browser.get(room_url), 'class="room-indicator room-member"')
+
+            browser.force_login(self.host)
+            room = browser.get(room_url)
+            self.assertContains(room, 'class="room-indicator room-owner"')
+            self.assertContains(room, "D-2")
+            self.assertNotContains(room, 'class="mission-map-link"')
+            self.assertNotContains(room, 'class="page-heading room-heading"')
+            self.assertNotContains(room, "누적 미션 완료")
+            self.assertNotContains(room, "2026.12.10부터")
+
+        with patch("django.utils.timezone.localdate", return_value=date(2026, 12, 10)):
+            self.assertContains(browser.get(room_url), "D-Day")
 
     def test_treasure_edit_skip_stale_and_new_target(self):
         mission = self.mission()
@@ -737,11 +793,12 @@ class MissionFlowTests(APITestCase):
         browser = APIClient()
         browser.force_login(self.host)
         home = browser.get(reverse("image-blog"))
-        self.assertContains(home, "등록 타겟")
+        self.assertContains(home, "등록 미션")
         self.assertContains(home, "오늘 완료")
         self.assertContains(home, 'aria-label="방장"')
-        self.assertContains(home, 'aria-label="내 미션 오늘 미완료"')
-        self.assertNotContains(home, 'aria-label="내 미션 오늘 완료"')
+        self.assertContains(home, 'class="room-link is-pending"', count=2)
+        self.assertNotContains(home, 'class="room-link is-complete"')
+        self.assertContains(home, 'class="paw-stamp"')
         self.assertNotContains(home, "등록하거나 인증한 사진이 여기에 모여요.")
         stats = {
             room.pk: (room.registered_count, room.member_count, room.completed_today_count)
@@ -750,9 +807,9 @@ class MissionFlowTests(APITestCase):
         self.assertEqual(stats, {self.room["id"]: (2, 2, 1), empty_room.pk: (0, 1, 0)})
         browser.force_login(self.participant)
         home = browser.get(reverse("image-blog"))
-        self.assertContains(home, 'aria-label="팀원"')
-        self.assertContains(home, 'aria-label="내 미션 오늘 완료"')
-        self.assertNotContains(home, 'aria-label="내 미션 오늘 미완료"')
+        self.assertNotContains(home, 'class="room-indicator ')
+        self.assertContains(home, 'class="room-link is-complete"', count=1)
+        self.assertNotContains(home, 'class="room-link is-pending"')
 
         repeat = self.session(self.client, first, "verify")
         self.answer(repeat)

@@ -1,4 +1,6 @@
 import secrets
+from calendar import monthrange
+from datetime import date, timedelta
 from uuid import uuid4
 
 from django.conf import settings
@@ -62,33 +64,45 @@ class Mission(models.Model):
         return self.title
 
     def runs_on(self, day):
+        return self.next_run_on(day) == day
+
+    def next_run_on(self, day):
         if self.schedule_kind == self.Schedule.ANY:
-            return True
+            return day
         first = self.schedule_start
-        if first is None or day < first:
-            return False
+        if first is None:
+            return None
+        candidate = max(day, first)
         if self.schedule_kind == self.Schedule.ONCE:
-            return day == first
+            return first if candidate == first else None
+        if self.schedule_kind == self.Schedule.DAILY:
+            return candidate
         if self.schedule_kind == self.Schedule.WEEKLY:
-            return day.weekday() == first.weekday()
+            offset = (first.weekday() - candidate.weekday()) % 7
+            return candidate + timedelta(days=offset) if offset <= (date.max - candidate).days else None
         if self.schedule_kind == self.Schedule.MONTHLY:
-            return day.day == first.day
-        return self.schedule_kind == self.Schedule.DAILY
+            while True:
+                year, month = candidate.year, candidate.month
+                if candidate.day <= first.day <= monthrange(year, month)[1]:
+                    return candidate.replace(day=first.day)
+                if year == date.max.year and month == 12:
+                    return None
+                candidate = date(year + (month == 12), month % 12 + 1, 1)
+        return None
 
     @property
     def schedule_label(self):
         first = self.schedule_start
         if self.schedule_kind == self.Schedule.ANY or first is None:
             return ""
-        date_label = first.strftime("%Y.%m.%d")
         if self.schedule_kind == self.Schedule.ONCE:
-            return date_label
+            return first.strftime("%Y.%m.%d")
         if self.schedule_kind == self.Schedule.WEEKLY:
             weekday = ("월", "화", "수", "목", "금", "토", "일")[first.weekday()]
-            return f"매주 {weekday}요일 ({date_label}부터)"
+            return f"매주 {weekday}요일"
         if self.schedule_kind == self.Schedule.MONTHLY:
-            return f"매달 {first.day}일 ({date_label}부터)"
-        return f"매일 ({date_label}부터)"
+            return f"매달 {first.day}일"
+        return "매일"
 
 
 class TargetVersion(models.Model):
