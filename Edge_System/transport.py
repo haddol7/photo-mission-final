@@ -136,7 +136,7 @@ class CaptureConnection:
             kind = data.get("type") if isinstance(data, dict) else None
             if kind == "finish":
                 if self.search_mode == "search":
-                    self.candidate_message(reason="물체를 선택하거나 중앙 촬영으로 전환해 주세요.")
+                    self.candidate_message(reason="타겟를 선택하거나 중앙 촬영으로 전환해 주세요.")
                 else:
                     if self.purpose == "verify" and ("guide_seq" in data or "source_frame_id" in data):
                         seq, frame = data.get("guide_seq"), data.get("source_frame_id")
@@ -151,7 +151,7 @@ class CaptureConnection:
                 if data["enabled"]:
                     if self.search_mode != "search":
                         self.change_capture_mode("search")
-                    self.candidate_message(reason="화면에서 촬영할 물체를 선택해 주세요.")
+                    self.candidate_message(reason="화면에서 촬영할 타겟를 선택해 주세요.")
                 else:
                     if self.search_mode != "center":
                         self.change_capture_mode("center")
@@ -160,7 +160,7 @@ class CaptureConnection:
                 now = asyncio.get_running_loop().time()
                 region = self.snapshots.region(data.get("source_frame_id"), data.get("id"), now)
                 if region is None:
-                    self.candidate_message(code="stale_selection", reason="후보 위치가 바뀌었습니다. 현재 표시된 물체를 다시 선택해 주세요.")
+                    self.candidate_message(code="stale_selection", reason="후보 위치가 바뀌었습니다. 현재 표시된 타겟를 다시 선택해 주세요.")
                 else:
                     self.select_region(parse_region(region), detected=True)
             elif kind == "roi":
@@ -184,7 +184,7 @@ class CaptureConnection:
     def select_region(self, region, *, detected=False):
         if self.selection != region or self.search_mode != "selected" or self.detected_selection != detected:
             self.change_capture_mode("selected", region, detected=detected)
-        self.candidate_message(code="selected", reason="선택한 물체를 여러 각도에서 촬영해 주세요.")
+        self.candidate_message(code="selected", reason="선택한 타겟를 여러 각도에서 촬영해 주세요.")
 
     def candidate_message(self, *, code=None, reason="", mode=None):
         mode = mode or self.search_mode
@@ -220,8 +220,8 @@ class CaptureConnection:
         if revision != self.mode_revision or loop.time() - timestamp >= SNAPSHOT_TTL:
             return
         self.snapshots.add(frame_id, timestamp, boxes)
-        self.candidate_message(reason=("촬영할 물체를 선택해 주세요." if boxes else
-                              "후보가 없습니다. 물체에 가까이 가거나 촬영 영역을 직접 지정해 주세요."))
+        self.candidate_message(reason=("촬영할 타겟를 선택해 주세요." if boxes else
+                              "후보가 없습니다. 타겟에 가까이 가거나 촬영 영역을 직접 지정해 주세요."))
         if not boxes:
             self.recommender = None
         if not boxes or self.purpose != "verify" or self.target is None:
@@ -237,7 +237,7 @@ class CaptureConnection:
         if recommended is not None and revision == self.mode_revision and loop.time() - timestamp < SNAPSHOT_TTL:
             for box in boxes:
                 box['recommended'] = box['id'] == recommended
-            self.candidate_message(reason="등록 모습과 일치하는 후보입니다. 해당 물체를 선택해 가까이 촬영해 주세요.")
+            self.candidate_message(reason="등록 모습과 일치하는 후보입니다. 해당 타겟를 선택해 가까이 촬영해 주세요.")
 
     async def receive(self, track):
         loop = asyncio.get_running_loop()
@@ -250,8 +250,8 @@ class CaptureConnection:
                         and self.channel is not None and self.channel.readyState == "open"):
                     gray = frame.reformat(width=64, height=48, format="gray").to_ndarray()
                     high = np.percentile(gray[12:36, 16:48], 90)
-                    reason = ("화면 중앙이 어둡습니다. 물체에 빛이 닿도록 해 주세요." if high < 45
-                              else "카메라가 연결됐습니다. 물체가 보이도록 잠시 멈춰 주세요.")
+                    reason = ("화면 중앙이 어둡습니다. 타겟에 빛이 닿도록 해 주세요." if high < 45
+                              else "카메라가 연결됐습니다. 타겟가 보이도록 잠시 멈춰 주세요.")
                     self.framing_sent = self.send(dict(type="framing", session_id=self.session_id,
                                                        source_frame_id=self.frame_count, reason=reason))
                 if self.frame_count == 1:
@@ -296,7 +296,7 @@ class CaptureConnection:
 
     @staticmethod
     def expired_decision():
-        return Outcome("retry", "촬영 장면이 바뀌었거나 판정 시간이 지났습니다. 물체를 다시 촬영해 주세요.")
+        return Outcome("retry", "촬영 장면이 바뀌었거나 판정 시간이 지났습니다. 타겟를 다시 촬영해 주세요.")
 
     def prepare_verification(self, frame):
         try:
@@ -309,7 +309,7 @@ class CaptureConnection:
                 return replace(outcome, image=photo.tobytes(), metrics=deepcopy(outcome.metrics))
         except (cv2.error, ValueError, OSError, RuntimeError):
             log.warning("session=%s could not prepare verification evidence", self.session_id)
-        return Outcome("retry", "확인한 장면을 저장하지 못했습니다. 물체를 화면에 두고 잠시 멈춰 주세요.")
+        return Outcome("retry", "확인한 장면을 저장하지 못했습니다. 타겟를 화면에 두고 잠시 멈춰 주세요.")
 
     def verification_guide(self, result, video, now):
         frame_id, arrived, frame = video
@@ -339,7 +339,7 @@ class CaptureConnection:
                 self.submitted_decision = self.expired_decision()
         if now >= expires:
             self.ready_decisions.clear()
-            self.guide(Guide("hold", "새 장면을 기다리고 있습니다. 물체를 화면에 유지해 주세요."), 0, now)
+            self.guide(Guide("hold", "새 장면을 기다리고 있습니다. 타겟를 화면에 유지해 주세요."), 0, now)
             return
         self.guide(result, frame_id, now, max(1, int((expires - now) * 1000)))
 
@@ -421,18 +421,18 @@ class CaptureConnection:
         if self.frame_count == 0:
             advice = "카메라 영상이 도착하지 않았습니다. 카메라 연결을 확인한 뒤 다시 시작해 주세요."
         elif self.search_mode == "search":
-            advice = "다시 시작해 화면에서 물체를 선택하거나 중앙에 맞춰 주세요."
+            advice = "다시 시작해 화면에서 타겟를 선택하거나 중앙에 맞춰 주세요."
         elif analysis is None:
-            advice = "현재 영역의 영상을 분석하지 못했습니다. 다시 시작하고 물체를 화면에 두세요."
+            advice = "현재 영역의 영상을 분석하지 못했습니다. 다시 시작하고 타겟를 화면에 두세요."
         elif self.purpose == "register" and analysis["ready"]:
             advice = "등록에 필요한 각도를 확보했습니다. 다시 촬영하고 등록 완료 버튼을 눌러 주세요."
         elif self.purpose == "register":
             count = analysis["captured_views"]
             required = analysis["required_views"]
             progress_text = f"마지막 분석에서 확보한 각도 {count}개 (목표 {required}개). " if required else ""
-            advice = progress_text + "다시 시작해 물체의 무늬가 보이도록 옆면과 위쪽도 천천히 찍어 주세요."
+            advice = progress_text + "다시 시작해 타겟의 무늬가 보이도록 옆면과 위쪽도 천천히 찍어 주세요."
         else:
-            advice = "다시 시작해 등록한 물체를 여러 각도에서 찍고 판정 요청을 눌러 주세요."
+            advice = "다시 시작해 등록한 타겟를 여러 각도에서 찍고 판정 요청을 눌러 주세요."
         metrics = {
             "timeout_seconds": MAX_SESSION_SECONDS, "purpose": self.purpose, "framing": self.framing,
             "capture_mode": self.search_mode, "mode_revision": self.mode_revision,

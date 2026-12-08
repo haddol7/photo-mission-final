@@ -46,11 +46,11 @@ class CaptureTimeoutTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(metrics["session_received_frames"], 8)
 
     async def test_switch_during_analysis_does_not_credit_previous_target(self):
-        self.conn.guide(Guide("hold", "이전 물체", False, 2, 5), 1, 0.)
+        self.conn.guide(Guide("hold", "이전 타겟", False, 2, 5), 1, 0.)
         region = [.1, .2, .3, .4]
         async def switch_selection(*args):
             self.conn.select_region(region)
-            return Guide("none", "이전 물체의 등록 준비 완료", True, 5, 5)
+            return Guide("none", "이전 타겟의 등록 준비 완료", True, 5, 5)
         result = await self.run_one_frame_then_expire(switch_selection, .5)
         self.assertEqual(result.metrics["mode_revision"], 1)
         self.assertEqual(result.metrics["capture_mode"], "selected")
@@ -65,7 +65,7 @@ class CaptureTimeoutTests(unittest.IsolatedAsyncioTestCase):
         self.conn.frame_count = 4
         self.conn.change_capture_mode("search")
         waiting = self.conn.timeout_outcome()
-        self.assertIn("물체를 선택", waiting.reason)
+        self.assertIn("타겟를 선택", waiting.reason)
         self.assertIsNone(waiting.metrics["last_analysis"])
         self.conn.change_capture_mode("center")
         self.conn.next_region = None

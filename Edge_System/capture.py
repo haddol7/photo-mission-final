@@ -35,12 +35,12 @@ from matching import (
 MESSAGES = {
     "blur": "흔들리지 않게 잠시 멈춰 주세요.",
     "too_dark": "대상이 보이도록 밝은 곳에서 촬영해 주세요.",
-    "few_features": "물체의 글자나 무늬가 영역 안에 들어오게 해 주세요.",
-    "target_lost": "처음 찍은 면의 무늬나 모서리가 다시 보이게 물체를 화면에 맞춰 주세요.",
-    "right": "물체를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
-    "left": "물체를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
-    "up": "물체를 화면에 두고 카메라를 조금 올려 주세요.",
-    "down": "물체를 화면에 두고 카메라를 조금 내려 주세요.",
+    "few_features": "타겟의 글자나 무늬가 영역 안에 들어오게 해 주세요.",
+    "target_lost": "처음 찍은 면의 무늬나 모서리가 다시 보이게 타겟를 화면에 맞춰 주세요.",
+    "right": "타겟를 화면에 두고 오른쪽으로 조금 이동해 주세요.",
+    "left": "타겟를 화면에 두고 왼쪽으로 조금 이동해 주세요.",
+    "up": "타겟를 화면에 두고 카메라를 조금 올려 주세요.",
+    "down": "타겟를 화면에 두고 카메라를 조금 내려 주세요.",
     "closer": "볼트나 접합부처럼 구별되는 부분을 사각형 안에 크게 담아 주세요.",
 }
 MAX_ARTIFACT_SIZE = 4_500_000
@@ -657,13 +657,13 @@ class ClassicalRegistration:
         if len(self.views) >= MAX_REFERENCE_VIEWS and not self.requires_close_detail:
             if self.ready_target is not None:
                 return self.guide("등록할 준비가 됐습니다. 촬영을 마쳐 주세요.", True)
-            return self.guide("비슷한 면만 보입니다. 물체를 다시 선택하고 다른 면도 찍어 주세요.", direction="hold")
+            return self.guide("비슷한 면만 보입니다. 타겟를 다시 선택하고 다른 면도 찍어 주세요.", direction="hold")
         segmentation = self.segment(image, self.region, prior=self.segmentation)
         if segmentation.bbox is not None and segmentation.confidence >= .5:
             self.observed_region = segmentation.bbox
         if segmentation.bbox is None or segmentation.confidence <= 0:
             direction = "closer" if self.requires_close_detail else "hold"
-            return self.guide("물체와 배경을 구분하기 어렵습니다. 물체를 가운데에 더 크게 담아 주세요.", direction=direction)
+            return self.guide("타겟와 배경을 구분하기 어렵습니다. 타겟를 가운데에 더 크게 담아 주세요.", direction=direction)
         if self.requires_close_detail and not self.close_detail_visible(image, segmentation):
             return self.guide(MESSAGES["closer"], direction="closer")
         frame = self.describe_object(image, segmentation)
@@ -703,7 +703,7 @@ class ClassicalRegistration:
             return self.guide("처음 대상의 무늬가 넓게 보이도록 다시 맞추거나 각도를 조금 줄여 주세요.", direction="hold")
         origin = self.compare_objects(self.views[0], frame.features)
         if not self.mask_consistent(origin, segmentation.mask):
-            return self.guide("처음 선택한 물체의 전체 모습이 유지되도록 다시 맞춰 주세요.", direction="hold")
+            return self.guide("처음 선택한 타겟의 전체 모습이 유지되도록 다시 맞춰 주세요.", direction="hold")
         if timestamp - self.last_accepted_at < 0.3:
             return self.guide()
         observed_color = self.object_color_signature(frame.image, segmentation)
@@ -729,7 +729,7 @@ class ClassicalRegistration:
 
     def finish(self):
         if self.ready_target is None:
-            return Outcome("retry", f"촬영한 각도 {len(self.views)}개. 같은 물체의 다른 면도 보이게 다시 찍어 주세요.")
+            return Outcome("retry", f"촬영한 각도 {len(self.views)}개. 같은 타겟의 다른 면도 보이게 다시 찍어 주세요.")
         image = self.image
         if self.first_rgb is not None and self.first_mask is not None:
             # Mark the foreground kept by registration on the original frame.
@@ -742,7 +742,7 @@ class ClassicalRegistration:
             if encoded:
                 image = jpeg.tobytes()
         return Outcome(
-            "registered", f"{len(self.ready_target.views)}개 각도에서 찍은 물체를 등록했습니다.", image, self.ready_target.encode(),
+            "registered", f"{len(self.ready_target.views)}개 각도에서 찍은 타겟를 등록했습니다.", image, self.ready_target.encode(),
             {
                 "algorithm": "rootsift-native-multiview-v4",
                 "views": len(self.ready_target.views),
@@ -1015,14 +1015,14 @@ class Registration:
         self._observed_candidate_box = box
         if box is None:
             self._capture.observed_region = None
-            return self._capture.guide("선택한 물체의 전체가 다시 보이도록 촬영해 주세요.", direction="hold")
+            return self._capture.guide("선택한 타겟의 전체가 다시 보이도록 촬영해 주세요.", direction="hold")
         return self.observe(image, timestamp)
 
     def observe(self,image,timestamp):
         before = len(self._capture.views)
         result = self._observe_profile(image, timestamp)
         if self._whole_candidate and self._capture.observed_region is None:
-            return self._capture.guide("물체의 일부만 잡혔습니다. 몸체 전체가 보이도록 각도를 바꿔 주세요.", direction="hold")
+            return self._capture.guide("타겟의 일부만 잡혔습니다. 몸체 전체가 보이도록 각도를 바꿔 주세요.", direction="hold")
         if (result.ready or self._framing == 'detail' or not self._capture.views
                 or len(self._capture.views) >= MAX_REFERENCE_VIEWS
                 or self._capture.registration_quality_issue in ('blur', 'too_dark')):
@@ -1165,7 +1165,7 @@ class Registration:
                 region = self._capture.region
                 self._capture = ClassicalRegistration()
                 self._capture.set_region(region)
-                return Guide('right', '옆으로 조금 이동해 물체의 넓은 면을 가운데에 담아 주세요.')
+                return Guide('right', '옆으로 조금 이동해 타겟의 넓은 면을 가운데에 담아 주세요.')
         if prefer_framed_detail(image,initial,boxed):
             detail=DetailRegistration()
             detail.set_region(self._capture.region)

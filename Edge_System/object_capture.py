@@ -25,7 +25,7 @@ class RegistrationRequired:
     def observe(self,image,timestamp):
         ok,content = cv2.imencode('.jpg',image)
         self.latest = content.tobytes() if ok else None
-        return self.Guide('hold','이전 방식의 목표입니다. 방장이 물체 영역을 다시 등록해야 합니다.')
+        return self.Guide('hold','이전 방식의 목표입니다. 방장이 타겟 영역을 다시 등록해야 합니다.')
 
     def finish(self):
         return self.Outcome('review','배경을 제외하지 않은 이전 목표는 자동 승인하지 않습니다. 목표를 다시 등록해 주세요.',
@@ -100,7 +100,7 @@ class ObjectVerification:
         if segmentation.bbox is None or quality not in ('clear','too_dark') or not sharp:
             self.low_light_run = 0
             self.distributed_motion_run = 0
-            return Guide('hold','물체의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.')
+            return Guide('hold','타겟의 윤곽과 무늬가 선명하게 보이도록 촬영해 주세요.')
         if self.identity_provider is not None:
             match,index,direct,identity_features = self.identity_provider.match(frame,segmentation,timestamp)
         else:
@@ -147,14 +147,14 @@ class ObjectVerification:
         if self.current_low_light and (not direct or match.inliers<20 or match.ratio<.65):
             self.low_light_run = 0
             self.distributed_motion_run = 0
-            return Guide('hold','어두운 장면입니다. 밝은 곳에서 물체를 더 선명하게 촬영해 주세요.')
+            return Guide('hold','어두운 장면입니다. 밝은 곳에서 타겟를 더 선명하게 촬영해 주세요.')
         if not match.confirmed:
             self.low_light_run = 0
             self.misses += 1
             self.frames.clear()
             self.spatial = self.distinct = False
             self.distributed_motion_run = 0
-            return Guide('hold','등록한 물체의 전체 모습이 보이도록 맞춰 주세요.')
+            return Guide('hold','등록한 타겟의 전체 모습이 보이도록 맞춰 주세요.')
         overlap = silhouette_agreement(self.target.views[index],self.target.silhouettes[index],match.matrix,segmentation.mask)
         diagnostic['silhouette_agreement'] = float(overlap)
         current_color = object_color_signature(image,segmentation)
@@ -182,7 +182,7 @@ class ObjectVerification:
             self.anchor_matrix = match.matrix
             self.anchor_reference = index
         if self.last_sample is not None and timestamp-self.last_sample<.2:
-            return Guide(self.direction,'물체를 유지하며 조금 옆으로 이동해 주세요.',self.ready)
+            return Guide(self.direction,'타겟를 유지하며 조금 옆으로 이동해 주세요.',self.ready)
         if self.last_sample is not None and timestamp-self.last_sample>2:
             self.frames.clear()
             self.spatial = self.distinct = False
@@ -233,20 +233,20 @@ class ObjectVerification:
         self.frames.append((frame,signature))
         self.frames = self.frames[-9:]
         return Guide('none' if self.ready else self.direction,
-                     '등록한 물체의 여러 면을 확인했습니다.' if self.ready else '물체를 화면에 두고 옆으로 조금 움직여 주세요.',self.ready)
+                     '등록한 타겟의 여러 면을 확인했습니다.' if self.ready else '타겟를 화면에 두고 옆으로 조금 움직여 주세요.',self.ready)
 
     def finish(self):
         Outcome = self.Outcome
         if self.ready:
-            status,reason = 'approved','물체의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.'
+            status,reason = 'approved','타겟의 무늬가 일치하고, 다른 각도에서도 입체적인 모습이 확인됐습니다.'
         elif self.currently_matched and len(self.frames)>=2 and self.distinct:
-            status,reason = 'review','물체의 무늬는 일치합니다. 이 영상만으로 실물인지 확인하기 어려워 방장의 확인이 필요합니다.'
+            status,reason = 'review','타겟의 무늬는 일치합니다. 이 영상만으로 실물인지 확인하기 어려워 방장의 확인이 필요합니다.'
         elif self.currently_matched:
-            status,reason = 'retry','물체를 화면에 두고 옆으로 움직여 다른 면도 찍어 주세요.'
+            status,reason = 'retry','타겟를 화면에 두고 옆으로 움직여 다른 면도 찍어 주세요.'
         elif self.misses>=3:
-            status,reason = 'rejected','여러 장면에서 등록 물체의 특징과 전체 모습이 일치하지 않았습니다.'
+            status,reason = 'rejected','여러 장면에서 등록 타겟의 특징과 전체 모습이 일치하지 않았습니다.'
         else:
-            status,reason = 'retry','물체의 무늬가 선명하게 보이도록 두세 각도에서 다시 찍어 주세요.'
+            status,reason = 'retry','타겟의 무늬가 선명하게 보이도록 두세 각도에서 다시 찍어 주세요.'
         evidence = self.best[1] if self.best and self.currently_matched else self.latest
         return Outcome(status,reason,evidence,metrics={
             'algorithm':'rootsift-object-multiview-v3','background_excluded':True,
